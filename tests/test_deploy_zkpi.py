@@ -410,11 +410,11 @@ def test_the_reader_holds_no_key_and_reads_solanas_public_rpc():
     assert f"WorkingDirectory={CURRENT}\n" in text
     assert f"Environment=ZKPI_HOME={STATE}" in text
     assert f"Environment=PYTHON={BASE}/venv/bin/python" in text
-    # the RPC Ben approved on 28 November 2026 is the code's own default, and no other is set
-    assert "UnsetEnvironment=ZKPI_MAINNET_RPC" in text
+    # optional root-owned mainnet RPC override (e.g. OrbitFlare); still holds no key
+    assert f"EnvironmentFile=-{SECRETS}/rpc.env" in text
     cli = (ROOT / "zkpi" / "cli.py").read_text()
     assert 'os.environ.get("ZKPI_MAINNET_RPC") or PUBLIC_RPC' in cli
-    for absent in ("LoadCredential", "EnvironmentFile", "WHETHER_RPC_URL"):
+    for absent in ("LoadCredential", "WHETHER_RPC_URL", "zkpi.env"):
         assert absent not in text, absent
     assert "User=whether-zkpi\n" in text
     assert f"-{SECRETS} " in text.split("InaccessiblePaths=")[1]
@@ -462,7 +462,8 @@ def test_nginx_serves_the_site_and_routes_the_two_services():
                          "/ring/", "@zkpi_service_down", "/data/", "/assets/fonts/", "= /",
                          "= /perps/", "= /options", "= /options/", "= /strategies", "= /strategies/",
                          "= /portfolio", "= /portfolio/", "= /start", "= /start/",
-                         "= /protocols", "= /protocols/", "= /private", "= /private/", "/"]
+                         "= /protocols", "= /protocols/", "= /private", "= /private/",
+                         "= /makers", "= /makers/", "/"]
 
     def location(name: str) -> str:
         start = site.index(f"    location {name} {{")
@@ -641,7 +642,9 @@ def test_the_scripts_parse_and_the_deploy_ships_what_the_install_needs():
     install = (ZKPI / "host-install-zkpi.sh").read_text()
     shipped = found(r"git archive .*? HEAD \\\n(.*?)\| tar", deploy).replace("\\\n", " ").split()
     assert shipped == ["deploy/zkpi", "zkpi", "configs/zkpi",
-                       "docs/zkpi_devnet.md", "docs/zkpi_services.md", "docs/zkpi_cards.md"]
+                       "tests/fixtures/zkpi/day1_readings.json",
+                       "docs/zkpi_devnet.md", "docs/zkpi_services.md",
+                       "docs/zkpi_cards.md", "docs/zkpi_day1_markets.md"]
     for path in shipped:
         assert (ROOT / path).exists(), path
     # everything the install asks of the release is shipped, built or put together
@@ -772,9 +775,9 @@ def test_the_readers_job_runs_its_steps_in_order_and_logs_only_what_it_read(job)
     assert run(fails="onchain")[:2] == (1, [*steps, "log"])
     assert run(fails="publish")[:2] == (1, [*steps, "log"])
     assert run(fails="log")[:2] == (1, [*steps, "log"])
-    # another mainnet RPC than the public one is refused before anything is asked
-    code, asked, said = run(ZKPI_MAINNET_RPC="https://example.invalid")
-    assert (code, asked) == (2, []) and "28 November 2026" in said
+    # an optional mainnet RPC override is accepted without printing the endpoint or key
+    code, asked, said = run(ZKPI_MAINNET_RPC="https://fra.rpc.orbitflare.com?api_key=SECRET-TEST")
+    assert (code, asked) == (0, [*steps, "log"]) and "SECRET-TEST" not in said
     # and with no calibration there is no price file to make, so nothing is read either
     (home / "reports" / "calibration.json").unlink()
     code, asked, said = run()

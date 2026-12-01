@@ -19,7 +19,7 @@ const SAID = [
   /A test on Solana devnet\./,
   /test tokens and are worth nothing/,
   /Nothing here is an offer/,
-  /Positions opened on this page are public/,
+  /Positions opened are private by default through the Privacy Ring on devnet/,
 ];
 
 test("every element the board's script reaches for is on the board", () => {
@@ -37,7 +37,7 @@ test("each page says it is a test with worthless tokens, no offer and public pos
     for (const said of SAID) assert.match(notice, said, `${name}: ${said}`);
     assert.match(page, /<meta name="robots" content="noindex, nofollow">/, name);
     assert.match(text(page), /there is no money, and nothing here is an offer of any product/, name);
-    assert.match(text(page), /public on devnet/, name);
+    assert.match(text(page), /private by default through the Privacy Ring on devnet/, name);
     assert.match(page, /TEST TOKENS/, name);
   }
 });
@@ -70,7 +70,7 @@ test("the terminal's page has every element its script reaches for and links onl
   const links = [...TERMINAL.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1])
     .filter((href) => !href.startsWith("https://") && href !== "#view");
   assert.deepEqual([...new Set(links)].sort(),
-    ["./", "/", "/#friday", "/#indices", "/#methodology", "/options/", "/portfolio/", "/private/", "/protocols/", "/start/", "/strategies/"]);
+    ["./", "/", "/#friday", "/#indices", "/#methodology", "/makers/", "/options/", "/portfolio/", "/private/", "/protocols/", "/start/", "/strategies/"]);
   // the terminal uses the Whether zKPI eclipse lockup, zkpi.css and the one iridescent hairline
   assert.equal(TERMINAL.match(/class="eclipse"/g)?.length, 1);
   assert.equal(TERMINAL.match(/class="iris"/g)?.length, 1);
@@ -80,7 +80,7 @@ test("the terminal's page has every element its script reaches for and links onl
 test("the board's links and scripts are ones the site has", () => {
   const anchors = [...BOARD.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]);
   assert.deepEqual([...new Set(anchors)].sort(),
-    ["#friday", "#indices", "#methodology", "#view", "./", "options/", "perps/", "portfolio/", "private/", "protocols/", "start/", "strategies/"]);
+    ["#friday", "#indices", "#methodology", "#view", "./", "makers/", "options/", "perps/", "portfolio/", "private/", "protocols/", "start/", "strategies/"]);
   for (const anchor of anchors.filter((href) => /^#\w/.test(href))) {
     assert.ok(ids(BOARD).includes(anchor.slice(1)), anchor);
   }

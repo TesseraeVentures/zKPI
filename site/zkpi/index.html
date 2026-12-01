@@ -27,15 +27,22 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="start/">Start</a>
-      <a href="#indices">Indices</a>
-      <a href="protocols/">Protocols</a>
-      <a href="#friday">Earnings Friday</a>
-      <a href="options/">Options</a>
-      <a href="perps/">Perps</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn on">Markets</summary>
+        <div class="nav-menu">
+          <a class="on" href="./" aria-current="page">All markets</a>
+          <a href="#friday">Earnings Friday</a>
+          <a href="options/">Options</a>
+          <a href="perps/">Perps</a>
+          <a href="strategies/">Strategies</a>
+          <a href="protocols/">Protocols</a>
+          <a href="#indices">Indices</a>
+          <a href="#methodology">Methodology</a>
+        </div>
+      </details>
       <a href="private/">Private</a>
-      <a href="strategies/">Strategies</a>
       <a href="portfolio/">Portfolio</a>
-      <a href="#methodology">Methodology</a>
+      <a href="makers/">Makers</a>
     </nav>
     <div class="status">
       <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
@@ -43,7 +50,6 @@
     </div>
   </header>
   <div class="iris" aria-hidden="true"></div>
-  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened on this page are public.</div>
   <div class="settles-bar"><span class="settles mono"><span class="settles-ring" aria-hidden="true"></span><span id="settles">No contract is listed</span></span></div>
   <div id="down" class="stale" role="status" hidden></div>
 </div>
@@ -52,17 +58,49 @@
 
   <section class="intro">
     <h1>Markets on Solana's own figures</h1>
-    <p class="lede">Three indices read from Solana itself: what staked SOL earned, the tips paid through Jito, and the fees the chain burned. Every value below is measured, and each card says how to work it out again.</p>
+    <p class="lede">Collared perpetuals and weekly binaries priced directly from verifiable Solana L1 state: validator economics, network fees, borrow rates, privacy adoption, and tokenized assets. Every value below is measured, and each card shows how to replay it locally.</p>
     <p id="epoch-line" class="small mono"></p>
   </section>
 
   <section id="indices" aria-labelledby="indices-title">
     <div class="section-head">
-      <h2 id="indices-title">The indices</h2>
-      <p class="small">A perp on each trades on devnet with test USDC. <a href="perps/">Open the perps</a>.</p>
+      <h2 id="indices-title">Core network indices</h2>
+      <p class="small">Live collared perps on devnet with test USDC. <a href="perps/">Open the perps</a>.</p>
     </div>
     <div id="markets" class="markets" aria-live="polite"></div>
     <p id="markets-none" class="small" hidden>The indices are not published yet.</p>
+  </section>
+
+  <section id="day1" aria-labelledby="day1-title">
+    <div class="section-head">
+      <h2 id="day1-title">Solana KPI markets</h2>
+      <p id="day1-sub" class="small">Nine collared L1 markets priced directly from Solana state and routed privately through the Privacy Ring by default.</p>
+    </div>
+    <div id="shield-bar" class="panel shield-bar">
+      <div class="shield-balances">
+        <div>
+          <span class="lbl">Public test USDC</span>
+          <span id="shield-public" class="mono shield-figure">-</span>
+        </div>
+        <div>
+          <span class="lbl">Shielded test USDC (Privacy Ring)</span>
+          <span id="shield-private" class="mono shield-figure">-</span>
+        </div>
+      </div>
+      <div class="shield-controls">
+        <label class="sr-only" for="shield-amount">Amount in test USDC</label>
+        <input id="shield-amount" class="shield-input mono" type="text" inputmode="decimal" autocomplete="off" placeholder="100.00" aria-label="Amount in test USDC">
+        <button id="shield-in" class="cta" type="button">Shield balance</button>
+        <button id="shield-out" class="ghost-button" type="button">Unshield balance</button>
+      </div>
+      <p id="shield-status" class="small mono shield-status" role="status">All markets trade privately by default through your shielded Privacy Ring account note.</p>
+    </div>
+    <div id="day1-bar" class="day1-bar">
+      <div id="day1-tabs" class="day1-tabs" role="group" aria-label="Filter Solana KPI markets"></div>
+      <span id="day1-mode-note" class="small mono day1-mode-note">Simple view</span>
+    </div>
+    <div id="day1-markets" class="markets" aria-live="polite"></div>
+    <p id="day1-none" class="small" hidden>Market specifications are not published yet.</p>
   </section>
 
   <section id="friday" aria-labelledby="friday-title">
@@ -96,6 +134,29 @@
       <h2 id="methodology-title">How each number is calculated</h2>
       <p class="small">What each index reads, its formula, and how to work a value out again.</p>
     </div>
+    <div id="verify-workflow" class="panel verify-box">
+      <div class="verify-head">
+        <div>
+          <span class="lbl">Interactive technical audit</span>
+          <h3>Verify in browser</h3>
+          <p class="small">Step through every layer of the stack in order: direct Solana L1 hashing, deterministic 6-decimal integer replay across all 9 markets, machine-checked Lean 4 proofs, and BN254 Groth16 Privacy Rings.</p>
+        </div>
+        <div class="verify-controls">
+          <label class="sr-only" for="verify-market">Select market to verify</label>
+          <select id="verify-market" class="verify-select mono" aria-label="Select market to verify"></select>
+          <button id="verify-run" class="cta" type="button">Run 4-step check</button>
+        </div>
+      </div>
+      <div id="verify-stepper" class="verify-stepper" role="tablist" aria-label="Verification steps"></div>
+      <div id="verify-stage" class="verify-stage" aria-live="polite"></div>
+      <div class="verify-nav">
+        <p id="verify-status" class="small mono" role="status">Ready to verify all 9 Solana KPI markets in this browser.</p>
+        <div class="verify-nav-btns">
+          <button id="verify-prev" class="mini" type="button">Previous</button>
+          <button id="verify-next" class="mini" type="button">Next step</button>
+        </div>
+      </div>
+    </div>
     <div id="card-list" class="card-list"></div>
     <div class="panel replay">
       <h3>To work the values out again</h3>
@@ -124,8 +185,9 @@
   </div>
 </dialog>
 
+<div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
 <footer class="foot">
-  <p><strong>A test.</strong> This page trades test tokens on Solana devnet, a network for testing that is reset from time to time. The tokens are worth nothing, there is no money, and nothing here is an offer of any product. Your address and every entry you make here are public on devnet. The transaction fees are paid by the test's own service, which cannot sign for you.</p>
+  <p><strong>A test.</strong> This page trades test tokens on Solana devnet, a network for testing that is reset from time to time. The tokens are worth nothing, there is no money, and nothing here is an offer of any product. Positions opened are private by default through the Privacy Ring on devnet; shield and unshield transfers cross the public boundary on devnet. The transaction fees are paid by the test's own service, which cannot sign for you.</p>
   <p>The indices are read from Solana mainnet by a program that holds no key and sends nothing. <span id="credits"></span></p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

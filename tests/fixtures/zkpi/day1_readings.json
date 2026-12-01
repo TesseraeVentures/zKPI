@@ -1,0 +1,3124 @@
+{
+  "epochs": [
+    1075,
+    1098
+  ],
+  "genesis": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "markets": {
+    "EQTY-MCAP": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "epoch": 1075,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 385600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 131454545
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 212080000
+            }
+          ]
+        },
+        "sha256": "5907abd518256f8fca865fc048bacdb34af8b25fcd8e105685c61c82eb87f86c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "epoch": 1076,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 392400000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 133772727
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 215820000
+            }
+          ]
+        },
+        "sha256": "a03e5551eaf8221fc52e70c98f4a0504b1563d9267d6b90645c7830f4e423493",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "epoch": 1077,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 398000000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 135681818
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 218900000
+            }
+          ]
+        },
+        "sha256": "cd72fd6846169c0ef0bc72dcbc0989e9d12d621b2ea4c713c2480dceca10a544",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "epoch": 1078,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 404800000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 138000000
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 222640000
+            }
+          ]
+        },
+        "sha256": "9853a29a06ea65e02ad3066c9736040f0474b484ee37961eeb5977b747c21c95",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "epoch": 1079,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 403200000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 137454545
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 221760000
+            }
+          ]
+        },
+        "sha256": "a2949a75ca626432a3bdf36b26e4461a8a9513eebf3d0bb23096ef598fd78c21",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "epoch": 1080,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 413600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 141000000
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 227480000
+            }
+          ]
+        },
+        "sha256": "2e6eb12b50043929fd99497ecd8eef1e17cfe09a947c42139616411b85897ae0",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "epoch": 1081,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 423600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 144409090
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 232980000
+            }
+          ]
+        },
+        "sha256": "be13ee5c278ee6d5bdb0864ba4dfef928e9cb452630d75529e6e5f971e505d00",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "epoch": 1082,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 432800000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 147545454
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 238040000
+            }
+          ]
+        },
+        "sha256": "cc56588f36355e9418f0dc92758b20267af2e5aaa39aa4aa8482c4a9fe26b70e",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "epoch": 1083,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 430400000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 146727272
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 236720000
+            }
+          ]
+        },
+        "sha256": "d3e48fc4d017a1250bec80c35551435b0f0ba1dd3e7759501b49de1965804b95",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "epoch": 1084,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 441600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 150545454
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 242880000
+            }
+          ]
+        },
+        "sha256": "b277083b7da9016e886977904fa28be0768ae6f94cebb05387466a62a7a1bb4b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "epoch": 1085,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 452400000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 154227272
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 248820000
+            }
+          ]
+        },
+        "sha256": "7eb4b93645ca10e0a3180739b7981bfeb318a0fc0e3dfe8dc7f0e9ae492b4611",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "epoch": 1086,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 463200000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 157909090
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 254760000
+            }
+          ]
+        },
+        "sha256": "1d804188980f3f69c0fc4a21d14e9c5b84c4e1a013e36f8450f42429ce2a12e8",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "epoch": 1087,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 472800000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 161181818
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 260040000
+            }
+          ]
+        },
+        "sha256": "c3a999b95b0ad830e9dfd81faab755e24b78f911b16ad812135f4858b5441730",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "epoch": 1088,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 482000000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 164318181
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 265100000
+            }
+          ]
+        },
+        "sha256": "b9be583355bbd91a6de2dfdae52a01b543e9f6bebcabd1ccbb4f5c7c22486c00",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "epoch": 1089,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 491600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 167590909
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 270380000
+            }
+          ]
+        },
+        "sha256": "b857fc7e35ee51d976a481e042d167eff70617323c75e337ca0cde562f8b7747",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "epoch": 1090,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 501600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 171000000
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 275880000
+            }
+          ]
+        },
+        "sha256": "fe8868b79908be9f74ae80bcf150d2e9514dfa31b19d682887f1c9e25752a87b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "epoch": 1091,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 512400000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 174681818
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 281820000
+            }
+          ]
+        },
+        "sha256": "ff9a6183737d6d9325c227aa42a76f2aea0679977453ab194ce12bd65a146f5c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "epoch": 1092,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 522400000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 178090909
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 287320000
+            }
+          ]
+        },
+        "sha256": "b03777fbeb2a7e37ee76bf56d32a43edd91b66d3bef95e9cf5fda8c07bdab995",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "epoch": 1093,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 532799999
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 181636363
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 293040000
+            }
+          ]
+        },
+        "sha256": "add7923f7fce69436368d9e4625ccdf42dd280469f86da11dc706b1f067a7197",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "epoch": 1094,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 543200000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 185181818
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 298760000
+            }
+          ]
+        },
+        "sha256": "acbc2c6f5944345e528ea87f8490d65d27c4919998172f62c23c3fdfdd465b73",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "epoch": 1095,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 553600000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 188727272
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 304480000
+            }
+          ]
+        },
+        "sha256": "331cd793e2625dceb3b3567ff98b2ffe4178f05f1d251d81568ed77168c4702a",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "epoch": 1096,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 564000000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 192272727
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 310200000
+            }
+          ]
+        },
+        "sha256": "8f9c92015e33eb807549cae00c444ffbfee1ab41fb802b578a3b303c08b6fe94",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "epoch": 1097,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 574800000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 195954545
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 316140000
+            }
+          ]
+        },
+        "sha256": "2aede3108dae7ac8713cd3d866572127e5ede5572ebe408b65a3eaf90fa1cd96",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "epoch": 1098,
+          "mints": [
+            {
+              "circulating_supply": 120000,
+              "symbol": "xSPY",
+              "twap_usd_micro": 586000000
+            },
+            {
+              "circulating_supply": 220000,
+              "symbol": "xNVDA",
+              "twap_usd_micro": 199772727
+            },
+            {
+              "circulating_supply": 100000,
+              "symbol": "xAAPL",
+              "twap_usd_micro": 322300000
+            }
+          ]
+        },
+        "sha256": "7aba8f5115d13c2fef05fae3ecd863d471f86b37c48fc00ac5adb66d9a960b39",
+        "source": "chain"
+      }
+    ],
+    "JITO-TIP": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "epoch": 1075,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1286279360000
+        },
+        "sha256": "1e6b8941628186b49119807c8b4827cd4d515aed312d53ad83abb11fe829983b",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "epoch": 1076,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1548988630000
+        },
+        "sha256": "1ec2bfe1a6b9f38a19eab01a74ed14eaa81c3c65aaedb9a1b8f3d98cca8715cc",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "epoch": 1077,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1459379260000
+        },
+        "sha256": "25824812631c0b67c3cb56343e0db8364b63fbb8694cc054a8318d7df937a1ec",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "epoch": 1078,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1463581490000
+        },
+        "sha256": "95467719882bb07c578884101a791a83b4e676207994ddfff6a7e8e0ed81e495",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "epoch": 1079,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1339332040000
+        },
+        "sha256": "f910f202579fc78fdfd8c6670e2dd22ac031bf3a147f8f2d103e21fb7fad78a3",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "epoch": 1080,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1260714400000
+        },
+        "sha256": "0549279a0a8a0c458378e177d151f27c43af9e76e47b929cab36b13a8cee199f",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "epoch": 1081,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1366224430000
+        },
+        "sha256": "be86cada96821ee2c4733061923c5df4e83734f8c9b6ab7fb9144b2a93ac71c2",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "epoch": 1082,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1512746200000
+        },
+        "sha256": "b2884c3d02d62ded37e89a4c32a7b95c5afb4f25eccb789363a1e5717b9748b2",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "epoch": 1083,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1644217240000
+        },
+        "sha256": "0d2197fb8a47db1c23f52085e6111b16c386a69ab4b4c3bfaa2d1318caf802bf",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "epoch": 1084,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1542676990000
+        },
+        "sha256": "fdec2130467cde440fd65b8d8e6369dca08b26430740c8bb6205aa35395b59a8",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "epoch": 1085,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1503861590000
+        },
+        "sha256": "5bfa647f11aa6c42afb22b95dc2d9c2de6de61dde81091edaebe7e626052a4b1",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "epoch": 1086,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1481680210000
+        },
+        "sha256": "48f71bcf4c7c19cd5d575662106ba50ca633ccb2c6335a53be310ef2438bf827",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "epoch": 1087,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1475720380000
+        },
+        "sha256": "c5a6a722e6c4cae4862dfa0c3308ed299fd75f1394ab6cd94bb64ceb28e2aad2",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "epoch": 1088,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1822206880000
+        },
+        "sha256": "91299f1f65877a9485f64eeaa5dd91e9a745c43a22099b016df7635d1b544b3a",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "epoch": 1089,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1631208200000
+        },
+        "sha256": "b3b75bdc9e9e79b9b0ed4ed64f00d53e2db9c9e908b5ad9e9478e1be575f58ab",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "epoch": 1090,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 2048438040000
+        },
+        "sha256": "6e294174bcbbb132f654f84dbe61c6c53bcbec8c425ccba9e47ba9ed3d441d6d",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "epoch": 1091,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1678448200000
+        },
+        "sha256": "f04d1c56cc71a25aeae3050ef6d0460f8782ee0f8b633a4805e26dfaa6956f5c",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "epoch": 1092,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1662444700000
+        },
+        "sha256": "6b2743c17893f9af3aa27a4e8ff6a6ffdf493f308ba3999bd305def7548fd09c",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "epoch": 1093,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1135499120000
+        },
+        "sha256": "886773629f200c8e0f845819e63cb81a9e96ec100569d55ca2c47ffa1cd1c480",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "epoch": 1094,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1610067120000
+        },
+        "sha256": "1a100e2f98795182cf7e4e3f4d320b630066ab1c30a71f98ca8c15391cf0f2d1",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "epoch": 1095,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1673530170000
+        },
+        "sha256": "9cdbf40e3e33766e83770078c9e54a9aeec1fa83e22e0f77c3b20a898d783759",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "epoch": 1096,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1610050690000
+        },
+        "sha256": "c899de6e8a44a01b20de12f39e91ecda955dcde4db2f50f1a14bf1eb9256cc73",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "epoch": 1097,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1340134700000
+        },
+        "sha256": "347cc776e75a71b3abc2a7d77bb731529563c554a7259d98bf608ed2c171693a",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "epoch": 1098,
+          "source_program": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+          "tip_lamports": 1318040408000
+        },
+        "sha256": "6f8ff97c66bc773b1e1412db5fe8e3d559568e094e1cbe218022edbaaecd2e8b",
+        "source": "chain"
+      }
+    ],
+    "PRIV-TX": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1075,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 596400,
+          "shielded_tvl_usd_micro": 102000000000000
+        },
+        "sha256": "4b6a94a8a98049fc41dc4da157799f60e2f66fee83d5feae1e34e79a63cbb6cd",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1076,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 621600,
+          "shielded_tvl_usd_micro": 105600000000000
+        },
+        "sha256": "e9e15e948b3ed563a85f2e179c1714d8834df1bbd74859806b1e6ded7d03365d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1077,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 651000,
+          "shielded_tvl_usd_micro": 110400000000000
+        },
+        "sha256": "2d24bcd4b0fb3388adc957507a50245eef56ea29c1b9668d31e7df8e360fa6be",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1078,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 676200,
+          "shielded_tvl_usd_micro": 115200000000000
+        },
+        "sha256": "f5ff4950448d6abfc651b1702e3bd26d26d301719a9c28c1a116d965a34fdd8c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1079,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 705600,
+          "shielded_tvl_usd_micro": 121200000000000
+        },
+        "sha256": "1b8a74580a0784a5d7b45bf8cf5eb19f20cbe84859e5f06e462a87333e47d73c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1080,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 730800,
+          "shielded_tvl_usd_micro": 127200000000000
+        },
+        "sha256": "b359fbf349187f432083e10a81377ae312399f7c3891ff62065d4d8690d67b45",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1081,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 764400,
+          "shielded_tvl_usd_micro": 134400000000000
+        },
+        "sha256": "8a37d66d514aa9ccd66c1d6a378004f44597afb6cb1920236452e6bfb321d3b2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1082,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 798000,
+          "shielded_tvl_usd_micro": 141600000000000
+        },
+        "sha256": "30b523450e6e5b18b7db3105d103b1f40abf9c90d1329150e6d1a5fea60d8f02",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1083,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 823200,
+          "shielded_tvl_usd_micro": 150000000000000
+        },
+        "sha256": "492f0f417ef476391e4e4c2e7214165978f5e85c9df71d93d196ca4b24a81e4b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1084,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 856800,
+          "shielded_tvl_usd_micro": 157200000000000
+        },
+        "sha256": "e4df02ec57989fb2fdbe3d01808f80c10d020b0f6d0d7bf007dabb0f0c20863a",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1085,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 890400,
+          "shielded_tvl_usd_micro": 165600000000000
+        },
+        "sha256": "bc987402b51bdaffb9250e7be8b83923ad26a7749344142d1ec6c6572092a8aa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1086,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 945000,
+          "shielded_tvl_usd_micro": 175200000000000
+        },
+        "sha256": "406d38cc45d57f3863b52868407e17ebeadf307f9a854e093c9308fc6284fc09",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1087,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 999600,
+          "shielded_tvl_usd_micro": 184800000000000
+        },
+        "sha256": "f00077fcdc3e3de79b7f0cd324029ab3cf2460cd80305ad8416d5234af8a8004",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1088,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1033200,
+          "shielded_tvl_usd_micro": 194400000000000
+        },
+        "sha256": "8f92866bab9d4a1d47d071e10de87f4ff37437465f7cbe1a4344411f86c95631",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1089,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1087800,
+          "shielded_tvl_usd_micro": 205200000000000
+        },
+        "sha256": "1ae63995959cd225d457f8c933686cf99e5b067574785b194468ed644e2aecdd",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1090,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1138200,
+          "shielded_tvl_usd_micro": 216000000000000
+        },
+        "sha256": "19a18abc7fe65b9f62d58c86fbb2cad1b83a269ffb12d4c89e84feeb25ebdac2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1091,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1192800,
+          "shielded_tvl_usd_micro": 226800000000000
+        },
+        "sha256": "497969b36f8a8bfec6eaaaecdde1ff583ec9a16a69ccff2823dac19aa4436daf",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1092,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1251600,
+          "shielded_tvl_usd_micro": 237600000000000
+        },
+        "sha256": "db560890017b33afaccb744846d0e0575b9ea7da7c4afe07fa0dedb9ff7f470f",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1093,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1310400,
+          "shielded_tvl_usd_micro": 250800000000000
+        },
+        "sha256": "526b1e5660da8edb39e28434ff3ef1848a632d37f0ab56d8bbada331cb448a5d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1094,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1365000,
+          "shielded_tvl_usd_micro": 265200000000000
+        },
+        "sha256": "224f30c81d3c277ce46cb4761bbcb092f96efb784f3490d2568eb17956ca3eed",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1095,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1432200,
+          "shielded_tvl_usd_micro": 280800000000000
+        },
+        "sha256": "561ea129a552e74dc0a7b1c7f5519b1baf62f25aad2fb02506462ad9ce3df408",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1096,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1503600,
+          "shielded_tvl_usd_micro": 297600000000000
+        },
+        "sha256": "0f00bdeb7ff09a3c4295ef5d2912db91831685b7ba0f4f4fdeb2734dafa6b971",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1097,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1570800,
+          "shielded_tvl_usd_micro": 314400000000000
+        },
+        "sha256": "d90736d9a7fbacd91ee8f94b592d1257b238d07ba9922c57474036f8b2ea04d1",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "defi_tvl_usd_micro": 12000000000000000,
+          "epoch": 1098,
+          "non_vote_txs": 42000000,
+          "privacy_txs": 1646400,
+          "shielded_tvl_usd_micro": 333600000000000
+        },
+        "sha256": "7f7598cfa8fa5d0d5c66ce1725e4ce1e35dc5ff7437c26609ee480e18896cb1c",
+        "source": "chain"
+      }
+    ],
+    "RWA-PUMP": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "epoch": 1075,
+          "pump_volume_usd_micro": 410000000000000,
+          "rwa_volume_usd_micro": 48000000000000
+        },
+        "sha256": "450edfc686b316aa1d548752e6add4a7e0199af376691371da52d5be103903c4",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "epoch": 1076,
+          "pump_volume_usd_micro": 435000000000000,
+          "rwa_volume_usd_micro": 50000000000000
+        },
+        "sha256": "37c1f87f2577d1c161f081951c5f16e1e3ff7d06ca0255c12748375d3c5d0465",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "epoch": 1077,
+          "pump_volume_usd_micro": 420000000000000,
+          "rwa_volume_usd_micro": 52000000000000
+        },
+        "sha256": "f3f24330b313bfee86abfaf66702ad34ae4aa85c4380d67f532b0ea0cd2d6183",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "epoch": 1078,
+          "pump_volume_usd_micro": 395000000000000,
+          "rwa_volume_usd_micro": 54000000000000
+        },
+        "sha256": "5c4f9ab3f4555b8ca60397dc380dfbee9a2bf7deda87387f9e2a80849be81f79",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "epoch": 1079,
+          "pump_volume_usd_micro": 445000000000000,
+          "rwa_volume_usd_micro": 53000000000000
+        },
+        "sha256": "2a61f768c45791dfb343607adfcdf3c6d8d7608be6ca9a956c3fbf4c78e248cb",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "epoch": 1080,
+          "pump_volume_usd_micro": 460000000000000,
+          "rwa_volume_usd_micro": 56000000000000
+        },
+        "sha256": "13fb8ead60903c12235d2f565c4fb5def9459d229594725160ff1990cf554d4a",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "epoch": 1081,
+          "pump_volume_usd_micro": 425000000000000,
+          "rwa_volume_usd_micro": 59000000000000
+        },
+        "sha256": "8ad12b583f4322fdc22d7f3720d4705d87894f4332153c1f1b4e115f4aa7a04e",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "epoch": 1082,
+          "pump_volume_usd_micro": 390000000000000,
+          "rwa_volume_usd_micro": 61000000000000
+        },
+        "sha256": "043ad4cde5ce815d98255e38946c77faf8729ed9001332d7237c8b39696ae659",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "epoch": 1083,
+          "pump_volume_usd_micro": 380000000000000,
+          "rwa_volume_usd_micro": 63000000000000
+        },
+        "sha256": "9b95c984e1077f216d78e72bc7c76f81ec5896b675a16b56a8ca4be3c00a12cb",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "epoch": 1084,
+          "pump_volume_usd_micro": 415000000000000,
+          "rwa_volume_usd_micro": 66000000000000
+        },
+        "sha256": "9c7bba36683fd5b7c52315abcb981afdd53f347f37f4dc4665911a24b2e6d432",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "epoch": 1085,
+          "pump_volume_usd_micro": 430000000000000,
+          "rwa_volume_usd_micro": 68000000000000
+        },
+        "sha256": "cf4c5c97d0ab971124387e5ace959a0cf22cce51a8e6e35c992b3dceb8260e0b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "epoch": 1086,
+          "pump_volume_usd_micro": 405000000000000,
+          "rwa_volume_usd_micro": 71000000000000
+        },
+        "sha256": "f641a862cebda0236a61bb2aea216492b05f66abda6a5f84885f5125cc5a9d9e",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "epoch": 1087,
+          "pump_volume_usd_micro": 385000000000000,
+          "rwa_volume_usd_micro": 74000000000000
+        },
+        "sha256": "513b5dc607ddf21c3f376420cfe24dd7c70a9a2dc2590eddbdff5e79cd2d52aa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "epoch": 1088,
+          "pump_volume_usd_micro": 370000000000000,
+          "rwa_volume_usd_micro": 77000000000000
+        },
+        "sha256": "4b4d6fad31c041f89fc62a36152c327acaf94b39536f8044ad0e59506a590287",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "epoch": 1089,
+          "pump_volume_usd_micro": 395000000000000,
+          "rwa_volume_usd_micro": 80000000000000
+        },
+        "sha256": "89dca56f6d9f4fcf12b74650b2451c77250fb0072b24adf93414d1dc2d496af6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "epoch": 1090,
+          "pump_volume_usd_micro": 410000000000000,
+          "rwa_volume_usd_micro": 84000000000000
+        },
+        "sha256": "82e0c63a74a15205395faa4672c64109e91e3525123abab39dde6c70105f0dfb",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "epoch": 1091,
+          "pump_volume_usd_micro": 388000000000000,
+          "rwa_volume_usd_micro": 87000000000000
+        },
+        "sha256": "f3ef8c8e2556868dbd2dc8d1189c0d36492e58cdc01bfeb4a18ca797e849183b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "epoch": 1092,
+          "pump_volume_usd_micro": 372000000000000,
+          "rwa_volume_usd_micro": 91000000000000
+        },
+        "sha256": "eee818fbf5e12eaa2292cc3f1002cb742795c24c41b573843fadf88c969c3eb6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "epoch": 1093,
+          "pump_volume_usd_micro": 365000000000000,
+          "rwa_volume_usd_micro": 95000000000000
+        },
+        "sha256": "19031b886b53f825688b524897fd8d60fde498ec74f41dab3c8a386b95ba9f0f",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "epoch": 1094,
+          "pump_volume_usd_micro": 382000000000000,
+          "rwa_volume_usd_micro": 99000000000000
+        },
+        "sha256": "778aae8d8da7ab9952dbc25df8ca1ce44cd36f83b53b866559fa4fddd0a10b48",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "epoch": 1095,
+          "pump_volume_usd_micro": 368000000000000,
+          "rwa_volume_usd_micro": 104000000000000
+        },
+        "sha256": "2e599857b451867ac7a461295244adce7fff9cda15d48bef8b57f5c376faacdc",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "epoch": 1096,
+          "pump_volume_usd_micro": 354000000000000,
+          "rwa_volume_usd_micro": 108000000000000
+        },
+        "sha256": "3094293c84339e08032ad93e20d12700c4ce38d9f429aa574652844d38b581ec",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "epoch": 1097,
+          "pump_volume_usd_micro": 342000000000000,
+          "rwa_volume_usd_micro": 113000000000000
+        },
+        "sha256": "bdafc306abca04e5fc7e9c39daddb75dc44e1ffb19ba23d8a2c61dbef14ea3d7",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "epoch": 1098,
+          "pump_volume_usd_micro": 336000000000000,
+          "rwa_volume_usd_micro": 118000000000000
+        },
+        "sha256": "86e46ab3c0b974e91167e0e06209594851887d6a38cb7ef7d7febdd85b2d5a52",
+        "source": "chain"
+      }
+    ],
+    "SOL-BURN": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "433.997232",
+          "epoch": 1075,
+          "method": "getSupply"
+        },
+        "sha256": "a49cf1748c687bde3dc3dff910100644225d91e538114a2a68d3c05a0dbdc762",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "476.466237",
+          "epoch": 1076,
+          "method": "getSupply"
+        },
+        "sha256": "ce3dd9222eafd167ce22c747fdfa74f8e0cadfc6f1116b83a6f7b2977e88f365",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "460.388262",
+          "epoch": 1077,
+          "method": "getSupply"
+        },
+        "sha256": "47175fa74fd031f6fce09dd10a3fcf3b0b7b228e6691c07d3a5460a2b7514ef8",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "485.034137",
+          "epoch": 1078,
+          "method": "getSupply"
+        },
+        "sha256": "f43517879bcbf53353d726af8ae38399ee5d4397032d444e5fe932127d523e4d",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "404.05421",
+          "epoch": 1079,
+          "method": "getSupply"
+        },
+        "sha256": "3ca6dcc92b9d7267a949012848e148c8b9de892c2af2799d8014dc56a71af2f7",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "361.3625",
+          "epoch": 1080,
+          "method": "getSupply"
+        },
+        "sha256": "4c1524d5a1f890713d9e66ec72decb13d78df9a0c52b0f94fe177d6f3a689167",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "413.448075",
+          "epoch": 1081,
+          "method": "getSupply"
+        },
+        "sha256": "1ed44eef73a18c8996fb04864750ad4e209652cd185ce51440d9fa0a5373ac54",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "409.719015",
+          "epoch": 1082,
+          "method": "getSupply"
+        },
+        "sha256": "56ade4396d799ddae21465132b66d09b61c6823c4fae11bdc4786a8375359f72",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "460.184645",
+          "epoch": 1083,
+          "method": "getSupply"
+        },
+        "sha256": "6950fdae9086f53b75cc7b1bd814f0d1253436bde64a15892814e23db3ceeac0",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "455.441807",
+          "epoch": 1084,
+          "method": "getSupply"
+        },
+        "sha256": "f3523cd908263b4837128607c31437fca99db0f09fa608dc3400ef54895a0780",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "464.260717",
+          "epoch": 1085,
+          "method": "getSupply"
+        },
+        "sha256": "b2c8e2087c9d674811b9ec7202b3b99571336792aca2d73b0fd050947216865e",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "428.78636",
+          "epoch": 1086,
+          "method": "getSupply"
+        },
+        "sha256": "a0220511dc101ebfc25ecc5ca6aad4474ae3e806bc791ec863d4cb15b28989bf",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "390.378072",
+          "epoch": 1087,
+          "method": "getSupply"
+        },
+        "sha256": "279f26bab5a026be9ade8e5d1172ce697b3b227695ce48aebb02fadb77538742",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "443.47301",
+          "epoch": 1088,
+          "method": "getSupply"
+        },
+        "sha256": "4f207dbb84a95fd26275fd33d41d7be5ee6465a4f5661d429da5ae9eb7846c24",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "421.850702",
+          "epoch": 1089,
+          "method": "getSupply"
+        },
+        "sha256": "632198bfedd3f0323265982e559e12217487b886d37af6c68c3ce02388ba72b7",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "478.17226",
+          "epoch": 1090,
+          "method": "getSupply"
+        },
+        "sha256": "66f59f2a31dcd70434a0887a534f9c79c8c6a9b547fdbb89df24734915f4ee28",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "464.62875",
+          "epoch": 1091,
+          "method": "getSupply"
+        },
+        "sha256": "21055f937fc7657a8aa1122850ad29cab43c7e0650a2ff076d7085bb9018b4b7",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "447.763255",
+          "epoch": 1092,
+          "method": "getSupply"
+        },
+        "sha256": "dfc54714bed216d755fbf58d8d2710092b39a1282b3051e860f5991aa831efd9",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "359.800055",
+          "epoch": 1093,
+          "method": "getSupply"
+        },
+        "sha256": "cef6fc5068a06237f839891af73af670c5155009bbd27b63dd7710ba09cc53ce",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "439.573387",
+          "epoch": 1094,
+          "method": "getSupply"
+        },
+        "sha256": "78cbf8466f6a4068700340a70c3dda1d91ce27b48cd35dfd47948ec8bd859cd9",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "466.69947",
+          "epoch": 1095,
+          "method": "getSupply"
+        },
+        "sha256": "a5c2262d827d29ee0bfce810d791ac4bb1cf30487d5975a28e05135cb1487ca5",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "481.627695",
+          "epoch": 1096,
+          "method": "getSupply"
+        },
+        "sha256": "83b2a9d354345df7c86ad44397be5c709937b4c660f7933f0629e1562600d6f8",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "407.289337",
+          "epoch": 1097,
+          "method": "getSupply"
+        },
+        "sha256": "987ef054693c4d6c366d0246c19f64677b11c8f873a91130c23f55812ea4d2eb",
+        "source": "trillium"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "app_fee_sol_millionths": 0,
+          "burn_sol": "393.205907",
+          "epoch": 1098,
+          "method": "getSupply"
+        },
+        "sha256": "ee39f10b9ca49ec279e3e0cb060fdced9d9dcf47507254da34e0a92c6ff9b4fc",
+        "source": "trillium"
+      }
+    ],
+    "SOL-SOFR": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "epoch": 1075,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 810000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 845000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 760000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "c65ba271046f7ecf11aee3da0a4d3c7fb81a02a7d1de353dd8629e679f5e05b7",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "epoch": 1076,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 835000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 870000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 790000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "7bf1b8a9470ba14f61eb09e37b321a235e136e0c3cf0fbd88778db6010a6826b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "epoch": 1077,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 860000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 895000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 815000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "1a36a88e5c3e39ffd3644e43fe09caf06b47da1acff0be1867a5555a638276fa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "epoch": 1078,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 820000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 850000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 780000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "cbe8693c04abee97b076b7cea968aea51942558b1856f504c7faf3eb28125ebb",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "epoch": 1079,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 790000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 815000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 750000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "b15e8b5009398d6845f748901b861f5eea5f4a6ac1a053e2a26e6cb782d2dbde",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "epoch": 1080,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 775000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 800000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 740000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "9b8d805323c0ff9e51ac1b45e2bf68e7de1d51987686bf9bb5789d073e61407d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "epoch": 1081,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 840000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 875000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 800000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "89ba9117cb33d3f0248a99a044d24e75f9b7f26611f6aac98d61ca5d8fb349fc",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "epoch": 1082,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 910000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 945000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 865000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "ec193266133f9f705b834cf4c57e29c0980e2c9214a1cb69f464e5b2496af33c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "epoch": 1083,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 950000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 990000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 900000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "2b40d6f609634c729071b320d1399b18d851673ea1bffc77d13c9f0a13b51444",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "epoch": 1084,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 890000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 920000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 845000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "64d5570a88f3a13decd75d76d1947e7c7ee2a52dd0336ff01d1360bdace38cf0",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "epoch": 1085,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 860000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 890000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 815000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "6710eb89f02565f54be1f46021d78a74679d6151590a9c7da8d4a8738ffa2fcb",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "epoch": 1086,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 830000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 855000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 790000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "532920494a466f986e90e688cbc8459abb0c491dd20d8cc1ffb2c7e475d023aa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "epoch": 1087,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 805000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 830000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 770000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "715d9907057be72d521b9ecdc976cd65004460aa54efe63a356252bf862ad7c4",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "epoch": 1088,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 795000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 820000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 765000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "67fbb20b6b7efbc111ed800ed14a996a194210cac158c05233b11d9ca216bd77",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "epoch": 1089,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 825000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 855000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 790000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "bf1b5d0a2dc0986da09b837135cbcfa052d143d915939aa504200bcd099db939",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "epoch": 1090,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 870000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 905000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 835000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "502bfe3e439e01c36a3fc3624d4fe67ee017630f759edc9a2c7321228a1d1ac6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "epoch": 1091,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 920000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 955000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 880000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "bd27f0b6c3681b9d43f13dfb85309f8897b5fb2d58d21c7792c1bf388b7a7a67",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "epoch": 1092,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 965000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 1010000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 920000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "c2597b5fb2f4dacf5cc8ee55649b0f125a4aed4557e6d11d3b33075d63766764",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "epoch": 1093,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 940000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 980000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 895000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "beafa0dad4133fdcea2627c008f20dd0cefa0a6ffdf67925e697673d00ef9d01",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "epoch": 1094,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 895000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 930000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 855000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "842119b91864810639c1e0a68fb4c001af8b0137227140c8969c4152b4186cf8",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "epoch": 1095,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 865000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 895000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 825000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "67e64f95cd8aad89b35166e972195264ba46448627bb5aedd85b327782ea1e10",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "epoch": 1096,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 850000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 880000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 815000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "89f0b156013933ceabd36f0cdf5588cfa135896cf02f98a24ec7acfa7060273d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "epoch": 1097,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 835000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 865000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 800000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "02445573b00e73df860746cb59bb01840e4576efa442be9873e4b823f03cc3e9",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "epoch": 1098,
+          "reserves": [
+            {
+              "borrow_apr_bps_millionths": 848000000,
+              "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+              "usdc_tvl_micro": 480000000000000,
+              "venue": "Kamino Lend"
+            },
+            {
+              "borrow_apr_bps_millionths": 882000000,
+              "program": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+              "usdc_tvl_micro": 210000000000000,
+              "venue": "Marginfi"
+            },
+            {
+              "borrow_apr_bps_millionths": 812000000,
+              "program": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+              "usdc_tvl_micro": 165000000000000,
+              "venue": "Drift"
+            }
+          ]
+        },
+        "sha256": "85b26ae99a2983363fabe6ff977cb47ea27ce9cc7a9f2d20fc1c310e0967b30f",
+        "source": "chain"
+      }
+    ],
+    "STK-FLOW": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "activating_lamports": 3620000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1075,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "1547230cbcddc82cfc1fcc6d285a1edbaa25226758950eed19c0e3e86f43ecd7",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3385000000000000,
+          "epoch": 1076,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "ec027f216a52ab36a812f773ae63358ad515a21fbd4417713ba3ca27d43bd56d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "activating_lamports": 3810000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1077,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "9c9fa3441cfdb78c513704f2c91e1848fcfd4feaef9abc698f9737b7ce6dda1b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "activating_lamports": 4440000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1078,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "b2874f85a18ccb491a3a5fd2a9cb213efad859443cdb7f9ea6ab89b02f495a9b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3730000000000000,
+          "epoch": 1079,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "e8e7ab4b63e5760a2003dd3fd9871010b96a672805adb95f96d27beccd1ea175",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 4090000000000000,
+          "epoch": 1080,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "df605b8b49e32b9ec9e925caa967fbf0e187021031146c821eacc44250769722",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "activating_lamports": 3510000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1081,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "790e46357679aa2cac36fcb97a53254f019fe0e0ffa8f0ebf9f63f1d7c5140e2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "activating_lamports": 3940000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1082,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "545cfcdc57faec239e938cc0c2ca80e55acc5d867867894e14fec94a5e7eb1fa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3420000000000000,
+          "epoch": 1083,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "723ceb5aac5ee3496b7564a3e180e820f70d4549657369fe5407e1e7c0d2b002",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "activating_lamports": 4780000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1084,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "48d3cdc47efb036f702af8fabc79511753bbcc537476ca931c127ed4ffe2d4c6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "activating_lamports": 4120000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1085,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "c7d5fc256ba54ab9c1ce9163f859d1d666c527c40efd0f3967fbba138b346649",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 4340000000000000,
+          "epoch": 1086,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "1705f41c709ffdc9815d07821532db0fd9a9e99d7a7d5416cd34b31b4ba7d673",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3660000000000000,
+          "epoch": 1087,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "e5fa50d0a8e20f62246a8f7677a8543646c62448f0ca08147d9295a91f07b7b3",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "activating_lamports": 3480000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1088,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "eeb93302185ccad2d23966c16d394fb012cc684fd6eb5e65df08e00c7c79e4bf",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "activating_lamports": 4050000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1089,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "553f9a53d831216daefc38144a4086aee6169c8dc65ada686dbaadcf05f5e017",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "activating_lamports": 4520000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1090,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "6c9a333e079daae4a0baf808d311b450e752a365655ad315500d89b3dc727b85",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3810000000000000,
+          "epoch": 1091,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "b03888ce398fc6e63cbab5e80f4830a1bd143714744111cca9f71344d3a59fc1",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3490000000000000,
+          "epoch": 1092,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "7498262ad2987a5d5bb63653e948ff4f208553eb4276aa052142e7e6221920fe",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "activating_lamports": 3740000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1093,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "7649c8d5892bbb8c6bbfb31bd62582d4782087d301f5d622867b7213f435cbd4",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "activating_lamports": 4180000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1094,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "4f520418fb45b17bb98ca10908ca86706aa20f2c6d1bc01a26b3f263928b9b05",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "activating_lamports": 3200000000000000,
+          "deactivating_lamports": 3540000000000000,
+          "epoch": 1095,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "a1128898843a39b369db63c42dd61f2b543f77c2f39a73016854dcc48ec17115",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "activating_lamports": 3910000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1096,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "270e05d8692bcc505a96c1bb83e385def159d5341015f7c6d2641a62df1489c2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "activating_lamports": 4350000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1097,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "20bd38bacc641d8a816420e583e7a51c81b458a486b9eb3e7863de6056a26d59",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "activating_lamports": 3840000000000000,
+          "deactivating_lamports": 3200000000000000,
+          "epoch": 1098,
+          "sysvar": "SysvarStakeHistory1111111111111111111111111"
+        },
+        "sha256": "071cce2e09c0f3ae49313e883dabf522f9f0932e4d683d9fc85f509b7cd6e75a",
+        "source": "chain"
+      }
+    ],
+    "VAT-BURN": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "admitted_validators": 1348,
+          "epoch": 1075,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "fc831c4de8055cd109f75080ffd03e0dc14a5216511cdb24c7069a1492709487",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "admitted_validators": 1352,
+          "epoch": 1076,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "e781e1b1cf75029dccae9294ea23bebbce63a54d69fdb2458d5a2152b8bd3df6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "admitted_validators": 1355,
+          "epoch": 1077,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "ae83983728d2ef17f15e5fe9a71bee1349edd90c734fc86ab24f67b72750dd04",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "admitted_validators": 1360,
+          "epoch": 1078,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "86012acf4efb4528f3f0b579e65ddd1be7c3192a8b6b743022cd4e9b04787053",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "admitted_validators": 1358,
+          "epoch": 1079,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "a805f85d3b863f57b90e87c8fff9ba454ff188c7ec796ad6a4418a6b17e50bdc",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "admitted_validators": 1362,
+          "epoch": 1080,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "3be11b1e8b925cf5e2f8d0f86af01142ca62c1986bdca1eb7d343646474abf48",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "admitted_validators": 1368,
+          "epoch": 1081,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "20f268a70b20796af635df71146f4128eea16c91cd227955548e88669428776c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "admitted_validators": 1371,
+          "epoch": 1082,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "bea0535904a4c9c95328e37670fb0f8eca630585c80250cfcb40917008cd8d90",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "admitted_validators": 1375,
+          "epoch": 1083,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "f786fc9d0cf12dec1153f567e89dd9da1829faf3c15f4f81137318f7d1f0b5f7",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "admitted_validators": 1372,
+          "epoch": 1084,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "d04cd3415e3e3cbec7d256b4690dd1c946549913aa2c2d5037b35182bb624330",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "admitted_validators": 1378,
+          "epoch": 1085,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "df60b8fd9e6603e271d2433b1f6d2e5ce7cf58164d0b758bda8aea4a8c839357",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "admitted_validators": 1384,
+          "epoch": 1086,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "bacf04f8ad8c82c0cdc864e74842103253f5b37226e3d3a2e76ee1a9e435018e",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "admitted_validators": 1389,
+          "epoch": 1087,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "4daffcdbe90e3b4495339d5bdee31610673459a036c12e0a332fdc021767cea2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "admitted_validators": 1386,
+          "epoch": 1088,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "6885eba0ce8a045dee62e99182521659088c033f7c514d0aefefd1b7fdee5d06",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "admitted_validators": 1392,
+          "epoch": 1089,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "472b2cb62ca5cb212e807b3c9b1f7f0bf6c961df535a6513595681b7c82ff6e9",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "admitted_validators": 1395,
+          "epoch": 1090,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "71f3753d0be1641260c5daeb4c1c7198a36e722b070a630b18b44d49fa97f12b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "admitted_validators": 1398,
+          "epoch": 1091,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "ff8ba33a416ddf8feacf3e9d534f1fb76e05830046954b588b3c63da783a8469",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "admitted_validators": 1402,
+          "epoch": 1092,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "657b22f965ae1357af1caf2615304981d7275619ba9e3bf1058e5b7656598b6a",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "admitted_validators": 1405,
+          "epoch": 1093,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "8cd5d2a324b87b34f8fd89f5bcf561514eba4b2f8714df8d2961f07f59a3aa00",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "admitted_validators": 1401,
+          "epoch": 1094,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "1de4f1f6b1fb6522cd478573de466282b90408f53c04ca86cf393d9dadf6f19c",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "admitted_validators": 1408,
+          "epoch": 1095,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "dcc22d90d5cbedc59afbe018bd84518d7fd8ee01883574aab47fe40f9587a41d",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "admitted_validators": 1412,
+          "epoch": 1096,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "e8af3b9a3590cdae412b7d4ce385f681f9c1f037cf8e8709ce9197abd370ab74",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "admitted_validators": 1415,
+          "epoch": 1097,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "f6ad5d7608b74ee34e2013792f986ca9705b4fe3a1034751c3c6856acad7eca6",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "admitted_validators": 1418,
+          "epoch": 1098,
+          "simd": "SIMD-0357",
+          "vat_sol_per_validator": "0.8"
+        },
+        "sha256": "9313a740418683dfdb81d8169f9a902307dd7be36b8760058184758208fb8662",
+        "source": "chain"
+      }
+    ],
+    "X402-VOL": [
+      {
+        "epoch": 1075,
+        "payload": {
+          "epoch": 1075,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1310400,
+          "usdc_raw_6dec": 312000000000
+        },
+        "sha256": "49aadc735db51e6d72143c35d57d0cb11c6d6846d72871503ce2c58507f033a8",
+        "source": "chain"
+      },
+      {
+        "epoch": 1076,
+        "payload": {
+          "epoch": 1076,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1377600,
+          "usdc_raw_6dec": 328000000000
+        },
+        "sha256": "a5d8a9ca2beb8c770c49874337625b4078be7203b8f214d61d3f555baf26a6d2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1077,
+        "payload": {
+          "epoch": 1077,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1449000,
+          "usdc_raw_6dec": 345000000000
+        },
+        "sha256": "75002fd5cfc43ace78e47c1c6613dc7aed6af39cf05f510431df65f08c8867b3",
+        "source": "chain"
+      },
+      {
+        "epoch": 1078,
+        "payload": {
+          "epoch": 1078,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1516200,
+          "usdc_raw_6dec": 361000000000
+        },
+        "sha256": "4ba66a11723e4784effd5b568d6d0bcc6d36a494b5d1d6508969857908cd2bc7",
+        "source": "chain"
+      },
+      {
+        "epoch": 1079,
+        "payload": {
+          "epoch": 1079,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1486800,
+          "usdc_raw_6dec": 354000000000
+        },
+        "sha256": "1fd8095bc71b02f1875eccc748ec100c174bb281a1fbb1bfd55f2547b4e355f1",
+        "source": "chain"
+      },
+      {
+        "epoch": 1080,
+        "payload": {
+          "epoch": 1080,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1587600,
+          "usdc_raw_6dec": 378000000000
+        },
+        "sha256": "288f48f1143a1065d2a4fb2ed65f23151b2d82c2e19c3f42eef3bd91b82eb2fa",
+        "source": "chain"
+      },
+      {
+        "epoch": 1081,
+        "payload": {
+          "epoch": 1081,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1659000,
+          "usdc_raw_6dec": 395000000000
+        },
+        "sha256": "dbad5b0fbb43b75026c740870caa9aa2b464b67c4ea83fb1dfa0b375761d5e43",
+        "source": "chain"
+      },
+      {
+        "epoch": 1082,
+        "payload": {
+          "epoch": 1082,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1755600,
+          "usdc_raw_6dec": 418000000000
+        },
+        "sha256": "1fac74aba7676aae8ca6c897f216aa0a38309e83cc3be381473bba0d49d17622",
+        "source": "chain"
+      },
+      {
+        "epoch": 1083,
+        "payload": {
+          "epoch": 1083,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1814400,
+          "usdc_raw_6dec": 432000000000
+        },
+        "sha256": "2eaa5d6e57329e9ae3add825f4f607f51b9ae378b9faaf8507b49892eb8a888f",
+        "source": "chain"
+      },
+      {
+        "epoch": 1084,
+        "payload": {
+          "epoch": 1084,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1894200,
+          "usdc_raw_6dec": 451000000000
+        },
+        "sha256": "4efb58dfb8d8b9d14f379766f14c287c60ae2a8b06e118377942ab5a5b1d51b8",
+        "source": "chain"
+      },
+      {
+        "epoch": 1085,
+        "payload": {
+          "epoch": 1085,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 1965600,
+          "usdc_raw_6dec": 468000000000
+        },
+        "sha256": "7a1d4849b09649c294998ac1239b5764325808c6c901916fdb6fafa837d720a5",
+        "source": "chain"
+      },
+      {
+        "epoch": 1086,
+        "payload": {
+          "epoch": 1086,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2053800,
+          "usdc_raw_6dec": 489000000000
+        },
+        "sha256": "11a03f00f84931227005f2886cb5ef496c0dee76694ddd6f38c39fe0051c3eae",
+        "source": "chain"
+      },
+      {
+        "epoch": 1087,
+        "payload": {
+          "epoch": 1087,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2150400,
+          "usdc_raw_6dec": 512000000000
+        },
+        "sha256": "513453e9136a2df4bd269dedef090d16c2a9f459f222af4269b26ed64e264382",
+        "source": "chain"
+      },
+      {
+        "epoch": 1088,
+        "payload": {
+          "epoch": 1088,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2242800,
+          "usdc_raw_6dec": 534000000000
+        },
+        "sha256": "8f1f60305909492fa9bb22b0bee16a767cac277151ba1df9672d14a17fcc708e",
+        "source": "chain"
+      },
+      {
+        "epoch": 1089,
+        "payload": {
+          "epoch": 1089,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2301600,
+          "usdc_raw_6dec": 548000000000
+        },
+        "sha256": "0b1ee02013b81c415ea519a1c9b3dd7f403b215f4bbf4fce2ea9271b88c10060",
+        "source": "chain"
+      },
+      {
+        "epoch": 1090,
+        "payload": {
+          "epoch": 1090,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2402400,
+          "usdc_raw_6dec": 572000000000
+        },
+        "sha256": "d50af69b35fb9935c249ea3ab5213bf883d28e1dc4b8667a2e057524403919bf",
+        "source": "chain"
+      },
+      {
+        "epoch": 1091,
+        "payload": {
+          "epoch": 1091,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2503200,
+          "usdc_raw_6dec": 596000000000
+        },
+        "sha256": "0eb5198df5fa933a7193884dbeec7a41e2cdc7fbc3519d5ae0c10e43406891c0",
+        "source": "chain"
+      },
+      {
+        "epoch": 1092,
+        "payload": {
+          "epoch": 1092,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2595600,
+          "usdc_raw_6dec": 618000000000
+        },
+        "sha256": "dd0723a455698258c29497027d0ac71c7772a902dc12392ea464098c90741de0",
+        "source": "chain"
+      },
+      {
+        "epoch": 1093,
+        "payload": {
+          "epoch": 1093,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2696400,
+          "usdc_raw_6dec": 642000000000
+        },
+        "sha256": "a1c02852581c5caa75a6c13600395cf767a6311896e449d170f7d8acbc5ee15b",
+        "source": "chain"
+      },
+      {
+        "epoch": 1094,
+        "payload": {
+          "epoch": 1094,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2805600,
+          "usdc_raw_6dec": 668000000000
+        },
+        "sha256": "46c36c8f7caf519aeb1bf4dc9662692f20978d95c7a2ee869c25554741ac4267",
+        "source": "chain"
+      },
+      {
+        "epoch": 1095,
+        "payload": {
+          "epoch": 1095,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 2919000,
+          "usdc_raw_6dec": 695000000000
+        },
+        "sha256": "39f29b237297c33b4e03349119a1732306b784ebeb82762519e8843327d022ce",
+        "source": "chain"
+      },
+      {
+        "epoch": 1096,
+        "payload": {
+          "epoch": 1096,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 3040800,
+          "usdc_raw_6dec": 724000000000
+        },
+        "sha256": "be2567297629afb3c30bc444256b9dfe53e906fd007d1dcb3cf246034af1faf2",
+        "source": "chain"
+      },
+      {
+        "epoch": 1097,
+        "payload": {
+          "epoch": 1097,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 3158400,
+          "usdc_raw_6dec": 752000000000
+        },
+        "sha256": "c41cf2e3818386f107e401a5c577c218ba79ea57410ae3b4a31fa56bc6745e29",
+        "source": "chain"
+      },
+      {
+        "epoch": 1098,
+        "payload": {
+          "epoch": 1098,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "tx_count": 3292800,
+          "usdc_raw_6dec": 784000000000
+        },
+        "sha256": "90ee03cbe1300a8db0211d18872c55a7318a3efed0f3d1b0938250f8585e7afa",
+        "source": "chain"
+      }
+    ]
+  },
+  "what": "Deterministic Solana L1 epoch readings for all 9 Day 1 zKPI institutional market suites (epochs 1075..1098)"
+}

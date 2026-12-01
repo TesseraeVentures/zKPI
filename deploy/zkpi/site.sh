@@ -22,8 +22,8 @@ if [ -e "$dest" ] && [ -n "$(ls -A "$dest")" ]; then
   echo "$dest is not empty: name a new folder"
   exit 1
 fi
-install -d -m 0755 "$dest" "$dest/start" "$dest/protocols" "$dest/private" "$dest/options" "$dest/strategies" "$dest/portfolio" "$dest/perps" "$dest/assets/fonts"
-for file in index.html app.js model.js zkpi.css; do
+install -d -m 0755 "$dest" "$dest/start" "$dest/protocols" "$dest/private" "$dest/makers" "$dest/options" "$dest/strategies" "$dest/portfolio" "$dest/perps" "$dest/assets/fonts"
+for file in index.html app.js model.js day1-model.js shell.js wallet-connect.js verify-model.js zkpi.css; do
   install -m 0644 "$src/zkpi/$file" "$dest/$file"
 done
 # the start onboarding page, which takes the board's model and styles from the folder above it
@@ -37,6 +37,10 @@ done
 # the Privacy Ring page, which connects to /ring/api/ and /ring/wallet/
 for file in index.html app.js model.js private.css; do
   install -m 0644 "$src/zkpi/private/$file" "$dest/private/$file"
+done
+# the Maker Desk page (/makers/)
+for file in index.html app.js model.js makers.css; do
+  install -m 0644 "$src/zkpi/makers/$file" "$dest/makers/$file"
 done
 # the options page, which takes the board's model and styles from the folder above it
 for file in index.html app.js model.js options.css; do

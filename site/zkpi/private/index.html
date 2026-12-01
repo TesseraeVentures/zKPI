@@ -28,15 +28,22 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="../start/">Start</a>
-      <a href="../#indices">Indices</a>
-      <a href="../protocols/">Protocols</a>
-      <a href="../#friday">Earnings Friday</a>
-      <a href="../options/">Options</a>
-      <a href="../perps/">Perps</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn">Markets</summary>
+        <div class="nav-menu">
+          <a href="../">All markets</a>
+          <a href="../#friday">Earnings Friday</a>
+          <a href="../options/">Options</a>
+          <a href="../perps/">Perps</a>
+          <a href="../strategies/">Strategies</a>
+          <a href="../protocols/">Protocols</a>
+          <a href="../#indices">Indices</a>
+          <a href="../#methodology">Methodology</a>
+        </div>
+      </details>
       <a class="on" href="./" aria-current="page">Private</a>
-      <a href="../strategies/">Strategies</a>
       <a href="../portfolio/">Portfolio</a>
-      <a href="../#methodology">Methodology</a>
+      <a href="../makers/">Makers</a>
     </nav>
     <div class="status">
       <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
@@ -44,7 +51,6 @@
     </div>
   </header>
   <div class="iris" aria-hidden="true"></div>
-  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Inside the Privacy Ring, your address is hidden from Solana while trade terms, contract sides, and amounts are stated in the clear.</div>
   <div id="down" class="stale" role="status" hidden></div>
 </div>
 <main id="view" tabindex="-1">
@@ -84,6 +90,10 @@
         </div>
         <div class="account-metrics">
           <div>
+            <p class="label">Public wallet balance</p>
+            <p id="public-balance" class="mono account-figure">0.00 test USDC</p>
+          </div>
+          <div>
             <p class="label">Free shielded balance</p>
             <p id="shielded-balance" class="mono account-figure">0.00 test USDC</p>
           </div>
@@ -93,11 +103,22 @@
           </div>
         </div>
       </div>
+      <div class="shield-row">
+        <div class="shield-input-wrap">
+          <label class="label" for="shield-amount">Shield or unshield amount (test USDC)</label>
+          <div class="shield-controls">
+            <input id="shield-amount" class="shield-input mono" type="text" inputmode="decimal" autocomplete="off" placeholder="100.00" aria-label="Shield or unshield amount in test USDC">
+            <button id="ring-pct-25" type="button" class="mini">25%</button>
+            <button id="ring-pct-50" type="button" class="mini">50%</button>
+            <button id="ring-pct-max" type="button" class="mini">Max</button>
+            <button id="ring-deposit" type="button" class="cta">Shield balance</button>
+            <button id="ring-withdraw" type="button" class="ghost-button">Unshield balance</button>
+          </div>
+        </div>
+      </div>
       <div class="account-actions">
         <button id="ring-faucet" type="button" class="ghost-button" disabled>Get test USDC</button>
         <button id="ring-open" type="button" class="ghost-button" disabled>Open shielded account</button>
-        <button id="ring-deposit" type="button" class="ghost-button" disabled>Deposit into account</button>
-        <button id="ring-withdraw" type="button" class="ghost-button" disabled>Withdraw to public wallet</button>
         <button id="ring-audit" type="button" class="ghost-button" disabled>Export auditor proof</button>
       </div>
       <p id="ring-feedback" class="small mono" role="status"></p>
@@ -123,6 +144,39 @@
     </div>
   </section>
 
+  <section id="chain-record-section" aria-labelledby="chain-record-title">
+    <div class="section-head">
+      <h2 id="chain-record-title">Chain record and local disclosure</h2>
+      <p class="small">What a Solana explorer records is identical in both views: shielding and unshielding amounts are public; trade amounts stay sealed.</p>
+    </div>
+    <div class="chain-split">
+      <div class="panel table-wrap">
+        <h3>Chain record</h3>
+        <table class="circuit-table">
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Instruction</th>
+              <th>Signer / relay</th>
+              <th>Amount</th>
+              <th>Proof</th>
+            </tr>
+          </thead>
+          <tbody id="chain-record-rows"></tbody>
+        </table>
+      </div>
+      <div class="panel account-panel">
+        <h3>Local disclosure report</h3>
+        <p class="small">Built locally on this device from your decrypted browser state. Nothing in this report is sent to any server.</p>
+        <div class="account-actions">
+          <button id="disclosure-copy" type="button" class="ghost-button">Copy disclosure JSON</button>
+          <button id="disclosure-download" type="button" class="ghost-button">Download JSON</button>
+        </div>
+        <p id="disclosure-feedback" class="small mono" role="status"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="circuits" aria-labelledby="circuits-title">
     <div class="section-head">
       <h2 id="circuits-title">Groth16 circuits</h2>
@@ -143,6 +197,7 @@
     </div>
   </section>
 
+  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
   <footer class="foot">
     <p>A test on Solana devnet with test tokens worth nothing. Inputs come from Solana. Nothing here is an offer.</p>
     <p id="credits" class="credits"></p>

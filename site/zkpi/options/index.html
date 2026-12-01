@@ -28,15 +28,22 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="../start/">Start</a>
-      <a href="../#indices">Indices</a>
-      <a href="../protocols/">Protocols</a>
-      <a href="../#friday">Earnings Friday</a>
-      <a class="on" href="./" aria-current="page">Options</a>
-      <a href="../perps/">Perps</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn on">Markets</summary>
+        <div class="nav-menu">
+          <a href="../">All markets</a>
+          <a href="../#friday">Earnings Friday</a>
+          <a class="on" href="./" aria-current="page">Options</a>
+          <a href="../perps/">Perps</a>
+          <a href="../strategies/">Strategies</a>
+          <a href="../protocols/">Protocols</a>
+          <a href="../#indices">Indices</a>
+          <a href="../#methodology">Methodology</a>
+        </div>
+      </details>
       <a href="../private/">Private</a>
-      <a href="../strategies/">Strategies</a>
       <a href="../portfolio/">Portfolio</a>
-      <a href="../#methodology">Methodology</a>
+      <a href="../makers/">Makers</a>
     </nav>
     <div class="status">
       <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
@@ -44,7 +51,6 @@
     </div>
   </header>
   <div class="iris" aria-hidden="true"></div>
-  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened on this page are public.</div>
   <div id="down" class="stale" role="status" hidden></div>
 </div>
 <main id="view" tabindex="-1">
@@ -157,8 +163,9 @@
   </div>
 </dialog>
 
+<div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
 <footer class="foot">
-  <p><strong>A test.</strong> This page trades test tokens on Solana devnet, a network for testing that is reset from time to time. The tokens are worth nothing, there is no money, and nothing here is an offer of any product. Your address and every entry you make here are public on devnet. The transaction fees are paid by the test's own service, which cannot sign for you.</p>
+  <p><strong>A test.</strong> This page trades test tokens on Solana devnet, a network for testing that is reset from time to time. The tokens are worth nothing, there is no money, and nothing here is an offer of any product. Positions opened are private by default through the Privacy Ring on devnet; shield and unshield transfers cross the public boundary on devnet. The transaction fees are paid by the test's own service, which cannot sign for you.</p>
   <p>The indices are read from Solana mainnet by a program that holds no key and sends nothing. <span id="credits"></span></p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

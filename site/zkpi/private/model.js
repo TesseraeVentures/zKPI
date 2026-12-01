@@ -91,7 +91,17 @@ export function shortKey(key) {
   return `${text.slice(0, 6)}…${text.slice(-5)}`;
 }
 
-export function perpSummaryRows(zkpiData) {
+export function perpSummaryRows(zkpiData, day1Data = null) {
+  if (day1Data?.markets?.length) {
+    return day1Data.markets.map((market) => ({
+      id: market.id,
+      title: market.flagship ? `${market.title} (Featured)` : market.title,
+      index: market.latest?.index ?? "none",
+      unit: market.unit,
+      collar: `${market.collar.floor} to ${market.collar.cap}`,
+      href: `../perps/?market=${encodeURIComponent(market.linked_card || market.id)}`,
+    }));
+  }
   const markets = zkpiData?.markets ?? [];
   return markets.map((market) => ({
     id: market.card.id,

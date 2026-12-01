@@ -1,6 +1,9 @@
 // The Start page: one-step devnet onboarding, live venue status, and goal-driven routing.
 
-import { faucetLabel, goalCards, openWallet, shown, venueRows } from "./model.js";
+import {
+  CHECKLIST_STEPS, PLAN_GOALS, faucetLabel, goalCards, openWallet, shown, sizeGoalPlan, venueRows,
+} from "./model.js";
+import { mountShell } from "../shell.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,6 +15,10 @@ const state = {
   wallet: null,
   balance: null,
   busy: false,
+  goalId: PLAN_GOALS[0].id,
+  planInputs: { solStaked: 5000, months: 6, dailyFees: 10000, protocol: "SOL-BURN", depositUsdc: 25000, exposureUsdc: 100000 },
+  checklistHidden: false,
+  checkedSteps: {},
 };
 
 function el(tag, attributes = {}, ...children) {
@@ -181,7 +188,148 @@ async function readAll() {
   draw();
 }
 
+function drawChecklist() {
+  const list = $("checklist");
+  list.hidden = state.checklistHidden;
+  $("checklist-toggle").textContent = state.checklistHidden ? "Show checklist" : "Hide checklist";
+  list.replaceChildren(...CHECKLIST_STEPS.map((step) => {
+    const done = Boolean(state.checkedSteps[step.id]);
+    return el(
+      "li",
+      { class: done ? "check-item is-done" : "check-item" },
+      el("button", {
+        type: "button",
+        class: "check-btn",
+        "aria-pressed": String(done),
+        text: `${done ? "[x] " : "[ ] "}${step.label}`,
+        onclick: () => {
+          state.checkedSteps[step.id] = !done;
+          drawChecklist();
+        },
+      }),
+    );
+  }));
+}
+
+function drawPlanResult() {
+  const apyRow = (state.data?.markets ?? []).find((m) => m.id === "SOL-APY-PERP");
+  const plan = sizeGoalPlan(state.goalId, state.planInputs, {
+    apy: apyRow ? Number(apyRow.index) : 5.04,
+  });
+  $("plan-headline").textContent = plan.headline;
+  $("plan-max-loss").textContent = plan.maxLoss;
+  $("plan-sentences").replaceChildren(...plan.sentences.map((s) => el("li", { class: "small", text: s })));
+  $("plan-assumption").textContent = plan.assumption;
+  $("plan-cta").href = plan.href;
+  $("plan-cta").textContent = plan.ctaLabel;
+  const goal = PLAN_GOALS.find((g) => g.id === state.goalId);
+  const alt = $("plan-alt");
+  if (goal?.alternative) {
+    alt.hidden = false;
+    alt.href = goal.alternative.href;
+    alt.textContent = goal.alternative.label;
+  } else {
+    alt.hidden = true;
+  }
+  $("plan-rows").replaceChildren(...plan.scenarios.map((row) => el(
+    "tr", {},
+    el("td", { text: row.caseLabel }),
+    el("td", { class: "mono", text: row.unhedged }),
+    el("td", { class: "mono", text: row.hedge }),
+    el("td", { class: "mono", text: row.total }),
+  )));
+}
+
+function drawPlannerControls() {
+  $("plan-tabs").replaceChildren(...PLAN_GOALS.map((g) => el("button", {
+    type: "button",
+    class: g.id === state.goalId ? "plan-tab is-active" : "plan-tab",
+    "aria-pressed": String(g.id === state.goalId),
+    text: g.label,
+    onclick: () => {
+      state.goalId = g.id;
+      state.checkedSteps.goal = true;
+      drawChecklist();
+      drawPlannerControls();
+      drawPlanResult();
+    },
+  })));
+  const goal = PLAN_GOALS.find((g) => g.id === state.goalId) || PLAN_GOALS[0];
+  const fields = [];
+  if (goal.primaryInput) {
+    const f = goal.primaryInput;
+    fields.push(el(
+      "label", { class: "plan-field" },
+      el("span", { class: "lbl", text: `${f.label} (${f.unit})` }),
+      el("input", {
+        class: "plan-input mono",
+        type: "number",
+        value: String(state.planInputs[f.key] ?? f.defaultValue),
+        oninput: (e) => {
+          state.planInputs[f.key] = Number(e.target.value);
+          drawPlanResult();
+        },
+      }),
+    ));
+  }
+  if (goal.secondaryInput) {
+    const f = goal.secondaryInput;
+    fields.push(el(
+      "label", { class: "plan-field" },
+      el("span", { class: "lbl", text: `${f.label} (${f.unit})` }),
+      el("input", {
+        class: "plan-input mono",
+        type: "number",
+        value: String(state.planInputs[f.key] ?? f.defaultValue),
+        oninput: (e) => {
+          state.planInputs[f.key] = Number(e.target.value);
+          drawPlanResult();
+        },
+      }),
+    ));
+  }
+  if (goal.protocolSelect) {
+    const select = el(
+      "select",
+      {
+        class: "plan-input mono",
+        onchange: (e) => {
+          state.planInputs.protocol = e.target.value;
+          drawPlanResult();
+        },
+      },
+      ...goal.protocolSelect.map((opt) => el("option", {
+        value: opt.id,
+        text: opt.label,
+        selected: opt.id === state.planInputs.protocol,
+      })),
+    );
+    fields.push(el("label", { class: "plan-field" }, el("span", { class: "lbl", text: "Protocol index" }), select));
+  }
+  $("plan-controls").replaceChildren(...fields);
+}
+
 async function start() {
+  const shell = mountShell({ rootPrefix: "../", activeNav: "start", showSummaryTiles: false });
+  window.addEventListener("zkpi:wallet", (ev) => {
+    const active = ev.detail;
+    if (active?.address) {
+      $("address").textContent = short(active.address);
+      $("address").title = `${active.address}. Your address is public.`;
+      $("address-copy").disabled = false;
+    }
+  });
+  try {
+    state.checklistHidden = localStorage.getItem("zkpi-checklist-hidden") === "1";
+  } catch { /* ignore */ }
+  $("checklist-toggle").addEventListener("click", () => {
+    state.checklistHidden = !state.checklistHidden;
+    try { localStorage.setItem("zkpi-checklist-hidden", state.checklistHidden ? "1" : "0"); } catch { /* ignore */ }
+    drawChecklist();
+  });
+  drawChecklist();
+  drawPlannerControls();
+  drawPlanResult();
   $("address-copy").addEventListener("click", async () => {
     if (!state.wallet) return;
     try {
@@ -194,6 +342,7 @@ async function start() {
   $("faucet").addEventListener("click", claimFaucet);
   try {
     state.wallet = await openWallet(keys, crypto.subtle);
+    if (shell) shell.setBrowserAddress(state.wallet.address);
     $("address").textContent = short(state.wallet.address);
     $("address").title = `${state.wallet.address}. Your address is public.`;
     $("address-copy").disabled = false;

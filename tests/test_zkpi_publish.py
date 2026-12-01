@@ -210,8 +210,9 @@ def test_publish_writes_both_files_and_says_what_is_missing(tmp_path, capsys):
     for name in ("index.json", "fair_values.json", "onchain.json"):
         shutil.copy(FIXTURES / name, reports / name)
     assert main(["--reports", str(reports), "publish", "--public", str(public)]) == 0
-    assert sorted(path.name for path in public.iterdir()) == ["markets.json", "options.json",
-                                                              "protocols.json", "zkpi.json"]
+    assert sorted(path.name for path in public.iterdir()) == [
+        "day1_markets.json", "market_feed.json", "markets.json",
+        "options.json", "protocols.json", "zkpi.json"]
     # a web server reads them, whatever umask the job ran under
     assert {path.stat().st_mode & 0o777 for path in public.iterdir()} == {0o644}
     assert json.loads((public / "zkpi.json").read_bytes()) == made()

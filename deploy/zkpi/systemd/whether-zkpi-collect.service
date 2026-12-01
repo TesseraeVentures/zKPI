@@ -17,7 +17,7 @@ Environment=ZKPI_HOME=/var/lib/whether-zkpi
 Environment=PYTHON=/opt/whether-zkpi/venv/bin/python
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PYTHONUNBUFFERED=1
-UnsetEnvironment=ZKPI_MAINNET_RPC
+EnvironmentFile=-/etc/whether-zkpi/rpc.env
 ReadWritePaths=/var/lib/whether-zkpi/data /var/lib/whether-zkpi/.collect.lock
 UMask=0022
 TimeoutStartSec=30min

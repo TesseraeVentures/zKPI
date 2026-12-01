@@ -466,14 +466,14 @@ test("every element the options page's script reaches for is on the page", () =>
 test("the options page says it is a test with worthless tokens, no offer and public positions", () => {
   const notice = /<div class="notice">([^<]+)<\/div>/.exec(PAGE)?.[1] ?? "";
   for (const said of [/A test on Solana devnet\./, /test tokens and are worth nothing/, /Nothing here is an offer/,
-    /Positions opened on this page are public/]) {
+    /Positions opened are private by default through the Privacy Ring on devnet/]) {
     assert.match(notice, said);
   }
   // the board's own notice, word for word
   assert.equal(notice, /<div class="notice">([^<]+)<\/div>/.exec(read("zkpi/index.html"))[1]);
   assert.match(PAGE, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(text(PAGE), /there is no money, and nothing here is an offer of any product/);
-  assert.match(text(PAGE), /public on devnet/);
+  assert.match(text(PAGE), /private by default through the Privacy Ring on devnet/);
   assert.match(PAGE, /TEST TOKENS/);
   // it says once what a taker should know, each plainly
   const know = text(/<div class="panel settling">[\s\S]*?<\/div>/.exec(PAGE)[0]);
@@ -506,7 +506,7 @@ test("the options page names no money, fund, yield or launch, and bans the spec'
 
 test("the options page is one of the site's pages: its links, scripts and styles are ones the site has", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
-  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../perps/",
+  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../makers/", "../perps/",
     "../portfolio/", "../private/", "../protocols/", "../start/", "../strategies/", "./"]);
   // the board links to it, between Earnings Friday and the perps
   assert.match(read("zkpi/index.html"), /<a href="#friday">Earnings Friday<\/a>\s*<a href="options\/">Options<\/a>\s*<a href="perps\/">Perps<\/a>/);

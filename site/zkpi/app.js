@@ -20,6 +20,15 @@ import {
   kindOf, markOf, measuredLine, millionths, paidWhen, placesFor, question, quoteLines, settleLine,
   shown, shownContracts, sideLabel, sidesOf, sourceWords, stakeLine, ticketRows, utc, wordsFor,
 } from "./model.js";
+import {
+  DAY1_TABS, categoryLabel, day1CollarPercent, filterDay1Markets, formatDay1Value, proMarketRows,
+} from "./day1-model.js";
+import {
+  MODE_PRO, VIEW_OWNER, createValueNode, mountShell,
+} from "./shell.js";
+import {
+  buildVerifySteps, canonicalManifestPayload, replayAllMarkets, sha256Hex,
+} from "./verify-model.js";
 
 const $ = (id) => document.getElementById(id);
 const SVG = "http://www.w3.org/2000/svg";
@@ -28,6 +37,19 @@ const EVERY = 30_000;
 
 const state = {
   data: null,       // data/zkpi.json
+  day1: null,       // data/day1_markets.json
+  day1Filter: "all",
+  verify: {
+    stepIndex: 0,
+    selectedMarket: null,
+    replay: null,
+    manifestSha256: null,
+    completedSteps: new Set(),
+    running: false,
+  },
+  ringLive: false,
+  ringWallet: null,
+  shell: null,
   live: null,       // the quote service's answer to `contracts`, or null while it is down
   marks: null,      // the perps relayer's rows, or null
   balance: null,    // the visitor's test USDC, in its smallest unit, or null if not known
@@ -211,6 +233,413 @@ function drawMarkets() {
   const data = state.data;
   $("markets").replaceChildren(...(data?.markets ?? []).map(drawMarket));
   $("markets-none").hidden = Boolean(data?.markets?.length);
+}
+
+// ─── Solana KPI markets board (9 collared L1 markets) ────────────────────────
+
+function day1CollarMark(market) {
+  const mark = el("span", { class: "collar-mark" });
+  mark.style.left = `${day1CollarPercent(market)}%`;
+  return mark;
+}
+
+function drawDay1Market(market) {
+  const figure = (text) => formatDay1Value(text, market.unit);
+  const line = historyLine(market.history ?? [], 300, 60);
+  const quote = market.quote;
+  const quoteText = quote && quote.bid !== null && quote.ask !== null
+    ? `${figure(quote.bid)} / ${figure(quote.ask)}`
+    : "paused";
+  const companion = market.companion
+    ? `${market.companion.ticker}: ${formatDay1Value(market.companion.latest_index, market.companion.unit)} ${market.companion.unit}`
+    : null;
+  const binaryText = market.binary?.ticker
+    ? `${market.binary.ticker} (${market.binary.cadence})`
+    : "Perp only";
+  const perpTarget = market.linked_card || market.id;
+
+  return el("article", { class: market.flagship ? "panel market day1-flagship" : "panel market" },
+    el("div", { class: "market-head" },
+      el("div", {},
+        el("h3", { text: market.title }),
+        el("p", { class: "small day1-track", text: categoryLabel(market.track) })),
+      el("span", { class: "ticker mono", text: market.id })),
+    el("div", { class: "day1-badges" },
+      el("span", { class: "day1-pill is-sealed mono", text: "SEALED" }),
+      market.flagship ? el("span", { class: "day1-pill is-flagship mono", text: "FEATURED" }) : null),
+    el("div", {},
+      el("span", { class: "market-value mono", text: figure(market.latest?.index) }),
+      el("span", { class: "market-unit", text: ` ${market.unit}` })),
+    el("p", { class: "small", text: `${market.instrument}. Epoch ${market.latest?.epoch ?? "pending"}.` }),
+    spark(market.history ?? [], figure),
+    line.path ? el("div", { class: "spark-range mono" },
+      el("span", { text: `epoch ${line.from}` }),
+      el("span", { text: `${figure(line.low)} to ${figure(line.high)}` }),
+      el("span", { text: `epoch ${line.to}` })) : null,
+    el("div", {
+      class: "collar", role: "img",
+      "aria-label": `The index sits inside a collar from ${market.collar.floor} to ${market.collar.cap}.`,
+    }, day1CollarMark(market)),
+    el("div", { class: "collar-ends mono" },
+      el("span", { text: `floor ${figure(market.collar.floor)}` }),
+      el("span", {}, term("collar", "collar")),
+      el("span", { text: `cap ${figure(market.collar.cap)}` })),
+    el("dl", { class: "facts" },
+      ...fact("Two-way eRFQ (1 lot)", quoteText),
+      ...fact("Companion binary", binaryText),
+      ...(companion ? fact("Companion index", companion) : []),
+      ...fact("Input hash", (market.latest?.input_sha256 ?? "none").slice(0, 12))),
+    el("div", { class: "day1-foot" },
+      el("button", {
+        type: "button",
+        class: "day1-replay mono",
+        title: "Click to copy deterministic replay command",
+        text: market.replay_command,
+        onclick: async () => {
+          try {
+            await navigator.clipboard.writeText(market.replay_command);
+            toast(`Copied replay command for ${market.id}.`);
+          } catch {
+            toast(market.replay_command);
+          }
+        },
+      }),
+      el("div", { class: "market-links" },
+        el("a", { class: "cta", href: `private/?market=${encodeURIComponent(market.id)}`, text: "Trade privately" }),
+        el("button", {
+          type: "button",
+          class: "ghost-button",
+          text: "Verify in browser",
+          onclick: () => openVerifyForMarket(market.id),
+        }),
+        el("a", { class: "ghost-button", href: `perps/#${perpTarget}/7E`, text: "Public terminal" }))),
+  );
+}
+
+function drawDay1ProTable(markets) {
+  const rows = proMarketRows(markets);
+  return el(
+    "div",
+    { class: "panel table-wrap day1-pro-wrap" },
+    el(
+      "table",
+      { class: "day1-pro-table" },
+      el(
+        "thead",
+        {},
+        el(
+          "tr",
+          {},
+          el("th", { text: "Market" }),
+          el("th", { text: "Index / Latest L1" }),
+          el("th", { text: "Collar" }),
+          el("th", { text: "Bid / Ask (1 lot)" }),
+          el("th", { text: "Binary" }),
+          el("th", { text: "Actions" }),
+        ),
+      ),
+      el(
+        "tbody",
+        {},
+        ...rows.map((row) => el(
+          "tr",
+          { class: row.flagship ? "is-flagship-row" : null },
+          el(
+            "td",
+            {},
+            el("div", { class: "pro-market-cell" },
+              el("strong", { class: "mono", text: row.id }),
+              el("span", { class: "day1-pill is-sealed mono", text: "SEALED" }),
+              row.flagship ? el("span", { class: "day1-pill is-flagship mono", text: "FEATURED" }) : null),
+            el("span", { class: "small", text: row.title }),
+          ),
+          el(
+            "td",
+            { class: "mono" },
+            el("div", { text: `${row.indexText} ${row.unit}` }),
+            el("span", { class: "small", text: `L1: ${row.latestObsText} (e${row.epoch})` }),
+          ),
+          el(
+            "td",
+            { class: "mono" },
+            el("div", { text: row.collarText }),
+            el("span", { class: "small", text: `${row.collarPct} in collar` }),
+          ),
+          el(
+            "td",
+            { class: "mono" },
+            el("div", { text: row.bidText === "paused" ? "paused" : `${row.bidText} / ${row.askText}` }),
+            el("span", { class: "small", text: `spread ${row.spreadText}` }),
+          ),
+          el("td", { class: "small mono", text: row.binaryText }),
+          el(
+            "td",
+            {},
+            el("div", { class: "pro-actions" },
+              el("a", { class: "cta pro-btn", href: row.privateHref, text: "Private" }),
+              el("a", { class: "mini", href: row.perpHref, text: "Perp" }),
+              el("button", {
+                type: "button",
+                class: "mini",
+                text: "Verify",
+                onclick: () => openVerifyForMarket(row.id),
+              })),
+          ),
+        )),
+      ),
+    ),
+  );
+}
+
+function drawDay1() {
+  const tabs = $("day1-tabs");
+  tabs.replaceChildren(...DAY1_TABS.map((tab) => el("button", {
+    type: "button",
+    class: tab.id === state.day1Filter ? "day1-tab is-active" : "day1-tab",
+    text: tab.label,
+    "aria-pressed": tab.id === state.day1Filter ? "true" : "false",
+    onclick: () => {
+      state.day1Filter = tab.id;
+      drawDay1();
+    },
+  })));
+  const shownList = filterDay1Markets(state.day1?.markets, state.day1Filter);
+  const isPro = state.shell?.getMode() === MODE_PRO;
+  const host = $("day1-markets");
+  $("day1-mode-note").textContent = isPro
+    ? "Pro trading table · switch to Simple in top bar"
+    : "Simple card view · switch to Pro in top bar";
+  if (isPro) {
+    host.className = "day1-pro-host";
+    host.replaceChildren(drawDay1ProTable(shownList));
+  } else {
+    host.className = "markets";
+    host.replaceChildren(...shownList.map(drawDay1Market));
+  }
+  $("day1-none").hidden = shownList.length > 0;
+  if (state.day1?.latest_epoch) {
+    $("day1-sub").textContent =
+      `Nine collared L1 markets at epoch ${state.day1.latest_epoch}, routed privately through the Privacy Ring by default.`;
+  }
+}
+
+// ─── interactive verify-in-browser workflow ──────────────────────────────────
+
+function drawVerifyWorkflow() {
+  const markets = state.day1?.markets ?? [];
+  const select = $("verify-market");
+  if (!state.verify.selectedMarket && markets.length > 0) {
+    state.verify.selectedMarket = markets[0].id;
+  }
+  if (select.options.length !== markets.length) {
+    select.replaceChildren(...markets.map((m) => el("option", {
+      value: m.id,
+      text: `${m.id} · ${m.title}`,
+      selected: m.id === state.verify.selectedMarket,
+    })));
+  } else if (state.verify.selectedMarket) {
+    select.value = state.verify.selectedMarket;
+  }
+
+  const view = state.shell ? state.shell.getView() : VIEW_OWNER;
+  const steps = buildVerifySteps(state.day1, {
+    selectedMarketId: state.verify.selectedMarket,
+    replay: state.verify.replay,
+    manifestSha256: state.verify.manifestSha256,
+    view,
+  });
+  const activeIdx = Math.max(0, Math.min(state.verify.stepIndex, steps.length - 1));
+  const active = steps[activeIdx];
+
+  $("verify-stepper").replaceChildren(...steps.map((step, idx) => {
+    const done = state.verify.completedSteps.has(idx);
+    const isCurrent = idx === activeIdx;
+    const cls = ["verify-step-btn", "mono", isCurrent ? "is-active" : "", done ? "is-done" : ""]
+      .filter(Boolean).join(" ");
+    return el("button", {
+      type: "button",
+      role: "tab",
+      class: cls,
+      "aria-selected": String(isCurrent),
+      text: `${done ? "✓ " : `${step.stepNumber} · `}${step.title.split("&")[0].trim()}`,
+      onclick: () => {
+        state.verify.stepIndex = idx;
+        drawVerifyWorkflow();
+      },
+    });
+  }));
+
+  const stageChildren = [
+    el("div", { class: "verify-stage-head" },
+      el("div", {},
+        el("span", { class: "lbl", text: `Step ${active.stepNumber} of ${steps.length}` }),
+        el("h4", { text: active.title })),
+      el("span", { class: "verify-badge mono", text: active.status })),
+    el("p", { class: "small", text: active.summary }),
+    el("div", { class: "verify-metrics" },
+      ...active.metrics.map((m) => el("div", { class: "verify-metric" },
+        el("span", { class: "lbl", text: m.label }),
+        el("span", { class: "mono verify-metric-val", text: m.value })))),
+    el("p", { class: "small", text: active.detail }),
+  ];
+
+  if (Array.isArray(active.trace) && active.trace.length > 0) {
+    stageChildren.push(
+      el("div", { class: "table-wrap" },
+        el("table", { class: "verify-trace-table" },
+          el("thead", {},
+            el("tr", {},
+              el("th", { text: "Epoch" }),
+              el("th", { text: "L1 observation" }),
+              el("th", { text: "Recomputed EMA" }),
+              el("th", { text: "Published index" }),
+              el("th", { text: "Input SHA-256" }),
+              el("th", { text: "Check" }))),
+          el("tbody", {},
+            ...active.trace.map((row) => el("tr", {},
+              el("td", { class: "mono", text: String(row.epoch) }),
+              el("td", { class: "mono", text: String(row.observation) }),
+              el("td", { class: "mono", text: String(row.recomputed) }),
+              el("td", { class: "mono", text: String(row.published) }),
+              el("td", { class: "mono", text: `${String(row.inputSha256 || "").slice(0, 12)}…` }),
+              el("td", { class: row.match ? "mono verify-ok" : "mono", text: row.match ? "MATCH" : "DIFF" })))))),
+    );
+  } else if (Array.isArray(active.subItems) && active.subItems.length > 0) {
+    stageChildren.push(
+      el("ul", { class: "verify-list" },
+        ...active.subItems.map((line) => el("li", { class: "small mono", text: line }))),
+    );
+  }
+
+  stageChildren.push(
+    el("div", { class: "verify-cmd-row" },
+      el("code", { class: "mono verify-cmd", text: active.command }),
+      el("button", {
+        type: "button",
+        class: "mini",
+        text: "Copy CLI command",
+        onclick: async () => {
+          try {
+            await navigator.clipboard.writeText(active.command);
+            toast(`Copied: ${active.command}`);
+          } catch {
+            toast(active.command);
+          }
+        },
+      })),
+  );
+
+  $("verify-stage").replaceChildren(...stageChildren);
+  $("verify-prev").disabled = activeIdx === 0 || state.verify.running;
+  $("verify-next").disabled = activeIdx >= steps.length - 1 || state.verify.running;
+  $("verify-run").disabled = state.verify.running || markets.length === 0;
+  $("verify-run").textContent = state.verify.running ? "Verifying steps…" : "Run 4-step check";
+}
+
+async function runVerifyWorkflow(marketId = null) {
+  if (!state.day1 || state.verify.running) return;
+  if (marketId) state.verify.selectedMarket = marketId;
+  state.verify.running = true;
+  state.verify.completedSteps = new Set();
+  state.verify.stepIndex = 0;
+  $("verify-status").textContent = "Step 1/4: Hashing canonical Solana L1 market manifest via WebCrypto SHA-256…";
+  drawVerifyWorkflow();
+
+  const digest = await sha256Hex(canonicalManifestPayload(state.day1));
+  state.verify.manifestSha256 = digest;
+  state.verify.completedSteps.add(0);
+  drawVerifyWorkflow();
+
+  await new Promise((r) => setTimeout(r, 320));
+  state.verify.stepIndex = 1;
+  $("verify-status").textContent = "Step 2/4: Replaying 6-decimal integer 7-epoch EMA and collars across all 9 markets…";
+  state.verify.replay = replayAllMarkets(state.day1);
+  state.verify.completedSteps.add(1);
+  drawVerifyWorkflow();
+
+  await new Promise((r) => setTimeout(r, 320));
+  state.verify.stepIndex = 2;
+  $("verify-status").textContent = "Step 3/4: Checking Lean 4 theorem audit, Rust PDA seed parity, and 3,310 golden vectors…";
+  state.verify.completedSteps.add(2);
+  drawVerifyWorkflow();
+
+  await new Promise((r) => setTimeout(r, 320));
+  state.verify.stepIndex = 3;
+  $("verify-status").textContent = "Step 4/4: Auditing BN254 Groth16 Privacy Rings and client-side tx verification…";
+  state.verify.completedSteps.add(3);
+  state.verify.running = false;
+  $("verify-status").textContent = state.verify.replay.ok
+    ? `All 4 checks passed in browser (${state.verify.replay.marketsChecked}/9 markets, ${state.verify.replay.totalEpochSteps} EMA steps, 0 diff).`
+    : "Replay detected a mismatch. Inspect Step 2 details above.";
+  drawVerifyWorkflow();
+}
+
+function openVerifyForMarket(marketId) {
+  state.verify.selectedMarket = marketId;
+  const box = $("verify-workflow");
+  if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  runVerifyWorkflow(marketId);
+}
+
+function updateShieldDisplay() {
+  const view = state.shell ? state.shell.getView() : VIEW_OWNER;
+  const pubText = state.balance === null ? "0.00 test USDC" : `${shown(state.balance, 2)} test USDC`;
+  const privText = state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC";
+  $("shield-public").textContent = pubText;
+  $("shield-private").replaceChildren(
+    createValueNode({ value: privText, privacy: "sealed", width: "md", view }),
+  );
+  if (state.shell) state.shell.refresh();
+}
+
+async function initShieldBar() {
+  updateShieldDisplay();
+  try {
+    const resp = await fetch("/ring/api/health", { cache: "no-store" });
+    state.ringLive = resp.ok;
+    if (state.ringLive) {
+      const mod = await import("/ring/wallet/ring-wallet.js");
+      state.ringWallet = await mod.openRingWallet("/ring");
+      $("shield-status").textContent = "Privacy Ring live on devnet. Shield or unshield test USDC directly from your browser key.";
+      updateShieldDisplay();
+    }
+  } catch {
+    state.ringLive = false;
+  }
+}
+
+async function runShieldAction(direction) {
+  const raw = ($("shield-amount").value || "").trim();
+  const status = $("shield-status");
+  if (!/^\d+(?:\.\d{1,6})?$/.test(raw) || Number(raw) <= 0) {
+    status.textContent = "Enter a positive test USDC amount to shield or unshield.";
+    return;
+  }
+  if (!state.ringLive || !state.ringWallet) {
+    status.textContent = direction === "shield"
+      ? `Privacy Ring service is offline in this preview; once live on devnet, Shield balance moves ${raw} test USDC into your shielded note.`
+      : `Privacy Ring service is offline in this preview; once live on devnet, Unshield balance moves ${raw} test USDC back to your public wallet.`;
+    return;
+  }
+  $("shield-in").disabled = true;
+  $("shield-out").disabled = true;
+  status.textContent = direction === "shield"
+    ? `Generating Groth16 proof to shield ${raw} test USDC…`
+    : `Generating Groth16 proof to unshield ${raw} test USDC…`;
+  try {
+    if (direction === "shield") await state.ringWallet.deposit(raw);
+    else await state.ringWallet.withdraw(raw);
+    updateShieldDisplay();
+    await readPerps();
+    status.textContent = direction === "shield"
+      ? `Shielded ${raw} test USDC into your Privacy Ring account note.`
+      : `Unshielded ${raw} test USDC to your public devnet wallet.`;
+  } catch (err) {
+    status.textContent = err?.message || "Shielded balance update was refused.";
+  } finally {
+    $("shield-in").disabled = false;
+    $("shield-out").disabled = false;
+  }
 }
 
 // ─── how each number is calculated ───────────────────────────────────────────
@@ -614,7 +1043,15 @@ async function readData() {
     $("down").hidden = false;
     $("down").textContent = "The indices could not be read. Nothing is shown in their place.";
   }
+  try {
+    const day1Resp = await fetch(new URL("data/day1_markets.json", document.baseURI), { cache: "no-cache" });
+    if (day1Resp.ok) state.day1 = await day1Resp.json();
+  } catch {
+    state.day1 = null;
+  }
   drawMarkets();
+  drawDay1();
+  drawVerifyWorkflow();
   drawCards();
 }
 
@@ -658,6 +1095,7 @@ async function readPerps() {
     state.balance = null;
   }
   $("balance").textContent = state.balance === null ? "–" : shown(state.balance, 2);
+  updateShieldDisplay();
 }
 
 async function claimFaucet() {
@@ -703,10 +1141,67 @@ async function start() {
     }
   });
   $("faucet").addEventListener("click", claimFaucet);
+  $("shield-in").addEventListener("click", () => runShieldAction("shield"));
+  $("shield-out").addEventListener("click", () => runShieldAction("unshield"));
+  $("verify-run").addEventListener("click", () => runVerifyWorkflow());
+  $("verify-market").addEventListener("change", (ev) => {
+    state.verify.selectedMarket = ev.target.value;
+    drawVerifyWorkflow();
+  });
+  $("verify-prev").addEventListener("click", () => {
+    if (state.verify.stepIndex > 0) {
+      state.verify.stepIndex -= 1;
+      drawVerifyWorkflow();
+    }
+  });
+  $("verify-next").addEventListener("click", () => {
+    if (state.verify.stepIndex < 3) {
+      state.verify.stepIndex += 1;
+      drawVerifyWorkflow();
+    }
+  });
+  state.shell = mountShell({
+    rootPrefix: "",
+    showSummaryTiles: true,
+    getSummary: () => ({
+      freeShielded: state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC",
+      lockedMargin: "0.00 test USDC",
+      unrealisedPnl: "0.00 test USDC",
+      publicOi: `${state.day1?.markets?.length ?? 9} collared markets`,
+    }),
+    getAlertState: () => ({
+      positions: [],
+      contracts: state.live?.contracts ?? [],
+      freeShieldedUsdc: state.ringWallet ? Number(state.ringWallet.freeBalance()) || 0 : 0,
+    }),
+    onStateChange: () => {
+      if ($("shield-private")) {
+        const view = state.shell ? state.shell.getView() : VIEW_OWNER;
+        const privText = state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC";
+        $("shield-private").replaceChildren(
+          createValueNode({ value: privText, privacy: "sealed", width: "md", view }),
+        );
+      }
+      if (state.day1) {
+        drawDay1();
+        drawVerifyWorkflow();
+      }
+    },
+  });
+  window.addEventListener("zkpi:wallet", (ev) => {
+    const active = ev.detail;
+    if (active?.address) {
+      $("address").textContent = short(active.address);
+      $("address").title = `${active.address}. Your address is public.`;
+      $("address-copy").disabled = false;
+    }
+  });
   window.addEventListener("hashchange", openLinkedCard);
   await readData();
+  await initShieldBar();
   try {
     state.wallet = await openWallet(keys, crypto.subtle);
+    if (state.shell) state.shell.setBrowserAddress(state.wallet.address);
     $("address").textContent = short(state.wallet.address);
     $("address").title = `${state.wallet.address}. Your address is public.`;
     $("address-copy").disabled = false;

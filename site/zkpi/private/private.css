@@ -18,19 +18,29 @@
 .account-id { margin: 4px 0 0; font-size: 14px; color: var(--bright); word-break: break-all; }
 .account-metrics { display: flex; flex-wrap: wrap; gap: 24px; }
 .account-figure { margin: 4px 0 0; font-size: 18px; font-weight: 600; color: var(--bright); }
+.shield-row { padding-top: 12px; border-top: 1px solid var(--line); }
+.shield-input-wrap { display: flex; flex-direction: column; gap: 8px; }
+.shield-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.shield-input { width: 150px; padding: 8px 10px; background: var(--void); color: var(--bright); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 14px; }
 .account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.markets-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.markets-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start; }
+.markets-split > * { min-width: 0; }
 .markets-split h3 { margin: 0 0 6px; }
+.chain-split { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.chain-split > * { min-width: 0; }
+.chain-split h3 { margin: 0 0 8px; }
+@media (max-width: 900px) { .chain-split { grid-template-columns: 1fr; } }
 .market-rows { margin-top: 14px; display: grid; gap: 12px; }
 .market-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.market-row.is-selected { padding: 12px; background: var(--raised); border: 1px solid var(--long); border-radius: var(--radius); }
 .market-id { margin: 0 0 2px; font-weight: 600; color: var(--bright); }
 .market-right { display: flex; align-items: center; gap: 10px; }
 .status-pill { padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--soft); }
 
-.table-wrap { overflow-x: auto; }
-.circuit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.circuit-table th, .circuit-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.circuit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.circuit-table th, .circuit-table td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: normal; word-break: break-word; }
 .circuit-table th { color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .circuit-table tr:last-child td { border-bottom: 0; }
 .circuit-name { font-weight: 600; color: var(--bright); white-space: nowrap; }

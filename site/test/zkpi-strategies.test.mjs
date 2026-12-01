@@ -357,7 +357,7 @@ test("the strategies page says it is a test, what a vault can lose, the gate and
   assert.equal(notice, /<div class="notice">([^<]+)<\/div>/.exec(read("zkpi/index.html"))[1]);
   assert.match(PAGE, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(text(PAGE), /there is no money, and nothing here is an offer of any product/);
-  assert.match(text(PAGE), /public on devnet/);
+  assert.match(text(PAGE), /private by default through the Privacy Ring on devnet/);
   assert.match(PAGE, /TEST TOKENS/);
   // what a depositor should know, each said once and plainly
   const know = text(/<div class="panel settling">[\s\S]*?<\/div>/.exec(PAGE)[0]);
@@ -398,13 +398,13 @@ test("the strategies page names no money, bans the spec's words, and names a yie
 
 test("the strategies page is one of the site's pages: its links, scripts and styles are ones the site has", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
-  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../options/", "../perps/",
+  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../makers/", "../options/", "../perps/",
     "../portfolio/", "../private/", "../protocols/", "../start/", "./"]);
-  // every zKPI page has the same sections in its navigation
+  // every zKPI page has the same streamlined sections in its navigation
   const labels = (html) => [.../<nav class="nav"[\s\S]*?<\/nav>/.exec(html)[0].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((found) => found[1]);
-  const sections = ["Start", "Indices", "Protocols", "Earnings Friday", "Options", "Perps", "Private", "Strategies", "Portfolio", "Methodology"];
+  const sections = ["Start", "All markets", "Earnings Friday", "Options", "Perps", "Strategies", "Protocols", "Indices", "Methodology", "Private", "Portfolio", "Makers"];
   for (const page of ["zkpi/start/index.html", "zkpi/index.html", "zkpi/protocols/index.html", "zkpi/options/index.html",
-    "zkpi/perps/index.html", "zkpi/private/index.html", "zkpi/strategies/index.html", "zkpi/portfolio/index.html"]) {
+    "zkpi/perps/index.html", "zkpi/private/index.html", "zkpi/strategies/index.html", "zkpi/portfolio/index.html", "zkpi/makers/index.html"]) {
     assert.deepEqual(labels(read(page)), sections, page);
   }
   const loaded = [...PAGE.matchAll(/(?:src|href)="([^"#]+\.(?:js|css))"/g)].map((found) => found[1]);

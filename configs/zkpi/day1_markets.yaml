@@ -1,0 +1,420 @@
+# zKPI Full Day 1 Market Specifications (Hackathon Submission)
+#
+# Single source of truth for all nine institutional market suites across Track A
+# (Validator & Protocol Fundamentals, 5 suites) and Track B (Regime-Shift & Institutional
+# Narratives, 4 suites). Every market settles strictly from deterministic Solana L1 state
+# in 6-decimal fixed-point arithmetic (millionths, rounded down), smoothed over a 7-epoch
+# rolling EMA (alpha = 2 / 8), and bounded inside explicit [floor, cap] collar parameters.
+#
+# Everything here is for a test on Solana devnet with test tokens worth nothing.
+# Inputs are read from Solana mainnet by a read-only reader that holds no key and sends nothing.
+
+version: 1
+chain:
+  name: Solana mainnet
+  genesis: 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d
+  slots_in_epoch: 432000
+
+index:
+  ema_steps: 7
+  decimals: 6
+
+verification:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  lean_modules: 13
+  lean_theorems: 111
+  conformance_vectors: 3310
+  pda_seeds_verified: 38
+  kani_harnesses: 46
+  z3_lemmas: 19
+  badge_label: "Lean 4 · 111 theorems"
+  badge_detail: "111 unbounded Lean 4 kernel-checked theorems, 3,310 golden vectors, 38 Rust-matched PDA seeds"
+
+api_feed:
+  api_version: "2026-12-01"
+  builder_fee_bps_min: 2000
+  builder_fee_bps_max: 3000
+  builder_fee_bps_default: 2500
+  erfq_quote_ttl_slots: 150
+  settlement_program_perps: AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw
+  settlement_program_kpi: EbDR1mZtvp3j3JBgmsqZYzQ1SvkuMbjMdZVdnR9XftGv
+
+markets:
+  # ─── Network & Validator Fundamentals (5 markets) ───────────────────────────
+
+  - id: JITO-TIP
+    aliases: [JITO-MEV-PERP]
+    linked_card: JITO-MEV-PERP
+    onchain_index_id: 2
+    track: fundamentals
+    track_label: Network & Validator
+    priority: Featured
+    flagship: true
+    title: Jito MEV Tip Volume
+    unit: SOL / epoch
+    instrument: 7-Epoch Collared Perp + Weekly Binary
+    binary_ticker: JITO-TIPS-7E
+    binary_cadence: weekly
+    hedgers:
+      - Validator operators
+      - Public SOL treasuries
+      - Liquid staking protocols
+    thesis: >-
+      MEV tips are one of the largest and most volatile components of Solana validator and LST
+      revenue. When trading or arbitrage activity cools, Jito tips can drop 50% to 80% within
+      weeks, compressing validator margins and public SOL treasury earnings.
+    formula: >-
+      Sum lamport inflows across the eight canonical Jito Tip Payment accounts and Jito Tip
+      Distribution program max_total_claim per epoch, converted to SOL to six decimals rounded
+      down. Smooth with the 7-epoch EMA (alpha = 2/8) and clamp inside [floor, cap].
+    l1_source:
+      kind: jito_tips
+      program: 4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7
+      accounts:
+        - 96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5
+        - HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe
+        - Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY
+        - ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49
+        - DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh
+        - ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt
+        - DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL
+        - 3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT
+      description: >-
+        Direct aggregation of finalized L1 lamport inflows into the eight immutable Jito Tip
+        Payment accounts and Jito Tip Distribution claims across finalized epoch slots.
+    collar:
+      floor: "365"
+      cap: "3650"
+      rule: "25% to 250% of trailing 30-epoch median (approved hard envelope 0 to 11,000 SOL)"
+      status: approved
+    quoting_daily_move: "145.0"
+
+  - id: SOL-BURN
+    aliases: [SOL-REV-PERP]
+    linked_card: SOL-REV-PERP
+    onchain_index_id: 1
+    track: fundamentals
+    track_label: Network & Validator
+    priority: Core
+    flagship: false
+    title: Solana L1 Fee Burn & App Revenue
+    unit: SOL / epoch
+    instrument: 7-Epoch Collared Perp + Weekly Binary
+    binary_ticker: SOL-BURN-7E
+    binary_cadence: weekly
+    hedgers:
+      - Protocol CFOs
+      - Ecosystem treasuries
+      - Macro crypto desks
+    thesis: >-
+      Solana protocol and application fee flows exhibit steep cyclical swings. Protocol CFOs
+      and ecosystem treasuries need a clean macro hedge against network-wide fee compression
+      without shorting spot SOL directly.
+    formula: >-
+      Measure total SOL destroyed per epoch from finalized getSupply deltas (scaled to 432,000
+      slots) plus exact SPL/SOL inflows into whitelisted top Solana protocol fee-collector
+      accounts, rounded down to six decimals, smoothed by 7-epoch EMA and clamped to [floor, cap].
+    l1_source:
+      kind: sol_burn
+      method: getSupply
+      accounts:
+        - CHynyGLd4fDo35VP4yftAZ9724Gt49uXYXuqmdWtt68F
+        - DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T
+        - C1oVomP6h1TbAyP9KETVFFhgVYXw2KrUsnLvwDQSC5r9
+      description: >-
+        Native Solana L1 bank fee-burn accounting from finalized getSupply pairs plus exact
+        balance deltas on whitelisted protocol fee-collector PDAs.
+    collar:
+      floor: "130"
+      cap: "1300"
+      rule: "0.3x to 3.0x trailing baseline (approved hard envelope 0 to 2,400 SOL)"
+      status: approved
+    quoting_daily_move: "11.022502"
+
+  - id: VAT-BURN
+    aliases: [VAL-CNT]
+    companion_ticker: VAL-CNT
+    companion_unit: active validators
+    companion_collar:
+      floor: "500"
+      cap: "2000"
+    onchain_index_id: 6
+    track: fundamentals
+    track_label: Network & Validator
+    priority: Core
+    flagship: false
+    title: Alpenglow VAT Burn & Active Validator Count
+    unit: SOL / epoch
+    instrument: 7-Epoch Collared Perp + Epoch Binary
+    binary_ticker: VAT-BURN-7E
+    binary_cadence: weekly
+    hedgers:
+      - Validator Operators
+      - Infrastructure Providers
+      - Staking Pools
+    thesis: >-
+      Under the Alpenglow consensus upgrade (SIMD-0357), every admitted voting validator pays
+      a deterministic 0.8 SOL Validator Admission Ticket per epoch deducted from its vote
+      account and burned, with a hard protocol cap of 2,000 admitted validators.
+    formula: >-
+      Count eligible VAT-admitted voting validators at epoch boundary (VAL-CNT, collared
+      [500, 2000]) and multiply by 0.8 SOL (800,000 millionths) to obtain VAT-BURN per epoch,
+      smoothed over 7 epochs and collared at [400, 1600] SOL per epoch.
+    l1_source:
+      kind: vat_burn
+      method: getVoteAccounts
+      program: Vote111111111111111111111111111111111111111
+      accounts:
+        - SysvarEpochSchedule111111111111111111111111
+      description: >-
+        Native Solana epoch-boundary bank state: Vote Account v4 BLS pubkey registrations and
+        0.8 SOL SIMD-0357 VAT deductions executed before transaction processing each epoch.
+    collar:
+      floor: "400"
+      cap: "1600"
+      rule: "Protocol-bounded [500, 2,000] admitted validators x 0.8 SOL/epoch = [400, 1,600] SOL"
+      status: approved
+    quoting_daily_move: "12.8"
+
+  - id: STK-FLOW
+    aliases: [STAKE-FLOW]
+    onchain_index_id: 8
+    track: fundamentals
+    track_label: Network & Validator
+    priority: Core
+    flagship: false
+    title: Net Staked SOL Activation Flow
+    unit: M SOL / epoch
+    instrument: Epoch-Bounded Collared Perp + Binary
+    binary_ticker: STK-FLOW-7E
+    binary_cadence: weekly
+    hedgers:
+      - Institutional validator operators
+      - LST issuers managing redemption buffers
+      - Institutional staking desks
+    thesis: >-
+      Large institutional stake activations and deactivations drive validator commission
+      revenue, LST peg pressure, and secondary SOL supply shifts. Shielded execution inside
+      Privacy Rings avoids telegraphing large stake hedges days in advance.
+    formula: >-
+      Read SysvarStakeHistory at epoch boundary and compute signed net flow:
+      (activating_lamports - deactivating_lamports) / 10^15 in millions of SOL to six decimals
+      rounded down. Smooth with 7-epoch signed EMA and clamp to symmetric [-15, +15] M SOL.
+    l1_source:
+      kind: stk_flow
+      program: Stake11111111111111111111111111111111111111
+      accounts:
+        - SysvarStakeHistory1111111111111111111111111
+      description: >-
+        Native Solana Stake Program epoch-boundary activation and deactivation transitions read
+        directly from SysvarStakeHistory at the start of every epoch.
+    collar:
+      floor: "-15"
+      cap: "15"
+      rule: "Symmetric zero-centered collar [-15M SOL, +15M SOL] per epoch"
+      status: approved
+    quoting_daily_move: "0.45"
+
+  - id: SOL-SOFR
+    aliases: [SOL-USDC-RATE]
+    onchain_index_id: 9
+    track: fundamentals
+    track_label: Network & Validator
+    priority: Featured
+    flagship: true
+    title: Solana USDC Borrow Rate Collar
+    unit: bps APR
+    instrument: 7-Epoch Collared Rate Perp
+    binary_ticker: SOL-SOFR-7E
+    binary_cadence: weekly
+    hedgers:
+      - DeFi credit curators
+      - Basis and carry desks
+      - Stablecoin treasuries
+    thesis: >-
+      On-chain USDC borrow rates on Solana money markets spike sharply during volatility
+      surges and compress in quiet regimes. SOL-SOFR brings deterministic on-chain interest
+      rate swaps and rate collars directly to Solana lending markets.
+    formula: >-
+      Compute TVL-weighted average annualized USDC borrow APR in basis points across canonical
+      Solana lending reserves (Kamino Lend, Marginfi, Drift): floor(sum(tvl_i * apr_bps_i) /
+      sum(tvl_i)) to six decimals, smoothed by 7-epoch EMA and clamped to [0, 4000] bps.
+    l1_source:
+      kind: sol_sofr
+      accounts:
+        - KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD
+        - MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA
+        - dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH
+      description: >-
+        On-chain USDC reserve utilization and borrow-rate curve state read directly from
+        whitelisted Kamino Lend, Marginfi, and Drift lending accounts at fixed epoch slots.
+    collar:
+      floor: "0"
+      cap: "4000"
+      rule: "Hard rate collar [0.00% APR, 40.00% APR] quoted in annualized bps (0 to 4,000 bps)"
+      status: approved
+    quoting_daily_move: "42.0"
+
+  # ─── Ecosystem & RWA Adoption (4 markets) ───────────────────────────────────
+
+  - id: PRIV-TX
+    aliases: [PRIV-TVL]
+    companion_ticker: PRIV-TVL
+    companion_unit: bps TVL share
+    companion_collar:
+      floor: "0"
+      cap: "2000"
+    onchain_index_id: 10
+    track: narratives
+    track_label: Ecosystem & RWA
+    priority: Featured
+    flagship: true
+    title: Privacy Rings & Token-2022 Confidential Adoption
+    unit: bps tx share
+    instrument: 7-Epoch Collared Perp + Monthly Binary
+    binary_ticker: PRIV-TX-30E
+    binary_cadence: monthly
+    hedgers:
+      - Privacy Infrastructure Builders
+      - Institutional Allocators
+      - Thematic Desks
+    thesis: >-
+      Following Token-2022 Confidential Transfers and Solana Privacy Rings mainnet activation,
+      confidential execution is a structural adoption driver on Solana. PRIV-TX and PRIV-TVL
+      provide a direct benchmark for verifiable confidential instruction share and vault TVL.
+    formula: >-
+      PRIV-TX: floor(10,000 * privacy_ring_and_t22_conf_txs / non_vote_txs) in basis points
+      (6-decimal fixed point), smoothed over 7 epochs and collared [0, 2500] bps. Companion
+      PRIV-TVL measures shielded vault capital over total Solana DeFi TVL, collared [0, 2000] bps.
+    l1_source:
+      kind: priv_tx
+      program: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+      accounts:
+        - TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+      description: >-
+        On-chain program invocation counts for whitelisted Privacy Rings program IDs and
+        Token-2022 Confidential Transfer instruction discriminators over finalized non-vote blocks.
+    collar:
+      floor: "0"
+      cap: "2500"
+      rule: "0.00% to 25.00% non-vote transaction share (0 to 2,500 bps); PRIV-TVL [0, 2,000] bps"
+      status: approved
+    quoting_daily_move: "18.5"
+
+  - id: EQTY-MCAP
+    aliases: [SOL-EQTY]
+    onchain_index_id: 12
+    track: narratives
+    track_label: Ecosystem & RWA
+    priority: Standard
+    flagship: false
+    title: Whitelisted Solana Tokenized Equities Cap
+    unit: M USD
+    instrument: 7-Epoch Collared Perp
+    binary_ticker: EQTY-MCAP-7E
+    binary_cadence: weekly
+    hedgers:
+      - RWA issuers
+      - Tokenized equity venues
+      - Digital asset trading desks
+    thesis: >-
+      Tokenized equities are expanding as on-chain collateral across Solana venues. EQTY-MCAP
+      provides a single deterministic benchmark for total circulating market capitalization of
+      whitelisted Solana tokenized equity mints.
+    formula: >-
+      Sum(circulating_mint_supply_i * canonical_pool_twap_usd_i) across the governance-locked
+      registry of whitelisted Solana tokenized equity SPL/Token-2022 mints, expressed in USD
+      millions to six decimals rounded down, 7-epoch EMA, collared [0.25x, 4.0x] baseline.
+    l1_source:
+      kind: eqty_mcap
+      program: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+      accounts:
+        - TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+        - TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+      description: >-
+        Native SPL and Token-2022 mint supply accounts paired with deterministic on-chain
+        canonical pool TWAP snapshots at target epoch boundary slots.
+    collar:
+      floor: "25"
+      cap: "400"
+      rule: "0.25x to 4.0x opening-epoch circulating value (25M to 400M USD)"
+      status: approved
+    quoting_daily_move: "4.2"
+
+  - id: X402-VOL
+    aliases: [X402-AGENT-VOL]
+    onchain_index_id: 13
+    track: narratives
+    track_label: Ecosystem & RWA
+    priority: Standard
+    flagship: false
+    title: Autonomous AI Agent x402 Payment Volume
+    unit: K USDC / epoch
+    instrument: 7-Epoch Collared Perp + Weekly Binary
+    binary_ticker: X402-VOL-7E
+    binary_cadence: weekly
+    hedgers:
+      - AI Agent Protocol Teams
+      - RPC and Compute Providers
+      - Narrative Trading Desks
+    thesis: >-
+      The HTTP 402 (x402) autonomous agent payment rail handles high-frequency machine-to-machine
+      USDC settlements on Solana. X402-VOL tracks verifiable on-chain agent payment volume
+      directly rather than volatile token proxies.
+    formula: >-
+      Aggregate finalized USDC (EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) transfer amounts
+      routed through canonical Solana x402 facilitator programs per epoch, in thousands of USDC
+      to six decimals rounded down, smoothed over 7 epochs and collared [0.2x, 5.0x] baseline.
+    l1_source:
+      kind: x402_vol
+      accounts:
+        - EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+      description: >-
+        Direct aggregation of finalized USDC SPL transfers settling through canonical Solana
+        x402 facilitator program addresses across finalized slots in each epoch.
+    collar:
+      floor: "100"
+      cap: "2500"
+      rule: "0.2x to 5.0x trailing 30-day baseline (100K to 2,500K USDC per epoch)"
+      status: approved
+    quoting_daily_move: "28.0"
+
+  - id: RWA-PUMP
+    aliases: [RWA/PUMP]
+    onchain_index_id: 14
+    track: narratives
+    track_label: Ecosystem & RWA
+    priority: Standard
+    flagship: false
+    title: Solana RWA vs. Memecoin Volume Ratio
+    unit: bps ratio
+    instrument: Collared Ratio Perp
+    binary_ticker: RWA-PUMP-7E
+    binary_cadence: weekly
+    hedgers:
+      - Regime-rotation desks
+      - Derivatives terminal traders
+      - Ecosystem analysts
+    thesis: >-
+      RWA / PUMP distills Solana's structural transition from retail memecoin trading toward
+      institutional capital markets into a single bounded ratio perpetual, immune to
+      divide-by-zero blowups via its explicit collar.
+    formula: >-
+      Compute floor(10,000 * rwa_settlement_volume / pump_launchpad_volume) in basis points
+      (6-decimal fixed point, clamping to 10,000 bps if denominator is zero), smoothed over
+      7 epochs and collared inside [10, 10000] bps (0.10% to 100.00% parity).
+    l1_source:
+      kind: rwa_pump
+      program: pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ
+      accounts:
+        - pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ
+        - EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+      description: >-
+        On-chain settlement and mint/burn volume across whitelisted institutional RWA mints
+        divided by finalized volume through canonical memecoin bonding-curve programs.
+    collar:
+      floor: "10"
+      cap: "10000"
+      rule: "Hard ratio collar [10 bps, 10,000 bps] (0.10% to 100.00% parity, zero divide-by-zero tail)"
+      status: approved
+    quoting_daily_move: "35.0"

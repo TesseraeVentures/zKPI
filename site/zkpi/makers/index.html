@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Whether zKPI Maker Desk: quote incoming confidential eRFQ requests, track net inventory, and hedge on Solana devnet.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090C">
+<title>Whether zKPI · makers · devnet test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="../zkpi.css">
+<link rel="stylesheet" href="makers.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="zkpi">
+<a class="skip" href="#view">Skip to the test</a>
+<div class="pinned">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Whether zKPI, a devnet test">
+      <span class="wordmark">WHETHER</span>
+      <span class="rule" aria-hidden="true"></span>
+      <svg class="eclipse" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="eclipse-mask"><rect width="48" height="48" fill="#fff"/><circle cx="20" cy="20" r="20" fill="#000"/></mask></defs><circle class="eclipse-crescent" cx="24" cy="24" r="21" mask="url(#eclipse-mask)"/><circle class="eclipse-ring" cx="24" cy="24" r="21"/></svg>
+      <span class="zkpi-name">zKPI</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../start/">Start</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn">Markets</summary>
+        <div class="nav-menu">
+          <a href="../">All markets</a>
+          <a href="../#friday">Earnings Friday</a>
+          <a href="../options/">Options</a>
+          <a href="../perps/">Perps</a>
+          <a href="../strategies/">Strategies</a>
+          <a href="../protocols/">Protocols</a>
+          <a href="../#indices">Indices</a>
+          <a href="../#methodology">Methodology</a>
+        </div>
+      </details>
+      <a href="../private/">Private</a>
+      <a href="../portfolio/">Portfolio</a>
+      <a class="on" href="./" aria-current="page">Makers</a>
+    </nav>
+    <div class="status">
+      <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
+      <span id="network" class="venue mono off">PRACTICE STREAM</span>
+    </div>
+  </header>
+  <div class="iris" aria-hidden="true"></div>
+  <div id="down" class="stale" role="status" hidden></div>
+</div>
+<main id="view" tabindex="-1">
+  <noscript><p class="noscript">This test needs JavaScript to operate the maker desk.</p></noscript>
+
+  <section class="intro">
+    <h1>Maker desk</h1>
+    <p class="lede">Quote incoming eRFQ requests across all nine collared Solana KPI markets without seeing taker identities, track net inventory from filled quotes, and hedge in one click. Switch to Others see to confirm the whole desk stays sealed to observers.</p>
+    <p id="stream-note" class="small mono">Sample devnet practice stream active (labelled simulated until the live eRFQ WebSocket stream connects).</p>
+  </section>
+
+  <section id="desk-grid" class="desk-layout" aria-label="Maker desk workspace">
+    <div class="desk-main">
+      <div class="section-head">
+        <h2>Incoming quote requests</h2>
+        <button id="refresh-requests" class="mini" type="button">New sample request</button>
+      </div>
+      <div id="request-list" class="request-list" aria-live="polite"></div>
+
+      <div class="section-head">
+        <h2>Net inventory</h2>
+        <p class="small">Filled quote exposure per market, with one-click private hedge routing.</p>
+      </div>
+      <div class="panel table-wrap">
+        <table class="desk-table">
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Net lots</th>
+              <th>Last fill</th>
+              <th>Fills</th>
+              <th>Hedge</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h2>Recent requests</h2>
+      </div>
+      <div class="panel table-wrap">
+        <table class="desk-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Market</th>
+              <th>Side &amp; size</th>
+              <th>Outcome</th>
+              <th>Spread earned</th>
+            </tr>
+          </thead>
+          <tbody id="recent-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="desk-aside">
+      <div class="panel desk-panel">
+        <h2>Desk panel</h2>
+        <dl id="desk-stats" class="facts"></dl>
+        <div class="desk-controls">
+          <label class="desk-check">
+            <input id="auto-quote" type="checkbox">
+            <span>Auto-quote requests within max size</span>
+          </label>
+          <label class="desk-field">
+            <span class="lbl">Perps markup (bps)</span>
+            <input id="markup-perp" class="desk-input mono" type="number" value="35" min="1" max="500">
+          </label>
+          <label class="desk-field">
+            <span class="lbl">Binaries markup (cents)</span>
+            <input id="markup-binary" class="desk-input mono" type="number" value="3" min="1" max="20">
+          </label>
+          <label class="desk-field">
+            <span class="lbl">Options markup (bps)</span>
+            <input id="markup-option" class="desk-input mono" type="number" value="50" min="1" max="500">
+          </label>
+          <label class="desk-field">
+            <span class="lbl">Max auto-quote size (lots)</span>
+            <input id="max-auto-lots" class="desk-input mono" type="number" value="5" min="1" max="100">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel desk-panel">
+        <h2>Visibility</h2>
+        <div id="visibility-body"></div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
+<footer class="foot">
+  <p><strong>A test.</strong> This page trades test tokens on Solana devnet. The tokens are worth nothing, there is no money, and nothing here is an offer of any product.</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -146,7 +146,7 @@ test("the portfolio says plainly that every position is public, and that it is a
   const lede = text(/<p class="lede">[\s\S]*?<\/p>/.exec(PAGE)[0]);
   assert.match(lede, /^ ?Every position here is public\. This page reads, for the address this browser keeps the key of, what anyone can read of it from devnet/);
   assert.match(lede, /Nothing can be changed from this page\./);
-  assert.match(text(PAGE), /Your address and everything it holds here are public on devnet\./);
+  assert.match(text(PAGE), /Positions opened are private by default through the Privacy Ring on devnet/);
   // each of the three says so in its own heading
   for (const heading of ["Perps · public", "Contracts and options · public", "Vaults · public"]) {
     assert.ok(text(PAGE).includes(heading), heading);
@@ -178,7 +178,7 @@ test("the portfolio only reads: it sends nothing and signs nothing", () => {
 
 test("the portfolio links each thing held to the page it can be acted on from", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
-  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../options/", "../perps/",
+  assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../makers/", "../options/", "../perps/",
     "../private/", "../protocols/", "../start/", "../strategies/", "./"]);
   const section = (id) => new RegExp(`<section id="${id}"[\\s\\S]*?</section>`).exec(PAGE)[0];
   assert.match(section("perps"), /<a class="mini" href="\.\.\/perps\/">Trade on the perps page<\/a>/);

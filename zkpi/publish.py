@@ -296,4 +296,11 @@ def run(cards: Cards, reports: Path, public: Path, collected: Path | None = None
     _write(public / "markets.json", catalogue(made))
     _write(public / "options.json", chains)
     _write(public / "protocols.json", proto_doc)
+    from zkpi import day1
+    if day1.DEFAULT_CONFIG.exists() and day1.DEFAULT_READINGS.exists():
+        spec = day1.load_spec()
+        readings_doc = json.loads(day1.DEFAULT_READINGS.read_bytes())
+        board = day1.build_board(spec, readings_doc, cards)
+        _write(public / "day1_markets.json", board)
+        _write(public / "market_feed.json", day1.market_feed(board, spec))
     return 0

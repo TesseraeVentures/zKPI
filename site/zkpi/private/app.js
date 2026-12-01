@@ -6,6 +6,13 @@ import {
   ringStatusCards,
   shortKey,
 } from "./model.js";
+import {
+  VIEW_OWNER,
+  buildDisclosureReport,
+  chainRecordRows,
+  createValueNode,
+  mountShell,
+} from "../shell.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -99,9 +106,18 @@ function renderCircuits() {
   );
 }
 
-function renderMarkets(zkpiData, liveContracts) {
+function selectedMarketId() {
+  try {
+    return new URLSearchParams(location.search).get("market");
+  } catch {
+    return null;
+  }
+}
+
+function renderMarkets(zkpiData, liveContracts, day1Data) {
   const perpsHost = $("private-perps");
-  const perps = perpSummaryRows(zkpiData);
+  const perps = perpSummaryRows(zkpiData, day1Data);
+  const picked = selectedMarketId();
   if (perps.length === 0) {
     perpsHost.replaceChildren(el("p", { className: "small" }, "No perp indices loaded."));
   } else {
@@ -109,7 +125,7 @@ function renderMarkets(zkpiData, liveContracts) {
       ...perps.map((row) =>
         el(
           "div",
-          { className: "market-row" },
+          { className: picked && row.id === picked ? "market-row is-selected" : "market-row" },
           el(
             "div",
             {},
@@ -156,12 +172,42 @@ function renderMarkets(zkpiData, liveContracts) {
 async function initWallet(live) {
   const addrEl = $("shielded-address");
   const feedback = $("ring-feedback");
-  const buttons = ["ring-faucet", "ring-open", "ring-deposit", "ring-withdraw", "ring-audit"].map($);
+  const amountInput = $("shield-amount");
+  const secondaryButtons = ["ring-faucet", "ring-open", "ring-audit"].map($);
+  let publicUsdc = 0;
+  let shieldedUsdc = 0;
+
+  const setFraction = (ratio) => {
+    const base = Math.max(publicUsdc, shieldedUsdc);
+    amountInput.value = base > 0 ? (base * ratio).toFixed(2) : "100.00";
+  };
+  $("ring-pct-25").addEventListener("click", () => setFraction(0.25));
+  $("ring-pct-50").addEventListener("click", () => setFraction(0.5));
+  $("ring-pct-max").addEventListener("click", () => setFraction(1.0));
+
+  const readAmount = () => {
+    const raw = (amountInput.value || "").trim();
+    if (!/^\d+(?:\.\d{1,6})?$/.test(raw) || Number(raw) <= 0) return null;
+    return raw;
+  };
 
   if (!live) {
     addrEl.textContent = "Awaiting live ring service";
-    feedback.textContent = "Once the devnet Privacy Ring service is running, your browser derives its local shielded seed and enables one-click shielded actions here.";
-    for (const button of buttons) button.disabled = true;
+    $("public-balance").textContent = "0.00 test USDC";
+    feedback.textContent = "Enter an amount above and click Shield balance or Unshield balance once the devnet Privacy Ring service is running.";
+    for (const button of secondaryButtons) button.disabled = true;
+    $("ring-deposit").addEventListener("click", () => {
+      const amt = readAmount();
+      feedback.textContent = amt
+        ? `Privacy Ring service is offline in this preview; once live on devnet, Shield balance moves ${amt} test USDC into your shielded note.`
+        : "Enter a positive test USDC amount to shield.";
+    });
+    $("ring-withdraw").addEventListener("click", () => {
+      const amt = readAmount();
+      feedback.textContent = amt
+        ? `Privacy Ring service is offline in this preview; once live on devnet, Unshield balance moves ${amt} test USDC to your public wallet.`
+        : "Enter a positive test USDC amount to unshield.";
+    });
     return;
   }
 
@@ -170,14 +216,18 @@ async function initWallet(live) {
     const wallet = await mod.openRingWallet("/ring");
     addrEl.textContent = shortKey(wallet.address());
     addrEl.title = wallet.address();
+    shieldedUsdc = Number(wallet.freeBalance()) || 0;
+    publicUsdc = Number(wallet.publicBalance?.() ?? 0) || 0;
+    $("public-balance").textContent = `${publicUsdc.toFixed(2)} test USDC`;
     $("shielded-balance").textContent = `${wallet.freeBalance()} test USDC`;
     $("shielded-slots").textContent = `${wallet.openCount()} / 16`;
-    for (const button of buttons) button.disabled = false;
+    for (const button of secondaryButtons) button.disabled = false;
 
     $("ring-faucet").addEventListener("click", async () => {
       feedback.textContent = "Requesting shielded test USDC from ring faucet…";
       try {
         await wallet.faucet();
+        shieldedUsdc = Number(wallet.freeBalance()) || 0;
         $("shielded-balance").textContent = `${wallet.freeBalance()} test USDC`;
         feedback.textContent = "Shielded test USDC credited.";
       } catch (err) {
@@ -196,24 +246,36 @@ async function initWallet(live) {
     });
 
     $("ring-deposit").addEventListener("click", async () => {
-      feedback.textContent = "Depositing shielded note into account…";
+      const amt = readAmount();
+      if (!amt) {
+        feedback.textContent = "Enter a positive test USDC amount to shield.";
+        return;
+      }
+      feedback.textContent = `Generating Groth16 proof to shield ${amt} test USDC…`;
       try {
-        await wallet.deposit();
+        await wallet.deposit(amt);
+        shieldedUsdc = Number(wallet.freeBalance()) || 0;
         $("shielded-balance").textContent = `${wallet.freeBalance()} test USDC`;
-        feedback.textContent = "Shielded account balance updated.";
+        feedback.textContent = `Shielded ${amt} test USDC into your account note.`;
       } catch (err) {
-        feedback.textContent = err?.message || "Deposit failed.";
+        feedback.textContent = err?.message || "Shield request failed.";
       }
     });
 
     $("ring-withdraw").addEventListener("click", async () => {
-      feedback.textContent = "Withdrawing shielded balance…";
+      const amt = readAmount();
+      if (!amt) {
+        feedback.textContent = "Enter a positive test USDC amount to unshield.";
+        return;
+      }
+      feedback.textContent = `Generating Groth16 proof to unshield ${amt} test USDC…`;
       try {
-        await wallet.withdraw();
+        await wallet.withdraw(amt);
+        shieldedUsdc = Number(wallet.freeBalance()) || 0;
         $("shielded-balance").textContent = `${wallet.freeBalance()} test USDC`;
-        feedback.textContent = "Withdrawal completed.";
+        feedback.textContent = `Unshielded ${amt} test USDC to your public wallet.`;
       } catch (err) {
-        feedback.textContent = err?.message || "Withdrawal failed.";
+        feedback.textContent = err?.message || "Unshield request failed.";
       }
     });
 
@@ -239,21 +301,129 @@ async function initWallet(live) {
   }
 }
 
+let shellApi = null;
+const ringState = {
+  address: null,
+  publicUsdc: "0.00",
+  shieldedUsdc: "0.00",
+  slotsText: "0 / 16",
+  events: [],
+};
+
+function renderSealedMetrics() {
+  const view = shellApi ? shellApi.getView() : VIEW_OWNER;
+  $("public-balance").textContent = `${ringState.publicUsdc} test USDC`;
+  $("shielded-balance").replaceChildren(
+    createValueNode({ value: `${ringState.shieldedUsdc} test USDC`, privacy: "sealed", width: "md", view }),
+  );
+  $("shielded-slots").replaceChildren(
+    createValueNode({ value: ringState.slotsText, privacy: "sealed", width: "sm", view }),
+  );
+}
+
+function renderChainRecord() {
+  const body = $("chain-record-rows");
+  const rows = chainRecordRows(ringState.events);
+  if (rows.length === 0) {
+    body.replaceChildren(
+      el(
+        "tr",
+        {},
+        el("td", { colspan: "5", className: "small" }, "No devnet ring transactions recorded for this browser session yet. Shielding and unshielding entries appear with public amounts; trades appear with fixed-width sealed bars."),
+      ),
+    );
+    return;
+  }
+  body.replaceChildren(
+    ...rows.map((row) =>
+      el(
+        "tr",
+        {},
+        el("td", { className: "mono small" }, String(row.slot)),
+        el("td", { className: "small" }, row.instruction),
+        el("td", { className: "mono small" }, shortKey(row.signer)),
+        el(
+          "td",
+          {},
+          row.amountPublic
+            ? el("span", { className: "mono small" }, row.amount)
+            : el("span", { className: "seal-bar is-md", role: "img", "aria-label": "Sealed figure" }),
+        ),
+        el(
+          "td",
+          { className: "small" },
+          row.explorerUrl
+            ? el("a", { href: row.explorerUrl, target: "_blank", rel: "noopener" }, row.proof)
+            : row.proof,
+        ),
+      )),
+  );
+}
+
+function wireDisclosureControls() {
+  const fb = $("disclosure-feedback");
+  const makeJson = () => JSON.stringify(
+    buildDisclosureReport({
+      address: ringState.address,
+      publicUsdc: ringState.publicUsdc,
+      shieldedUsdc: ringState.shieldedUsdc,
+      activity: ringState.events,
+    }),
+    null,
+    2,
+  );
+  $("disclosure-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(makeJson());
+      fb.textContent = "Local disclosure report copied to clipboard. Nothing was sent to any server.";
+    } catch {
+      fb.textContent = "Clipboard unavailable; use Download JSON instead.";
+    }
+  });
+  $("disclosure-download").addEventListener("click", () => {
+    const blob = new Blob([makeJson()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "zkpi-local-disclosure-report.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    fb.textContent = "Downloaded local disclosure report JSON.";
+  });
+}
+
 async function boot() {
+  shellApi = mountShell({
+    rootPrefix: "../",
+    activeNav: "private",
+    showSummaryTiles: true,
+    getSummary: () => ({
+      freeShielded: `${ringState.shieldedUsdc} test USDC`,
+      lockedMargin: "0.00 test USDC",
+      unrealisedPnl: "0.00 test USDC",
+      publicOi: "9 collared markets",
+    }),
+    onStateChange: () => renderSealedMetrics(),
+  });
   renderBoundary();
   renderCircuits();
-  const [health, info, zkpiData, liveContracts] = await Promise.all([
+  renderSealedMetrics();
+  renderChainRecord();
+  wireDisclosureControls();
+  const [health, info, zkpiData, liveContracts, day1Data] = await Promise.all([
     fetchJson("/ring/api/health"),
     fetchJson("/ring/api/ring/info"),
     fetchJson("/data/zkpi.json"),
     fetchJson("/api/contracts"),
+    fetchJson("/data/day1_markets.json"),
   ]);
   renderStatus(health, info);
-  renderMarkets(zkpiData, liveContracts);
+  renderMarkets(zkpiData, liveContracts, day1Data);
   if (zkpiData?.credits?.length) {
     $("credits").textContent = zkpiData.credits.map((c) => `${c.name} (${c.licence})`).join(" · ");
   }
   await initWallet(Boolean(health && info));
+  renderSealedMetrics();
 }
 
 if (typeof document !== "undefined") {

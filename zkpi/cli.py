@@ -78,7 +78,21 @@ def _parser() -> argparse.ArgumentParser:
     counted.add_argument("--pause", type=float, default=0.4, help="seconds between requests")
 
     commands.add_parser("index", help="write the indices")
-    commands.add_parser("replay", help="work the published indices out again")
+    rep = commands.add_parser("replay", help="work the published indices out again")
+    rep.add_argument("--market", default=None,
+                     help="Day 1 market ticker to replay (e.g. JITO-TIP, SOL-SOFR, PRIV-TX, or ALL)")
+    rep.add_argument("--epoch", type=int, default=None,
+                     help="target epoch for Day 1 market replay")
+    rep.add_argument("--readings", type=Path, default=None,
+                     help="raw L1 readings JSON for Day 1 market replay")
+
+    d1 = commands.add_parser("day1", help="build or check all 9 Solana KPI markets and unified REST feed")
+    d1.add_argument("--check", action="store_true",
+                    help="fail if docs/zkpi_day1_markets.md or fixtures disagree with configs/zkpi/day1_markets.yaml")
+    d1.add_argument("--public", type=Path, default=None,
+                    help="also write day1_markets.json and market_feed.json into DIR")
+    d1.add_argument("--readings", type=Path, default=None,
+                    help="raw L1 readings JSON (defaults to tests/fixtures/zkpi/day1_readings.json)")
 
     measured = commands.add_parser("calibrate", help="collars, moves and margins")
     measured.add_argument("--from", dest="first", type=int, required=True,
@@ -202,6 +216,40 @@ def _run(args: argparse.Namespace) -> int:
         return 0
 
     if args.command == "replay":
+        if args.market is not None:
+            import json
+            from zkpi import day1
+
+            spec = day1.load_spec()
+            readings_path = args.readings or day1.DEFAULT_READINGS
+            readings_doc = json.loads(readings_path.read_text())
+            pub_board = (
+                json.loads(day1.DEFAULT_PUBLISHED.read_text())
+                if day1.DEFAULT_PUBLISHED.exists()
+                else None
+            )
+            try:
+                out = day1.replay_market(
+                    spec, readings_doc, cards, args.market, args.epoch, pub_board
+                )
+            except day1.Day1Error as error:
+                print(f"zkpi replay: {error}", file=sys.stderr)
+                return 1
+            for row in out["replayed"]:
+                comp = ""
+                if row["companion"]:
+                    comp = f" | {row['companion']['ticker']}={row['companion']['index']}"
+                print(
+                    f"{row['market']} epoch {row['epoch']}: obs={row['observation']} "
+                    f"ema={row['average']} index={row['index']} {row['unit']} "
+                    f"collar=[{row['collar']['floor']}, {row['collar']['cap']}]{comp} "
+                    f"input_sha256={row['input_sha256'][:16]}..."
+                )
+            if not out["verified"]:
+                print("\n".join(out["differences"]), file=sys.stderr)
+                return 1
+            print(f"REPLAY VERIFIED ({len(out['replayed'])} market(s), 0 differences)")
+            return 0
         if not published.exists():
             print(f"{published} is not there: run `python -m zkpi index` first", file=sys.stderr)
             return 1
@@ -211,6 +259,46 @@ def _run(args: argparse.Namespace) -> int:
             print("\n".join(wrong), file=sys.stderr)
             return 1
         print("every published value replays from the kept inputs")
+        return 0
+
+    if args.command == "day1":
+        import json
+        from zkpi import day1
+
+        try:
+            spec = day1.load_spec()
+            readings_path = args.readings or day1.DEFAULT_READINGS
+            readings_doc = json.loads(readings_path.read_text())
+            board = day1.build_board(spec, readings_doc, cards)
+            feed = day1.market_feed(board, spec)
+            doc_bytes = day1.markdown(spec).encode()
+        except day1.Day1Error as error:
+            print(f"zkpi day1: {error}", file=sys.stderr)
+            return 1
+
+        board_bytes = (json.dumps(board, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        feed_bytes = (json.dumps(feed, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        site_fixtures = ROOT / "site" / "test" / "fixtures"
+        targets = [
+            (day1.DEFAULT_DOC, doc_bytes),
+            (day1.DEFAULT_PUBLISHED, board_bytes),
+            (site_fixtures / "day1_markets.json", board_bytes),
+            (site_fixtures / "market_feed.json", feed_bytes),
+        ]
+        if args.public is not None:
+            targets.append((args.public / "day1_markets.json", board_bytes))
+            targets.append((args.public / "market_feed.json", feed_bytes))
+        if args.check:
+            wrong = [path for path, expected in targets if not path.exists() or path.read_bytes() != expected]
+            if wrong:
+                for path in wrong:
+                    print(f"{path} is out of sync: run `python -m zkpi day1`", file=sys.stderr)
+                return 1
+            print(f"OK: all 9 Solana KPI markets, docs, and unified REST feed are in sync.")
+            return 0
+        for path, data in targets:
+            _write(path, data)
+            print(f"wrote {path}")
         return 0
 
     if args.command == "calibrate":

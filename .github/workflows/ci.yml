@@ -23,6 +23,8 @@ jobs:
           --only-binary ":all:" -r deploy/zkpi/requirements-host.txt
       - run: python -m pip install --disable-pip-version-check pytest==9.2.0
       - run: python -m pytest -q -p no:warnings
+      - run: python -m zkpi day1 --check
+      - run: python -m zkpi replay --market ALL --epoch 1098
 
   frontend:
     runs-on: ubuntu-latest
@@ -51,3 +53,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
       - run: cd program && cargo test -p whether-program-core
+
+  lean4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean 4 proofs & 3,310 golden vectors
+        run: formal/verify-lean.sh

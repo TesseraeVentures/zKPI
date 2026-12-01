@@ -82,8 +82,8 @@ archive="$stage.tar.gz"
 trap 'rm -rf "$stage" "$archive"' EXIT
 # The reader's code and its cards, this folder and the documents the units name.
 git archive --format=tar --prefix="$commit/" HEAD \
-  deploy/zkpi zkpi configs/zkpi \
-  docs/zkpi_devnet.md docs/zkpi_services.md docs/zkpi_cards.md \
+  deploy/zkpi zkpi configs/zkpi tests/fixtures/zkpi/day1_readings.json \
+  docs/zkpi_devnet.md docs/zkpi_services.md docs/zkpi_cards.md docs/zkpi_day1_markets.md \
   | tar -x -C "$stage"
 deploy/zkpi/build-linux.sh "$stage/$commit/bin"
 # the pages as nginx serves them, from this commit's site/
