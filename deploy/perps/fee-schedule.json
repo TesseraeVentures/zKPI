@@ -1,0 +1,30 @@
+{
+  "launch": "2026-11-24",
+  "notional": {"daily_moves": 100},
+  "tier_window_days": 30,
+  "run_rate_days": 30,
+  "trading": {
+    "blended_gross_bps": 7.0,
+    "tiers": [
+      {"from_volume": 0, "taker_bps": 7.0, "maker_bps": 0.0},
+      {"from_volume": 10000000, "taker_bps": 7.0, "maker_bps": 0.0},
+      {"from_volume": 50000000, "taker_bps": 7.0, "maker_bps": 0.0},
+      {"from_volume": 250000000, "taker_bps": 7.0, "maker_bps": 0.0}
+    ]
+  },
+  "seeded_makers": {
+    "accounts": "all",
+    "fee_bps": 0.0,
+    "rebates": [
+      {"from_month": 1, "to_month": 6, "bps": 1.0, "min_tier": 0},
+      {"from_month": 7, "to_month": 18, "bps": 0.5, "min_tier": 2}
+    ]
+  },
+  "partners": {"share_low": 0.25, "share_high": 0.30, "share_high_from_tier": 3},
+  "founding": {"places": 10, "months": 6},
+  "daily_fee": {"bps_a_day": 0.5, "charged_on_chain": false},
+  "funding": {"protocol_cut": 0.0},
+  "liquidation": {"protocol_cut": 0.10},
+  "agent": {"fee_bps_low": 3.0, "fee_bps_high": 5.0, "accounts": []},
+  "rwa_vault": {"fee_bps_a_year_low": 50.0, "fee_bps_a_year_high": 75.0, "accounts": []}
+}
