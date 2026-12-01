@@ -399,12 +399,12 @@ test("the strategies page names no money, bans the spec's words, and names a yie
 test("the strategies page is one of the site's pages: its links, scripts and styles are ones the site has", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
   assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../options/", "../perps/",
-    "../portfolio/", "./"]);
-  // every zKPI page has the same sections in its navigation, this page and the portfolio among them
+    "../portfolio/", "../private/", "../protocols/", "../start/", "./"]);
+  // every zKPI page has the same sections in its navigation
   const labels = (html) => [.../<nav class="nav"[\s\S]*?<\/nav>/.exec(html)[0].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((found) => found[1]);
-  const sections = ["Indices", "Earnings Friday", "Options", "Perps", "Strategies", "Portfolio", "Methodology"];
-  for (const page of ["zkpi/index.html", "zkpi/options/index.html", "zkpi/perps/index.html", "zkpi/strategies/index.html",
-    "zkpi/portfolio/index.html"]) {
+  const sections = ["Start", "Indices", "Protocols", "Earnings Friday", "Options", "Perps", "Private", "Strategies", "Portfolio", "Methodology"];
+  for (const page of ["zkpi/start/index.html", "zkpi/index.html", "zkpi/protocols/index.html", "zkpi/options/index.html",
+    "zkpi/perps/index.html", "zkpi/private/index.html", "zkpi/strategies/index.html", "zkpi/portfolio/index.html"]) {
     assert.deepEqual(labels(read(page)), sections, page);
   }
   const loaded = [...PAGE.matchAll(/(?:src|href)="([^"#]+\.(?:js|css))"/g)].map((found) => found[1]);

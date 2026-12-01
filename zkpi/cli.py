@@ -230,7 +230,7 @@ def _run(args: argparse.Namespace) -> int:
         from zkpi import binary
 
         return binary.run(store, past, cards, args.reports / "binary.json", args.markdown,
-                          args.regime)
+                          args.regime, args.data / "collected")
 
     if args.command == "option":
         from zkpi import option
@@ -246,7 +246,7 @@ def _run(args: argparse.Namespace) -> int:
     if args.command == "publish":
         from zkpi import publish
 
-        return publish.run(cards, args.reports, args.public)
+        return publish.run(cards, args.reports, args.public, args.data / "collected")
 
     if args.command == "cases":
         import json

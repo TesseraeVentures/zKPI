@@ -18,7 +18,8 @@ import yaml
 from zkpi.units import millionths
 
 DEFAULT = Path(__file__).resolve().parent.parent / "configs" / "zkpi" / "cards.yaml"
-KINDS = ("perp", "binary", "options")
+KINDS = ("perp", "protocol", "binary", "options")
+INDEX_KINDS = ("perp", "protocol")
 MEASURES = ("burn", "tips", "apy")
 QUOTING = ("risk_aversion", "fill_decay", "arrival", "min_half_spread_moves", "max_inventory",
            "convex_inventory", "slot_cap", "surge")
@@ -117,21 +118,29 @@ class Cards:
     def perps(self) -> tuple[Card, ...]:
         return tuple(card for card in self.cards if card.kind == "perp")
 
+    def protocols(self) -> tuple[Card, ...]:
+        """Protocol revenue index cards: exact L1 collection indices for fully backed contracts."""
+        return tuple(card for card in self.cards if card.kind == "protocol")
+
+    def indices(self) -> tuple[Card, ...]:
+        """Every index card: perps and protocol revenue indices."""
+        return tuple(card for card in self.cards if card.kind in INDEX_KINDS)
+
     def binaries(self) -> tuple[Card, ...]:
         """The contract cards: an over and under, or a range of three."""
         return tuple(card for card in self.cards if card.kind == "binary")
 
     def options(self) -> tuple[Card, ...]:
-        """The cards of options: each a chain of capped calls and puts on a perp's measure."""
+        """The cards of options: each a chain of capped calls and puts on an index's measure."""
         return tuple(card for card in self.cards if card.kind == "options")
 
     def index_of(self, card_id: str) -> Card:
-        """The perp card whose observations a contract card sums: the one of its measure."""
+        """The index card whose observations a contract card sums: the one of its measure."""
         measure = self.card(card_id).measure
-        for card in self.perps():
+        for card in self.indices():
             if card.measure == measure:
                 return card
-        raise CardError(f"{card_id}: no perp measures the {measure}")
+        raise CardError(f"{card_id}: no index measures the {measure}")
 
     def listed(self, card_id: str) -> bool:
         """Whether a contract card, or a card of options, may be listed and quoted on chain.
@@ -261,22 +270,22 @@ def parse(document: Any) -> Cards:
             raise CardError(f"{where}: listed twice")
         seen.add(where)
         if raw.get("kind") not in KINDS:
-            raise CardError(f"{where}: a card is a perp or a binary, or a chain of options "
-                            "(`options`)")
+            raise CardError(f"{where}: a card is a perp, a protocol index, a binary, or a chain "
+                            "of options (`options`)")
         if raw.get("measure") not in measures:
             raise CardError(f"{where}: its measure is one of {', '.join(measures)}")
         for key in ("title", "unit") + PROSE:
             if not isinstance(raw.get(key), str) or not raw[key].strip():
                 raise CardError(f"{where}: no {key}")
-        perp, chains = raw["kind"] == "perp", raw["kind"] == "options"
-        if perp and "levels" in raw:
-            raise CardError(f"{where}: a perp has no levels")
+        is_index, chains = raw["kind"] in INDEX_KINDS, raw["kind"] == "options"
+        if is_index and "levels" in raw:
+            raise CardError(f"{where}: an index has no levels")
         if chains and "levels" in raw:
             raise CardError(f"{where}: an option's two levels are its chain's, and no setting")
-        levels = None if perp or chains else raw.get("levels", 1)
+        levels = None if is_index or chains else raw.get("levels", 1)
         if levels is not None and (isinstance(levels, bool) or levels not in (1, 2)):
             raise CardError(f"{where}: a contract has one level or two")
-        window = None if perp else _whole(raw, "window_epochs", where, 1)
+        window = None if is_index else _whole(raw, "window_epochs", where, 1)
         if chains and (not isinstance(raw.get("strike"), str) or not raw["strike"].strip()):
             raise CardError(f"{where}: no strike")
         cards.append(Card(
@@ -286,7 +295,7 @@ def parse(document: Any) -> Cards:
             title=raw["title"],
             unit=raw["unit"],
             measure=raw["measure"],
-            collar=_collar(raw.get("collar"), where) if perp else None,
+            collar=_collar(raw.get("collar"), where) if is_index else None,
             window_epochs=window,
             raw=raw,
             levels=levels,
@@ -302,13 +311,13 @@ def parse(document: Any) -> Cards:
     numbers = extra["onchain"].get("indices") or {}
     if not isinstance(numbers, dict):
         raise CardError("onchain: `indices` is not a mapping of card to number")
-    perps = {card.id for card in cards if card.kind == "perp"}
+    index_ids = {card.id for card in cards if card.kind in INDEX_KINDS}
     contracts = {card.id: card for card in cards if card.kind == "binary"}
     chains = {card.id for card in cards if card.kind == "options"}
     for card in cards:
-        if card.kind != "perp" and not any(perp.measure == card.measure for perp in cards
-                                           if perp.kind == "perp"):
-            raise CardError(f"{card.id}: no perp measures the {card.measure}")
+        if card.kind not in INDEX_KINDS and not any(
+                idx.measure == card.measure for idx in cards if idx.kind in INDEX_KINDS):
+            raise CardError(f"{card.id}: no index measures the {card.measure}")
     approved = extra["binary"].get("listed", [])
     if not isinstance(approved, list) or len(set(map(str, approved))) != len(approved):
         raise CardError("binary: `listed` is a list of contract cards, each once")
@@ -325,8 +334,8 @@ def parse(document: Any) -> Cards:
         if not isinstance(own, dict) or any(key not in BINARY_BY_CARD for key in own):
             raise CardError(f"binary: {card_id} may set only {', '.join(BINARY_BY_CARD)}")
     for card_id, number in numbers.items():
-        if card_id not in perps:
-            raise CardError(f"onchain: {card_id} is not a perp's card")
+        if card_id not in index_ids:
+            raise CardError(f"onchain: {card_id} is not an index's card")
         if isinstance(number, bool) or not isinstance(number, int) or not 0 < number < 65_536:
             raise CardError(f"onchain: {card_id}'s number is from 1 to 65,535")
     if len(set(numbers.values())) != len(numbers):
@@ -404,8 +413,8 @@ def markdown(cards: Cards) -> str:
     if counted:
         lines += ["", "## What each protocol collects", "",
                   "Counted from every transaction of the account a protocol collects into,",
-                  "so each figure is exact and anyone can count it again. No market is listed",
-                  "on these yet.", ""]
+                  "so each figure is exact and anyone can count it again. Ready measures are",
+                  "listed as fully backed contracts on `program/kpi`, never as leveraged perps.", ""]
         for key, raw in counted.items():
             way = "gain" if raw["direction"] == "in" else "lose"
             what = " and ".join((["SOL"] if raw["native"] else []) + list(raw.get("mints") or []))

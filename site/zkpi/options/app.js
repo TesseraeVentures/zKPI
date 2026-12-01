@@ -583,6 +583,32 @@ async function readBalance() {
   $("balance").textContent = state.balance === null ? "–" : shown(state.balance, 2);
 }
 
+async function claimFaucet() {
+  if (!state.wallet) return;
+  const button = $("faucet");
+  button.disabled = true;
+  button.textContent = "Sending…";
+  try {
+    const gift = await ask("perps/api/faucet", { body: { trader: state.wallet.address } });
+    for (let tries = 0; tries < 25; tries += 1) {
+      const status = await ask("perps/api/tx", { query: { signature: gift.signature } });
+      if (status.done) {
+        if (!status.ok) throw new Refused("refused", "The faucet transaction was refused by the chain.");
+        toast(`${shown(BigInt(gift.tokens), 0)} test USDC sent to your address.`);
+        await readBalance();
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+    toast("The faucet transaction is still confirming. Check your balance in a moment.");
+  } catch (error) {
+    toast(error.message || "The test's service did not answer.");
+  } finally {
+    button.textContent = "Get test USDC";
+    button.disabled = !state.wallet;
+  }
+}
+
 async function start() {
   $("request").addEventListener("click", request);
   $("review-cancel").addEventListener("click", decline);
@@ -600,6 +626,7 @@ async function start() {
       toast(state.wallet.address);
     }
   });
+  $("faucet").addEventListener("click", claimFaucet);
   await readData();
   draw();
   try {
@@ -607,6 +634,7 @@ async function start() {
     $("address").textContent = short(state.wallet.address);
     $("address").title = `${state.wallet.address}. Your address is public.`;
     $("address-copy").disabled = false;
+    $("faucet").disabled = false;
   } catch {
     $("address").textContent = "this browser keeps no key";
   }

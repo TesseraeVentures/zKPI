@@ -11,17 +11,21 @@ def test_the_cards_are_three_perps_and_four_contracts_of_which_one_is_listed():
     cards = cards_module.load()
     assert [card.id for card in cards.perps()] == ["SOL-REV-PERP", "JITO-MEV-PERP",
                                                    "SOL-APY-PERP"]
+    assert [card.id for card in cards.protocols()] == ["RAY-USDC-IDX", "JUP-BUYBACK-IDX"]
     assert [card.id for card in cards.binaries()] == [
-        "SOL-BURN-7E", "JITO-TIPS-7E", "SOL-APY-7E", "SOL-BURN-RANGE-7E"]
-    assert [card.window_epochs for card in cards.binaries()] == [7, 7, 7, 7]
-    # an over and under has one level, a range two, and a perp none
-    assert [card.levels for card in cards.binaries()] == [1, 1, 1, 2]
-    assert [card.levels for card in cards.perps()] == [None, None, None]
-    # each contract sums the perp of its measure
+        "SOL-BURN-7E", "JITO-TIPS-7E", "SOL-APY-7E", "SOL-BURN-RANGE-7E",
+        "RAY-USDC-7E", "JUP-BUYBACK-7E"]
+    assert [card.window_epochs for card in cards.binaries()] == [7, 7, 7, 7, 7, 7]
+    # an over and under has one level, a range two, and an index none
+    assert [card.levels for card in cards.binaries()] == [1, 1, 1, 2, 1, 1]
+    assert [card.levels for card in cards.indices()] == [None, None, None, None, None]
+    # each contract sums the index of its measure
     assert [cards.index_of(card.id).id for card in cards.binaries()] == [
-        "SOL-REV-PERP", "JITO-MEV-PERP", "SOL-APY-PERP", "SOL-REV-PERP"]
-    # only the card that is live may be listed and quoted: the others are proposed
-    assert [cards.listed(card.id) for card in cards.binaries()] == [True, False, False, False]
+        "SOL-REV-PERP", "JITO-MEV-PERP", "SOL-APY-PERP", "SOL-REV-PERP",
+        "RAY-USDC-IDX", "JUP-BUYBACK-IDX"]
+    # listed contracts: SOL-BURN-7E plus the two ready protocol binaries
+    assert [cards.listed(card.id) for card in cards.binaries()] == [
+        True, False, False, False, True, True]
     assert cards.alpha() == (2, 8)
     assert cards.slots_in_epoch == 432_000
 
@@ -42,14 +46,14 @@ def test_the_cards_that_are_live_keep_their_hashes():
 
 def test_the_document_says_which_contract_cards_are_approved():
     text = cards_module.markdown(cards_module.load())
-    assert text.count("- **On chain.** Approved: its contracts may be listed and quoted.") == 1
+    assert text.count("- **On chain.** Approved: its contracts may be listed and quoted.") == 3
     assert text.count("- **On chain.** Proposed:") == 3
     # the range states its whole-number rule, and the staking return that it is a sum
     assert "the mean of the 7th and the 8th" in text and "the mean of the 15th and the 16th" in text
     assert "a sum of seven percentages and is not itself a rate" in text
     approved = cards_module.markdown(cards_with(
         lambda document: document["binary"]["listed"].append("SOL-APY-7E")))
-    assert approved.count("- **On chain.** Approved:") == 2
+    assert approved.count("- **On chain.** Approved:") == 4
 
 
 def test_the_chain_read_is_solana_mainnet():
@@ -121,7 +125,7 @@ def _set(value, *path):
     (_set(True, "quoting", "surge"), "must be a number"),
     (_set("0", "margin", "move_share_of_index"), "above 0"),
     (_set(20, "margin", "maintenance_moves"), "below initial"),
-    (_set("option", "cards", 0, "kind"), "a perp or a binary"),
+    (_set("option", "cards", 0, "kind"), "a perp, a protocol index"),
     (_set("fees", "cards", 0, "measure"), "its measure is one of"),
     (_drop("cards", 0, "formula"), "no formula"),
     (_drop("cards", 0, "collar"), "needs a collar"),
@@ -131,11 +135,11 @@ def _set(value, *path):
      "proposed or approved"),
     (_set({"floor": "1.0000001", "cap": "5", "status": "proposed"}, "cards", 0, "collar"),
      "not two numbers"),
-    (_set("pump_sol", "cards", 3, "measure"), "no perp measures the pump_sol"),
+    (_set("pump_sol", "cards", 3, "measure"), "no index measures the pump_sol"),
     (_drop("cards", 3, "window_epochs"), "window_epochs"),
     (_set(3, "cards", 3, "levels"), "one level or two"),
     (_set(True, "cards", 3, "levels"), "one level or two"),
-    (_set(1, "cards", 0, "levels"), "a perp has no levels"),
+    (_set(1, "cards", 0, "levels"), "an index has no levels"),
     (_set(["SOL-REV-PERP"], "binary", "listed"), "SOL-REV-PERP is not a contract's card"),
     (_set(["SOL-FEES-7E"], "binary", "listed"), "SOL-FEES-7E is not a contract's card"),
     (_set(["SOL-BURN-7E", "SOL-BURN-7E"], "binary", "listed"), "each once"),

@@ -182,6 +182,20 @@ export function wording(measure, sums) {
       range: (epochs) => `What will Solana's staking return, summed over ${epochs}, come to?`,
     };
   }
+  if (measure === "raydium_usdc") {
+    return {
+      noun: "Raydium's treasury USDC", plural: false, unit: "USDC",
+      over: (level, epochs) => `Will Raydium's treasury receive ${level} USDC or more over ${epochs}?`,
+      range: (epochs) => `How much USDC will Raydium's treasury receive over ${epochs}?`,
+    };
+  }
+  if (measure === "jupiter_jup") {
+    return {
+      noun: "Jupiter's JUP buyback", plural: false, unit: "JUP",
+      over: (level, epochs) => `Will Jupiter buy back ${level} JUP or more over ${epochs}?`,
+      range: (epochs) => `How much JUP will Jupiter buy back over ${epochs}?`,
+    };
+  }
   const title = sums?.title ?? "the index";
   const unit = sums?.unit ?? "";
   return {

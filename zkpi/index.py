@@ -144,7 +144,7 @@ def document(observations: dict[str, dict[int, Observation]], cards: Cards) -> d
     """What is published: every index with each epoch's observation, its inputs, the card
     it was made under and the hash of the code."""
     indices: dict[str, Any] = {}
-    for card in cards.perps():
+    for card in cards.indices():
         rows = series(observations.get(card.measure, {}), card, cards)
         assert card.collar is not None
         indices[card.id] = {

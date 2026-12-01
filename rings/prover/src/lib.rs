@@ -20,6 +20,10 @@ pub enum CircuitId {
     Claim,
     /// The one circuit no instruction checks: an auditor's own program does.
     Audit,
+    /// A shielded member enters a program/kpi contract (binary, range, or slope option).
+    EnterContract,
+    /// A shielded member claims a settled contract or refunds a timed-out contract.
+    ClaimContract,
     /// The zk-TEE's epoch proof: a quoting key from an approved enclave, which the perps
     /// program checks, not the ring (docs/zk_tee.md).
     Attest,
@@ -37,6 +41,8 @@ impl spr_gnark_ffi_prover::Circuit for CircuitId {
         Self::End,
         Self::Claim,
         Self::Audit,
+        Self::EnterContract,
+        Self::ClaimContract,
         Self::Attest,
     ];
 
@@ -52,6 +58,8 @@ impl spr_gnark_ffi_prover::Circuit for CircuitId {
             Self::End => "end",
             Self::Claim => "claim",
             Self::Audit => "audit",
+            Self::EnterContract => "enter_contract",
+            Self::ClaimContract => "claim_contract",
             Self::Attest => "attest",
         }
     }
@@ -622,5 +630,127 @@ impl AuditWitness {
 
     pub fn prove(&self) -> spr_gnark_ffi_prover::Result<CompressedProof> {
         PROVER.prove(CircuitId::Audit, &self.inputs())?.compress()
+    }
+}
+
+/// The witness of a shielded member entering a program/kpi contract (binary, range, or slope
+/// option) out of their account note.
+#[derive(Debug, Clone)]
+pub struct EnterContractWitness {
+    pub public_input_hash: [u8; 32],
+    pub private_tx_hash: [u8; 32],
+    pub ring: [u8; 32],
+    pub usdc_asset: [u8; 32],
+    pub authority: [u8; 32],
+    pub contract: [u8; 32],
+    pub maker: [u8; 32],
+    pub side: [u8; 32],
+    pub units: [u8; 32],
+    pub cost: [u8; 32],
+    pub deadline: [u8; 32],
+    pub account: ProofInputUtxo,
+    pub contract_note: ProofInputUtxo,
+    pub after: ProofInputUtxo,
+    pub list: [[u8; 32]; LIST_LEN],
+    pub place: usize,
+    pub close_key: [u8; 32],
+    pub private_tx_blinding: [u8; 32],
+}
+
+impl EnterContractWitness {
+    pub fn inputs(&self) -> ProofInputMap {
+        let mut map = witness(
+            &[
+                ("PublicInputHash", &self.public_input_hash),
+                ("PrivateTxHash", &self.private_tx_hash),
+                ("Ring", &self.ring),
+                ("UsdcAsset", &self.usdc_asset),
+                ("Authority", &self.authority),
+                ("Contract", &self.contract),
+                ("Maker", &self.maker),
+                ("Side", &self.side),
+                ("Units", &self.units),
+                ("Cost", &self.cost),
+                ("Deadline", &self.deadline),
+                ("CloseKey", &self.close_key),
+                ("PrivateTxBlinding", &self.private_tx_blinding),
+            ],
+            &[
+                ("Account", &self.account),
+                ("ContractNote", &self.contract_note),
+                ("After", &self.after),
+            ],
+        );
+        map.insert("List".to_string(), self.list.iter().map(decimal).collect());
+        map.insert(
+            "Place".to_string(),
+            (0..LIST_LEN).map(|place| decimal(&flag(place == self.place))).collect(),
+        );
+        map
+    }
+
+    pub fn prove(&self) -> spr_gnark_ffi_prover::Result<CompressedProof> {
+        PROVER.prove(CircuitId::EnterContract, &self.inputs())?.compress()
+    }
+}
+
+/// The witness of a shielded member claiming a settled contract or refunding a timed-out
+/// contract back into their account note.
+#[derive(Debug, Clone)]
+pub struct ClaimContractWitness {
+    pub public_input_hash: [u8; 32],
+    pub private_tx_hash: [u8; 32],
+    pub ring: [u8; 32],
+    pub usdc_asset: [u8; 32],
+    pub authority: [u8; 32],
+    pub contract: [u8; 32],
+    pub maker: [u8; 32],
+    pub side: [u8; 32],
+    pub units: [u8; 32],
+    pub cost: [u8; 32],
+    pub deadline: [u8; 32],
+    pub account: ProofInputUtxo,
+    pub contract_note: ProofInputUtxo,
+    pub after: ProofInputUtxo,
+    pub list: [[u8; 32]; LIST_LEN],
+    pub place: usize,
+    pub close_secret: [u8; 32],
+    pub private_tx_blinding: [u8; 32],
+}
+
+impl ClaimContractWitness {
+    pub fn inputs(&self) -> ProofInputMap {
+        let mut map = witness(
+            &[
+                ("PublicInputHash", &self.public_input_hash),
+                ("PrivateTxHash", &self.private_tx_hash),
+                ("Ring", &self.ring),
+                ("UsdcAsset", &self.usdc_asset),
+                ("Authority", &self.authority),
+                ("Contract", &self.contract),
+                ("Maker", &self.maker),
+                ("Side", &self.side),
+                ("Units", &self.units),
+                ("Cost", &self.cost),
+                ("Deadline", &self.deadline),
+                ("CloseSecret", &self.close_secret),
+                ("PrivateTxBlinding", &self.private_tx_blinding),
+            ],
+            &[
+                ("Account", &self.account),
+                ("ContractNote", &self.contract_note),
+                ("After", &self.after),
+            ],
+        );
+        map.insert("List".to_string(), self.list.iter().map(decimal).collect());
+        map.insert(
+            "Place".to_string(),
+            (0..LIST_LEN).map(|place| decimal(&flag(place == self.place))).collect(),
+        );
+        map
+    }
+
+    pub fn prove(&self) -> spr_gnark_ffi_prover::Result<CompressedProof> {
+        PROVER.prove(CircuitId::ClaimContract, &self.inputs())?.compress()
     }
 }

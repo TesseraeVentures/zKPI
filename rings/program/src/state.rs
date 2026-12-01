@@ -44,6 +44,24 @@ pub mod member {
     }
 }
 
+/// The `program/kpi` program id this ring enters and claims contracts on, stored in its own
+/// PDA (`["kpi_config"]`) so existing ring `Config` accounts keep their 104-byte layout.
+pub mod kpi_config {
+    pub const KIND: u8 = 4;
+    pub const VERSION: u8 = 1;
+    pub const BUMP: usize = 2;
+    pub const KPI: usize = 8;
+    pub const LEN: usize = 40;
+
+    pub fn init(d: &mut [u8], bump: u8, kpi: &[u8; 32]) {
+        d.fill(0);
+        d[0] = KIND;
+        d[1] = VERSION;
+        d[BUMP] = bump;
+        d[KPI..KPI + 32].copy_from_slice(kpi);
+    }
+}
+
 /// What this program's config holds.
 pub struct Config {
     pub perps: Address,
@@ -74,4 +92,21 @@ pub fn read_config(account: &AccountView) -> Result<Config, RingError> {
         perps: Address::new_from_array(bytes32(&d, config::PERPS)),
         usdc_asset: bytes32(&d, config::USDC_ASSET),
     })
+}
+
+/// The registered `program/kpi` program id, from the account at `["kpi_config"]`.
+pub fn read_kpi_config(account: &AccountView) -> Result<Address, RingError> {
+    if !account.owned_by(&crate::ID) {
+        return Err(RingError::WrongAccount);
+    }
+    let d = account.try_borrow().map_err(|_| RingError::WrongAccount)?;
+    if d.len() != kpi_config::LEN || d[0] != kpi_config::KIND || d[1] != kpi_config::VERSION {
+        return Err(RingError::WrongAccount);
+    }
+    let address = Address::create_program_address(&[crate::KPI_CONFIG_SEED, &[d[kpi_config::BUMP]]], &crate::ID)
+        .map_err(|_| RingError::WrongAccount)?;
+    if account.address() != &address {
+        return Err(RingError::WrongAccount);
+    }
+    Ok(Address::new_from_array(bytes32(&d, kpi_config::KPI)))
 }

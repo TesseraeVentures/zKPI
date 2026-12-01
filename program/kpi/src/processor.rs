@@ -30,6 +30,13 @@
 //! 15 Refund               the same
 //! 16 WithdrawTreasury     platform (s), config, treasury (w), where to (w), token program
 //! 17 CloseUsed            used (w), whoever paid for it (w)
+//! 18 SetRing              platform (s, w: pays), config, ring (w), system program
+//! 19 EnterRing            ring authority (s), payer (s, w), config, ring, contract (w),
+//!                         escrow (w), maker, pool (w), used (w), till (w), treasury (w),
+//!                         instructions sysvar, token program, system program
+//! 20 ClaimRing            ring authority (s), config, ring, contract (w), escrow (w),
+//!                         till (w), maker, pool (w), token program
+//! 21 RefundRing           the same
 //!
 //! A quote is checked by Solana's own Ed25519 program. `Enter` reads the instruction before
 //! it in the transaction and takes the quote only if that instruction is the Ed25519 program's
@@ -41,10 +48,10 @@
 use crate::error::{rule, KpiError};
 use crate::instruction::{Attestors, Instruction, Quote, QUOTE_LEN};
 use crate::state::{
-    self, check_attestors, Config, ContractAccount, ContractSeeds, IndexAccount, Maker,
+    self, check_attestors, Config, ContractAccount, ContractSeeds, IndexAccount, Maker, Ring,
     StakeAccount, Used, BUMP, CONFIG_SEED, ESCROW_SEED, INDEX_SEED, KIND_CONFIG, KIND_CONTRACT,
-    KIND_INDEX, KIND_MAKER, KIND_STAKE, KIND_USED, MAKER_SEED, POOL_SEED, STAKE_SEED,
-    TREASURY_SEED, USED_SEED,
+    KIND_INDEX, KIND_MAKER, KIND_RING, KIND_STAKE, KIND_USED, MAKER_SEED, POOL_SEED, RING_SEED,
+    STAKE_SEED, TREASURY_SEED, USED_SEED,
 };
 use pinocchio::cpi::{invoke_signed, Seed, Signer};
 use pinocchio::error::ProgramError;
@@ -54,7 +61,7 @@ use pinocchio::sysvars::{clock::Clock, rent::Rent, Sysvar};
 use pinocchio::{AccountView, Address, ProgramResult};
 use whether_perps_collateral::token;
 use whether_program_core::kpi::{
-    Contract, Final, Index, Kept, Kind, Paid, Posted, Stake, Vote, MAX_FEE_BPS, MAX_LEVELS,
+    Contract, Final, Index, Kept, Kind, Paid, Posted, Stake, Vote, MAX_FEE_BPS, MAX_LEVELS, PAYOUT,
 };
 
 pub const SYSTEM_PROGRAM_ID: Address = Address::new_from_array([0; 32]);
@@ -149,6 +156,18 @@ pub fn process(program_id: &Address, accounts: &[AccountView], data: &[u8]) -> P
         Instruction::Refund => pay(program_id, accounts, true),
         Instruction::WithdrawTreasury { amount } => withdraw_treasury(program_id, accounts, amount),
         Instruction::CloseUsed => close_used(program_id, accounts),
+        Instruction::SetRing { ring } => set_ring(program_id, accounts, ring),
+        Instruction::EnterRing { units, quote } => enter_ring(program_id, accounts, units, &quote),
+        Instruction::ClaimRing {
+            side,
+            units,
+            taker_paid,
+        } => pay_ring(program_id, accounts, side, units, taker_paid, false),
+        Instruction::RefundRing {
+            side,
+            units,
+            taker_paid,
+        } => pay_ring(program_id, accounts, side, units, taker_paid, true),
     }
 }
 
@@ -1253,4 +1272,270 @@ fn close_used(program_id: &Address, accounts: &[AccountView]) -> ProgramResult {
         return Err(KpiError::NotDue.into());
     }
     close(target, payer)
+}
+
+// ─── the privacy ring ────────────────────────────────────────────────────────
+
+/// Hands what a ring entry point did back to the calling ring program via Solana return data.
+fn hand_back(values: &[i64]) {
+    let mut data = [0u8; 40];
+    let len = values.len() * 8;
+    for (chunk, value) in data.as_chunks_mut::<8>().0.iter_mut().zip(values) {
+        chunk.copy_from_slice(&value.to_le_bytes());
+    }
+    #[cfg(target_os = "solana")]
+    // SAFETY: `data` is 40 initialized bytes, alive for the call, and `len` is at most 40.
+    unsafe {
+        pinocchio::syscalls::sol_set_return_data(data.as_ptr(), len as u64)
+    };
+    #[cfg(not(target_os = "solana"))]
+    let _ = (data, len);
+}
+
+fn load_ring(program_id: &Address, a: &AccountView) -> Result<Ring, ProgramError> {
+    check_own(program_id, a, KIND_RING, Ring::LEN, |d| {
+        derived(&[RING_SEED, &[d[BUMP]]], program_id)
+    })?;
+    Ok(Ring::load(&a.try_borrow()?))
+}
+
+fn check_ring(
+    program_id: &Address,
+    ring_signer: &AccountView,
+    ring_account: &AccountView,
+) -> ProgramResult {
+    signer(ring_signer)?;
+    let registered = load_ring(program_id, ring_account)?;
+    if registered.authority.as_ref() != Some(ring_signer.address().as_array()) {
+        return Err(KpiError::NotRing.into());
+    }
+    Ok(())
+}
+
+/// Registers, rotates or clears the privacy ring authority PDA allowed to call EnterRing,
+/// ClaimRing and RefundRing. Creates the `["ring"]` PDA on first call.
+fn set_ring(
+    program_id: &Address,
+    accounts: &[AccountView],
+    authority: Option<[u8; 32]>,
+) -> ProgramResult {
+    let [platform, cfg, target, system] = first::<4>(accounts)?;
+    let _config = load_for_platform(program_id, cfg, platform)?;
+    writable(platform)?;
+    writable(target)?;
+    if authority == Some([0u8; 32]) {
+        return Err(KpiError::ZeroKey.into());
+    }
+    let (address, bump) = Address::find_program_address(&[RING_SEED], program_id);
+    if target.address() != &address {
+        return Err(bad());
+    }
+    if target.is_data_empty() {
+        let b = [bump];
+        create_pda(
+            program_id,
+            platform,
+            target,
+            system,
+            &[Seed::from(RING_SEED), Seed::from(&b)],
+            Ring::LEN,
+        )?;
+    } else {
+        load_ring(program_id, target)?;
+    }
+    Ring { bump, authority }.store(&mut target.try_borrow_mut()?);
+    log(&[
+        b"ring",
+        &[u8::from(authority.is_some())],
+        &authority.unwrap_or([0u8; 32]),
+    ]);
+    Ok(())
+}
+
+/// The registered privacy ring enters a contract for a shielded member. No per-member Stake
+/// account is created: the ring holds the member's stake as a shielded ContractNote and passes
+/// the taker cost + fee through its till token account.
+fn enter_ring(
+    program_id: &Address,
+    accounts: &[AccountView],
+    units: i64,
+    quote: &Quote,
+) -> ProgramResult {
+    let [ring, payer, cfg, ring_account, contract_account, escrow, maker_account, pool, used_account, till, treasury, sysvar, token_program, system] =
+        first::<14>(accounts)?;
+    let config = load_config(program_id, cfg)?;
+    check_ring(program_id, ring, ring_account)?;
+    signer(payer)?;
+    writable(payer)?;
+    writable(contract_account)?;
+    writable(used_account)?;
+    check_token_program(&config, token_program)?;
+    if config.paused {
+        return Err(KpiError::Paused.into());
+    }
+    let maker = load_maker(program_id, maker_account)?;
+    if !maker.admitted {
+        return Err(KpiError::NotAdmitted.into());
+    }
+    let who = *ring.address().as_array();
+    if who == maker.key {
+        return Err(KpiError::OwnQuote.into());
+    }
+    token::check_owned_by(till, &config.token_program, &config.mint, &who)?;
+    let mut contract = load_contract(program_id, contract_account)?;
+    let contract_key = *contract_account.address().as_array();
+    check_vault(
+        program_id,
+        escrow,
+        ESCROW_SEED,
+        &contract_key,
+        contract.escrow_bump,
+    )?;
+    check_vault(program_id, pool, POOL_SEED, &maker.key, maker.pool_bump)?;
+    check_vault(
+        program_id,
+        treasury,
+        TREASURY_SEED,
+        &[],
+        config.treasury_bump,
+    )?;
+
+    let now = slot()?;
+    if now > quote.last_slot {
+        return Err(KpiError::QuoteExpired.into());
+    }
+    if units > quote.units {
+        return Err(KpiError::BeyondQuote.into());
+    }
+    let message = quote.bytes(program_id.as_array(), &maker.key, &who, &contract_key);
+    debug_assert_eq!(message.len(), QUOTE_LEN);
+    check_signed(sysvar, &maker.quoter, &message)?;
+
+    let id_bytes = quote.id.to_le_bytes();
+    let (used_address, used_bump) =
+        Address::find_program_address(&[USED_SEED, &maker.key, &id_bytes], program_id);
+    if used_account.address() != &used_address {
+        return Err(bad());
+    }
+    if !used_account.is_data_empty() {
+        return Err(KpiError::QuoteUsed.into());
+    }
+    let ub = [used_bump];
+    create_pda(
+        program_id,
+        payer,
+        used_account,
+        system,
+        &[
+            Seed::from(USED_SEED),
+            Seed::from(&maker.key),
+            Seed::from(&id_bytes),
+            Seed::from(&ub),
+        ],
+        Used::LEN,
+    )?;
+    Used {
+        bump: used_bump,
+        maker: maker.key,
+        quote_id: quote.id,
+        last_slot: quote.last_slot,
+        payer: *payer.address().as_array(),
+    }
+    .store(&mut used_account.try_borrow_mut()?);
+
+    let mut stake = Stake::empty(quote.side);
+    let entry = contract
+        .state
+        .enter(&mut stake, units, quote.price, config.fee_bps, now)
+        .map_err(rule)?;
+    if token::balance(pool, &config.token_program, &config.mint)? < entry.maker {
+        return Err(KpiError::PoolShort.into());
+    }
+    token::transfer(token_program, till, escrow, ring, entry.taker, &[])?;
+    pay_out(&config, cfg, token_program, pool, escrow, entry.maker)?;
+    token::transfer(token_program, till, treasury, ring, entry.fee, &[])?;
+    contract.store(&mut contract_account.try_borrow_mut()?);
+    hand_back(&[entry.taker, entry.maker, entry.fee, units, quote.price]);
+    log(&[
+        b"ring_entered",
+        &contract_key,
+        &maker.key,
+        &[quote.side],
+        &units.to_le_bytes(),
+        &quote.price.to_le_bytes(),
+        &entry.taker.to_le_bytes(),
+        &entry.maker.to_le_bytes(),
+        &entry.fee.to_le_bytes(),
+        &id_bytes,
+    ]);
+    Ok(())
+}
+
+/// ClaimRing (after settlement) and RefundRing (after timeout): the registered privacy ring
+/// proves and nullifies its shielded ContractNote, then calls this entry point to release the
+/// taker share into its till and the maker share into the maker's pool.
+fn pay_ring(
+    program_id: &Address,
+    accounts: &[AccountView],
+    side: u8,
+    units: i64,
+    taker_paid: i64,
+    refund: bool,
+) -> ProgramResult {
+    let [ring, cfg, ring_account, contract_account, escrow, till, maker_account, pool, token_program] =
+        first::<9>(accounts)?;
+    let config = load_config(program_id, cfg)?;
+    check_ring(program_id, ring, ring_account)?;
+    writable(contract_account)?;
+    check_token_program(&config, token_program)?;
+    let who = *ring.address().as_array();
+    let mut contract = load_contract(program_id, contract_account)?;
+    let contract_key = *contract_account.address().as_array();
+    check_vault(
+        program_id,
+        escrow,
+        ESCROW_SEED,
+        &contract_key,
+        contract.escrow_bump,
+    )?;
+    let maker = load_maker(program_id, maker_account)?;
+    check_vault(program_id, pool, POOL_SEED, &maker.key, maker.pool_bump)?;
+    let total = units.checked_mul(PAYOUT).ok_or(KpiError::BadAmount)?;
+    if units <= 0 || taker_paid <= 0 || taker_paid >= total {
+        return Err(KpiError::BadAmount.into());
+    }
+    let stake = Stake {
+        side,
+        units,
+        taker_paid,
+        maker_locked: total - taker_paid,
+    };
+    let Paid { to_taker, to_maker } = if refund {
+        contract.state.refund(&stake, slot()?)
+    } else {
+        contract.state.claim(&stake)
+    }
+    .map_err(rule)?;
+    if to_taker > 0 {
+        token::check_owned_by(till, &config.token_program, &config.mint, &who)?;
+    }
+    pay_out(&config, cfg, token_program, escrow, till, to_taker)?;
+    pay_out(&config, cfg, token_program, escrow, pool, to_maker)?;
+    contract.store(&mut contract_account.try_borrow_mut()?);
+    hand_back(&[to_taker, to_maker]);
+    let name: &[u8] = if refund {
+        b"ring_refunded"
+    } else {
+        b"ring_claimed"
+    };
+    log(&[
+        name,
+        &contract_key,
+        &maker.key,
+        &[side],
+        &units.to_le_bytes(),
+        &to_taker.to_le_bytes(),
+        &to_maker.to_le_bytes(),
+    ]);
+    Ok(())
 }

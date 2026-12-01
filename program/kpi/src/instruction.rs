@@ -28,6 +28,11 @@
 //! 15 Refund               nothing
 //! 16 WithdrawTreasury     amount (8)
 //! 17 CloseUsed            nothing
+//! 18 SetRing              has ring (1), ring authority (32)
+//! 19 EnterRing            units (8), then the quote's own numbers: side (1), units (8),
+//!                         price (8), last slot (8), quote id (8)
+//! 20 ClaimRing            side (1), units (8), taker paid (8)
+//! 21 RefundRing           side (1), units (8), taker paid (8)
 //!
 //! `processor.rs` lists the accounts each one takes.
 
@@ -163,6 +168,29 @@ pub enum Instruction {
         amount: i64,
     },
     CloseUsed,
+    /// Platform registers or clears the privacy ring authority allowed to call EnterRing,
+    /// ClaimRing and RefundRing.
+    SetRing {
+        ring: Option<[u8; 32]>,
+    },
+    /// The registered ring enters a contract for a shielded member against an admitted maker's
+    /// signed quote naming the ring authority as taker.
+    EnterRing {
+        units: i64,
+        quote: Quote,
+    },
+    /// The registered ring claims a settled contract stake held as a shielded note.
+    ClaimRing {
+        side: u8,
+        units: i64,
+        taker_paid: i64,
+    },
+    /// The registered ring refunds a timed-out contract stake held as a shielded note.
+    RefundRing {
+        side: u8,
+        units: i64,
+        taker_paid: i64,
+    },
 }
 
 fn bad() -> ProgramError {
@@ -283,6 +311,29 @@ impl Instruction {
                 amount: i64_at(d, 0),
             }),
             (17, 0) => Ok(Instruction::CloseUsed),
+            (18, 33) => Ok(Instruction::SetRing {
+                ring: flag(d[0])?.then(|| key_at(d, 1)),
+            }),
+            (19, 41) => Ok(Instruction::EnterRing {
+                units: i64_at(d, 0),
+                quote: Quote {
+                    side: d[8],
+                    units: i64_at(d, 9),
+                    price: i64_at(d, 17),
+                    last_slot: u64_at(d, 25),
+                    id: u64_at(d, 33),
+                },
+            }),
+            (20, 17) => Ok(Instruction::ClaimRing {
+                side: d[0],
+                units: i64_at(d, 1),
+                taker_paid: i64_at(d, 9),
+            }),
+            (21, 17) => Ok(Instruction::RefundRing {
+                side: d[0],
+                units: i64_at(d, 1),
+                taker_paid: i64_at(d, 9),
+            }),
             _ => Err(bad()),
         }
     }
@@ -437,6 +488,40 @@ pub mod encode {
             Instruction::Refund => vec![15],
             Instruction::WithdrawTreasury { amount } => with_amount(16, *amount),
             Instruction::CloseUsed => vec![17],
+            Instruction::SetRing { ring } => {
+                let mut out = vec![18, u8::from(ring.is_some())];
+                out.extend_from_slice(&ring.unwrap_or([0u8; 32]));
+                out
+            }
+            Instruction::EnterRing { units, quote } => {
+                let mut out = with_amount(19, *units);
+                out.push(quote.side);
+                out.extend_from_slice(&quote.units.to_le_bytes());
+                out.extend_from_slice(&quote.price.to_le_bytes());
+                out.extend_from_slice(&quote.last_slot.to_le_bytes());
+                out.extend_from_slice(&quote.id.to_le_bytes());
+                out
+            }
+            Instruction::ClaimRing {
+                side,
+                units,
+                taker_paid,
+            } => {
+                let mut out = vec![20, *side];
+                out.extend_from_slice(&units.to_le_bytes());
+                out.extend_from_slice(&taker_paid.to_le_bytes());
+                out
+            }
+            Instruction::RefundRing {
+                side,
+                units,
+                taker_paid,
+            } => {
+                let mut out = vec![21, *side];
+                out.extend_from_slice(&units.to_le_bytes());
+                out.extend_from_slice(&taker_paid.to_le_bytes());
+                out
+            }
         }
     }
 }
@@ -445,7 +530,7 @@ pub mod encode {
 mod tests {
     use super::*;
 
-    fn every() -> [Instruction; 18] {
+    fn every() -> [Instruction; 22] {
         let attestors = Attestors {
             count: 2,
             needed: 2,
@@ -507,6 +592,29 @@ mod tests {
             Instruction::Refund,
             Instruction::WithdrawTreasury { amount: 3 },
             Instruction::CloseUsed,
+            Instruction::SetRing {
+                ring: Some([12; 32]),
+            },
+            Instruction::EnterRing {
+                units: 100,
+                quote: Quote {
+                    side: 1,
+                    units: 250,
+                    price: 620_000,
+                    last_slot: 12_345,
+                    id: 77,
+                },
+            },
+            Instruction::ClaimRing {
+                side: 1,
+                units: 100,
+                taker_paid: 62_000_000,
+            },
+            Instruction::RefundRing {
+                side: 1,
+                units: 100,
+                taker_paid: 62_000_000,
+            },
         ]
     }
 
@@ -523,7 +631,7 @@ mod tests {
             assert!(Instruction::parse(&data[..data.len() - 1]).is_err() || data.len() == 1);
         }
         assert!(Instruction::parse(&[]).is_err());
-        assert!(Instruction::parse(&[18]).is_err());
+        assert!(Instruction::parse(&[22]).is_err());
         // a flag is zero or one
         assert!(Instruction::parse(&[2, 2]).is_err());
         let mut listing = encode::data(&every()[3]);

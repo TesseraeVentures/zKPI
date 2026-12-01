@@ -50,6 +50,8 @@ pub enum KpiError {
     OwnQuote = 718,
     /// The kind a contract is listed as is not one there is: by levels is 0 and a slope 1.
     BadKind = 719,
+    /// The instruction needs the signature of the ring the platform registered.
+    NotRing = 720,
 
     BadIndex = 730,
     BadObservation = 731,

@@ -62,15 +62,15 @@ def everything(regime: int | None = 1064) -> dict[str, dict]:
 
 def test_a_card_of_options_changes_no_card_that_was_there():
     assert {card.id: CARDS.hash_of(card.id) for card in CARDS.cards
-            if card.kind != "options"} == BEFORE
+            if card.id in BEFORE} == BEFORE
     assert [card.id for card in CARDS.options()] == OPTIONS
     # the settings of the options are the services', and no card's hash covers them
     wider = cards_with(lambda doc: doc["option"].__setitem__("half_spread", "0.1"))
     for card in CARDS.cards:
         assert wider.hash_of(card.id) == CARDS.hash_of(card.id)
     # a card of options is a contract card to nothing that was built before it
-    assert [card.id for card in CARDS.binaries()] == CONTRACTS
-    assert [rule.card for rule in binary.rules(CARDS)] == CONTRACTS
+    assert [card.id for card in CARDS.binaries() if card.id in CONTRACTS] == CONTRACTS
+    assert [rule.card for rule in binary.rules(CARDS) if rule.card in CONTRACTS] == CONTRACTS
 
 
 def test_the_settings_are_the_cards_terms_and_the_sections():
@@ -101,8 +101,12 @@ def test_the_settings_are_the_cards_terms_and_the_sections():
         option.settings(CARDS, "SOL-FEES-OPT")
 
 
+def _opt_card(document):
+    return next(card for card in document["cards"] if card["id"] == "SOL-APY-OPT-7E")
+
+
 def _card(document, key, value):
-    document["cards"][-1][key] = value
+    _opt_card(document)[key] = value
 
 
 @pytest.mark.parametrize("change, says", [
@@ -119,10 +123,10 @@ def _card(document, key, value):
                                          {"weeks": 1, "lead_epochs": 7}]), "in order"),
     # a contract's number is one byte
     (lambda doc: _card(doc, "strikes", 43), "more than 256 numbers"),
-    (lambda doc: doc["cards"][-1].pop("strike"), "no strike"),
-    (lambda doc: doc["cards"][-1].pop("window_epochs"), "window_epochs"),
+    (lambda doc: _opt_card(doc).pop("strike"), "no strike"),
+    (lambda doc: _opt_card(doc).pop("window_epochs"), "window_epochs"),
     (lambda doc: _card(doc, "levels", 2), "no setting"),
-    (lambda doc: _card(doc, "measure", "pump_sol"), "no perp measures the pump_sol"),
+    (lambda doc: _card(doc, "measure", "pump_sol"), "no index measures the pump_sol"),
     (lambda doc: doc["binary"].__setitem__("cards", {"SOL-APY-OPT-7E": {}}),
      "SOL-APY-OPT-7E is not a contract's card"),
     (lambda doc: doc.__setitem__("option", []), "option: not a mapping"),

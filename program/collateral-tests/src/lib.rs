@@ -81,8 +81,10 @@ pub fn prices() -> Prices {
 }
 
 pub fn cases() -> Vec<Case> {
-    serde_json::from_str(include_str!("../../../tests/fixtures/fills/fill_cases.json"))
-        .expect("fill_cases.json")
+    serde_json::from_str(include_str!(
+        "../../../tests/fixtures/fills/fill_cases.json"
+    ))
+    .expect("fill_cases.json")
 }
 
 /// The collateral rules' cases, as `python -m wat collateral` writes them: each has the rule's

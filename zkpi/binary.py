@@ -556,16 +556,19 @@ def markdown(results: dict[str, dict[str, Any]], cards: Cards) -> str:
 
 
 def run(store: Store, past: Path, cards: Cards, out: Path, report: Path,
-        regime: int | None = None) -> int:
+        regime: int | None = None, collected: Path | None = None) -> int:
     import json
 
-    observations = observe.merged(observe.from_readings(store.readings(), cards),
-                                  history.observations(past))
+    chain_obs = {**observe.from_readings(store.readings(), cards),
+                 **observe.collected(collected, cards)}
+    observations = observe.merged(chain_obs, history.observations(past))
     results: dict[str, dict[str, Any]] = {}
     try:
         for rule in rules(cards):
-            results[rule.card] = measure(cases(values_of(observations, rule), rule), rule,
-                                         regime)
+            priced = cases(values_of(observations, rule), rule)
+            if not priced and cards.card(rule.index).kind == "protocol":
+                continue
+            results[rule.card] = measure(priced, rule, regime)
     except BinaryError as error:
         print(f"zkpi binary: {error}")
         return 1

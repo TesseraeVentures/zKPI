@@ -379,6 +379,127 @@ cards:
       buyer and the writer each take back what they locked.
     replay: As SOL-APY-PERP, for each of the seven epochs.
 
+  - id: RAY-USDC-IDX
+    version: 1
+    kind: protocol
+    title: Raydium treasury USDC
+    unit: USDC an epoch
+    measure: raydium_usdc
+    summary: >-
+      USDC swept into Raydium's two public treasury token accounts during an epoch, counted
+      from every transaction of those accounts signed by Raydium's two treasury sweep wallets.
+      Published as an exact L1 index for fully backed binary contracts, never as a leveraged perp.
+    formula: >-
+      Sum the positive USDC balance change across CHynyGLd4fDo35VP4yftAZ9724Gt49uXYXuqmdWtt68F
+      and FS3HipLdf13nhaeN9NhRfGr1cnH84GdNEam3WHhUXVYJ in every finalized transaction of the
+      epoch signed by FundHfY8oo8J9KYGyfXFFuQCHe7Z1VBNmsj84eMcdYs4 or
+      FUNDduJTA7XcckKHKfAoEnnhuSud2JUCUZv6opWEjrBU, to six decimals rounded down. The index is
+      the 7-step average of the observations, held inside the collar.
+    includes: >-
+      Swap fee treasury sweeps into Raydium's two documented USDC treasury accounts signed by
+      Raydium's two authorized sweep wallets.
+    excludes: >-
+      Outflows from those accounts, third-party transfers sent by other wallets, and fee
+      collections in other tokens or SOL.
+    missing: >-
+      An epoch whose transactions were not wholly read has no observation, and the index keeps
+      its value.
+    replay: >-
+      Read every transaction of both listed USDC accounts inside the epoch's 432,000 slots,
+      filter to the two authorized signers, and sum the positive USDC balance deltas.
+    collar:
+      floor: "0"
+      cap: "500000"
+      status: approved
+
+  - id: JUP-BUYBACK-IDX
+    version: 1
+    kind: protocol
+    title: Jupiter JUP buyback
+    unit: JUP an epoch
+    measure: jupiter_jup
+    summary: >-
+      JUP deposited into Jupiter's public buyback reserve account during an epoch, counted
+      from every transaction of that account signed by Jupiter's revenue collector or sweeper.
+      Published as an exact L1 index for fully backed binary contracts, never as a leveraged perp.
+    formula: >-
+      Sum the positive JUP balance change of DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T in
+      every finalized transaction of the epoch signed by
+      7JQeyNK55fkUPUmEotupBFpiBGpgEQYLe8Ht1VdSfxcP or
+      3rA996DAZe5G67HWbC4jdyYPLeNptLXuybtLnx6dvkxn, to six decimals rounded down. The index is
+      the 7-step average of the observations, held inside the collar.
+    includes: >-
+      JUP buyback inflows into Jupiter's public reserve account signed by Jupiter's revenue
+      collector or sweeper wallet.
+    excludes: >-
+      Outflows from the reserve account, third-party gifts, and protocol revenue kept in
+      other tokens.
+    missing: >-
+      An epoch whose transactions were not wholly read has no observation, and the index keeps
+      its value.
+    replay: >-
+      Read every transaction of DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T inside the
+      epoch's 432,000 slots, filter to the two authorized signers, and sum the positive JUP
+      balance deltas.
+    collar:
+      floor: "0"
+      cap: "10000000"
+      status: approved
+
+  - id: RAY-USDC-7E
+    version: 1
+    kind: binary
+    title: Raydium treasury USDC over seven epochs
+    unit: USDC
+    measure: raydium_usdc
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the side that is right about whether the USDC swept
+      into Raydium's treasury over seven named epochs reaches a level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of RAY-USDC-IDX. YES is paid if
+      the value is at or above the level, and NO otherwise. Each pair of one YES and one NO
+      is backed by exactly 1.00 test USDC, locked when it is opened.
+    window: >-
+      The seven epochs are named when the contract is listed. The last is the latest epoch
+      whose observation is expected before Friday 16:00 UTC, so a contract settles on a
+      Friday or within a day of it. The epochs are the term, and the Friday is not.
+    level: >-
+      Set when the contract is listed: over the 28 epochs before the window, form the 22
+      sums of seven epochs in a row, and take their median, the mean of the two middle
+      ones, rounded down to six decimals.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, each
+      side takes back what it locked.
+    replay: As RAY-USDC-IDX, for each of the seven epochs.
+
+  - id: JUP-BUYBACK-7E
+    version: 1
+    kind: binary
+    title: Jupiter JUP buyback over seven epochs
+    unit: JUP
+    measure: jupiter_jup
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the side that is right about whether the JUP bought
+      back into Jupiter's reserve over seven named epochs reaches a level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of JUP-BUYBACK-IDX. YES is paid
+      if the value is at or above the level, and NO otherwise. Each pair of one YES and one NO
+      is backed by exactly 1.00 test USDC, locked when it is opened.
+    window: >-
+      The seven epochs are named when the contract is listed. The last is the latest epoch
+      whose observation is expected before Friday 16:00 UTC, so a contract settles on a
+      Friday or within a day of it. The epochs are the term, and the Friday is not.
+    level: >-
+      Set when the contract is listed: over the 28 epochs before the window, form the 22
+      sums of seven epochs in a row, and take their median, the mean of the two middle
+      ones, rounded down to six decimals.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, each
+      side takes back what it locked.
+    replay: As JUP-BUYBACK-IDX, for each of the seven epochs.
+
 # The house's quoting settings for the three perps. Starting values: the weather perps'
 # settings of configs/markets.yaml on 28 November 2026. They are settings, not measurements.
 quoting:
@@ -402,6 +523,8 @@ binary:
   # approved the same way, by adding it here: none is.
   listed:
   - SOL-BURN-7E
+  - RAY-USDC-7E
+  - JUP-BUYBACK-7E
   min_samples: 20                 # past cases a price is made from, or there is no quote
   half_spread: "0.06"             # each side is offered at its probability plus this
   least_price: "0.03"             # no side is offered below this, or above one less it
@@ -441,6 +564,8 @@ onchain:
     SOL-REV-PERP: 1
     JITO-MEV-PERP: 2
     SOL-APY-PERP: 3
+    RAY-USDC-IDX: 4
+    JUP-BUYBACK-IDX: 5
 
 # How the price file's margin move is made: the larger of the measured move of the index in
 # one step and this share of the index. With margins of 20 and 5 moves in the numbers file,

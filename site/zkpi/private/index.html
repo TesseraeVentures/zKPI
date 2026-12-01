@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Whether zKPI Privacy Ring: trade capped Solana KPI perps and fully backed contracts on Solana devnet through Helius shielded pool notes and Groth16 proofs.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090C">
+<title>Whether zKPI · privacy ring · devnet test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="../zkpi.css">
+<link rel="stylesheet" href="private.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="zkpi">
+<a class="skip" href="#view">Skip to the test</a>
+<div class="pinned">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Whether zKPI, a devnet test">
+      <span class="wordmark">WHETHER</span>
+      <span class="rule" aria-hidden="true"></span>
+      <svg class="eclipse" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="eclipse-mask"><rect width="48" height="48" fill="#fff"/><circle cx="20" cy="20" r="20" fill="#000"/></mask></defs><circle class="eclipse-crescent" cx="24" cy="24" r="21" mask="url(#eclipse-mask)"/><circle class="eclipse-ring" cx="24" cy="24" r="21"/></svg>
+      <span class="zkpi-name">zKPI</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../start/">Start</a>
+      <a href="../#indices">Indices</a>
+      <a href="../protocols/">Protocols</a>
+      <a href="../#friday">Earnings Friday</a>
+      <a href="../options/">Options</a>
+      <a href="../perps/">Perps</a>
+      <a class="on" href="./" aria-current="page">Private</a>
+      <a href="../strategies/">Strategies</a>
+      <a href="../portfolio/">Portfolio</a>
+      <a href="../#methodology">Methodology</a>
+    </nav>
+    <div class="status">
+      <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
+      <span id="network" class="venue mono off">NOT RUNNING</span>
+    </div>
+  </header>
+  <div class="iris" aria-hidden="true"></div>
+  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Inside the Privacy Ring, your address is hidden from Solana while trade terms, contract sides, and amounts are stated in the clear.</div>
+  <div id="down" class="stale" role="status" hidden></div>
+</div>
+<main id="view" tabindex="-1">
+  <noscript><p class="noscript">This test needs JavaScript to read the Privacy Ring status and load the shielded browser wallet.</p></noscript>
+
+  <section class="intro">
+    <h1>Privacy Ring</h1>
+    <p class="lede">Trade capped zKPI perps and fully backed binary, range, protocol revenue, and option contracts from one shielded account note on Solana devnet. A custom ring of Helius's shielded pool verifies a BN254 Groth16 proof on every action before invoking the perps or contracts program by CPI.</p>
+  </section>
+
+  <section id="ring-status" aria-labelledby="ring-status-title">
+    <div class="section-head">
+      <h2 id="ring-status-title">Ring venue and programs</h2>
+      <p id="ring-slot" class="small mono"></p>
+    </div>
+    <div id="status-cards" class="ring-grid"></div>
+  </section>
+
+  <section id="boundary" aria-labelledby="boundary-title">
+    <div class="section-head">
+      <h2 id="boundary-title">What is hidden and what is public</h2>
+      <p class="small">Every position and contract note is verifiable on chain without naming the member who owns it.</p>
+    </div>
+    <div id="boundary-grid" class="boundary-grid"></div>
+  </section>
+
+  <section id="account" aria-labelledby="account-title">
+    <div class="section-head">
+      <h2 id="account-title">Shielded account note</h2>
+      <p class="small">One shielded account note holds your free test USDC and a commitment list of up to 16 open perp positions and contracts.</p>
+    </div>
+    <div class="panel account-panel">
+      <div class="account-head">
+        <div>
+          <p class="label">Browser shielded identity</p>
+          <p id="shielded-address" class="mono account-id">Loading local wallet…</p>
+        </div>
+        <div class="account-metrics">
+          <div>
+            <p class="label">Free shielded balance</p>
+            <p id="shielded-balance" class="mono account-figure">0.00 test USDC</p>
+          </div>
+          <div>
+            <p class="label">Commitment slots</p>
+            <p id="shielded-slots" class="mono account-figure">0 / 16</p>
+          </div>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button id="ring-faucet" type="button" class="ghost-button" disabled>Get test USDC</button>
+        <button id="ring-open" type="button" class="ghost-button" disabled>Open shielded account</button>
+        <button id="ring-deposit" type="button" class="ghost-button" disabled>Deposit into account</button>
+        <button id="ring-withdraw" type="button" class="ghost-button" disabled>Withdraw to public wallet</button>
+        <button id="ring-audit" type="button" class="ghost-button" disabled>Export auditor proof</button>
+      </div>
+      <p id="ring-feedback" class="small mono" role="status"></p>
+    </div>
+  </section>
+
+  <section id="private-markets" aria-labelledby="private-markets-title">
+    <div class="section-head">
+      <h2 id="private-markets-title">Private markets</h2>
+      <p class="small">Both capped perps and fully backed contracts settle through the ring's single till token account.</p>
+    </div>
+    <div class="markets-split">
+      <div class="panel">
+        <h3>Private perps</h3>
+        <p class="small">Collateral rules on <code>program/collateral</code> via <code>TradeRing</code>, <code>CloseRing</code>, <code>LiquidateRing</code>, and <code>ReduceRing</code>.</p>
+        <div id="private-perps" class="market-rows"></div>
+      </div>
+      <div class="panel">
+        <h3>Private contracts</h3>
+        <p class="small">1.00 test USDC escrow on <code>program/kpi</code> via <code>EnterRing</code>, <code>ClaimRing</code>, and <code>RefundRing</code>.</p>
+        <div id="private-contracts" class="market-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="circuits" aria-labelledby="circuits-title">
+    <div class="section-head">
+      <h2 id="circuits-title">Groth16 circuits</h2>
+      <p class="small">Twelve BN254 circuits verified on chain via <code>groth16-solana</code> (plus selective auditor verification off chain).</p>
+    </div>
+    <div class="panel table-wrap">
+      <table class="circuit-table">
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Scope</th>
+            <th>Instruction</th>
+            <th>What the proof enforces</th>
+          </tr>
+        </thead>
+        <tbody id="circuit-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>A test on Solana devnet with test tokens worth nothing. Inputs come from Solana. Nothing here is an offer.</p>
+    <p id="credits" class="credits"></p>
+  </footer>
+</main>
+</body>
+</html>

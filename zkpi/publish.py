@@ -46,15 +46,26 @@ READS = {"burn": ("supply",), "tips": ("tips",),
 
 def _reads(cards: Cards, measure: str) -> list[str]:
     """Where a measure's inputs are read on the chain, one line for each reading."""
-    lines = []
-    for name in READS[measure]:
-        reading = cards.readings[name]
-        if "method" in reading:
-            lines.append(f"{reading['method']}, at {reading['commitment']} commitment")
-        elif "account" in reading:
-            lines.append(f"The account {reading['account']}")
-        else:
-            lines.append(f"Every account of the program {reading['program']}")
+    if measure in READS:
+        lines = []
+        for name in READS[measure]:
+            reading = cards.readings[name]
+            if "method" in reading:
+                lines.append(f"{reading['method']}, at {reading['commitment']} commitment")
+            elif "account" in reading:
+                lines.append(f"The account {reading['account']}")
+            else:
+                lines.append(f"Every account of the program {reading['program']}")
+        return lines
+    counted = (cards.collected.get("measures") or {}).get(measure)
+    if not counted:
+        raise KeyError(measure)
+    lines = [f"Every transaction of {account}" for account in counted["listed"]]
+    if counted.get("invokes"):
+        lines.append(f"Filtered to transactions invoking {counted['invokes']}")
+    if counted.get("signed_by"):
+        signers = ", ".join(counted["signed_by"])
+        lines.append(f"Signed by {signers}")
     return lines
 
 
@@ -77,8 +88,9 @@ def _contracts(rule: binary.Settings, published: dict[str, Any],
     contracts the chain services are given of it, and how its price rule did on the
     published history of its index. No price is here."""
     index = cards.card(rule.index)
+    rows = published["indices"].get(rule.index, {}).get("rows", [])
     values = {row["epoch"]: millionths(row["observation"])
-              for row in published["indices"][rule.index]["rows"]
+              for row in rows
               if row["observation"] is not None}
     priced = binary.cases(values, rule)
     named = []
@@ -136,7 +148,16 @@ def page(published: dict[str, Any], prices: dict[str, Any], onchain: dict[str, A
                          "observation": row["observation"], "source": row["source"]}
                         for row in rows[-HISTORY:]],
         })
-    contracts = [_contracts(rule, published, onchain, cards) for rule in binary.rules(cards)]
+    contracts = []
+    for rule in binary.rules(cards):
+        if cards.card(rule.index).kind == "protocol":
+            rows = published["indices"].get(rule.index, {}).get("rows", [])
+            has_rows = any(row["observation"] is not None for row in rows)
+            has_live = onchain is not None and any(
+                c["card"] == rule.card for c in onchain["binaries"] + onchain.get("ranges", []))
+            if not has_rows and not has_live:
+                continue
+        contracts.append(_contracts(rule, published, onchain, cards))
     uses_history = any(row["source"] == history.SOURCE
                        for market in markets for row in market["history"])
     return {
@@ -159,8 +180,9 @@ def _chains(rule: option.Settings, published: dict[str, Any],
     chains as the chain services are given them, and how its price rule did on the published
     history of its index. No price is here."""
     index = cards.card(rule.index)
+    rows = published["indices"].get(rule.index, {}).get("rows", [])
     values = {row["epoch"]: millionths(row["observation"])
-              for row in published["indices"][rule.index]["rows"]
+              for row in rows
               if row["observation"] is not None}
     priced = option.cases(values, rule)
     chains = []
@@ -249,7 +271,9 @@ def _write(out: Path, document: dict[str, Any]) -> None:
     print(f"wrote {out}")
 
 
-def run(cards: Cards, reports: Path, public: Path) -> int:
+def run(cards: Cards, reports: Path, public: Path, collected: Path | None = None) -> int:
+    from zkpi import protocols as protocol_markets
+
     needed = {"index.json": "`python -m zkpi index`", "fair_values.json": "`python -m zkpi fair`"}
     for name, what in needed.items():
         if not (reports / name).exists():
@@ -262,6 +286,7 @@ def run(cards: Cards, reports: Path, public: Path) -> int:
         made = page(indices, json.loads((reports / "fair_values.json").read_bytes()), services,
                     cards)
         chains = options(indices, services, cards)
+        proto_doc = protocol_markets.document(collected, cards)
     except (ValueError, KeyError) as error:
         # a file the page cannot be made from, or settings the price rule cannot work from
         print(f"zkpi publish: {error}")
@@ -270,4 +295,5 @@ def run(cards: Cards, reports: Path, public: Path) -> int:
     _write(public / "zkpi.json", made)
     _write(public / "markets.json", catalogue(made))
     _write(public / "options.json", chains)
+    _write(public / "protocols.json", proto_doc)
     return 0

@@ -25,6 +25,8 @@ ACME=/var/www/whether-zkpi-acme
 JOB_USER=whether-zkpi
 CHAIN_USER=whether-zkpi-chain
 READ_UNIT=whether-zkpi-read
+# protocol revenue sweep collector, run on a timer as the unprivileged reader user
+COLLECT_UNIT=whether-zkpi-collect
 # the week's contract, listed by a timer with the platform's key
 LIST_UNIT=whether-zkpi-list
 MAKER_UNIT=whether-zkpi-maker
@@ -47,13 +49,15 @@ esac
 for binary in $BINARIES; do
   [ -x "$RELEASE/bin/$binary" ] || { echo "$RELEASE/bin/$binary is missing: deploy/zkpi/deploy-zkpi.sh builds and copies it"; exit 1; }
 done
-for unit in $READ_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
+for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
   [ -f "$RELEASE/deploy/zkpi/systemd/$unit.service" ] || { echo "$RELEASE is not a complete release: $unit.service is missing"; exit 1; }
 done
-for file in deploy/zkpi/systemd/$READ_UNIT.timer deploy/zkpi/systemd/$LIST_UNIT.timer deploy/zkpi/read-job.sh deploy/zkpi/log_prices.py \
+for file in deploy/zkpi/systemd/$READ_UNIT.timer deploy/zkpi/systemd/$COLLECT_UNIT.timer deploy/zkpi/systemd/$LIST_UNIT.timer deploy/zkpi/read-job.sh deploy/zkpi/collect-job.sh deploy/zkpi/log_prices.py \
   deploy/zkpi/requirements-host.txt deploy/zkpi/nginx/$SITE.conf deploy/zkpi/nginx/$SITE-http.conf \
   deploy/zkpi/nginx/$HEADERS zkpi/cli.py zkpi/events.py configs/zkpi/cards.yaml \
-  site/index.html site/app.js site/model.js site/perps/index.html site/perps/app.js \
+  site/index.html site/app.js site/model.js site/start/index.html site/start/app.js \
+  site/protocols/index.html site/protocols/app.js site/private/index.html site/private/app.js \
+  site/perps/index.html site/perps/app.js \
   site/perps/wallet.js site/options/index.html site/strategies/index.html \
   site/strategies/model.js site/portfolio/index.html site/assets/style.css; do
   [ -f "$RELEASE/$file" ] || { echo "$RELEASE is not a complete release: $file is missing"; exit 1; }
@@ -95,6 +99,8 @@ install -d -m 0700 -o root -g root "$SECRETS"
 # the lock the reader's job and a data copy share, the job's user's so it can always open it
 [ -e "$STATE/.job.lock" ] || install -m 0660 /dev/null "$STATE/.job.lock"
 chown "$JOB_USER:$JOB_USER" "$STATE/.job.lock"
+[ -e "$STATE/.collect.lock" ] || install -m 0660 /dev/null "$STATE/.collect.lock"
+chown "$JOB_USER:$JOB_USER" "$STATE/.collect.lock"
 
 echo "== virtual environment"
 [ -x "$BASE/venv/bin/python" ] || python3 -m venv "$BASE/venv"
@@ -144,16 +150,16 @@ mv -T "$BASE/current.next" "$BASE/current"
 echo "current -> $(readlink "$BASE/current")"
 
 echo "== the units"
-for unit in $READ_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
+for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
   install -m 0644 "$RELEASE/deploy/zkpi/systemd/$unit.service" "/etc/systemd/system/$unit.service"
 done
-for unit in $READ_UNIT $LIST_UNIT; do
+for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT; do
   install -m 0644 "$RELEASE/deploy/zkpi/systemd/$unit.timer" "/etc/systemd/system/$unit.timer"
 done
 systemctl daemon-reload
-# The reader's job runs from now on. The listing's timer runs too, and each run is passed
-# over until the platform's key, the settings and the reader's file are there.
-systemctl enable --now "$READ_UNIT.timer" "$LIST_UNIT.timer"
+# The reader's job runs from now on. The collector and listing timers run too, and each run
+# is passed over until the platform's key, the settings and the reader's file are there.
+systemctl enable --now "$READ_UNIT.timer" "$COLLECT_UNIT.timer" "$LIST_UNIT.timer"
 for unit in $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
   systemctl enable "$unit.service"
 done

@@ -66,17 +66,21 @@ test("the terminal's page has every element its script reaches for and links onl
   for (const file of ["app.js", "perps.css", "model.js", "wallet.js", "client.js"]) {
     assert.ok(existsSync(new URL(`../perps/${file}`, import.meta.url)), file);
   }
-  // and links only to pages the zKPI site has: the board, itself, and the three pages beside it
+  // and links only to pages the zKPI site has: start, the board, itself, and the three pages beside it
   const links = [...TERMINAL.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1])
     .filter((href) => !href.startsWith("https://") && href !== "#view");
   assert.deepEqual([...new Set(links)].sort(),
-    ["./", "/", "/#friday", "/#indices", "/#methodology", "/options/", "/portfolio/", "/strategies/"]);
+    ["./", "/", "/#friday", "/#indices", "/#methodology", "/options/", "/portfolio/", "/private/", "/protocols/", "/start/", "/strategies/"]);
+  // the terminal uses the Whether zKPI eclipse lockup, zkpi.css and the one iridescent hairline
+  assert.equal(TERMINAL.match(/class="eclipse"/g)?.length, 1);
+  assert.equal(TERMINAL.match(/class="iris"/g)?.length, 1);
+  assert.match(TERMINAL, /<link rel="stylesheet" href="\.\.\/zkpi\.css">/);
 });
 
 test("the board's links and scripts are ones the site has", () => {
   const anchors = [...BOARD.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]);
   assert.deepEqual([...new Set(anchors)].sort(),
-    ["#friday", "#indices", "#methodology", "#view", "./", "options/", "perps/", "portfolio/", "strategies/"]);
+    ["#friday", "#indices", "#methodology", "#view", "./", "options/", "perps/", "portfolio/", "private/", "protocols/", "start/", "strategies/"]);
   for (const anchor of anchors.filter((href) => /^#\w/.test(href))) {
     assert.ok(ids(BOARD).includes(anchor.slice(1)), anchor);
   }

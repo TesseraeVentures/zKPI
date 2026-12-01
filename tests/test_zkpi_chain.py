@@ -213,7 +213,7 @@ def test_an_index_with_no_number_is_left_out_and_a_bad_number_is_refused():
     for change, said in (
         (lambda doc: doc["onchain"]["indices"].__setitem__("SOL-APY-PERP", 1), "one number"),
         (lambda doc: doc["onchain"]["indices"].__setitem__("SOL-APY-PERP", 0), "from 1 to"),
-        (lambda doc: doc["onchain"]["indices"].__setitem__("SOL-BURN-7E", 9), "not a perp"),
+        (lambda doc: doc["onchain"]["indices"].__setitem__("SOL-BURN-7E", 9), "not an index"),
         (lambda doc: doc.__setitem__("onchain", []), "not a mapping"),
     ):
         with pytest.raises(Exception, match=said):
@@ -257,3 +257,27 @@ def test_the_command_names_every_cards_contracts_and_says_which_are_proposed(tmp
     assert said.count("(proposed, not to be listed)") == 6
     # what each line says of the burn's own contracts depends on the day the test is run
     assert said.count("SOL-BURN-7E epochs") == 2
+
+
+def test_protocol_revenue_indices_and_binaries_flow_to_onchain_when_observed():
+    from zkpi import index as index_mod
+    from zkpi.observe import Observation
+
+    cards = cards_with()
+    # Synthesize 45 epochs of Raydium USDC & Jupiter JUP sweeps ending at epoch 1098
+    ray = {e: Observation(e, 10_000_000_000 + (e % 7) * 500_000_000, "chain", (f"r-{e}",))
+           for e in range(1054, 1099)}
+    jup = {e: Observation(e, 500_000_000_000 + (e % 5) * 20_000_000_000, "chain", (f"j-{e}",))
+           for e in range(1054, 1099)}
+    pub = copy.deepcopy(PUBLISHED)
+    extra = index_mod.document({"raydium_usdc": ray, "jupiter_jup": jup}, cards)
+    pub["indices"]["RAY-USDC-IDX"] = extra["indices"]["RAY-USDC-IDX"]
+    pub["indices"]["JUP-BUYBACK-IDX"] = extra["indices"]["JUP-BUYBACK-IDX"]
+    made = chain.document(pub, cards, WHEN, NOW)
+    assert made["indices"]["RAY-USDC-IDX"]["id"] == 4
+    assert made["indices"]["JUP-BUYBACK-IDX"]["id"] == 5
+    by_card = {row["card"]: row for row in made["binaries"] if row["levels"] is not None}
+    assert "RAY-USDC-7E" in by_card and by_card["RAY-USDC-7E"]["approved"]
+    assert by_card["RAY-USDC-7E"]["index"] == 4 and by_card["RAY-USDC-7E"]["listable"]
+    assert "JUP-BUYBACK-7E" in by_card and by_card["JUP-BUYBACK-7E"]["approved"]
+    assert by_card["JUP-BUYBACK-7E"]["index"] == 5 and by_card["JUP-BUYBACK-7E"]["listable"]

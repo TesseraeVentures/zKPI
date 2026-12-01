@@ -32,6 +32,8 @@ func main() {
 		{"end", &account.End{}},
 		{"claim", &account.Claim{}},
 		{"audit", &account.Audit{}},
+		{"enter_contract", &account.EnterContract{}},
+		{"claim_contract", &account.ClaimContract{}},
 		{"attest", &attest.Epoch{}},
 	}
 	counts := map[string]int{}

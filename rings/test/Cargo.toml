@@ -41,6 +41,10 @@ name = "account_circuits"
 path = "tests/account_circuits.rs"
 
 [[test]]
+name = "contract_circuits"
+path = "tests/contract_circuits.rs"
+
+[[test]]
 name = "wallet_circuits"
 path = "tests/wallet_circuits.rs"
 

@@ -43,6 +43,12 @@ func init() {
 	gnarkffiprover.Register("audit", gnarkffiprover.Circuit{
 		New: func() frontend.Circuit { return &account.Audit{} },
 	})
+	gnarkffiprover.Register("enter_contract", gnarkffiprover.Circuit{
+		New: func() frontend.Circuit { return &account.EnterContract{} },
+	})
+	gnarkffiprover.Register("claim_contract", gnarkffiprover.Circuit{
+		New: func() frontend.Circuit { return &account.ClaimContract{} },
+	})
 	// the zk-TEE's epoch proof, which the perps program checks (docs/zk_tee.md)
 	gnarkffiprover.Register("attest", gnarkffiprover.Circuit{
 		New: func() frontend.Circuit { return &attest.Epoch{} },

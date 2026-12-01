@@ -41,6 +41,12 @@ pub mod liquidate;
 #[cfg(not(feature = "devnet"))]
 #[rustfmt::skip]
 pub mod audit;
+#[cfg(not(feature = "devnet"))]
+#[rustfmt::skip]
+pub mod enter_contract;
+#[cfg(not(feature = "devnet"))]
+#[rustfmt::skip]
+pub mod claim_contract;
 
 #[cfg(feature = "devnet")]
 #[path = "../../../deployments/devnet/open_vk.rs"]
@@ -82,3 +88,11 @@ pub mod liquidate;
 #[path = "../../../deployments/devnet/audit_vk.rs"]
 #[rustfmt::skip]
 pub mod audit;
+#[cfg(feature = "devnet")]
+#[path = "../../../deployments/devnet/enter_contract_vk.rs"]
+#[rustfmt::skip]
+pub mod enter_contract;
+#[cfg(feature = "devnet")]
+#[path = "../../../deployments/devnet/claim_contract_vk.rs"]
+#[rustfmt::skip]
+pub mod claim_contract;

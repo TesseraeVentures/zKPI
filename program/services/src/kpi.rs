@@ -42,7 +42,7 @@ use whether_kpi::processor::{BPF_LOADER_UPGRADEABLE_ID, ED25519_PROGRAM_ID, SYST
 use whether_kpi::state::{
     is_kind, Config, ContractAccount, ContractSeeds, IndexAccount, Maker, StakeAccount, Used,
     CONFIG_SEED, ESCROW_SEED, INDEX_SEED, KIND_CONFIG, KIND_CONTRACT, KIND_INDEX, KIND_MAKER,
-    KIND_STAKE, KIND_USED, MAKER_SEED, POOL_SEED, STAKE_SEED, TREASURY_SEED, USED_SEED,
+    KIND_STAKE, KIND_USED, MAKER_SEED, POOL_SEED, RING_SEED, STAKE_SEED, TREASURY_SEED, USED_SEED,
 };
 use whether_program_core::kpi::{
     enter_as, passed, slope, Contract, Kind, Vote, MAX_LEVELS, PAYOUT,
@@ -132,6 +132,22 @@ impl Kpi {
     }
     pub fn used(&self, maker: &Address, quote_id: u64) -> Address {
         self.pda(&[USED_SEED, maker.as_ref(), &quote_id.to_le_bytes()])
+    }
+    pub fn ring(&self) -> Address {
+        self.pda(&[RING_SEED])
+    }
+    pub fn set_ring(&self, platform: &Address, authority: Option<&Address>) -> Instruction {
+        self.instruction(
+            vec![
+                payer(*platform),
+                ro(self.config()),
+                rw(self.ring()),
+                ro(SYSTEM_PROGRAM_ID),
+            ],
+            &Step::SetRing {
+                ring: authority.map(Address::to_bytes),
+            },
+        )
     }
 
     fn instruction(&self, accounts: Vec<AccountMeta>, step: &Step) -> Instruction {

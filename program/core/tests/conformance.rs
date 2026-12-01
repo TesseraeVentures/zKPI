@@ -108,8 +108,10 @@ fn market() -> Market {
 fn every_case_is_within_two_millionths_of_the_python_price() {
     let prices: Prices =
         serde_json::from_str(include_str!("../../../tests/fixtures/fills/prices.json")).unwrap();
-    let cases: Vec<Case> =
-        serde_json::from_str(include_str!("../../../tests/fixtures/fills/fill_cases.json")).unwrap();
+    let cases: Vec<Case> = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/fills/fill_cases.json"
+    ))
+    .unwrap();
     let by_name: HashMap<&str, &Listed> = prices
         .markets
         .iter()

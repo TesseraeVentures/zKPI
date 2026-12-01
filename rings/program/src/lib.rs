@@ -92,10 +92,14 @@ pub mod tag {
     pub const LIQUIDATE: u8 = 12;
     pub const CLAIM: u8 = 13;
     pub const REDUCE: u8 = 14;
+    pub const SET_KPI: u8 = 15;
+    pub const ENTER_CONTRACT: u8 = 16;
+    pub const CLAIM_CONTRACT: u8 = 17;
 }
 
 pub const AUTHORITY_SEED: &[u8] = b"authority";
 pub const CONFIG_SEED: &[u8] = b"config";
+pub const KPI_CONFIG_SEED: &[u8] = b"kpi_config";
 pub const MEMBER_SEED: &[u8] = b"member";
 
 /// An account note's ring data domain ("WACC"), as the circuits' `position.AccountDomain`.
@@ -109,6 +113,8 @@ pub const LIST_LEN: usize = 16;
 pub const HELD_DOMAIN: u64 = 0x5750_4f32;
 /// A settlement note's data domain ("WEND"), as the circuits' `position.EndDomain`.
 pub const END_DOMAIN: u64 = 0x5745_4e44;
+/// A `program/kpi` contract note's data domain ("WKPI"), as the circuits' `position.KpiDomain`.
+pub const KPI_DOMAIN: u64 = 0x574b_5049;
 /// A position's commitment domain ("WCMT"), as the circuits' `position.CommitDomain`: a
 /// position's data carries `Poseidon(COMMIT_DOMAIN, the member's owner hash, the close key)`.
 pub const COMMIT_DOMAIN: u64 = 0x5743_4d54;
@@ -176,6 +182,9 @@ pub fn process_instruction(
         tag::LIQUIDATE => instructions::keeper::liquidate(accounts, data),
         tag::CLAIM => instructions::account::claim(accounts, data),
         tag::REDUCE => instructions::keeper::reduce(accounts, data),
+        tag::SET_KPI => instructions::kpi::set_kpi(accounts, data),
+        tag::ENTER_CONTRACT => instructions::contract::enter(accounts, data),
+        tag::CLAIM_CONTRACT => instructions::contract::claim(accounts, data),
         _ => Err(ProgramError::InvalidInstructionData),
     }
 }
@@ -206,6 +215,9 @@ mod tests {
             tag::LIQUIDATE,
             tag::CLAIM,
             tag::REDUCE,
+            tag::SET_KPI,
+            tag::ENTER_CONTRACT,
+            tag::CLAIM_CONTRACT,
         ];
         for tag in taken {
             assert_eq!(
@@ -221,7 +233,7 @@ mod tests {
             Err(ProgramError::InvalidInstructionData)
         );
         assert_eq!(
-            process_instruction(&ID, &mut [], &[15]),
+            process_instruction(&ID, &mut [], &[18]),
             Err(ProgramError::InvalidInstructionData)
         );
         assert_eq!(

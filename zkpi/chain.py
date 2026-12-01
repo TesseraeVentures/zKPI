@@ -108,8 +108,11 @@ def _index(card_id: str, number: int, made: dict[str, Any], cards: Cards) -> dic
 
 def _last_observed(published: dict[str, Any], card_id: str) -> dict[int, int]:
     """An index's observations by epoch, in millionths."""
+    made = published["indices"].get(card_id)
+    if not made:
+        return {}
     return {row["epoch"]: millionths(row["observation"])
-            for row in published["indices"][card_id]["rows"] if row["observation"] is not None}
+            for row in made["rows"] if row["observation"] is not None}
 
 
 def _contracts(rule: binary.Settings, number: int, values: dict[int, int],
@@ -231,15 +234,21 @@ def document(published: dict[str, Any], cards: Cards,
     whose index has no number on the chain, or whose last epoch has no timing, has no
     contract here."""
     numbers = cards.onchain.get("indices") or {}
-    indices = {card_id: _index(card_id, number, published["indices"][card_id], cards)
-               for card_id, number in numbers.items()}
+    indices: dict[str, Any] = {}
+    for card_id, number in numbers.items():
+        made = published["indices"].get(card_id)
+        is_protocol = cards.card(card_id).kind == "protocol"
+        if made is None or not any(row["observation"] is not None for row in made["rows"]):
+            if is_protocol:
+                continue
+        indices[card_id] = _index(card_id, number, published["indices"][card_id], cards)
     timings = {} if when is None else {when.epoch: when} if isinstance(when, Timing) else when
     rules = binary.rules(cards)
     if not rules:
         raise ChainError("the cards file has no contract card")
     contracts = []
     for rule in rules:
-        if rule.index not in numbers:
+        if rule.index not in indices:
             continue
         values = _last_observed(published, rule.index)
         timed = timings.get(max(values)) if values else None
@@ -248,7 +257,7 @@ def document(published: dict[str, Any], cards: Cards,
     chains: list[dict[str, Any]] = []
     options: list[dict[str, Any]] = []
     for chosen in option.rules(cards):
-        if chosen.index not in numbers:
+        if chosen.index not in indices:
             continue
         values = _last_observed(published, chosen.index)
         timed = timings.get(max(values)) if values else None
@@ -314,6 +323,8 @@ def run(cards: Cards, store: Store, past: Path, published: Path, out: Path,
         for rule in [*binary.rules(cards), *option.rules(cards)]:
             epochs = _last_observed(doc, rule.index)
             if not epochs:
+                if cards.card(rule.index).kind == "protocol":
+                    continue
                 raise ChainError(f"{rule.index} has no observation yet")
             last = max(epochs)
             if last in asked:

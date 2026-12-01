@@ -142,11 +142,63 @@ Capped calls and floored puts on the staking return of seven named epochs. Each 
 - **A chain.** 7 strikes, a call and a put at each, each capped 4 strike steps beyond its strike. The epoch its strikes are set at is this many epochs before its last: 7 for this Friday's chain, 14 for next Friday's, 35 for the chain 4 weeks on.
 - **Listing.** Not approved: its chains are priced and measured on history, and none is listed or quoted until the card is approved.
 
+## RAY-USDC-IDX: Raydium treasury USDC
+
+Version 1. Unit: USDC an epoch. Card hash `70dc7312573835506feb83793981f608cf8615d46f32a1cf63e435d1679f0427`.
+
+USDC swept into Raydium's two public treasury token accounts during an epoch, counted from every transaction of those accounts signed by Raydium's two treasury sweep wallets. Published as an exact L1 index for fully backed binary contracts, never as a leveraged perp.
+
+- **Formula.** Sum the positive USDC balance change across CHynyGLd4fDo35VP4yftAZ9724Gt49uXYXuqmdWtt68F and FS3HipLdf13nhaeN9NhRfGr1cnH84GdNEam3WHhUXVYJ in every finalized transaction of the epoch signed by FundHfY8oo8J9KYGyfXFFuQCHe7Z1VBNmsj84eMcdYs4 or FUNDduJTA7XcckKHKfAoEnnhuSud2JUCUZv6opWEjrBU, to six decimals rounded down. The index is the 7-step average of the observations, held inside the collar.
+- **Includes.** Swap fee treasury sweeps into Raydium's two documented USDC treasury accounts signed by Raydium's two authorized sweep wallets.
+- **Excludes.** Outflows from those accounts, third-party transfers sent by other wallets, and fee collections in other tokens or SOL.
+- **A missing reading.** An epoch whose transactions were not wholly read has no observation, and the index keeps its value.
+- **Replay.** Read every transaction of both listed USDC accounts inside the epoch's 432,000 slots, filter to the two authorized signers, and sum the positive USDC balance deltas.
+- **Collar.** 0 to 500000 USDC an epoch, approved.
+
+## JUP-BUYBACK-IDX: Jupiter JUP buyback
+
+Version 1. Unit: JUP an epoch. Card hash `661389363fa20b0630a7fdb36bb14473a78aae7c22f5ef0ba71e8eaad9df57ce`.
+
+JUP deposited into Jupiter's public buyback reserve account during an epoch, counted from every transaction of that account signed by Jupiter's revenue collector or sweeper. Published as an exact L1 index for fully backed binary contracts, never as a leveraged perp.
+
+- **Formula.** Sum the positive JUP balance change of DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T in every finalized transaction of the epoch signed by 7JQeyNK55fkUPUmEotupBFpiBGpgEQYLe8Ht1VdSfxcP or 3rA996DAZe5G67HWbC4jdyYPLeNptLXuybtLnx6dvkxn, to six decimals rounded down. The index is the 7-step average of the observations, held inside the collar.
+- **Includes.** JUP buyback inflows into Jupiter's public reserve account signed by Jupiter's revenue collector or sweeper wallet.
+- **Excludes.** Outflows from the reserve account, third-party gifts, and protocol revenue kept in other tokens.
+- **A missing reading.** An epoch whose transactions were not wholly read has no observation, and the index keeps its value.
+- **Replay.** Read every transaction of DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T inside the epoch's 432,000 slots, filter to the two authorized signers, and sum the positive JUP balance deltas.
+- **Collar.** 0 to 10000000 JUP an epoch, approved.
+
+## RAY-USDC-7E: Raydium treasury USDC over seven epochs
+
+Version 1. Unit: USDC. Card hash `9e59dd3d69ea7633a588ae2de8d7feeadea4d4d4f7a6856fa81ac4260518f0b5`.
+
+Pays 1.00 test USDC a contract to the side that is right about whether the USDC swept into Raydium's treasury over seven named epochs reaches a level.
+
+- **Formula.** The value is the sum of the seven epochs' observations of RAY-USDC-IDX. YES is paid if the value is at or above the level, and NO otherwise. Each pair of one YES and one NO is backed by exactly 1.00 test USDC, locked when it is opened.
+- **Window.** The seven epochs are named when the contract is listed. The last is the latest epoch whose observation is expected before Friday 16:00 UTC, so a contract settles on a Friday or within a day of it. The epochs are the term, and the Friday is not.
+- **Level.** Set when the contract is listed: over the 28 epochs before the window, form the 22 sums of seven epochs in a row, and take their median, the mean of the two middle ones, rounded down to six decimals.
+- **A missing reading.** If any of the seven epochs has no observation when the contract's time runs out, each side takes back what it locked.
+- **Replay.** As RAY-USDC-IDX, for each of the seven epochs.
+- **On chain.** Approved: its contracts may be listed and quoted.
+
+## JUP-BUYBACK-7E: Jupiter JUP buyback over seven epochs
+
+Version 1. Unit: JUP. Card hash `7a7f997447ae14bb12febb5de2c695d17419684a3c0b61edd653e2e630e6f329`.
+
+Pays 1.00 test USDC a contract to the side that is right about whether the JUP bought back into Jupiter's reserve over seven named epochs reaches a level.
+
+- **Formula.** The value is the sum of the seven epochs' observations of JUP-BUYBACK-IDX. YES is paid if the value is at or above the level, and NO otherwise. Each pair of one YES and one NO is backed by exactly 1.00 test USDC, locked when it is opened.
+- **Window.** The seven epochs are named when the contract is listed. The last is the latest epoch whose observation is expected before Friday 16:00 UTC, so a contract settles on a Friday or within a day of it. The epochs are the term, and the Friday is not.
+- **Level.** Set when the contract is listed: over the 28 epochs before the window, form the 22 sums of seven epochs in a row, and take their median, the mean of the two middle ones, rounded down to six decimals.
+- **A missing reading.** If any of the seven epochs has no observation when the contract's time runs out, each side takes back what it locked.
+- **Replay.** As JUP-BUYBACK-IDX, for each of the seven epochs.
+- **On chain.** Approved: its contracts may be listed and quoted.
+
 ## What each protocol collects
 
 Counted from every transaction of the account a protocol collects into,
-so each figure is exact and anyone can count it again. No market is listed
-on these yet.
+so each figure is exact and anyone can count it again. Ready measures are
+listed as fully backed contracts on `program/kpi`, never as leveraged perps.
 
 - **SOL collected by Pump.fun** (`pump_sol`, in SOL): Pump.fun's fee program pays each trade's protocol fee to one of eight fee recipients. One collector empties all eight through the fee program every few minutes. What the eight lose in those transactions, in SOL and in wrapped SOL, is what Pump.fun collected. Read: `C1oVomP6h1TbAyP9KETVFFhgVYXw2KrUsnLvwDQSC5r9`. Counted: what 8 account(s) lose in SOL and WSOL.
 - **SOL collected by Axiom** (`axiom_sol`, in SOL): Axiom's twenty fee wallets take each trade's fee in SOL and send what they hold to one collector about every twenty minutes. What the collector gains in a transaction that a fee wallet signed is what Axiom collected, before any cashback or referral is paid. Read: `F8g3GFfCCaZjDfSAUAW3oESposRCKnf7mom7vW7mJ1VB`. Counted: what 1 account(s) gain in SOL.

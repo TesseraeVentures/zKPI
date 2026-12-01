@@ -1,0 +1,14 @@
+# Every six hours. Collects exact protocol revenue sweep transactions into
+# /var/lib/whether-zkpi/data/collected for the top-30 protocol revenue board and
+# the listed protocol binary indices.
+[Unit]
+Description=Whether zKPI, devnet test: collect protocol revenue sweeps every six hours
+
+[Timer]
+OnCalendar=*-*-* 01/6:20:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+AccuracySec=2min
+
+[Install]
+WantedBy=timers.target

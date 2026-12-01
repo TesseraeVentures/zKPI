@@ -1,0 +1,36 @@
+/* The Privacy Ring page: uses only Whether zKPI design-system tokens. */
+.ring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.ring-stat { display: flex; flex-direction: column; gap: 6px; }
+.ring-value { margin: 0; font-size: 18px; font-weight: 600; color: var(--warn); }
+.ring-value.is-live { color: var(--long); }
+.ring-detail { margin: 0; color: var(--muted); word-break: break-all; }
+
+.boundary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.boundary-col h3 { margin: 0 0 12px; font-size: 16px; }
+.boundary-col.is-hidden h3 { color: var(--long); }
+.boundary-col.is-public h3 { color: var(--accent); }
+.boundary-list { margin: 0; display: grid; gap: 10px; }
+.boundary-list dt { font-weight: 600; font-size: 13px; color: var(--bright); }
+.boundary-list dd { margin: 2px 0 0; }
+
+.account-panel { display: flex; flex-direction: column; gap: 16px; }
+.account-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.account-id { margin: 4px 0 0; font-size: 14px; color: var(--bright); word-break: break-all; }
+.account-metrics { display: flex; flex-wrap: wrap; gap: 24px; }
+.account-figure { margin: 4px 0 0; font-size: 18px; font-weight: 600; color: var(--bright); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.markets-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.markets-split h3 { margin: 0 0 6px; }
+.market-rows { margin-top: 14px; display: grid; gap: 12px; }
+.market-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.market-id { margin: 0 0 2px; font-weight: 600; color: var(--bright); }
+.market-right { display: flex; align-items: center; gap: 10px; }
+.status-pill { padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--soft); }
+
+.table-wrap { overflow-x: auto; }
+.circuit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.circuit-table th, .circuit-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.circuit-table th { color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.circuit-table tr:last-child td { border-bottom: 0; }
+.circuit-name { font-weight: 600; color: var(--bright); white-space: nowrap; }

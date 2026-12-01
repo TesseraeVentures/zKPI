@@ -179,7 +179,7 @@ test("the portfolio only reads: it sends nothing and signs nothing", () => {
 test("the portfolio links each thing held to the page it can be acted on from", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
   assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../options/", "../perps/",
-    "../strategies/", "./"]);
+    "../private/", "../protocols/", "../start/", "../strategies/", "./"]);
   const section = (id) => new RegExp(`<section id="${id}"[\\s\\S]*?</section>`).exec(PAGE)[0];
   assert.match(section("perps"), /<a class="mini" href="\.\.\/perps\/">Trade on the perps page<\/a>/);
   assert.match(section("stakes"), /<a class="mini" href="\.\.\/#friday">Earnings Friday<\/a><a class="mini" href="\.\.\/options\/">Options<\/a>/);

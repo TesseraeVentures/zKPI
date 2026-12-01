@@ -20,6 +20,7 @@ use spr_transaction::{
 use whether_perps_ring::{
     instructions::{
         account::{MoveIxData, OpenIxData},
+        contract::{ClaimContractIxData, EnterContractIxData},
         keeper::LiquidateIxData,
         position::{AdjustMarginIxData, ClosePositionIxData, OpenPositionIxData},
         shared::{asset_field, market_field, price_field, public_input, right_align, side_field, Proof, Stated},
@@ -27,8 +28,9 @@ use whether_perps_ring::{
     tag, AUTHORITY_OWNER,
 };
 pub use whether_perps_ring_prover::{
-    AuditWitness, ClaimWitness, ClosePositionWitness, EndWitness, FundWitness, LiquidateWitness, MarginWitness,
-    MerkleProof, Named, NonInclusionProof, OpenPositionWitness, OpenWitness, WithdrawWitness,
+    AuditWitness, ClaimContractWitness, ClaimWitness, ClosePositionWitness, EndWitness, EnterContractWitness,
+    FundWitness, LiquidateWitness, MarginWitness, MerkleProof, Named, NonInclusionProof, OpenPositionWitness,
+    OpenWitness, WithdrawWitness,
 };
 
 use crate::notes::*;
@@ -1496,4 +1498,377 @@ pub fn pool_ring_is_active(data: &[u8]) -> bool {
     data.len() > POOL_RING_ACTIVATED
         && data[POOL_RING_PROGRAM..POOL_RING_PROGRAM + 32] == program_id().to_bytes()
         && data[POOL_RING_ACTIVATED] == 1
+}
+
+// ─── program/kpi private contracts (binaries, ranges, slope options) ─────────
+
+/// The public facts of a `program/kpi` contract entry or claim.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContractFacts {
+    pub usdc_mint: Address,
+    pub stake: ContractStake,
+    pub deadline: u64,
+}
+
+fn contract_terms(stake: &ContractStake) -> Result<[u8; 32]> {
+    public_input(&[
+        &stake.contract_field()?,
+        &stake.maker_field()?,
+        &right_align(u128::from(stake.side)),
+        &right_align(u128::from(stake.units)),
+        &right_align(u128::from(stake.cost)),
+    ])
+    .map_err(err)
+}
+
+/// The public input of `EnterContract`, as the ring program recomputes it.
+pub fn enter_contract_public(
+    private_tx_hash: &[u8; 32],
+    usdc_asset: &[u8; 32],
+    facts: &ContractFacts,
+    blinding: &[u8; 32],
+) -> Result<[u8; 32]> {
+    let terms = contract_terms(&facts.stake)?;
+    public_input(&[
+        private_tx_hash,
+        &ring_field()?,
+        usdc_asset,
+        &AUTHORITY_OWNER,
+        &terms,
+        &right_align(u128::from(facts.deadline)),
+        &stated_field(&facts.stake.commitment, blinding)?,
+    ])
+    .map_err(err)
+}
+
+/// The public input of `ClaimContract`, as the ring program recomputes it.
+pub fn claim_contract_public(
+    private_tx_hash: &[u8; 32],
+    usdc_asset: &[u8; 32],
+    facts: &ContractFacts,
+) -> Result<[u8; 32]> {
+    let terms = contract_terms(&facts.stake)?;
+    public_input(&[
+        private_tx_hash,
+        &ring_field()?,
+        usdc_asset,
+        &AUTHORITY_OWNER,
+        &terms,
+        &right_align(u128::from(facts.deadline)),
+    ])
+    .map_err(err)
+}
+
+/// Builds the witness for `EnterContract`: member's account note in, 0-amount authority
+/// contract note + updated account note out.
+#[allow(clippy::too_many_arguments)]
+pub fn enter_contract_witness(
+    facts: &ContractFacts,
+    account: &SppProofInputUtxo,
+    contract_note: &SppProofOutputUtxo,
+    after: &SppProofOutputUtxo,
+    list: &List,
+    place: usize,
+    close_key: [u8; 32],
+    private_tx_blinding: [u8; 32],
+    output_tree_id: u16,
+    spp_private_tx_hash: &[u8; 32],
+) -> Result<EnterContractWitness> {
+    let account = proof_input(account)?;
+    let contract_note = proof_note(contract_note, output_tree_id)?;
+    let after = proof_note(after, output_tree_id)?;
+    let ring = ring_field()?;
+    let usdc_asset = asset_field(facts.usdc_mint.as_array()).map_err(err)?;
+    let stake = &facts.stake;
+    ensure_account(&account, &ring, &usdc_asset, "the account note")?;
+    ensure!(
+        account.ring_data_hash == list_hash(list)?,
+        "the list is not the account note's"
+    );
+    ensure!(
+        stake.commitment == commitment(&account.owner_hash, &close_key)?,
+        "the contract commitment is not of this member and this close key"
+    );
+    let listed = list_with(list, place, &stake.commitment)?;
+    ensure!(
+        contract_note.owner_hash == AUTHORITY_OWNER
+            && contract_note.ring_program_id == ring
+            && contract_note.asset == usdc_asset,
+        "the contract note is not the authority's USDC in the ring"
+    );
+    ensure!(
+        contract_note.data_hash == stake.data_hash()? && is_zero(&contract_note.ring_data_hash),
+        "the contract note's data does not match the contract stake"
+    );
+    ensure!(amount_of(&contract_note)? == 0, "the contract note's amount must be 0");
+    ensure_account(&after, &ring, &usdc_asset, "the account note written")?;
+    ensure!(
+        after.owner_hash == account.owner_hash,
+        "the account note written is not the member's"
+    );
+    ensure!(
+        after.ring_data_hash == list_hash(&listed)?,
+        "the account note written does not list the contract commitment"
+    );
+    let private_tx_hash = matching_private_tx_hash(
+        &[account.hash().map_err(err)?],
+        &[contract_note.hash().map_err(err)?, after.hash().map_err(err)?],
+        &private_tx_blinding,
+        spp_private_tx_hash,
+        "contract entry",
+    )?;
+    Ok(EnterContractWitness {
+        public_input_hash: enter_contract_public(&private_tx_hash, &usdc_asset, facts, &contract_note.blinding)?,
+        private_tx_hash,
+        ring,
+        usdc_asset,
+        authority: AUTHORITY_OWNER,
+        contract: stake.contract_field()?,
+        maker: stake.maker_field()?,
+        side: right_align(u128::from(stake.side)),
+        units: right_align(u128::from(stake.units)),
+        cost: right_align(u128::from(stake.cost)),
+        deadline: right_align(u128::from(facts.deadline)),
+        account,
+        contract_note,
+        after,
+        list: *list,
+        place,
+        close_key,
+        private_tx_blinding,
+    })
+}
+
+/// Builds the witness for `ClaimContract` (settled claim or timed-out refund): member's account
+/// note + authority contract note in, updated account note out.
+#[allow(clippy::too_many_arguments)]
+pub fn claim_contract_witness(
+    facts: &ContractFacts,
+    account: &SppProofInputUtxo,
+    contract_note: &SppProofInputUtxo,
+    after: &SppProofOutputUtxo,
+    list: &List,
+    place: usize,
+    close_secret: [u8; 32],
+    private_tx_blinding: [u8; 32],
+    output_tree_id: u16,
+    spp_private_tx_hash: &[u8; 32],
+) -> Result<ClaimContractWitness> {
+    let account = proof_input(account)?;
+    let contract_note = proof_input(contract_note)?;
+    let after = proof_note(after, output_tree_id)?;
+    let ring = ring_field()?;
+    let usdc_asset = asset_field(facts.usdc_mint.as_array()).map_err(err)?;
+    let stake = &facts.stake;
+    ensure_account(&account, &ring, &usdc_asset, "the account note")?;
+    ensure!(
+        account.ring_data_hash == list_hash(list)?,
+        "the list is not the account note's"
+    );
+    let expected_commit = commitment(&account.owner_hash, &close_key(&close_secret)?)?;
+    ensure!(
+        stake.commitment == expected_commit,
+        "the close secret does not open this contract commitment"
+    );
+    let unlisted = list_without(list, place, &stake.commitment)?;
+    ensure!(
+        contract_note.owner_hash == AUTHORITY_OWNER
+            && contract_note.ring_program_id == ring
+            && contract_note.asset == usdc_asset,
+        "the contract note is not the authority's USDC in the ring"
+    );
+    ensure!(
+        contract_note.data_hash == stake.data_hash()? && is_zero(&contract_note.ring_data_hash),
+        "the contract note's data does not match the contract stake"
+    );
+    ensure!(amount_of(&contract_note)? == 0, "the contract note's amount must be 0");
+    ensure_account(&after, &ring, &usdc_asset, "the account note written")?;
+    ensure!(
+        after.owner_hash == account.owner_hash,
+        "the account note written is not the member's"
+    );
+    ensure!(
+        after.ring_data_hash == list_hash(&unlisted)?,
+        "the account note written still lists the contract commitment"
+    );
+    let private_tx_hash = matching_private_tx_hash(
+        &[account.hash().map_err(err)?, contract_note.hash().map_err(err)?],
+        &[after.hash().map_err(err)?],
+        &private_tx_blinding,
+        spp_private_tx_hash,
+        "contract claim",
+    )?;
+    Ok(ClaimContractWitness {
+        public_input_hash: claim_contract_public(&private_tx_hash, &usdc_asset, facts)?,
+        private_tx_hash,
+        ring,
+        usdc_asset,
+        authority: AUTHORITY_OWNER,
+        contract: stake.contract_field()?,
+        maker: stake.maker_field()?,
+        side: right_align(u128::from(stake.side)),
+        units: right_align(u128::from(stake.units)),
+        cost: right_align(u128::from(stake.cost)),
+        deadline: right_align(u128::from(facts.deadline)),
+        account,
+        contract_note,
+        after,
+        list: *list,
+        place,
+        close_secret,
+        private_tx_blinding,
+    })
+}
+
+/// SetKpi (tag 15): upgrade authority registers the `program/kpi` program id on the ring.
+pub fn set_kpi_ix(upgrade_authority: Pubkey, kpi_program: Pubkey) -> Instruction {
+    let loader =
+        Pubkey::new_from_array(whether_perps_ring::instructions::initialize::BPF_LOADER_UPGRADEABLE_ID.to_bytes());
+    let program_data = Pubkey::find_program_address(&[program_id().as_ref()], &loader).0;
+    let mut data = Vec::with_capacity(33);
+    data.push(tag::SET_KPI);
+    data.extend_from_slice(kpi_program.as_ref());
+    Instruction {
+        program_id: program_id(),
+        accounts: vec![
+            AccountMeta::new(upgrade_authority, true),
+            AccountMeta::new(kpi_config_pda(), false),
+            AccountMeta::new_readonly(program_data, false),
+            AccountMeta::new_readonly(Pubkey::default(), false),
+        ],
+        data,
+    }
+}
+
+/// Accounts for `program/kpi` contract ring instructions.
+pub struct KpiAccounts {
+    pub program: Pubkey,
+    pub config: Pubkey,
+    pub ring_pda: Pubkey,
+    pub contract: Pubkey,
+    pub escrow: Pubkey,
+    pub maker: Pubkey,
+    pub pool: Pubkey,
+    pub used: Pubkey,
+    pub till: Pubkey,
+    pub treasury: Pubkey,
+    pub instructions_sysvar: Pubkey,
+    pub token_program: Pubkey,
+}
+
+/// EnterContract (tag 16): enter a `program/kpi` contract privately out of an account note.
+#[allow(clippy::too_many_arguments)]
+pub fn enter_contract_ix(
+    payer: Pubkey,
+    tree: Pubkey,
+    kpi: &KpiAccounts,
+    proof: Proof,
+    stake: &ContractStake,
+    quote_units: u64,
+    price: i64,
+    last_slot: u64,
+    quote_id: u64,
+    blinding: [u8; 32],
+    transact: TransactIxData,
+    crossing: TransactInterfaceTransferAccounts,
+) -> Result<Instruction> {
+    let mut accounts = vec![
+        AccountMeta::new_readonly(config_pda(), false),
+        AccountMeta::new_readonly(kpi_config_pda(), false),
+        AccountMeta::new_readonly(kpi.program, false),
+        AccountMeta::new(payer, true),
+        AccountMeta::new_readonly(kpi.config, false),
+        AccountMeta::new_readonly(kpi.ring_pda, false),
+        AccountMeta::new(kpi.contract, false),
+        AccountMeta::new(kpi.escrow, false),
+        AccountMeta::new_readonly(kpi.maker, false),
+        AccountMeta::new(kpi.pool, false),
+        AccountMeta::new(kpi.used, false),
+        AccountMeta::new(kpi.till, false),
+        AccountMeta::new(kpi.treasury, false),
+        AccountMeta::new_readonly(kpi.instructions_sysvar, false),
+        AccountMeta::new_readonly(kpi.token_program, false),
+        AccountMeta::new_readonly(Pubkey::default(), false),
+        AccountMeta::new_readonly(authority_pda(), false),
+    ];
+    accounts.extend(ring_transact_accounts(payer, tree, &transact, vec![authority_pda()], vec![crossing]).accounts);
+    let mut data = vec![tag::ENTER_CONTRACT];
+    data.extend(
+        wincode::serialize(&EnterContractIxData {
+            proof,
+            side: stake.side,
+            units: stake.units,
+            cost: stake.cost,
+            quote_units,
+            price,
+            last_slot,
+            quote_id,
+            note: Stated {
+                commitment: stake.commitment,
+                blinding,
+            },
+            transact,
+        })
+        .map_err(err)?,
+    );
+    Ok(Instruction {
+        program_id: program_id(),
+        accounts,
+        data,
+    })
+}
+
+/// ClaimContract (tag 17): claim a settled contract or refund a timed-out contract privately.
+#[allow(clippy::too_many_arguments)]
+pub fn claim_contract_ix(
+    payer: Pubkey,
+    tree: Pubkey,
+    kpi: &KpiAccounts,
+    proof: Proof,
+    stake: &ContractStake,
+    refund: bool,
+    transact: TransactIxData,
+    crossing: Option<TransactInterfaceTransferAccounts>,
+) -> Result<Instruction> {
+    let mut accounts = vec![
+        AccountMeta::new_readonly(config_pda(), false),
+        AccountMeta::new_readonly(kpi_config_pda(), false),
+        AccountMeta::new_readonly(kpi.program, false),
+        AccountMeta::new_readonly(kpi.config, false),
+        AccountMeta::new_readonly(kpi.ring_pda, false),
+        AccountMeta::new(kpi.contract, false),
+        AccountMeta::new(kpi.escrow, false),
+        AccountMeta::new(kpi.till, false),
+        AccountMeta::new_readonly(kpi.maker, false),
+        AccountMeta::new(kpi.pool, false),
+        AccountMeta::new_readonly(kpi.token_program, false),
+        AccountMeta::new_readonly(authority_pda(), false),
+    ];
+    accounts.extend(
+        ring_transact_accounts(
+            payer,
+            tree,
+            &transact,
+            vec![authority_pda()],
+            crossing.into_iter().collect(),
+        )
+        .accounts,
+    );
+    let mut data = vec![tag::CLAIM_CONTRACT];
+    data.extend(
+        wincode::serialize(&ClaimContractIxData {
+            proof,
+            side: stake.side,
+            units: stake.units,
+            cost: stake.cost,
+            refund,
+            transact,
+        })
+        .map_err(err)?,
+    );
+    Ok(Instruction {
+        program_id: program_id(),
+        accounts,
+        data,
+    })
 }

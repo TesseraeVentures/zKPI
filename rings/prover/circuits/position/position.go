@@ -130,6 +130,17 @@ func EndHash(api frontend.API, commitment frontend.Variable) frontend.Variable {
 	return gnarksdk.Poseidon(api, EndDomain, commitment)
 }
 
+// KpiDomain separates the data hash of a program/kpi contract note (binary, range, or slope
+// option) from every other Poseidon value ("WKPI").
+const KpiDomain = 0x574b5049
+
+// ContractHash is the data hash of a program/kpi contract stake held by the ring authority:
+// the contract account, the maker key, the side (0, 1, or 2), the unit count, the taker cost
+// paid into escrow in raw USDC, and the member's unique commitment.
+func ContractHash(api frontend.API, contract, maker, side, units, cost, commitment frontend.Variable) frontend.Variable {
+	return gnarksdk.Poseidon(api, KpiDomain, contract, maker, side, units, cost, commitment)
+}
+
 // Stated is what an instruction says in the clear of a note of the authority's it writes, beyond
 // the note's terms and its amount: the position's commitment and the note's blinding
 // (docs/collateral_and_makers_spec.md, section 17). Every circuit that writes a position's note

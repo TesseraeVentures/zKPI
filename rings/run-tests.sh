@@ -66,7 +66,7 @@ done
 for so in target/deploy/whether_perps_ring.so ../program/target/deploy/whether_perps_collateral.so; do
   [ -e "$so" ] || { echo "missing $so: run ./build-sbf.sh and ../program/build-sbf.sh" >&2; exit 1; }
 done
-for circuit in open fund withdraw open_position close_position margin liquidate end claim audit; do
+for circuit in open fund withdraw open_position close_position margin liquidate end claim audit enter_contract claim_contract; do
   [ -e "build/gnark/$circuit/pk.bin" ] || { echo "missing build/gnark/$circuit/pk.bin: make the keys (README.md)" >&2; exit 1; }
 done
 
@@ -101,6 +101,7 @@ if want host; then
 fi
 if want circuits; then
   cargo test --release -p whether-perps-ring-test --test account_circuits -- --test-threads=1
+  cargo test --release -p whether-perps-ring-test --test contract_circuits -- --test-threads=1
   cargo test --release -p whether-perps-ring-test --test wallet_circuits -- --test-threads=1
   # The circuits' sizes, compiled as the prover's build compiled them (its module file names the
   # bridge the build used).

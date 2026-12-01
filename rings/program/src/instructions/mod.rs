@@ -1,6 +1,8 @@
 pub mod account;
+pub mod contract;
 pub mod initialize;
 pub mod keeper;
+pub mod kpi;
 pub mod perps;
 pub mod position;
 pub mod ring;

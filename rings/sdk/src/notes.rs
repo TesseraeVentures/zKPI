@@ -30,8 +30,8 @@ use spr_transaction::{
 };
 use whether_perps_ring::{
     instructions::shared::{asset_field, market_field, price_field, right_align, side_field},
-    ACCOUNT_DOMAIN, AUTHORITY_SEED, CLOSE_DOMAIN, COMMIT_DOMAIN, CONFIG_SEED, END_DOMAIN, HELD_DOMAIN, LIST_LEN,
-    MEMBER_DOMAIN, MEMBER_SEED,
+    ACCOUNT_DOMAIN, AUTHORITY_SEED, CLOSE_DOMAIN, COMMIT_DOMAIN, CONFIG_SEED, END_DOMAIN, HELD_DOMAIN, KPI_CONFIG_SEED,
+    KPI_DOMAIN, LIST_LEN, MEMBER_DOMAIN, MEMBER_SEED,
 };
 use whether_program_core::{Market, Order, Side};
 
@@ -80,6 +80,11 @@ pub fn token_account(owner: &Pubkey, mint: &Pubkey) -> Pubkey {
 /// The program's config, `["config"]`.
 pub fn config_pda() -> Pubkey {
     Pubkey::find_program_address(&[CONFIG_SEED], &program_id()).0
+}
+
+/// The program's `program/kpi` config, `["kpi_config"]`.
+pub fn kpi_config_pda() -> Pubkey {
+    Pubkey::find_program_address(&[KPI_CONFIG_SEED], &program_id()).0
 }
 
 /// The nullifier key of every note the authority owns: secret zero, as in Helius's timelock
@@ -164,6 +169,43 @@ pub fn commitment(owner_hash: &[u8; 32], close_key: &[u8; 32]) -> Result<[u8; 32
 /// the position with this commitment left its member. Only that member can claim it.
 pub fn end_hash(commitment: &[u8; 32]) -> Result<[u8; 32]> {
     poseidon(&[&right_align(u128::from(END_DOMAIN)), commitment]).map_err(err)
+}
+
+/// A `program/kpi` contract stake held as an authority-owned shielded note (amount 0; backing
+/// USDC sits in `program/kpi`'s Escrow). Works for binaries, 3-bucket ranges, and slope options.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContractStake {
+    pub contract: [u8; 32],
+    pub maker: [u8; 32],
+    pub side: u8,
+    pub units: u64,
+    pub cost: u64,
+    pub commitment: [u8; 32],
+}
+
+impl ContractStake {
+    pub fn contract_field(&self) -> Result<[u8; 32]> {
+        asset_field(&self.contract).map_err(err)
+    }
+
+    pub fn maker_field(&self) -> Result<[u8; 32]> {
+        asset_field(&self.maker).map_err(err)
+    }
+
+    /// The contract note's data hash, as the circuits' `position.ContractHash`.
+    pub fn data_hash(&self) -> Result<[u8; 32]> {
+        ensure!(self.side < 3, "a contract side is 0, 1, or 2");
+        poseidon(&[
+            &right_align(u128::from(KPI_DOMAIN)),
+            &self.contract_field()?,
+            &self.maker_field()?,
+            &right_align(u128::from(self.side)),
+            &right_align(u128::from(self.units)),
+            &right_align(u128::from(self.cost)),
+            &self.commitment,
+        ])
+        .map_err(err)
+    }
 }
 
 /// `list` with `commitment` in `place`. The place must be empty and the commitment on the list

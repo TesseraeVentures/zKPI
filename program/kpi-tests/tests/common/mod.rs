@@ -18,8 +18,9 @@ use std::collections::HashMap;
 use whether_kpi::instruction::{encode, Attestors, Instruction as Kpi, Quote};
 use whether_kpi::processor::{BPF_LOADER_UPGRADEABLE_ID, ED25519_PROGRAM_ID, SYSTEM_PROGRAM_ID};
 use whether_kpi::state::{
-    Config, ContractAccount, ContractSeeds, IndexAccount, Maker, StakeAccount, Used, CONFIG_SEED,
-    ESCROW_SEED, INDEX_SEED, MAKER_SEED, POOL_SEED, STAKE_SEED, TREASURY_SEED, USED_SEED,
+    Config, ContractAccount, ContractSeeds, IndexAccount, Maker, Ring, StakeAccount, Used,
+    CONFIG_SEED, ESCROW_SEED, INDEX_SEED, MAKER_SEED, POOL_SEED, RING_SEED, STAKE_SEED,
+    TREASURY_SEED, USED_SEED,
 };
 use whether_kpi::KpiError;
 use whether_kpi_tests::program_bytes;
@@ -752,6 +753,137 @@ impl World {
             Self::rw(*payer),
         ];
         self.send(&other, accounts, &Kpi::CloseUsed)
+    }
+
+    // ─── the privacy ring ────────────────────────────────────────────────────
+
+    pub fn ring_pda(&self) -> Address {
+        Address::find_program_address(&[RING_SEED], &self.program_id).0
+    }
+
+    pub fn ring_state(&self) -> Ring {
+        Ring::load(&self.data(&self.ring_pda()))
+    }
+
+    pub fn set_ring(&mut self, by: &Keypair, authority: Option<&Address>) -> Sent {
+        let accounts = vec![
+            Self::payer(by),
+            Self::ro(self.config()),
+            Self::rw(self.ring_pda()),
+            Self::ro(SYSTEM_PROGRAM_ID),
+        ];
+        self.send(
+            by,
+            accounts,
+            &Kpi::SetRing {
+                ring: authority.map(Address::to_bytes),
+            },
+        )
+    }
+
+    pub fn enter_ring(
+        &mut self,
+        ring: &Keypair,
+        payer: &Keypair,
+        named: &Named,
+        units: i64,
+        quote: &Quote,
+    ) -> Sent {
+        let contract = self.contract(named);
+        let house = self.house.pubkey();
+        let till = self.wallet(&ring.pubkey());
+        let message = self.quote_bytes(quote, &ring.pubkey(), &contract);
+        let check = Self::signed(&self.quoter, &message);
+        let accounts = vec![
+            Self::signs(ring),
+            Self::payer(payer),
+            Self::ro(self.config()),
+            Self::ro(self.ring_pda()),
+            Self::rw(contract),
+            Self::rw(self.escrow(&contract)),
+            Self::ro(self.maker(&house)),
+            Self::rw(self.pool(&house)),
+            Self::rw(self.used(&house, quote.id)),
+            Self::rw(till),
+            Self::rw(self.treasury()),
+            Self::ro(INSTRUCTIONS_ID),
+            Self::ro(TOKEN_PROGRAM_ID),
+            Self::ro(SYSTEM_PROGRAM_ID),
+        ];
+        let entry = self.ix(
+            accounts,
+            &Kpi::EnterRing {
+                units,
+                quote: *quote,
+            },
+        );
+        self.send_all(&[payer, ring], &[check, entry])
+    }
+
+    pub fn claim_ring(
+        &mut self,
+        ring: &Keypair,
+        named: &Named,
+        side: u8,
+        units: i64,
+        taker_paid: i64,
+    ) -> Sent {
+        let contract = self.contract(named);
+        let house = self.house.pubkey();
+        let till = self.wallet(&ring.pubkey());
+        let accounts = vec![
+            Self::signs(ring),
+            Self::ro(self.config()),
+            Self::ro(self.ring_pda()),
+            Self::rw(contract),
+            Self::rw(self.escrow(&contract)),
+            Self::rw(till),
+            Self::ro(self.maker(&house)),
+            Self::rw(self.pool(&house)),
+            Self::ro(TOKEN_PROGRAM_ID),
+        ];
+        self.send(
+            ring,
+            accounts,
+            &Kpi::ClaimRing {
+                side,
+                units,
+                taker_paid,
+            },
+        )
+    }
+
+    pub fn refund_ring(
+        &mut self,
+        ring: &Keypair,
+        named: &Named,
+        side: u8,
+        units: i64,
+        taker_paid: i64,
+    ) -> Sent {
+        let contract = self.contract(named);
+        let house = self.house.pubkey();
+        let till = self.wallet(&ring.pubkey());
+        let accounts = vec![
+            Self::signs(ring),
+            Self::ro(self.config()),
+            Self::ro(self.ring_pda()),
+            Self::rw(contract),
+            Self::rw(self.escrow(&contract)),
+            Self::rw(till),
+            Self::ro(self.maker(&house)),
+            Self::rw(self.pool(&house)),
+            Self::ro(TOKEN_PROGRAM_ID),
+        ];
+        self.send(
+            ring,
+            accounts,
+            &Kpi::RefundRing {
+                side,
+                units,
+                taker_paid,
+            },
+        )
     }
 
     // ─── reading ─────────────────────────────────────────────────────────────

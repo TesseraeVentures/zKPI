@@ -445,7 +445,7 @@ board's weekly binary takes them.
 To stop the instance, which leaves the weather site and its services as they are:
 
 ```
-cd ~ && ssh root@37.27.223.56 systemctl disable --now whether-zkpi-read.timer whether-zkpi-list.timer whether-zkpi-maker whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whether-zkpi-relayer whether-zkpi-attest whether-zkpi-rfq whether-zkpi-vaults-keeper whether-zkpi-vaults-api
+cd ~ && ssh root@37.27.223.56 systemctl disable --now whether-zkpi-read.timer whether-zkpi-collect.timer whether-zkpi-list.timer whether-zkpi-maker whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whether-zkpi-relayer whether-zkpi-attest whether-zkpi-rfq whether-zkpi-vaults-keeper whether-zkpi-vaults-api
 ```
 
 To stop new entries into the binary alone, the platform pauses the program. An observation,
@@ -797,3 +797,49 @@ card's contracts as ones that may be listed, at its next run. The listing's time
 each with the platform's key when its time comes, and the quote service offers its sides
 (section 12). To take an approval back, remove the id and deploy again: a contract that is
 listed stays on the chain and settles, and the house stops quoting it.
+
+## 22. The Privacy Ring on devnet
+
+Nothing in this section has been run yet. Ben creates the ring program's key, runs the Groth16
+key setup for all twelve circuits (never with `--insecure-test-keys`), deploys `whether_perps_ring`,
+and links it to both `program/collateral` (for private perps) and `program/kpi` (for private
+binary, range, protocol revenue, and option contracts).
+
+### 22.1 Generate the devnet ring program key and address file
+
+```
+cd ~ && solana-keygen new --no-bip39-passphrase -o ~/zkpi-ring-program.json
+```
+
+```
+cd /Volumes/BHOBAN256/zKPI/rings && cargo run --release -p whether-perps-ring-venue --bin whether-ring-setup -- ids --ring "$(solana-keygen pubkey ~/zkpi-ring-program.json)" --out deployments/devnet/deployment.rs
+```
+
+### 22.2 Run the Groth16 setup for all twelve circuits
+
+Run once on Ben's machine. Each circuit writes its verifying key into `rings/deployments/devnet/`
+and its proving key into `rings/deployments/devnet/keys/`:
+
+```
+cd /Volumes/BHOBAN256/zKPI/rings && for c in open fund withdraw open_position close_position margin liquidate end claim audit enter_contract claim_contract; do GOTOOLCHAIN=go1.27.3 cargo run --release -p whether-perps-ring-prover --bin whether-perps-ring-prover-setup -- "$c" "deployments/devnet/keys/$c" --rust-vk "deployments/devnet/${c}_vk.rs" || exit 1; done
+```
+
+### 22.3 Build and deploy the devnet ring program
+
+```
+cd /Volumes/BHOBAN256/zKPI/rings && CARGO_BUILD_SBF=$HOME/.local/share/whether-solana/bin/cargo-build-sbf ./build-sbf.sh devnet
+```
+
+```
+cd /Volumes/BHOBAN256/zKPI/rings && solana program deploy --url https://api.devnet.solana.com --program-id ~/zkpi-ring-program.json --upgrade-authority ~/deployer.json target/deploy-devnet/whether_perps_ring.so
+```
+
+### 22.4 Initialize the ring beside both zKPI programs
+
+Register the ring with the shielded pool program (SPP) and link it to `program/collateral`
+(`SetRing`) via `whether-ring-setup setup`, then register `program/kpi` on the ring (`SetKpi`,
+tag 15) and register the ring authority on `program/kpi` (`SetRing`, tag 18) with the platform
+key. Build the browser WASM wallet (`cd rings/wallet && ./build-browser.sh`) and run
+`whether-ring-venue` bound to `127.0.0.1:3198` behind the `/ring/` proxy block in
+`deploy/zkpi/nginx/zkpi.whether.market.conf`.
+

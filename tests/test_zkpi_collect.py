@@ -306,6 +306,13 @@ def test_one_run_reads_every_measure_and_refuses_another_chain(tmp_path):
     def only_one(document):
         measures = document["collected"]["measures"]
         document["collected"]["measures"] = {"axiom_sol": measures["axiom_sol"]}
+        # Drop cards tied to removed collected measures so the fixture stays valid
+        document["cards"] = [c for c in document["cards"]
+                             if c["measure"] not in ("raydium_usdc", "jupiter_jup")]
+        document["binary"]["listed"] = [c for c in document["binary"]["listed"]
+                                        if c not in ("RAY-USDC-7E", "JUP-BUYBACK-7E")]
+        for k in ("RAY-USDC-IDX", "JUP-BUYBACK-IDX"):
+            document["onchain"]["indices"].pop(k, None)
 
     cards = cards_with(only_one)
     axiom = collect.measures(cards)["axiom_sol"]
@@ -360,9 +367,15 @@ def test_the_cards_name_four_measures_and_each_counts_something():
 def test_the_measures_change_no_live_cards_hash():
     def without(document):
         del document["collected"]
+        document["cards"] = [c for c in document["cards"]
+                             if c["measure"] in ("burn", "tips", "apy")]
+        document["binary"]["listed"] = [c for c in document["binary"]["listed"]
+                                        if c not in ("RAY-USDC-7E", "JUP-BUYBACK-7E")]
+        for k in ("RAY-USDC-IDX", "JUP-BUYBACK-IDX"):
+            document["onchain"]["indices"].pop(k, None)
 
     with_them, bare = cards_with(), cards_with(without)
-    for card in with_them.cards:
+    for card in bare.cards:
         assert with_them.hash_of(card.id) == bare.hash_of(card.id)
     assert collect.measures(bare) == {}
 

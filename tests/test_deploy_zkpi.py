@@ -48,8 +48,9 @@ VAULTS = ["vaults-keeper", "vaults-api"]
 KEYS = ["platform", "house", "keeper", "relayer", "attestor", "quoter", "rfq"]
 BINARIES = ["maker", "perps-publisher", "perps-link", "perps-keeper", "perps-relayer", "perps-setup",
             "kpi-attest", "kpi-rfq", "kpi-setup", "vaults-keeper", "vaults-api", "vaults-setup"]
-SCRIPTS = ["build-linux.sh", "deploy-zkpi.sh", "host-check-zkpi.sh", "host-install-zkpi.sh",
-           "host-setup-zkpi.sh", "host-tls-zkpi.sh", "push-data.sh", "read-job.sh", "site.sh"]
+SCRIPTS = ["build-linux.sh", "collect-job.sh", "deploy-zkpi.sh", "host-check-zkpi.sh",
+           "host-install-zkpi.sh", "host-setup-zkpi.sh", "host-tls-zkpi.sh", "push-data.sh",
+           "read-job.sh", "site.sh"]
 SETTINGS = ["WHETHER_RPC_URL", "WHETHER_RPC_URLS", "WHETHER_ZKPI_PERPS_PROGRAM",
             "WHETHER_ZKPI_KPI_PROGRAM", "WHETHER_ZKPI_KEEPER_TOKENS", "WHETHER_ZKPI_MAKER",
             "WHETHER_ZKPI_SLOT_MS", "WHETHER_ZKPI_VAULTS_PROGRAM"]
@@ -116,10 +117,11 @@ def blocks(text: str) -> list[str]:
 
 def test_the_units_are_these_and_the_install_and_the_check_know_each():
     names = sorted(path.name for path in UNITS.iterdir())
-    services = ["attest", "keeper", "link", "list", "maker", "publisher", "read", "relayer", "rfq",
-                "vaults-api", "vaults-keeper"]
+    services = ["attest", "collect", "keeper", "link", "list", "maker", "publisher", "read",
+                "relayer", "rfq", "vaults-api", "vaults-keeper"]
     assert names == sorted([f"whether-zkpi-{name}.service" for name in services]
-                           + ["whether-zkpi-read.timer", "whether-zkpi-list.timer"])
+                           + ["whether-zkpi-collect.timer", "whether-zkpi-read.timer",
+                              "whether-zkpi-list.timer"])
     install = (ZKPI / "host-install-zkpi.sh").read_text()
     check = (ZKPI / "host-check-zkpi.sh").read_text()
     for name in services:
@@ -131,8 +133,8 @@ def test_the_units_are_these_and_the_install_and_the_check_know_each():
         assert f"Documentation=file://{CURRENT}/docs/zkpi_devnet.md" in text
     for name in ("maker", *CHAIN):
         assert "WantedBy=multi-user.target" in unit(name) and "Restart=always" in unit(name)
-    # the two jobs run once on their timers and are not started with the host themselves
-    for name in ("read", "list"):
+    # the timer jobs run once on their timers and are not started with the host themselves
+    for name in ("collect", "read", "list"):
         assert "Type=oneshot" in unit(name) and "[Install]" not in unit(name)
         timer = (UNITS / f"whether-zkpi-{name}.timer").read_text()
         assert "WantedBy=timers.target" in timer and "Persistent=true" in timer
@@ -457,18 +459,20 @@ def test_nginx_serves_the_site_and_routes_the_two_services():
     assert f"root {CURRENT}/site;" in site
     locations = re.findall(r"^    location (.+?) \{", site, re.M)
     assert locations == ["~ /\\.", "~ \\.part$", "/api/", "= /perps", "/perps/api/", "/vaults/api/",
-                         "@zkpi_service_down", "/data/", "/assets/fonts/", "= /", "= /perps/",
-                         "= /options", "= /options/", "= /strategies", "= /strategies/",
-                         "= /portfolio", "= /portfolio/", "/"]
+                         "/ring/", "@zkpi_service_down", "/data/", "/assets/fonts/", "= /",
+                         "= /perps/", "= /options", "= /options/", "= /strategies", "= /strategies/",
+                         "= /portfolio", "= /portfolio/", "= /start", "= /start/",
+                         "= /protocols", "= /protocols/", "= /private", "= /private/", "/"]
 
     def location(name: str) -> str:
         start = site.index(f"    location {name} {{")
         return site[start:site.index("\n    }\n", start)]
 
-    api, perps, vaults = location("/api/"), location("/perps/api/"), location("/vaults/api/")
+    api, perps, vaults, ring = (
+        location("/api/"), location("/perps/api/"), location("/vaults/api/"), location("/ring/"))
     assert "proxy_pass http://127.0.0.1:3197;" in api and "proxy_pass http://127.0.0.1:3196;" in perps
-    assert "proxy_pass http://127.0.0.1:3199;" in vaults
-    assert site.count("proxy_pass ") == 3
+    assert "proxy_pass http://127.0.0.1:3199;" in vaults and "proxy_pass http://127.0.0.1:3198;" in ring
+    assert site.count("proxy_pass ") == 4
     for routed in (api, perps, vaults):
         assert "limit_req zone=zkpi_trade" in routed
         assert "limit_except GET POST { deny all; }" in routed
@@ -882,7 +886,8 @@ def test_every_command_of_the_runbook_is_alone_in_its_block_and_begins_with_its_
         if "deploy/zkpi/" in command and "ssh " not in command:
             assert command.startswith(f"cd {worktree} && "), command
         if "target/release/" in command or "build-sbf" in command or "cargo " in command:
-            assert command.startswith(f"cd {worktree}/program && "), command
+            assert (command.startswith(f"cd {worktree}/program && ")
+                    or command.startswith("cd /Volumes/BHOBAN256/zKPI/rings && ")), command
     # zsh ties `path` to PATH: no loop here uses it
     assert not re.search(r"for path in", runbook)
 
@@ -972,7 +977,7 @@ def test_the_runbook_names_what_is_here_and_says_what_it_is():
     # The collars are approved on the cards, so the runbook lists them as decided and no
     # longer as left to Ben. What stays true is said once: a perp keeps the cap it is listed with.
     cards = (ROOT / "configs" / "zkpi" / "cards.yaml").read_text()
-    assert cards.count("status: approved") == 3 and "status: proposed" not in cards
+    assert cards.count("status: approved") == 5 and "status: proposed" not in cards
     assert '"Approve collars"' in runbook and "The collars are proposed" not in runbook
     assert runbook.count("A perp keeps the cap it was listed with") == 1
     # no hosted RPC's address, and no word the rules keep out
@@ -994,11 +999,11 @@ def section(number: int) -> str:
 def test_the_second_stages_steps_follow_what_has_been_run_and_say_none_of_them_has():
     runbook = RUNBOOK.read_text()
     titles = re.findall(r"^## (\d+)\. (.+)$", runbook, re.M)
-    assert [int(number) for number, _ in titles] == list(range(1, 22))
+    assert [int(number) for number, _ in titles] == list(range(1, 23))
     assert [title for _, title in titles[16:]] == [
         "What has been run", "The second stage: upgrade the index and contract program",
         "The vault program", "The release with the vaults, and its two services",
-        "Approve a proposed card"]
+        "Approve a proposed card", "The Privacy Ring on devnet"]
     # what has been run stands as it was, and the new sections say they have not been
     assert "| Section 13, the check | Every check passed on 29 November 2026" in section(17)
     assert "None of their steps has been run: section 17 speaks of sections 3\nto 13." in section(18)
@@ -1195,7 +1200,8 @@ def test_a_card_is_approved_by_one_line_of_the_cards_and_the_runbooks_edit_makes
     was, now = cards.DEFAULT.read_text().splitlines(), copy.read_text().splitlines()
     assert len(now) == len(was) + 1
     at = now.index("  - SOL-BURN-RANGE-7E")
-    assert now[at - 1] == "  - SOL-BURN-7E" and now[:at] + now[at + 1:] == was
+    assert now[at - 1] == "  - JUP-BUYBACK-7E" and now[:at] + now[at + 1:] == was
     # and no card is approved by anything here: the list is as Ben left it
-    assert [card.id for card in before.binaries() if before.listed(card.id)] == ["SOL-BURN-7E"]
+    assert [card.id for card in before.binaries() if before.listed(card.id)] == [
+        "SOL-BURN-7E", "RAY-USDC-7E", "JUP-BUYBACK-7E"]
 

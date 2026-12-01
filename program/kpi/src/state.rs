@@ -36,6 +36,7 @@ pub const POOL_SEED: &[u8] = b"pool";
 pub const STAKE_SEED: &[u8] = b"stake";
 pub const USED_SEED: &[u8] = b"used";
 pub const TREASURY_SEED: &[u8] = b"treasury";
+pub const RING_SEED: &[u8] = b"ring";
 
 pub const KIND_CONFIG: u8 = 1;
 pub const KIND_INDEX: u8 = 2;
@@ -43,6 +44,7 @@ pub const KIND_CONTRACT: u8 = 3;
 pub const KIND_MAKER: u8 = 4;
 pub const KIND_STAKE: u8 = 5;
 pub const KIND_USED: u8 = 6;
+pub const KIND_RING: u8 = 7;
 pub const LAYOUT_VERSION: u8 = 1;
 /// Where every account keeps the bump of its address.
 pub const BUMP: usize = 2;
@@ -487,6 +489,32 @@ impl Used {
     }
 }
 
+/// The privacy ring authorized to enter, claim and refund contracts via CPI, stored in its own
+/// PDA (`["ring"]`) so existing devnet Config accounts keep their 216-byte layout unchanged.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Ring {
+    pub bump: u8,
+    /// The ring program's authority PDA (`["authority"]`), or None when disabled.
+    pub authority: Option<[u8; 32]>,
+}
+
+impl Ring {
+    pub const LEN: usize = 40;
+
+    pub fn load(d: &[u8]) -> Self {
+        Ring {
+            bump: d[BUMP],
+            authority: (d[3] == 1).then(|| key_at(d, 8)),
+        }
+    }
+
+    pub fn store(&self, d: &mut [u8]) {
+        head(d, KIND_RING, self.bump);
+        d[3] = u8::from(self.authority.is_some());
+        put(d, 8, &self.authority.unwrap_or([0u8; 32]));
+    }
+}
+
 /// The attestors as an instruction names them: one to three keys someone can sign for, each
 /// once, and a count that must agree of at least one and no more than there are.
 pub fn check_attestors(attestors: &[[u8; 32]], needed: u8) -> bool {
@@ -672,6 +700,21 @@ mod tests {
         assert!(!is_kind(&d[..Used::LEN - 1], KIND_USED, Used::LEN));
         d[1] = 2;
         assert!(!is_kind(&d, KIND_USED, Used::LEN));
+
+        let ring = Ring {
+            bump: 243,
+            authority: Some([15; 32]),
+        };
+        let mut r = [0xAAu8; Ring::LEN];
+        ring.store(&mut r);
+        assert!(is_kind(&r, KIND_RING, Ring::LEN));
+        assert_eq!(Ring::load(&r), ring);
+        let cleared = Ring {
+            bump: 243,
+            authority: None,
+        };
+        cleared.store(&mut r);
+        assert_eq!(Ring::load(&r), cleared);
     }
 
     #[test]

@@ -28,7 +28,7 @@ for unit in $UNITS; do
   echo "$state  $unit"
   [ "$state" = active ] || fail=1
 done
-for timer in whether-zkpi-read.timer whether-zkpi-list.timer; do
+for timer in whether-zkpi-read.timer whether-zkpi-collect.timer whether-zkpi-list.timer; do
   state="$(systemctl is-active "$timer" || true)"
   echo "$state  $timer"
   [ "$state" = active ] || fail=1
@@ -136,11 +136,14 @@ echo "$code the quote service's contracts"
 [ "$code" = 200 ] || fail=1
 
 echo "== the site"
-for path in / /app.js /model.js /zkpi.css /assets/style.css /perps/ /perps/app.js /perps/wallet.js \
+for path in / /app.js /model.js /zkpi.css /assets/style.css /start/ /start/app.js /start/model.js /start/start.css \
+  /protocols/ /protocols/app.js /protocols/model.js /protocols/protocols.css \
+  /private/ /private/app.js /private/model.js /private/private.css \
+  /perps/ /perps/app.js /perps/wallet.js \
   /options/ /options/app.js /options/model.js /options/options.css \
   /strategies/ /strategies/app.js /strategies/model.js /strategies/strategies.css \
   /portfolio/ /portfolio/app.js /portfolio/model.js \
-  /data/zkpi.json /data/markets.json /data/options.json /api/contracts /api/options \
+  /data/zkpi.json /data/markets.json /data/options.json /data/protocols.json /api/contracts /api/options \
   /perps/api/health /perps/api/markets; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://$SITE$path")"
   echo "$code $path"
@@ -157,7 +160,7 @@ echo "$waiting file(s)"
 [ "$waiting" -le 3 ] || { echo "the link is behind: journalctl -u whether-zkpi-link"; fail=1; }
 
 echo "== the last lines of each journal"
-for unit in whether-zkpi-read whether-zkpi-list $UNITS $VAULT_UNITS; do
+for unit in whether-zkpi-read whether-zkpi-collect whether-zkpi-list $UNITS $VAULT_UNITS; do
   echo "-- $unit"
   journalctl -u "$unit" --no-pager -o cat -n 6
 done

@@ -1,0 +1,42 @@
+/* Top-30 Solana protocol revenue board: uses only Whether zKPI design-system tokens. */
+.summary-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.summary-stat { display: flex; flex-direction: column; gap: 4px; }
+.summary-number { font-size: 26px; font-weight: 600; color: var(--bright); line-height: 1.1; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 20px; }
+.proto-search { flex: 1 1 240px; min-height: 38px; padding: 8px 12px; background: var(--raised); border: 1px solid var(--border-control); border-radius: var(--radius); color: var(--bright); font-family: var(--sans); font-size: 13px; }
+.proto-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.proto-tab { min-height: 34px; padding: 5px 12px; background: transparent; border: 1px solid var(--border-control); border-radius: var(--radius); color: var(--muted); font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer; }
+.proto-tab:hover { color: var(--bright); background: var(--raised); }
+.proto-tab.on { background: var(--bright); color: var(--void); border-color: var(--bright); }
+
+.proto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; align-items: start; }
+.proto-card { display: flex; flex-direction: column; gap: 10px; }
+.proto-card.is-waiting { border: 1px dashed var(--rule); background: transparent; }
+.proto-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.proto-title-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.proto-rank { font-size: 11px; color: var(--ink-muted); }
+.proto-name { font-size: 17px; font-weight: 700; color: var(--bright); margin: 0; }
+.proto-cat { font-size: 11px; color: var(--muted); }
+.proto-status { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+.proto-status.is-ready { color: var(--long); }
+.proto-status.is-waiting { color: var(--ink-muted); }
+.proto-measure { margin: 0; font-size: 13px; color: var(--soft); }
+.proto-figure { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.proto-val { font-size: 24px; font-weight: 600; color: var(--bright); line-height: 1.1; }
+.proto-epoch { font-size: 11px; color: var(--muted); }
+
+.proto-verify { border-top: 1px solid var(--line); padding-top: 10px; font-size: 12px; color: var(--muted); }
+.proto-verify summary { cursor: pointer; color: var(--soft); font-weight: 600; }
+.proto-verify p { margin: 8px 0; color: var(--soft); line-height: 1.45; }
+.proto-verify dl { margin: 8px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; }
+.proto-verify dt { color: var(--muted); }
+.proto-verify dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+.proto-cmd { margin: 8px 0 0; padding: 6px 8px; background: var(--void); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; font-size: 11px; color: var(--bright); }
+
+.unmeasured-panel summary { cursor: pointer; font-weight: 700; color: var(--bright); }
+.table-scroll { overflow-x: auto; margin-top: 12px; }
+.unmeasured-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.unmeasured-table th, .unmeasured-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.unmeasured-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+.unmeasured-table td { color: var(--soft); }

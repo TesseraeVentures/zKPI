@@ -78,8 +78,9 @@ def test_a_card_says_where_its_inputs_are_read_and_how_it_is_rounded():
         assert contracts[contract]["reads"] == by_id[index]["reads"]
         assert contracts[contract]["measure"] == by_id[index]["measure"]
         assert (contracts[contract]["kind"], by_id[index]["kind"]) == ("binary", "perp")
-    # every measure a card has is one whose readings are named
-    assert {card.measure for card in cards_with().cards} <= set(publish.READS)
+    # every measure a card has is one whose readings are named (L1 or collected protocol)
+    counted = set((cards_with().collected.get("measures") or {}).keys())
+    assert {card.measure for card in cards_with().cards} <= set(publish.READS) | counted
 
 
 def test_the_contracts_are_the_ones_the_services_are_given():
@@ -210,7 +211,7 @@ def test_publish_writes_both_files_and_says_what_is_missing(tmp_path, capsys):
         shutil.copy(FIXTURES / name, reports / name)
     assert main(["--reports", str(reports), "publish", "--public", str(public)]) == 0
     assert sorted(path.name for path in public.iterdir()) == ["markets.json", "options.json",
-                                                              "zkpi.json"]
+                                                              "protocols.json", "zkpi.json"]
     # a web server reads them, whatever umask the job ran under
     assert {path.stat().st_mode & 0o777 for path in public.iterdir()} == {0o644}
     assert json.loads((public / "zkpi.json").read_bytes()) == made()

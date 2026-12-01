@@ -507,7 +507,7 @@ test("the options page names no money, fund, yield or launch, and bans the spec'
 test("the options page is one of the site's pages: its links, scripts and styles are ones the site has", () => {
   const anchors = [...new Set([...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((found) => found[1]))].sort();
   assert.deepEqual(anchors, ["#view", "../", "../#friday", "../#indices", "../#methodology", "../perps/",
-    "../portfolio/", "../strategies/", "./"]);
+    "../portfolio/", "../private/", "../protocols/", "../start/", "../strategies/", "./"]);
   // the board links to it, between Earnings Friday and the perps
   assert.match(read("zkpi/index.html"), /<a href="#friday">Earnings Friday<\/a>\s*<a href="options\/">Options<\/a>\s*<a href="perps\/">Perps<\/a>/);
   for (const anchor of ["indices", "friday", "methodology"]) assert.ok(ids(read("zkpi/index.html")).includes(anchor));

@@ -31,9 +31,9 @@ BURN = observed("SOL-REV-PERP")
 
 
 def everything(regime: int | None = 1064) -> dict[str, dict]:
-    """Every contract card measured on the published history of its index."""
+    """Every L1 contract card measured on the published history of its index."""
     return {rule.card: binary.measure(binary.cases(observed(rule.index), rule), rule, regime)
-            for rule in binary.rules(CARDS)}
+            for rule in binary.rules(CARDS) if rule.index in PUBLISHED["indices"]}
 
 
 def test_the_settings_are_the_cards_and_a_bad_one_is_refused():
@@ -61,13 +61,17 @@ def test_the_settings_are_the_cards_and_a_bad_one_is_refused():
 
 def test_each_contract_card_has_its_own_index_kind_and_timing():
     by_card = {rule.card: rule for rule in binary.rules(CARDS)}
-    assert list(by_card) == ["SOL-BURN-7E", "JITO-TIPS-7E", "SOL-APY-7E", "SOL-BURN-RANGE-7E"]
+    assert list(by_card) == [
+        "SOL-BURN-7E", "JITO-TIPS-7E", "SOL-APY-7E", "SOL-BURN-RANGE-7E",
+        "RAY-USDC-7E", "JUP-BUYBACK-7E"]
     assert [(rule.index, rule.measure, rule.levels) for rule in by_card.values()] == [
         ("SOL-REV-PERP", "burn", 1), ("JITO-MEV-PERP", "tips", 1), ("SOL-APY-PERP", "apy", 1),
-        ("SOL-REV-PERP", "burn", 2)]
+        ("SOL-REV-PERP", "burn", 2), ("RAY-USDC-IDX", "raydium_usdc", 1),
+        ("JUP-BUYBACK-IDX", "jupiter_jup", 1)]
     assert (RANGE.kind, RANGE.sides) == ("range", ("low", "mid", "high"))
     # an epoch's tips are final later than its burn, and the staking return needs the tips
-    assert [rule.observation_lag for rule in by_card.values()] == [21_600, 72_000, 72_000, 21_600]
+    assert [rule.observation_lag for rule in by_card.values()] == [
+        21_600, 72_000, 72_000, 21_600, 21_600, 21_600]
     # everything a card does not set apart is the section's
     for rule in by_card.values():
         assert (rule.half_spread, rule.least_price, rule.min_samples, rule.epochs) == (
@@ -83,7 +87,7 @@ def test_each_contract_card_has_its_own_index_kind_and_timing():
 def test_only_the_cards_named_as_listed_may_be_listed_and_quoted():
     assert {rule.card: rule.listed for rule in binary.rules(CARDS)} == {
         "SOL-BURN-7E": True, "JITO-TIPS-7E": False, "SOL-APY-7E": False,
-        "SOL-BURN-RANGE-7E": False}
+        "SOL-BURN-RANGE-7E": False, "RAY-USDC-7E": True, "JUP-BUYBACK-7E": True}
     # the owner approves a card by adding it to the list
     more = cards_with(lambda doc: doc["binary"]["listed"].append("JITO-TIPS-7E"))
     assert binary.settings(more, "JITO-TIPS-7E").listed
