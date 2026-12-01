@@ -1,0 +1,14 @@
+data/
+reports/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+*.part
+.DS_Store
+program/target/
+maker/target/
+rings/target/
+rings/circuits/build/
+rings/circuits/keys/

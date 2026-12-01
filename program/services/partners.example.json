@@ -1,0 +1,13 @@
+{
+  "partners": [
+    {
+      "id": "example-broker",
+      "kind": "introducing_broker",
+      "share": 0.25,
+      "fee_holiday_until": null,
+      "accounts": [
+        "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+      ]
+    }
+  ]
+}

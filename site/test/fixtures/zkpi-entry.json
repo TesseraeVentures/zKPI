@@ -1,0 +1,29 @@
+{
+  "asked": {
+    "side": "yes",
+    "units": 100
+  },
+  "contract": "BmQChXGEimSSWB6kbAGv6YYyXZryGMz7tWwkzUm37fw7",
+  "maker": "AtPfFt9P8Jk24yox1uFj4tBeJnV4R638oQh5LzUUGMpR",
+  "program": "9S8Kt3gsVVWYoS7FrVf3UuFhQJuGHq3VHpwGVri7L9fD",
+  "quote": {
+    "contract": "BmQChXGEimSSWB6kbAGv6YYyXZryGMz7tWwkzUm37fw7",
+    "fee": "0.150000",
+    "id": "001a224ed4ff0000",
+    "last_slot": 454464252,
+    "message": "AgEHEI2Wrk0fn4rOZ5HL3Mho5G0tUwZ2seMK7zNCQ2ciepDLfAszc2mplkp/+u81piZlTwOuAgPE+E6i42SVnRmP5RACgciBM8HVVIz0XlkptKuiRg0Siewcb5togvdmFWahQhUXbGcQ6DgHqO3F6C2jP0Yo5zYaiPs0EQ8seS8R3+KxaU69Y8hFniYzGKFrIEe9tW599RyhPck0VvEkrJ2p1Hxw2DtOUWOxG65Z6pJXkD/vGk5rKPfszzfmTaKbYdz3xZ5ZLtHeNKbEmRhYtpq1xeb4J9tKkc6cfUihTf4g5pbLn/Sou2j4HRpz2fTd7o9Zbx7RNhMS/rRQNQFJiijDQGq6HObePRzpDk+w+IXuskj8kZ6Nw8u9IfSgnwCOeXXD8wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA31G1nyT+74S+UKPg41A/wVwdEkn9Ipk/MpwRIAAAAAGp9UXGHvRZjXa1ARV/cLAwSTGjyFWdaXbustfCAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpfU1Mcuwea2fGAItDoMu5GMRVnug7ZldbNERU0xeLZwCsJoTObo4APUybVmQzXJiPIAJBR7UC5ZrhLJYVJpLtf8FuiAqqjLx8haOiPDgvdli+ksrHTnwDbBSS2XJWav06ZeaFMxAEDmvU0s3TvmNsZXKgVe0gxvAHFjXX7yRPkXsCCgCZAgEAMAD//xAA//9wAKkA//8Q/idclKGN9L7JNB7wTM2z0aeDJss0FH1BIkFKr9rnNSuMTgfVjyGGy/bYKntbCccB4csN1AJ+LYLdemUWqG1wVdHmTVj8J76yuHfPL6k+RNrNKPZU7QUA2PiJWNT/kAFLUElRVU9URX1NTHLsHmtnxgCLQ6DLuRjEVZ7oO2ZXWzREVNMXi2cAkuNsxWfCiNe98HIa8mDgHND1YpRunE0+fxyn4bWzPjZ8CzNzaamWSn/67zWmJmVPA64CA8T4TqLjZJWdGY/lEJ/0qLto+B0ac9n03e6PWW8e0TYTEv60UDUBSYoow0BqAWQAAAAAAAAA+pYBAAAAAAD8khYbAAAAAAAA/9ROIhoADQ4BAA8HBA4CCAMGBQsMCSoMZAAAAAAAAAABZAAAAAAAAAD6lgEAAAAAAPySFhsAAAAAAAD/1E4iGgA=",
+    "network": "localnet",
+    "pays": "10.418600",
+    "price": "0.104186",
+    "side": "yes",
+    "side_number": 1,
+    "slot": 454464102,
+    "status": 200,
+    "test_tokens": true,
+    "units": 100,
+    "wins": "100.000000"
+  },
+  "relayer": "AXhkQJCvL7qSpztPUWV3UKdBfxDMRH7VnD15dfL2stsC",
+  "signature": "jYYws97tCzPSK1twDxWv00alnyhYHPs00+gxQp0QUoGvsNs6wvx+DkwGj80W8ZhScSp4yyJq/aCBp+mbpnq+BA==",
+  "taker": "9MDTit7mGiGo5BxetZTXXSjAgFBRpcxywRiMTsGk1xN3"
+}

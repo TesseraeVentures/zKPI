@@ -1,0 +1,6 @@
+# Helius's crates and Agave's, under the localnet tests, need Rust 1.98.1. The program itself is
+# built by cargo-build-sbf with platform-tools' own compiler (build-sbf.sh).
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

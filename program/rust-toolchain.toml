@@ -1,0 +1,7 @@
+# Agave 4.4's crates, under LiteSVM, need Rust 1.98.1. The program itself is built by
+# cargo-build-sbf with platform-tools' own compiler (build-sbf.sh), and the core also builds
+# on the maker's toolchain, which depends on it.
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

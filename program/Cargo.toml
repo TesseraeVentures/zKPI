@@ -1,0 +1,25 @@
+# The weather perps program (docs/maker_stack_spec.md, package 8).
+#   core    the rules in whole numbers, shared with the maker's stubbed chain and the simulator
+#   solana  the Solana program: accounts and instructions around the core (pinocchio)
+#   tests   the program's SBF build run on the SVM in process (LiteSVM). Build it first
+#           with ./build-sbf.sh. It runs on a local SVM only and is deployed nowhere.
+#   collateral        the program with the collateral rules of
+#                     docs/collateral_and_makers_spec.md (package 3): a platform, makers with
+#                     pools, margin, the mark, funding and liquidation. The ring still runs on
+#                     `solana` until it is moved to these rules.
+#   collateral-tests  that program's SBF build on the SVM. Deployed nowhere.
+#   kpi               an index on chain and the contracts that settle on it
+#                     (docs/zkpi_program.md, part B): attestors post each epoch's observation,
+#                     and a binary or a range pays 1.00 a unit, fully backed
+#   kpi-tests         that program's SBF build on the SVM. Deployed nowhere.
+#   vaults            strategy vaults on the program with collateral (docs/zkpi_vaults.md):
+#                     depositors hold shares of a vault that runs one published rule, with
+#                     money in and out at a settlement once an epoch
+#   vaults-tests      that program's SBF build on the SVM, beside the program with collateral.
+#                     Deployed nowhere.
+#   services          what runs beside that program: the platform's publisher of terms, the
+#                     house maker's link and a keeper. They send to Solana devnet or to a
+#                     local validator, and the keys they sign with are Ben's to make.
+[workspace]
+resolver = "2"
+members = ["core", "collateral", "collateral-tests", "services", "kpi", "kpi-tests", "vaults", "vaults-tests"]

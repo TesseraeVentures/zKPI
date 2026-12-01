@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What one address holds across the zKPI test on Solana devnet: perps, contracts, options and vaults, with test tokens that are worth nothing.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090C">
+<title>Whether zKPI · portfolio · devnet test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="../zkpi.css">
+<link rel="stylesheet" href="../strategies/strategies.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="zkpi">
+<a class="skip" href="#view">Skip to the test</a>
+<div class="pinned">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Whether zKPI, a devnet test">
+      <span class="wordmark">WHETHER</span>
+      <span class="rule" aria-hidden="true"></span>
+      <svg class="eclipse" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="eclipse-mask"><rect width="48" height="48" fill="#fff"/><circle cx="20" cy="20" r="20" fill="#000"/></mask></defs><circle class="eclipse-crescent" cx="24" cy="24" r="21" mask="url(#eclipse-mask)"/><circle class="eclipse-ring" cx="24" cy="24" r="21"/></svg>
+      <span class="zkpi-name">zKPI</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../#indices">Indices</a>
+      <a href="../#friday">Earnings Friday</a>
+      <a href="../options/">Options</a>
+      <a href="../perps/">Perps</a>
+      <a href="../strategies/">Strategies</a>
+      <a class="on" href="./" aria-current="page">Portfolio</a>
+      <a href="../#methodology">Methodology</a>
+    </nav>
+    <div class="status">
+      <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
+      <span id="network" class="venue mono off">NOT RUNNING</span>
+    </div>
+  </header>
+  <div class="iris" aria-hidden="true"></div>
+  <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened on this page are public.</div>
+  <div id="down" class="stale" role="status" hidden></div>
+</div>
+<main id="view" tabindex="-1">
+  <noscript><p class="noscript">This test needs JavaScript: your key is made and kept by this browser.</p></noscript>
+
+  <section class="intro">
+    <h1>What your address holds</h1>
+    <p class="lede">Every position here is public. This page reads, for the address this browser keeps the key of, what anyone can read of it from devnet: its perps, its stakes in contracts and options, and its holdings in the vaults. Nothing can be changed from this page.</p>
+    <div class="wallet-line panel">
+      <div class="wallet-parts">
+        <span><span class="lbl">Your address · public</span> <span id="address" class="mono">–</span>
+          <button id="address-copy" class="mini" type="button" disabled>Copy</button></span>
+        <span><span class="lbl">Your test USDC · public</span> <span id="balance" class="mono">–</span>
+          <a id="faucet-link" class="mini" href="../perps/">Get test USDC</a></span>
+      </div>
+      <p id="nothing" class="small" hidden>This address holds nothing in the test yet.</p>
+    </div>
+  </section>
+
+  <div class="held-list">
+    <section id="perps" class="panel held-part" aria-labelledby="perps-title">
+      <div class="section-head">
+        <h2 id="perps-title">Perps · public</h2>
+        <a class="mini" href="../perps/">Trade on the perps page</a>
+      </div>
+      <p class="small">Each position with the margin it holds as collateral. What it has made is at the mark, the price the perps program values a position at.</p>
+      <div class="table-scroll">
+        <table id="perps-table" class="figures" hidden>
+          <caption class="lbl">Open positions · test USDC</caption>
+          <thead><tr>
+            <th scope="col">Market</th><th scope="col">Holds</th><th scope="col">Entered at</th>
+            <th scope="col">Mark</th><th scope="col">Margin</th><th scope="col">Made at the mark</th>
+            <th scope="col">Liquidated from</th>
+          </tr></thead>
+          <tbody id="perps-rows"></tbody>
+        </table>
+      </div>
+      <p id="perps-none" class="small held-none">The perps relayer is not running.</p>
+    </section>
+
+    <section id="stakes" class="panel held-part" aria-labelledby="stakes-title">
+      <div class="section-head">
+        <h2 id="stakes-title">Contracts and options · public</h2>
+        <span><a class="mini" href="../#friday">Earnings Friday</a><a class="mini" href="../options/">Options</a></span>
+      </div>
+      <p class="small">Each stake is held until its contract settles. It cannot be sold back before, so nothing can be done with it here or elsewhere until then.</p>
+      <div class="table-scroll">
+        <table id="stakes-table" class="figures" hidden>
+          <caption class="lbl">Stakes</caption>
+          <thead><tr>
+            <th scope="col">Contract</th><th scope="col">Holds</th><th scope="col">Would receive</th>
+          </tr></thead>
+          <tbody id="stakes-rows"></tbody>
+        </table>
+      </div>
+      <p id="stakes-none" class="small held-none">The quote service is not running.</p>
+    </section>
+
+    <section id="vaults" class="panel held-part" aria-labelledby="vaults-title">
+      <div class="section-head">
+        <h2 id="vaults-title">Vaults · public</h2>
+        <a class="mini" href="../strategies/">Deposit or withdraw on the strategies page</a>
+      </div>
+      <p class="small">Shares are worth what the vault is worth at each market's index now. A deposit that waits, and shares marked to be paid out, are dealt at the vault's next settlement.</p>
+      <div class="table-scroll">
+        <table id="vaults-table" class="figures" hidden>
+          <caption class="lbl">Holdings · test USDC</caption>
+          <thead><tr>
+            <th scope="col">Vault</th><th scope="col">Shares</th><th scope="col">Worth at the index</th>
+            <th scope="col">Waiting to come in</th><th scope="col">Shares marked to go out</th><th scope="col">Standing</th>
+          </tr></thead>
+          <tbody id="vaults-rows"></tbody>
+        </table>
+      </div>
+      <p id="vaults-none" class="small held-none">The vaults' service is not running.</p>
+    </section>
+  </div>
+  <p id="read-line" class="small mono"></p>
+</main>
+
+<footer class="foot">
+  <p><strong>A test.</strong> This page reads test tokens and positions on Solana devnet, a network for testing that is reset from time to time. The tokens are worth nothing, there is no money, and nothing here is an offer of any product. Your address and everything it holds here are public on devnet.</p>
+  <p>The indices are read from Solana mainnet by a program that holds no key and sends nothing. <span id="credits"></span></p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

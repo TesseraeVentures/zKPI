@@ -1,0 +1,28 @@
+[package]
+name = "whether-vaults"
+version = "0.1.0"
+description = "Strategy vaults on the perps program with collateral: depositors hold shares of a vault that runs one published rule, with money in and out at a settlement once an epoch, through a gate and under a cap"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+whether-program-core = { path = "../core" }
+# the perps program a vault trades on: its accounts as it lays them out, and the token program
+# as it uses it
+whether-perps-collateral = { path = "../collateral", features = ["no-entrypoint"] }
+pinocchio = { version = "0.10", features = ["cpi"] }
+
+# off chain the program's address derivation needs the curve (on chain it is a syscall), so the
+# processor builds and runs on the host too
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-address = { version = "2", features = ["curve25519"] }
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))']

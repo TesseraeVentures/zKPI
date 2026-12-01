@@ -1,0 +1,12 @@
+[package]
+name = "maker-pricing"
+description = "The pricing machine: from the state, the curve the house wants on chain."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+maker-log.workspace = true
+maker-state.workspace = true
+whether-fill.workspace = true

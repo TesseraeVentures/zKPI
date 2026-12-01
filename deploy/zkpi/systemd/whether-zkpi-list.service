@@ -1,0 +1,58 @@
+# The weekly binary's listing for the zKPI test on Solana devnet (`kpi-setup list-contracts`):
+# one pass that lists each contract the reader's file says may be listed now and the chain
+# does not hold yet. A contract is listed about a week before it settles, so most passes list
+# nothing. It holds the platform's devnet key, a file only root can read, handed to this unit
+# alone as a credential: the same key the publisher holds. The file's moments become slots at
+# the slot time the settings give, which Ben measures on devnet. It writes nothing on the
+# host. The program checks the cluster's genesis hash before it sends anything and stops on
+# any other.
+#
+# It does not run until Ben has put the platform's key and the settings in place.
+[Unit]
+Description=Whether zKPI, devnet test: list the week's contract
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/platform.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+ConditionPathExists=/var/lib/whether-zkpi/reports/onchain.json
+
+[Service]
+Type=oneshot
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=platform:/etc/whether-zkpi/platform.json
+ExecStart=/opt/whether-zkpi/current/bin/kpi-setup list-contracts --network devnet --program ${WHETHER_ZKPI_KPI_PROGRAM} --keypair %d/platform --file /var/lib/whether-zkpi/reports/onchain.json --slot-ms ${WHETHER_ZKPI_SLOT_MS}
+TimeoutStartSec=5min
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+

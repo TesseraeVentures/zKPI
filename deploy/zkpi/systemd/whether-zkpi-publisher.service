@@ -1,0 +1,62 @@
+# The platform's publisher for the zKPI test on Solana devnet (`perps-publisher`): it lists
+# each of the three perps of the zKPI price file with its collar, and publishes each one's
+# terms with every new file. It holds the platform's devnet key, a file only root can read,
+# handed to this unit alone as a credential, with the platform's numbers beside it. A change
+# to the numbers takes effect when this unit is restarted. Test tokens only: the program
+# checks the cluster's genesis hash before it sends anything and stops on any other.
+#
+# It does not start until Ben has put the platform's key, the numbers and the settings in
+# place.
+[Unit]
+Description=Whether zKPI, devnet test: the platform's publisher of terms
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/platform.json
+ConditionPathExists=/etc/whether-zkpi/numbers.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=platform:/etc/whether-zkpi/platform.json
+LoadCredential=numbers:/etc/whether-zkpi/numbers.json
+ExecStart=/opt/whether-zkpi/current/bin/perps-publisher --network devnet --program ${WHETHER_ZKPI_PERPS_PROGRAM} --keypair %d/platform --prices /var/lib/whether-zkpi/reports/fair_values.json --numbers %d/numbers --registry /var/lib/whether-zkpi/platform/registry.json --every-secs 30
+Restart=always
+RestartSec=10
+ReadWritePaths=/var/lib/whether-zkpi/platform
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

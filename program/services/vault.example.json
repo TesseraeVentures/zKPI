@@ -1,0 +1,15 @@
+{
+  "bounds": {
+    "min_wait_secs": 3600,
+    "max_share": 1.0,
+    "max_lockup_days": 730,
+    "list_required": false
+  },
+  "vault": {
+    "wait_secs": 3600,
+    "listed": false,
+    "tiers": [
+      { "cap": 25000000, "share": 0.85, "lockup_days": 182 }
+    ]
+  }
+}

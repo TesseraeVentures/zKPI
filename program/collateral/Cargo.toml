@@ -1,0 +1,38 @@
+[package]
+name = "whether-perps-collateral"
+version = "0.1.0"
+description = "The weather perps program with collateral: a platform lists markets and publishes their terms, admitted makers fund a pool and quote a curve, traders post margin, and keepers mark, fund and liquidate"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+# The zk-TEE's verifying key (docs/zk_tee.md). With neither feature the program has none, and
+# refuses every RegisterAttestedQuoter: that is the build the services run and the devnet
+# program is, until Ben's set-up has made a key.
+#   insecure-test-setup  the key from a fixed public seed, for the tests on a local SVM only:
+#                        anyone can forge a proof it accepts. build-sbf.sh builds it apart, into
+#                        target/deploy/test, so it is never the program that is deployed
+#   devnet-attest        the key from the set-up Ben runs, in src/verifying_keys/attest_devnet.rs
+insecure-test-setup = []
+devnet-attest = []
+
+[dependencies]
+whether-program-core = { path = "../core" }
+pinocchio = { version = "0.10", features = ["cpi"] }
+# the zk-TEE's epoch proof (docs/zk_tee.md): the rings' verifier and their Poseidon, which is the
+# circuit's, through the chain's syscalls on Solana
+groth16-solana = "0.3.1"
+spr-hasher = { git = "https://github.com/helius-labs/zolana", rev = "ca4cf4f6f0c83c0b225342e4bc6f16b3da83eb08", default-features = false }
+
+# off chain the program's address derivation needs the curve (on chain it is a syscall), so the
+# processor builds and runs on the host too
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-address = { version = "2", features = ["curve25519"] }
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))']

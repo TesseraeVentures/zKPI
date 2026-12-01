@@ -1,0 +1,63 @@
+# The vaults' crank for the zKPI test on Solana devnet (`vaults-keeper`): it settles a vault
+# whose settlement epoch has come, pays each holding the settlement dealt, gathers what was
+# paid into another account of a vault's, and trades each vault toward its rule's target,
+# at a moment chosen at random within two hours of a settlement. Every instruction it sends
+# is one anyone may send. It is handed the keeper's devnet key, the one the perps' keeper
+# holds, a file only root can read, as a credential: the key pays the fees and signs for
+# nothing else. It writes nothing on the host. Test tokens only: the program checks the
+# cluster's genesis hash before it sends anything and stops on any other.
+#
+# It does not start until Ben has deployed the vault program and written its address in the
+# settings: until then the condition below is not met, the unit is passed over, and nothing
+# of it runs.
+[Unit]
+Description=Whether zKPI, devnet test: the vaults' crank
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/keeper.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=keeper:/etc/whether-zkpi/keeper.json
+ExecCondition=/usr/bin/test "${WHETHER_ZKPI_VAULTS_PROGRAM}" != ""
+ExecStart=/opt/whether-zkpi/current/bin/vaults-keeper --network devnet --program ${WHETHER_ZKPI_VAULTS_PROGRAM} --keypair %d/keeper --every-secs 10 --quiet-secs 60 --window-secs 7200
+Restart=always
+RestartSec=10
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

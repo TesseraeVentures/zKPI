@@ -1,0 +1,52 @@
+/* The Strategies page and the Portfolio page: what they add to the zKPI page's stylesheet
+   (../zkpi.css), with the same tokens and the same rules. Nothing is lifted by a shadow,
+   nothing is a gradient, and every corner is the one radius. */
+
+.vault-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; align-items: start; }
+.vault { display: flex; flex-direction: column; gap: 10px; }
+.vault p { margin: 0; font-size: 13px; color: var(--soft); max-width: 72ch; }
+.vault .vault-name { font-size: 20px; line-height: 1.25; margin: 0; }
+.vault .vault-rule { font-size: 14px; color: var(--text); }
+.vault .vault-risk { color: var(--warn); }
+.vault h4 { margin: 8px 0 0; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.vault .facts { padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* what a vault holds, and what an address holds: a table of figures */
+.table-scroll { overflow-x: auto; }
+.figures { width: 100%; border-collapse: collapse; font-size: 13px; }
+.figures caption { text-align: left; padding-bottom: 8px; }
+.figures th, .figures td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.figures .ticker { white-space: nowrap; }
+.figures th:first-child, .figures td:first-child { text-align: left; padding-left: 0; }
+.figures thead th { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.figures tbody th { font-weight: 600; color: var(--bright); }
+.figures td { color: var(--soft); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.figures .is-long { color: var(--long); }
+.figures .is-short { color: var(--short); }
+.figures .words { font-family: var(--sans); white-space: normal; }
+.figures[hidden] { display: none; }
+
+.holders summary { cursor: pointer; font-size: 13px; color: var(--soft); min-height: 24px; }
+.holders ul, .yours ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
+.yours { padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* the two things a depositor asks for: each a figure and its button */
+.asks-of { display: grid; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ask-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.ask-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.ask-row input { width: 150px; min-height: 40px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--border-control); border-radius: var(--radius); color: var(--bright); font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ask-row .mini { min-height: 40px; margin-left: 0; }
+.ask-row .cta, .ask-row .ghost-button { flex: 1 1 200px; justify-content: center; }
+/* a button is an inline flex box, which would show it though it is hidden */
+.ask-row [hidden] { display: none; }
+
+/* the Portfolio page: one panel for each place something is held. The class `held` alone
+   is the site's own name for something else */
+.held-list { display: grid; gap: 24px; }
+.held-part p { margin: 0 0 8px; font-size: 13px; color: var(--soft); max-width: 86ch; }
+.held-part .section-head { margin-bottom: 8px; }
+.held-none { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .vault-list { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,5952 @@
+[
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0407533854097013,
+    "half_spread": 0.2601883463524253,
+    "slope": 0.15729106042034763
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "3D",
+    "daily_move": 0.508091024221739,
+    "half_spread": 0.12702275605543475,
+    "slope": 0.07678877350798856
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1W",
+    "daily_move": 0.33534022824363763,
+    "half_spread": 0.08383505706090941,
+    "slope": 0.050680613526209436
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "2W",
+    "daily_move": 0.36347083254579954,
+    "half_spread": 0.09086770813644988,
+    "slope": 0.05493204584723947
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1M",
+    "daily_move": 0.2777117201397587,
+    "half_spread": 0.06942793003493967,
+    "slope": 0.041971106281576825
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "3M",
+    "daily_move": 0.11323503512654945,
+    "half_spread": 0.028308758781637362,
+    "slope": 0.017113428600358464
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "6M",
+    "daily_move": 0.0639945086244773,
+    "half_spread": 0.015998627156119324,
+    "slope": 0.009671613144607398
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.04959537754992863,
+    "half_spread": 0.012398844387482158,
+    "slope": 0.007495444776963069
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.030686440296469553,
+    "half_spread": 0.007671610074117388,
+    "slope": 0.004637700729512698
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.01238627991676922,
+    "half_spread": 0.003096569979192305,
+    "slope": 0.0018719623016214741
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "1D",
+    "daily_move": 1.7488930117451837,
+    "half_spread": 0.43722325293629594,
+    "slope": 0.2643135638428366
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "3D",
+    "daily_move": 0.8764851019171642,
+    "half_spread": 0.21912127547929106,
+    "slope": 0.13246487886168748
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "1W",
+    "daily_move": 0.565836061906887,
+    "half_spread": 0.14145901547672174,
+    "slope": 0.08551589209231518
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "2W",
+    "daily_move": 0.4590021967292754,
+    "half_spread": 0.11475054918231885,
+    "slope": 0.06936988461526437
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "1M",
+    "daily_move": 0.316435525544478,
+    "half_spread": 0.0791088813861195,
+    "slope": 0.04782350945509305
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "3M",
+    "daily_move": 0.137907821083805,
+    "half_spread": 0.03447695527095125,
+    "slope": 0.0208422741858218
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "6M",
+    "daily_move": 0.08421301608322632,
+    "half_spread": 0.02105325402080658,
+    "slope": 0.012727275055379308
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "1Y",
+    "daily_move": 0.058060070144840666,
+    "half_spread": 0.014515017536210166,
+    "slope": 0.008774730045741563
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "2Y",
+    "daily_move": 0.03877366688120961,
+    "half_spread": 0.009693416720302403,
+    "slope": 0.005859938834337731
+  },
+  {
+    "market": "dallas_tmax_station",
+    "tenor": "5Y",
+    "daily_move": 0.019547849031140752,
+    "half_spread": 0.004886962257785188,
+    "slope": 0.0029543040129863343
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0071320196833624,
+    "half_spread": 0.2517830049208406,
+    "slope": 0.15220979876699794
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "3D",
+    "daily_move": 0.45700363577707853,
+    "half_spread": 0.11425090894426963,
+    "slope": 0.06906783825549011
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3415544006371052,
+    "half_spread": 0.0853886001592763,
+    "slope": 0.05161977334937791
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "2W",
+    "daily_move": 0.30194449536053103,
+    "half_spread": 0.07548612384013276,
+    "slope": 0.04563345219833089
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "1M",
+    "daily_move": 0.32418018256430936,
+    "half_spread": 0.08104504564107734,
+    "slope": 0.04899397436284026
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "3M",
+    "daily_move": 0.13449113532942206,
+    "half_spread": 0.033622783832355514,
+    "slope": 0.020325903897755498
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06670411398342793,
+    "half_spread": 0.016676028495856983,
+    "slope": 0.010081121012854423
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.048666986163120055,
+    "half_spread": 0.012166746540780014,
+    "slope": 0.007355135201454213
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.027682079238788775,
+    "half_spread": 0.006920519809697194,
+    "slope": 0.0041836458657255595
+  },
+  {
+    "market": "northern_virginia_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.011029503391048691,
+    "half_spread": 0.002757375847762173,
+    "slope": 0.0016669100563193784
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0151117597178136,
+    "half_spread": 0.2537779399294534,
+    "slope": 0.15341579222279
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "3D",
+    "daily_move": 0.515829625366872,
+    "half_spread": 0.128957406341718,
+    "slope": 0.07795832317974764
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3486754843721914,
+    "half_spread": 0.08716887109304786,
+    "slope": 0.05269599642752132
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "2W",
+    "daily_move": 0.3009581784321489,
+    "half_spread": 0.07523954460803722,
+    "slope": 0.04548438822433797
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "1M",
+    "daily_move": 0.296693083860725,
+    "half_spread": 0.07417327096518125,
+    "slope": 0.04483979628033172
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "3M",
+    "daily_move": 0.13628060368054287,
+    "half_spread": 0.03407015092013572,
+    "slope": 0.020596349690661223
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06704040257624817,
+    "half_spread": 0.016760100644062043,
+    "slope": 0.010131944954542723
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.043839421138641366,
+    "half_spread": 0.010959855284660341,
+    "slope": 0.0066255360162932484
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.02491369632136399,
+    "half_spread": 0.0062284240803409975,
+    "slope": 0.0037652548320419115
+  },
+  {
+    "market": "atlanta_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.011589125648729348,
+    "half_spread": 0.002897281412182337,
+    "slope": 0.0017514868442303473
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "1D",
+    "daily_move": 0.7916286758253878,
+    "half_spread": 0.19790716895634694,
+    "slope": 0.11964036401449132
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "3D",
+    "daily_move": 0.38883418559447885,
+    "half_spread": 0.09720854639861971,
+    "slope": 0.05876525816513355
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3466395074614805,
+    "half_spread": 0.08665987686537012,
+    "slope": 0.052388295321989
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "2W",
+    "daily_move": 0.39527929382757226,
+    "half_spread": 0.09881982345689307,
+    "slope": 0.059739319765815355
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "1M",
+    "daily_move": 0.21771961167523593,
+    "half_spread": 0.05442990291880898,
+    "slope": 0.03290438356943051
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "3M",
+    "daily_move": 0.08176661872940048,
+    "half_spread": 0.02044165468235012,
+    "slope": 0.012357546319074193
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "6M",
+    "daily_move": 0.04890518143012977,
+    "half_spread": 0.012226295357532443,
+    "slope": 0.007391134110187349
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.03502978962785162,
+    "half_spread": 0.008757447406962904,
+    "slope": 0.005294119465868917
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.01810215253701991,
+    "half_spread": 0.004525538134254978,
+    "slope": 0.002735813121874095
+  },
+  {
+    "market": "phoenix_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.008103751944383049,
+    "half_spread": 0.002025937986095762,
+    "slope": 0.0012247356142047886
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0567478333736946,
+    "half_spread": 0.26418695834342365,
+    "slope": 0.15970833209715724
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "3D",
+    "daily_move": 0.5205747684642904,
+    "half_spread": 0.1301436921160726,
+    "slope": 0.07867546578058138
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3538060695539084,
+    "half_spread": 0.0884515173884771,
+    "slope": 0.053471391631728614
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "2W",
+    "daily_move": 0.36022487809447573,
+    "half_spread": 0.09005621952361893,
+    "slope": 0.054441478509306786
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "1M",
+    "daily_move": 0.40454748109487976,
+    "half_spread": 0.10113687027371994,
+    "slope": 0.061140038729487305
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "3M",
+    "daily_move": 0.16320121398767262,
+    "half_spread": 0.040800303496918155,
+    "slope": 0.02466491329250286
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "6M",
+    "daily_move": 0.08372891765568712,
+    "half_spread": 0.02093222941392178,
+    "slope": 0.012654112329143744
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.06492364476617754,
+    "half_spread": 0.016230911191544385,
+    "slope": 0.009812035276355132
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.040642806627828425,
+    "half_spread": 0.010160701656957106,
+    "slope": 0.006142425518446626
+  },
+  {
+    "market": "chicago_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.015263997535318286,
+    "half_spread": 0.0038159993838295715,
+    "slope": 0.002306877298927695
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "1D",
+    "daily_move": 0.9594437840907186,
+    "half_spread": 0.23986094602267966,
+    "slope": 0.14500258402131685
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "3D",
+    "daily_move": 0.50328077751271,
+    "half_spread": 0.1258201943781775,
+    "slope": 0.07606179167314318
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3083345472373492,
+    "half_spread": 0.0770836368093373,
+    "slope": 0.04659919302601997
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "2W",
+    "daily_move": 0.2637567257043746,
+    "half_spread": 0.06593918142609365,
+    "slope": 0.03986206113824776
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "1M",
+    "daily_move": 0.17176616966173558,
+    "half_spread": 0.042941542415433895,
+    "slope": 0.025959351513231112
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "3M",
+    "daily_move": 0.07529706385964292,
+    "half_spread": 0.01882426596491073,
+    "slope": 0.011379790051184465
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "6M",
+    "daily_move": 0.04789133118657142,
+    "half_spread": 0.011972832796642855,
+    "slope": 0.007237908973327532
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.04071995822464454,
+    "half_spread": 0.010179989556161135,
+    "slope": 0.006154085587629636
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.033119546506690405,
+    "half_spread": 0.008279886626672601,
+    "slope": 0.005005420749727013
+  },
+  {
+    "market": "silicon_valley_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.021666358116839087,
+    "half_spread": 0.005416589529209772,
+    "slope": 0.003274478364827099
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "1D",
+    "daily_move": 0.6836023794097332,
+    "half_spread": 0.1709005948524333,
+    "slope": 0.10331414211148764
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "3D",
+    "daily_move": 0.29221356852661434,
+    "half_spread": 0.07305339213165359,
+    "slope": 0.04416279851414706
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "1W",
+    "daily_move": 0.24497222561015206,
+    "half_spread": 0.061243056402538014,
+    "slope": 0.03702312351795525
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "2W",
+    "daily_move": 0.2814473832785814,
+    "half_spread": 0.07036184581964534,
+    "slope": 0.04253568423512085
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "1M",
+    "daily_move": 0.19103871020811278,
+    "half_spread": 0.047759677552028194,
+    "slope": 0.028872047625519502
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "3M",
+    "daily_move": 0.0779265799489394,
+    "half_spread": 0.01948164498723485,
+    "slope": 0.01177719387410356
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "6M",
+    "daily_move": 0.04676403327266974,
+    "half_spread": 0.011691008318167434,
+    "slope": 0.007067538271898163
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.039591677335004724,
+    "half_spread": 0.009897919333751181,
+    "slope": 0.005983566327186781
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.028869746214879404,
+    "half_spread": 0.007217436553719851,
+    "slope": 0.004363140259608297
+  },
+  {
+    "market": "hillsboro_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.020899058016193517,
+    "half_spread": 0.005224764504048379,
+    "slope": 0.003158514825161388
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "1D",
+    "daily_move": 1.1930765511153096,
+    "half_spread": 0.2982691377788274,
+    "slope": 0.1803119533583877
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "3D",
+    "daily_move": 0.5479299637423349,
+    "half_spread": 0.13698249093558373,
+    "slope": 0.08280970904474862
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "1W",
+    "daily_move": 0.32840010409525516,
+    "half_spread": 0.08210002602381379,
+    "slope": 0.04963173921837501
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "2W",
+    "daily_move": 0.39998238849050743,
+    "half_spread": 0.09999559712262686,
+    "slope": 0.06045010750588996
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "1M",
+    "daily_move": 0.27632623019927655,
+    "half_spread": 0.06908155754981914,
+    "slope": 0.041761714522688266
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "3M",
+    "daily_move": 0.1062681499513873,
+    "half_spread": 0.026567037487846824,
+    "slope": 0.016060509847087557
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06826320610995762,
+    "half_spread": 0.017065801527489405,
+    "slope": 0.01031674960394311
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.04546074461433374,
+    "half_spread": 0.011365186153583435,
+    "slope": 0.006870569750846671
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.027411002942396,
+    "half_spread": 0.006852750735599,
+    "slope": 0.0041426775837942395
+  },
+  {
+    "market": "abilene_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.01414305432948174,
+    "half_spread": 0.003535763582370435,
+    "slope": 0.002137466996747792
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0017460722031755,
+    "half_spread": 0.25043651805079387,
+    "slope": 0.15139581016758213
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "3D",
+    "daily_move": 0.5027036156370426,
+    "half_spread": 0.12567590390926064,
+    "slope": 0.07597456408903863
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3618035993373122,
+    "half_spread": 0.09045089983432805,
+    "slope": 0.0546800736864881
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "2W",
+    "daily_move": 0.37752485620645554,
+    "half_spread": 0.09438121405161388,
+    "slope": 0.05705605746780896
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "1M",
+    "daily_move": 0.2688438174612354,
+    "half_spread": 0.06721095436530886,
+    "slope": 0.040630883097522254
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "3M",
+    "daily_move": 0.11434757720720291,
+    "half_spread": 0.02858689430180073,
+    "slope": 0.017281569224334773
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06776586863413701,
+    "half_spread": 0.016941467158534253,
+    "slope": 0.010241586034883175
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.046238484872842336,
+    "half_spread": 0.011559621218210584,
+    "slope": 0.006988111131645788
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.028113224110603144,
+    "half_spread": 0.007028306027650786,
+    "slope": 0.004248805619259083
+  },
+  {
+    "market": "central_texas_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.013139620772722627,
+    "half_spread": 0.0032849051931806567,
+    "slope": 0.0019858161537943766
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "1D",
+    "daily_move": 1.3199156374237522,
+    "half_spread": 0.32997890935593804,
+    "slope": 0.19948138837334004
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "3D",
+    "daily_move": 0.5465788300538548,
+    "half_spread": 0.1366447075134637,
+    "slope": 0.08260550961228938
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3490324780134896,
+    "half_spread": 0.0872581195033724,
+    "slope": 0.0527499495630002
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "2W",
+    "daily_move": 0.448199185714525,
+    "half_spread": 0.11204979642863125,
+    "slope": 0.0677372047873012
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "1M",
+    "daily_move": 0.29270328382870164,
+    "half_spread": 0.07317582095717541,
+    "slope": 0.044236810129433875
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "3M",
+    "daily_move": 0.11163615358364468,
+    "half_spread": 0.02790903839591117,
+    "slope": 0.016871786558261225
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06466409546134509,
+    "half_spread": 0.016166023865336273,
+    "slope": 0.009772809090823785
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.036921433646286465,
+    "half_spread": 0.009230358411571616,
+    "slope": 0.005580007263851237
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.022425348315162727,
+    "half_spread": 0.005606337078790682,
+    "slope": 0.0033891860129756364
+  },
+  {
+    "market": "texas_panhandle_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.010186292272145365,
+    "half_spread": 0.002546573068036341,
+    "slope": 0.0015394739384937115
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0565898494001058,
+    "half_spread": 0.26414746235002645,
+    "slope": 0.15968445567543854
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "3D",
+    "daily_move": 0.5265568174691192,
+    "half_spread": 0.1316392043672798,
+    "slope": 0.07957954434967063
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "1W",
+    "daily_move": 0.35578342339138647,
+    "half_spread": 0.08894585584784662,
+    "slope": 0.05377023291947588
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "2W",
+    "daily_move": 0.41068896545763733,
+    "half_spread": 0.10267224136440933,
+    "slope": 0.06206821307080146
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "1M",
+    "daily_move": 0.2464707395852263,
+    "half_spread": 0.061617684896306577,
+    "slope": 0.03724959681652767
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "3M",
+    "daily_move": 0.08968194118583056,
+    "half_spread": 0.02242048529645764,
+    "slope": 0.013553804222430202
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "6M",
+    "daily_move": 0.05821690358643765,
+    "half_spread": 0.014554225896609412,
+    "slope": 0.008798432585347958
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.0363812941851518,
+    "half_spread": 0.00909532354628795,
+    "slope": 0.005498374948446084
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.023178079950631952,
+    "half_spread": 0.005794519987657988,
+    "slope": 0.0035029477924852833
+  },
+  {
+    "market": "pecos_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.013701857912586596,
+    "half_spread": 0.003425464478146649,
+    "slope": 0.002070788133877914
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.9839487522466412,
+    "half_spread": 0.2459871880616603,
+    "slope": 0.14870606697976488
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4448685879041833,
+    "half_spread": 0.11121714697604583,
+    "slope": 0.06723384513575792
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.3232994258968664,
+    "half_spread": 0.0808248564742166,
+    "slope": 0.048860863914066785
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2944284196793254,
+    "half_spread": 0.07360710491983136,
+    "slope": 0.04449753322783336
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.31816634670891425,
+    "half_spread": 0.07954158667722856,
+    "slope": 0.0480850917859014
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.12912981256353706,
+    "half_spread": 0.032282453140884265,
+    "slope": 0.019515636878763443
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.06181941716626702,
+    "half_spread": 0.015454854291566756,
+    "slope": 0.009342887390005643
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03710554705013404,
+    "half_spread": 0.00927638676253351,
+    "slope": 0.005607832676609694
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.022699374807030045,
+    "half_spread": 0.005674843701757511,
+    "slope": 0.0034306001636220077
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.01275144523334276,
+    "half_spread": 0.00318786130833569,
+    "slope": 0.00192715043809818
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "1D",
+    "daily_move": 1.0151455339123656,
+    "half_spread": 0.2537863834780914,
+    "slope": 0.15342089658175764
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.48576265327485346,
+    "half_spread": 0.12144066331871337,
+    "slope": 0.07341424387116015
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.3305483046140369,
+    "half_spread": 0.08263707615350922,
+    "slope": 0.04995640089359186
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.3055365857808225,
+    "half_spread": 0.07638414644520562,
+    "slope": 0.04617633173084475
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2853000681150039,
+    "half_spread": 0.07132501702875098,
+    "slope": 0.04311794790284625
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.12740218018041644,
+    "half_spread": 0.03185054504510411,
+    "slope": 0.019254536474607082
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.05841255108283881,
+    "half_spread": 0.014603137770709703,
+    "slope": 0.00882800116769315
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03602707918183334,
+    "half_spread": 0.009006769795458334,
+    "slope": 0.005444841753868172
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.021857201337482854,
+    "half_spread": 0.0054643003343707135,
+    "slope": 0.0033033208677388484
+  },
+  {
+    "market": "atlanta_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.014490986877490945,
+    "half_spread": 0.0036227467193727363,
+    "slope": 0.00219005071177417
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "1D",
+    "daily_move": 1.0173578809832546,
+    "half_spread": 0.25433947024581366,
+    "slope": 0.15375525284874306
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.44783339663159644,
+    "half_spread": 0.11195834915789911,
+    "slope": 0.06768192237981582
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.30355304834970004,
+    "half_spread": 0.07588826208742501,
+    "slope": 0.045876555904699454
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.32439493419000165,
+    "half_spread": 0.08109873354750041,
+    "slope": 0.04902643018898089
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2701679045512611,
+    "half_spread": 0.06754197613781528,
+    "slope": 0.04083099492554868
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.10184327665349982,
+    "half_spread": 0.025460819163374955,
+    "slope": 0.015391770236909479
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.05921688401452497,
+    "half_spread": 0.014804221003631242,
+    "slope": 0.00894956155032512
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03497442716315407,
+    "half_spread": 0.008743606790788517,
+    "slope": 0.005285752430121699
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.02335861079357577,
+    "half_spread": 0.005839652698393942,
+    "slope": 0.0035302317659253834
+  },
+  {
+    "market": "dallas_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010567350476155514,
+    "half_spread": 0.0026418376190388785,
+    "slope": 0.0015970639976094307
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.5985067893024277,
+    "half_spread": 0.14962669732560693,
+    "slope": 0.09045348194673182
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.32237369920318765,
+    "half_spread": 0.08059342480079691,
+    "slope": 0.04872095705875463
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.2457255638226991,
+    "half_spread": 0.06143139095567478,
+    "slope": 0.03713697697062507
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2442171441292759,
+    "half_spread": 0.06105428603231897,
+    "slope": 0.03690900660179069
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.19050543452389235,
+    "half_spread": 0.04762635863097309,
+    "slope": 0.028791452645917877
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.08307230824567657,
+    "half_spread": 0.020768077061419143,
+    "slope": 0.012554877686402824
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.05112670428896445,
+    "half_spread": 0.012781676072241113,
+    "slope": 0.0077268771316492445
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03084822773114999,
+    "half_spread": 0.0077120569327874975,
+    "slope": 0.004662151975619917
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.01645421309653906,
+    "half_spread": 0.004113553274134765,
+    "slope": 0.0024867568653818726
+  },
+  {
+    "market": "phoenix_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.008837106936392378,
+    "half_spread": 0.0022092767340980944,
+    "slope": 0.0013355689643286459
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.9087495485328894,
+    "half_spread": 0.22718738713322234,
+    "slope": 0.13734106672060598
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4480001476554029,
+    "half_spread": 0.11200003691385073,
+    "slope": 0.06770712378269224
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.30294955201851853,
+    "half_spread": 0.07573738800462963,
+    "slope": 0.045785348343694056
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.3289179090262331,
+    "half_spread": 0.08222947725655827,
+    "slope": 0.049709996073290096
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.3771836034303661,
+    "half_spread": 0.09429590085759153,
+    "slope": 0.057004483279557476
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.15041833782799882,
+    "half_spread": 0.037604584456999705,
+    "slope": 0.022733012638069178
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.07952401496426902,
+    "half_spread": 0.019881003741067254,
+    "slope": 0.012018617299706814
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.056120667333677106,
+    "half_spread": 0.014030166833419276,
+    "slope": 0.008481624369577912
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.03224199993337337,
+    "half_spread": 0.008060499983343343,
+    "slope": 0.0048727954486515405
+  },
+  {
+    "market": "chicago_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.011108583719797187,
+    "half_spread": 0.0027771459299492968,
+    "slope": 0.001678861618468123
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.8135697415232521,
+    "half_spread": 0.20339243538081303,
+    "slope": 0.12295635946427892
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.3936021966489446,
+    "half_spread": 0.09840054916223615,
+    "slope": 0.059485856844289066
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.25351264218595415,
+    "half_spread": 0.06337816054648854,
+    "slope": 0.038313853097576664
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.273435301433284,
+    "half_spread": 0.068358825358321,
+    "slope": 0.04132480289926495
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.20617943378630715,
+    "half_spread": 0.05154485844657679,
+    "slope": 0.031160294294261353
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.08432636734610481,
+    "half_spread": 0.021081591836526203,
+    "slope": 0.012744406049703314
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.04096854316565886,
+    "half_spread": 0.010242135791414714,
+    "slope": 0.00619165470777358
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03394636427053431,
+    "half_spread": 0.008486591067633577,
+    "slope": 0.005130379308279471
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.020415846954576457,
+    "half_spread": 0.005103961738644114,
+    "slope": 0.0030854862082439712
+  },
+  {
+    "market": "silicon_valley_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010951422376685399,
+    "half_spread": 0.0027378555941713497,
+    "slope": 0.0016551095224752689
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.6980903888609222,
+    "half_spread": 0.17452259721523056,
+    "slope": 0.10550374283909945
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.337514896212717,
+    "half_spread": 0.08437872405317925,
+    "slope": 0.05100927527808451
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.2859975198270183,
+    "half_spread": 0.07149937995675458,
+    "slope": 0.043223355121225424
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.32872716945614344,
+    "half_spread": 0.08218179236403586,
+    "slope": 0.049681169235285906
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.21198844996040955,
+    "half_spread": 0.05299711249010239,
+    "slope": 0.032038222078915
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.07375734838142053,
+    "half_spread": 0.018439337095355134,
+    "slope": 0.011147089890214163
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.03611969678194688,
+    "half_spread": 0.00902992419548672,
+    "slope": 0.005458839229869379
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.029515846780838226,
+    "half_spread": 0.0073789616952095564,
+    "slope": 0.004460786680540038
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.018495988025477795,
+    "half_spread": 0.004623997006369449,
+    "slope": 0.0027953342365580705
+  },
+  {
+    "market": "hillsboro_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.01077172228055164,
+    "half_spread": 0.00269293057013791,
+    "slope": 0.001627951101398031
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.9466964350741004,
+    "half_spread": 0.2366741087685251,
+    "slope": 0.14307605265232898
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4404873509751954,
+    "half_spread": 0.11012183774379886,
+    "slope": 0.06657170037392078
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.25253920905578014,
+    "half_spread": 0.06313480226394504,
+    "slope": 0.03816673627678141
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.3102894668812802,
+    "half_spread": 0.07757236672032004,
+    "slope": 0.04689464379095735
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.25643475735461857,
+    "half_spread": 0.06410868933865464,
+    "slope": 0.03875547798200467
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.09250832398430126,
+    "half_spread": 0.023127080996075314,
+    "slope": 0.01398096088966533
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.054090393594479945,
+    "half_spread": 0.013522598398619986,
+    "slope": 0.008174785195323202
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.0327238608375432,
+    "half_spread": 0.0081809652093858,
+    "slope": 0.004945620013677716
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.021170388547447173,
+    "half_spread": 0.005292597136861793,
+    "slope": 0.003199521530096105
+  },
+  {
+    "market": "abilene_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.009476985038426524,
+    "half_spread": 0.002369246259606631,
+    "slope": 0.0014322749723221625
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "1D",
+    "daily_move": 1.0808691522314031,
+    "half_spread": 0.2702172880578508,
+    "slope": 0.16335383339944004
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4917320344595662,
+    "half_spread": 0.12293300861489155,
+    "slope": 0.07431640792823611
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.32645962633797165,
+    "half_spread": 0.08161490658449291,
+    "slope": 0.049338471083537214
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.33300773269203043,
+    "half_spread": 0.08325193317300761,
+    "slope": 0.050328098988297446
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2728466577056617,
+    "half_spread": 0.06821166442641542,
+    "slope": 0.0412358400407958
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.10100128772112467,
+    "half_spread": 0.025250321930281167,
+    "slope": 0.015264518830483978
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.056563301998224624,
+    "half_spread": 0.014140825499556156,
+    "slope": 0.008548520597581126
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03319616170981768,
+    "half_spread": 0.00829904042745442,
+    "slope": 0.005016999752700388
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.021206709816265056,
+    "half_spread": 0.005301677454066264,
+    "slope": 0.0032050108332953723
+  },
+  {
+    "market": "central_texas_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.011035198035332637,
+    "half_spread": 0.0027587995088331593,
+    "slope": 0.0016677706988603449
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.8364057825506666,
+    "half_spread": 0.20910144563766664,
+    "slope": 0.12640761425658556
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.38646893540682165,
+    "half_spread": 0.09661723385170541,
+    "slope": 0.05840779335609086
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.241698163943229,
+    "half_spread": 0.06042454098580725,
+    "slope": 0.03652830828248118
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.31131769154234495,
+    "half_spread": 0.07782942288558624,
+    "slope": 0.04705004136117575
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2198746075433421,
+    "half_spread": 0.05496865188583552,
+    "slope": 0.03323007223885766
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.08373234645853635,
+    "half_spread": 0.020933086614634087,
+    "slope": 0.012654630530711657
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.051802505796669736,
+    "half_spread": 0.012950626449167434,
+    "slope": 0.007829012313019603
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.028956009012937513,
+    "half_spread": 0.007239002253234378,
+    "slope": 0.004376177322155104
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.017622985104568775,
+    "half_spread": 0.004405746276142194,
+    "slope": 0.002663395626408092
+  },
+  {
+    "market": "texas_panhandle_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.008082405591144728,
+    "half_spread": 0.002020601397786182,
+    "slope": 0.001221509498792595
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.7254146555095035,
+    "half_spread": 0.18135366387737586,
+    "slope": 0.1096333118000227
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.33984739731666486,
+    "half_spread": 0.08496184932916621,
+    "slope": 0.05136179065513241
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.22216314385046243,
+    "half_spread": 0.05554078596261561,
+    "slope": 0.03357594313162033
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2846852831191819,
+    "half_spread": 0.07117132077979547,
+    "slope": 0.043025034264246566
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.1927446921064684,
+    "half_spread": 0.0481861730266171,
+    "slope": 0.029129875950281225
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.06737081087885861,
+    "half_spread": 0.016842702719714654,
+    "slope": 0.010181880196664298
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.04349236550094555,
+    "half_spread": 0.010873091375236387,
+    "slope": 0.00657308483040876
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.028579679525839858,
+    "half_spread": 0.0071449198814599645,
+    "slope": 0.0043193019231193034
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.017578444339124207,
+    "half_spread": 0.004394611084781052,
+    "slope": 0.0026566640948782164
+  },
+  {
+    "market": "pecos_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010160481127205884,
+    "half_spread": 0.002540120281801471,
+    "slope": 0.0015355730505262936
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "daily_move": 188.32210963477425,
+    "half_spread": 47.08052740869356,
+    "slope": 28.46148255707081
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "3D",
+    "daily_move": 49.43911410238825,
+    "half_spread": 12.359778525597063,
+    "slope": 7.4718283816544995
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1W",
+    "daily_move": 50.01481595647255,
+    "half_spread": 12.503703989118138,
+    "slope": 7.558835309889697
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "2W",
+    "daily_move": 39.97785746646696,
+    "half_spread": 9.99446436661674,
+    "slope": 6.041930473047381
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1M",
+    "daily_move": 17.861181700509544,
+    "half_spread": 4.465295425127386,
+    "slope": 2.699394735985133
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "3M",
+    "daily_move": 7.416528769171972,
+    "half_spread": 1.854132192292993,
+    "slope": 1.1208742542613508
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "6M",
+    "daily_move": 5.017013588460446,
+    "half_spread": 1.2542533971151115,
+    "slope": 0.7582309109295753
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1Y",
+    "daily_move": 3.4674191336040607,
+    "half_spread": 0.8668547834010152,
+    "slope": 0.5240377212241177
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.7798036024423929,
+    "half_spread": 0.4449509006105982,
+    "slope": 0.26898514085343594
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "daily_move": 1.1220478117067927,
+    "half_spread": 0.28051195292669817,
+    "slope": 0.16957724338913963
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "1D",
+    "daily_move": 202.87490415884568,
+    "half_spread": 50.71872603971142,
+    "slope": 30.660874377323722
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "3D",
+    "daily_move": 49.56654963063986,
+    "half_spread": 12.391637407659966,
+    "slope": 7.491087958087232
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "1W",
+    "daily_move": 61.088256535015326,
+    "half_spread": 15.272064133753831,
+    "slope": 9.232385677842665
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "2W",
+    "daily_move": 38.08710667807572,
+    "half_spread": 9.52177666951893,
+    "slope": 5.756177670639159
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "1M",
+    "daily_move": 19.367225936134606,
+    "half_spread": 4.841806484033651,
+    "slope": 2.9270060973146617
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "3M",
+    "daily_move": 7.512540306464457,
+    "half_spread": 1.8781350766161142,
+    "slope": 1.1353846625146737
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "6M",
+    "daily_move": 4.698022956737145,
+    "half_spread": 1.1745057391842864,
+    "slope": 0.7100212433644172
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "1Y",
+    "daily_move": 2.585331379870362,
+    "half_spread": 0.6463328449675905,
+    "slope": 0.3907261028199575
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.1890738904930602,
+    "half_spread": 0.29726847262326506,
+    "slope": 0.1797070235617591
+  },
+  {
+    "market": "texas_panhandle_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.7515672452409288,
+    "half_spread": 0.1878918113102322,
+    "slope": 0.11358580297541757
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "1D",
+    "daily_move": 185.71609495217976,
+    "half_spread": 46.42902373804494,
+    "slope": 28.06763054693786
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "3D",
+    "daily_move": 45.811123523561314,
+    "half_spread": 11.452780880890328,
+    "slope": 6.923523189148133
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "1W",
+    "daily_move": 33.090866989141404,
+    "half_spread": 8.272716747285351,
+    "slope": 5.001086359091473
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "2W",
+    "daily_move": 32.91180531434047,
+    "half_spread": 8.227951328585117,
+    "slope": 4.974024423857896
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "1M",
+    "daily_move": 17.794051900968945,
+    "half_spread": 4.448512975242236,
+    "slope": 2.6892492802954653
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "3M",
+    "daily_move": 7.1577681273055,
+    "half_spread": 1.789442031826375,
+    "slope": 1.0817672608805846
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "6M",
+    "daily_move": 4.788654270905047,
+    "half_spread": 1.1971635677262618,
+    "slope": 0.7237185281511941
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "1Y",
+    "daily_move": 3.4182738281409724,
+    "half_spread": 0.8545684570352431,
+    "slope": 0.5166102967070905
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.7440236550383448,
+    "half_spread": 0.4360059137595862,
+    "slope": 0.26357764860035854
+  },
+  {
+    "market": "abilene_wind3",
+    "tenor": "5Y",
+    "daily_move": 1.0681966958797795,
+    "half_spread": 0.2670491739699449,
+    "slope": 0.16143862070292522
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "1D",
+    "daily_move": 93.27856583237472,
+    "half_spread": 23.31964145809368,
+    "slope": 14.09736902127656
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "3D",
+    "daily_move": 35.07435940170975,
+    "half_spread": 8.768589850427437,
+    "slope": 5.300855381496116
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "1W",
+    "daily_move": 26.697492840351252,
+    "half_spread": 6.674373210087813,
+    "slope": 4.034843430050825
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "2W",
+    "daily_move": 34.072752764008555,
+    "half_spread": 8.518188191002139,
+    "slope": 5.149480644332939
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "1M",
+    "daily_move": 15.648429600438464,
+    "half_spread": 3.912107400109616,
+    "slope": 2.3649772561606306
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "3M",
+    "daily_move": 5.754750157802476,
+    "half_spread": 1.438687539450619,
+    "slope": 0.869726457261137
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "6M",
+    "daily_move": 3.9099222448824986,
+    "half_spread": 0.9774805612206247,
+    "slope": 0.5909140673288091
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "1Y",
+    "daily_move": 1.7724913205626782,
+    "half_spread": 0.44312283014066955,
+    "slope": 0.26788002163203645
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.0166816422595988,
+    "half_spread": 0.2541704105648997,
+    "slope": 0.15365305159008535
+  },
+  {
+    "market": "pecos_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.5768944744149642,
+    "half_spread": 0.14422361860374106,
+    "slope": 0.08718717123908094
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "daily_move": 14.870723939898,
+    "half_spread": 3.7176809849745,
+    "slope": 2.2474411042189657
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "3D",
+    "daily_move": 3.852478561447065,
+    "half_spread": 0.9631196403617662,
+    "slope": 0.5822324929917214
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1W",
+    "daily_move": 3.672869953891668,
+    "half_spread": 0.918217488472917,
+    "slope": 0.5550878987592565
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "2W",
+    "daily_move": 3.1857614444463884,
+    "half_spread": 0.7964403611115971,
+    "slope": 0.48147025305708885
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1M",
+    "daily_move": 1.506797770944904,
+    "half_spread": 0.376699442736226,
+    "slope": 0.22772524457140314
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "3M",
+    "daily_move": 0.6277914147214136,
+    "half_spread": 0.1569478536803534,
+    "slope": 0.09487932369823539
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "6M",
+    "daily_move": 0.3565937574314432,
+    "half_spread": 0.0891484393578608,
+    "slope": 0.05389270026115554
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1Y",
+    "daily_move": 0.19742799086908447,
+    "half_spread": 0.04935699771727112,
+    "slope": 0.0298376718978747
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "2Y",
+    "daily_move": 0.10838412898905776,
+    "half_spread": 0.02709603224726444,
+    "slope": 0.016380301827904797
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "daily_move": 0.06204021526066541,
+    "half_spread": 0.015510053815166352,
+    "slope": 0.009376257030588694
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "1D",
+    "daily_move": 11.962194408907841,
+    "half_spread": 2.9905486022269603,
+    "slope": 1.8078694433367435
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "3D",
+    "daily_move": 6.025086021889408,
+    "half_spread": 1.506271505472352,
+    "slope": 0.9105828362342839
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "1W",
+    "daily_move": 3.178049307547902,
+    "half_spread": 0.7945123268869755,
+    "slope": 0.480304702977814
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "2W",
+    "daily_move": 3.2046607652723043,
+    "half_spread": 0.8011651913180761,
+    "slope": 0.484326543755353
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "1M",
+    "daily_move": 1.5318908138751566,
+    "half_spread": 0.38297270346878914,
+    "slope": 0.23151760440131522
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "3M",
+    "daily_move": 0.7412825230224769,
+    "half_spread": 0.18532063075561922,
+    "slope": 0.11203145312986583
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "6M",
+    "daily_move": 0.5360695264066705,
+    "half_spread": 0.13401738160166762,
+    "slope": 0.08101721834356165
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "1Y",
+    "daily_move": 0.28138072888590765,
+    "half_spread": 0.07034518222147691,
+    "slope": 0.04252561062858514
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "2Y",
+    "daily_move": 0.19342271245722023,
+    "half_spread": 0.04835567811430506,
+    "slope": 0.02923234646966786
+  },
+  {
+    "market": "pecos_solar",
+    "tenor": "5Y",
+    "daily_move": 0.10524813928738204,
+    "half_spread": 0.02631203482184551,
+    "slope": 0.015906353674039617
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "1D",
+    "daily_move": 20.444551564444545,
+    "half_spread": 5.111137891111136,
+    "slope": 3.0898243911299446
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "3D",
+    "daily_move": 9.677992593217379,
+    "half_spread": 2.4194981483043447,
+    "slope": 1.4626536305987423
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "1W",
+    "daily_move": 6.403959300881139,
+    "half_spread": 1.6009898252202848,
+    "slope": 0.9678426834305381
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "2W",
+    "daily_move": 3.6804995460856587,
+    "half_spread": 0.9201248865214147,
+    "slope": 0.5562409736986142
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "1M",
+    "daily_move": 1.837149858639091,
+    "half_spread": 0.45928746465977277,
+    "slope": 0.277651990824589
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "3M",
+    "daily_move": 0.7830460356733505,
+    "half_spread": 0.19576150891833763,
+    "slope": 0.11834325310460103
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "6M",
+    "daily_move": 0.6148715896178655,
+    "half_spread": 0.15371789740446637,
+    "slope": 0.0929267256865724
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "1Y",
+    "daily_move": 0.3943184800475863,
+    "half_spread": 0.09857962001189657,
+    "slope": 0.05959411013168
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "2Y",
+    "daily_move": 0.21949551487582755,
+    "half_spread": 0.05487387871895689,
+    "slope": 0.03317277923505208
+  },
+  {
+    "market": "abilene_solar",
+    "tenor": "5Y",
+    "daily_move": 0.12143263607750697,
+    "half_spread": 0.030358159019376742,
+    "slope": 0.01835234779539079
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "1D",
+    "daily_move": 15.623814465317237,
+    "half_spread": 3.905953616329309,
+    "slope": 2.361257123456874
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "3D",
+    "daily_move": 8.595029380766388,
+    "half_spread": 2.148757345191597,
+    "slope": 1.29898331785161
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "1W",
+    "daily_move": 6.054661598115618,
+    "half_spread": 1.5136653995289044,
+    "slope": 0.9150526499407581
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "2W",
+    "daily_move": 4.315912361775459,
+    "half_spread": 1.0789780904438648,
+    "slope": 0.6522721343805308
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "1M",
+    "daily_move": 2.298558557838657,
+    "half_spread": 0.5746396394596642,
+    "slope": 0.3473855747856952
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "3M",
+    "daily_move": 0.9422386297919007,
+    "half_spread": 0.23555965744797516,
+    "slope": 0.14240233596803628
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "6M",
+    "daily_move": 0.6351548632283098,
+    "half_spread": 0.15878871580707746,
+    "slope": 0.09599217583039002
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "1Y",
+    "daily_move": 0.42069656720619814,
+    "half_spread": 0.10517414180154953,
+    "slope": 0.06358068116685862
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "2Y",
+    "daily_move": 0.25797729647435447,
+    "half_spread": 0.06449432411858862,
+    "slope": 0.038988604885346535
+  },
+  {
+    "market": "central_texas_solar",
+    "tenor": "5Y",
+    "daily_move": 0.14252652215023337,
+    "half_spread": 0.03563163053755834,
+    "slope": 0.02154030735937436
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "daily_move": 0.6206783014681015,
+    "half_spread": 0.1551695753670254,
+    "slope": 0.0938043052143291
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "3D",
+    "daily_move": 0.3208242835880249,
+    "half_spread": 0.08020607089700622,
+    "slope": 0.048486790897435954
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1W",
+    "daily_move": 0.26980266572724926,
+    "half_spread": 0.06745066643181231,
+    "slope": 0.040775795679751474
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "2W",
+    "daily_move": 0.29356383473826997,
+    "half_spread": 0.07339095868456749,
+    "slope": 0.044366866843165736
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1M",
+    "daily_move": 0.33371169158638864,
+    "half_spread": 0.08342792289659716,
+    "slope": 0.05043448964965701
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "3M",
+    "daily_move": 0.14414969136781275,
+    "half_spread": 0.03603742284195319,
+    "slope": 0.021785620044448378
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "6M",
+    "daily_move": 0.07248616339498076,
+    "half_spread": 0.01812154084874519,
+    "slope": 0.010954973258829078
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.035369106608250975,
+    "half_spread": 0.008842276652062744,
+    "slope": 0.005345401093595389
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.022310692814528337,
+    "half_spread": 0.005577673203632084,
+    "slope": 0.003371857906691639
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.00882958913443188,
+    "half_spread": 0.00220739728360797,
+    "slope": 0.001334432784462239
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "daily_move": 0.2026123031174387,
+    "half_spread": 0.05065307577935967,
+    "slope": 0.030621186976975624
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "3D",
+    "daily_move": 0.10951873524338755,
+    "half_spread": 0.027379683810846888,
+    "slope": 0.016551777052876405
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1W",
+    "daily_move": 0.0775141618350471,
+    "half_spread": 0.019378540458761775,
+    "slope": 0.011714864331504819
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "2W",
+    "daily_move": 0.02745033233029739,
+    "half_spread": 0.006862583082574348,
+    "slope": 0.004148621509814963
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1M",
+    "daily_move": 0.01647448149321089,
+    "half_spread": 0.004118620373302723,
+    "slope": 0.0024898200671453503
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "3M",
+    "daily_move": 0.00349588990786713,
+    "half_spread": 0.0008739724769667825,
+    "slope": 0.0005283405640854585
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "6M",
+    "daily_move": 0.007324176655312972,
+    "half_spread": 0.001831044163828243,
+    "slope": 0.0011069169017083017
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.020334033675664935,
+    "half_spread": 0.005083508418916234,
+    "slope": 0.0030731216100818495
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.010557180691049724,
+    "half_spread": 0.002639295172762431,
+    "slope": 0.0015955270184307303
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.0048571144237842525,
+    "half_spread": 0.0012142786059460631,
+    "slope": 0.0007340650426990862
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "1D",
+    "daily_move": 0.45085901727838934,
+    "half_spread": 0.11271475431959734,
+    "slope": 0.06813919024618592
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "3D",
+    "daily_move": 0.21224618973981382,
+    "half_spread": 0.053061547434953456,
+    "slope": 0.032077174787388814
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "1W",
+    "daily_move": 0.19790195127834587,
+    "half_spread": 0.04947548781958647,
+    "slope": 0.029909302445913364
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "2W",
+    "daily_move": 0.2952943122710691,
+    "half_spread": 0.07382357806776728,
+    "slope": 0.044628397240264
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "1M",
+    "daily_move": 0.30528520459212394,
+    "half_spread": 0.07632130114803098,
+    "slope": 0.04613834000841133
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "3M",
+    "daily_move": 0.14641333452261718,
+    "half_spread": 0.036603333630654294,
+    "slope": 0.022127728787234055
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "6M",
+    "daily_move": 0.06772680799657954,
+    "half_spread": 0.016931701999144885,
+    "slope": 0.010235682725618714
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.03440508836576608,
+    "half_spread": 0.00860127209144152,
+    "slope": 0.005199707162880652
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.018631890335363846,
+    "half_spread": 0.0046579725838409615,
+    "slope": 0.002815873413980142
+  },
+  {
+    "market": "atlanta_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.00838391350656219,
+    "half_spread": 0.0020959783766405474,
+    "slope": 0.0012670769698246227
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "1D",
+    "daily_move": 0.24632323632690284,
+    "half_spread": 0.06158080908172571,
+    "slope": 0.037227304365460574
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "3D",
+    "daily_move": 0.10775032477850893,
+    "half_spread": 0.026937581194627233,
+    "slope": 0.01628451377881105
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "1W",
+    "daily_move": 0.07030562722234729,
+    "half_spread": 0.017576406805586822,
+    "slope": 0.010625424634066806
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "2W",
+    "daily_move": 0.031140933833497936,
+    "half_spread": 0.007785233458374484,
+    "slope": 0.004706389211717585
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "1M",
+    "daily_move": 0.01704301656915763,
+    "half_spread": 0.004260754142289407,
+    "slope": 0.0025757438664194905
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "3M",
+    "daily_move": 0.006791009954199666,
+    "half_spread": 0.0016977524885499165,
+    "slope": 0.0010263383929332208
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "6M",
+    "daily_move": 0.012060656495868065,
+    "half_spread": 0.003015164123967016,
+    "slope": 0.0018227502078735575
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.0228444170667934,
+    "half_spread": 0.00571110426669835,
+    "slope": 0.00345252067924441
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.013937180536743596,
+    "half_spread": 0.003484295134185899,
+    "slope": 0.002106352894572862
+  },
+  {
+    "market": "atlanta_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.0077065702235336086,
+    "half_spread": 0.0019266425558834021,
+    "slope": 0.0011647087769849475
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "1D",
+    "daily_move": 0.41894979850170294,
+    "half_spread": 0.10473744962542574,
+    "slope": 0.06331668865365535
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "3D",
+    "daily_move": 0.2241854433138034,
+    "half_spread": 0.05604636082845085,
+    "slope": 0.03388157713823102
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "1W",
+    "daily_move": 0.1828612748110606,
+    "half_spread": 0.04571531870276515,
+    "slope": 0.027636176089425587
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "2W",
+    "daily_move": 0.34025482231753124,
+    "half_spread": 0.08506370557938281,
+    "slope": 0.0514233655789582
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "1M",
+    "daily_move": 0.2725808776600239,
+    "half_spread": 0.06814521941500598,
+    "slope": 0.04119567219142534
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "3M",
+    "daily_move": 0.1220783156479497,
+    "half_spread": 0.030519578911987425,
+    "slope": 0.018449930590460645
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "6M",
+    "daily_move": 0.06264815425903196,
+    "half_spread": 0.01566203856475799,
+    "slope": 0.009468136020428652
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.035584504631842644,
+    "half_spread": 0.008896126157960661,
+    "slope": 0.005377954611093527
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.022957082134949867,
+    "half_spread": 0.005739270533737467,
+    "slope": 0.00346954796764058
+  },
+  {
+    "market": "dallas_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.007870567014241629,
+    "half_spread": 0.0019676417535604072,
+    "slope": 0.001189493927317025
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "1D",
+    "daily_move": 0.3319432706576409,
+    "half_spread": 0.08298581766441022,
+    "slope": 0.05016722479416699
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "3D",
+    "daily_move": 0.12620244865213479,
+    "half_spread": 0.031550612163033696,
+    "slope": 0.019073218741752572
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "1W",
+    "daily_move": 0.0915200895449981,
+    "half_spread": 0.022880022386249525,
+    "slope": 0.01383160711855969
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "2W",
+    "daily_move": 0.05824649182116595,
+    "half_spread": 0.014561622955291488,
+    "slope": 0.008802904312158194
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "1M",
+    "daily_move": 0.038814056258431616,
+    "half_spread": 0.009703514064607904,
+    "slope": 0.005866042958582752
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "3M",
+    "daily_move": 0.013534382793632727,
+    "half_spread": 0.0033835956984081816,
+    "slope": 0.002045477297109501
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "6M",
+    "daily_move": 0.01863422475738249,
+    "half_spread": 0.004658556189345623,
+    "slope": 0.0028162262196687214
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.027162787012574734,
+    "half_spread": 0.006790696753143683,
+    "slope": 0.004105164233021481
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.016399064035642726,
+    "half_spread": 0.004099766008910682,
+    "slope": 0.00247842208176149
+  },
+  {
+    "market": "dallas_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.008291757371238743,
+    "half_spread": 0.002072939342809686,
+    "slope": 0.0012531492358845023
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "1D",
+    "daily_move": 0.5571308998531534,
+    "half_spread": 0.13928272496328836,
+    "slope": 0.08420026421182195
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "3D",
+    "daily_move": 0.3077742276350086,
+    "half_spread": 0.07694355690875215,
+    "slope": 0.046514510847069604
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "1W",
+    "daily_move": 0.24332359452037092,
+    "half_spread": 0.06083089863009273,
+    "slope": 0.03677396273117429
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "2W",
+    "daily_move": 0.34774751170999557,
+    "half_spread": 0.08693687792749889,
+    "slope": 0.05255575013466836
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "1M",
+    "daily_move": 0.4110509612525888,
+    "half_spread": 0.1027627403131472,
+    "slope": 0.06212292219138069
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "3M",
+    "daily_move": 0.17126894124241454,
+    "half_spread": 0.042817235310603635,
+    "slope": 0.025884204426089668
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "6M",
+    "daily_move": 0.08886680986068327,
+    "half_spread": 0.022216702465170816,
+    "slope": 0.013430611857830026
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.05391530166474921,
+    "half_spread": 0.013478825416187303,
+    "slope": 0.00814832321529558
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.034814387092118856,
+    "half_spread": 0.008703596773029714,
+    "slope": 0.005261565266442221
+  },
+  {
+    "market": "chicago_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.012760521769173604,
+    "half_spread": 0.003190130442293401,
+    "slope": 0.0019285221924117291
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "1D",
+    "daily_move": 0.18938434680360305,
+    "half_spread": 0.047346086700900764,
+    "slope": 0.028622020502990838
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "3D",
+    "daily_move": 0.0850026337075732,
+    "half_spread": 0.0212506584268933,
+    "slope": 0.012846611485316767
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "1W",
+    "daily_move": 0.05788878365706895,
+    "half_spread": 0.014472195914267237,
+    "slope": 0.008748843189474758
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "2W",
+    "daily_move": 0.02050359603569133,
+    "half_spread": 0.005125899008922833,
+    "slope": 0.003098747895607146
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "1M",
+    "daily_move": 0.007895852767303063,
+    "half_spread": 0.001973963191825766,
+    "slope": 0.0011933154117996284
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "3M",
+    "daily_move": 0.001687143586935843,
+    "half_spread": 0.00042178589673396073,
+    "slope": 0.00025498125453232283
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "6M",
+    "daily_move": 0.002741605375556646,
+    "half_spread": 0.0006854013438891615,
+    "slope": 0.000414344092290099
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.018589109181347787,
+    "half_spread": 0.004647277295336947,
+    "slope": 0.002809407815909045
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.010665889097461873,
+    "half_spread": 0.0026664722743654683,
+    "slope": 0.0016119563289291457
+  },
+  {
+    "market": "chicago_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.004184814381475485,
+    "half_spread": 0.0010462035953688713,
+    "slope": 0.0006324590445271345
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "1D",
+    "daily_move": 0.4058801457813226,
+    "half_spread": 0.10147003644533065,
+    "slope": 0.06134144690615428
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "3D",
+    "daily_move": 0.19035361218051175,
+    "half_spread": 0.04758840304512794,
+    "slope": 0.02876850744322085
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "1W",
+    "daily_move": 0.16967270283330327,
+    "half_spread": 0.04241817570832582,
+    "slope": 0.025642961845885166
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "2W",
+    "daily_move": 0.28542738084154234,
+    "half_spread": 0.07135684521038559,
+    "slope": 0.04313718892001994
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "1M",
+    "daily_move": 0.19981108038866444,
+    "half_spread": 0.04995277009716611,
+    "slope": 0.03019783279945447
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "3M",
+    "daily_move": 0.07277609388412869,
+    "half_spread": 0.018194023471032172,
+    "slope": 0.01099879101116655
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "6M",
+    "daily_move": 0.0357947766190556,
+    "half_spread": 0.0089486941547639,
+    "slope": 0.0054097334208568024
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.01988172458590921,
+    "half_spread": 0.0049704311464773025,
+    "slope": 0.0030047632675937936
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.011677203172325916,
+    "half_spread": 0.002919300793081479,
+    "slope": 0.0017647981697373489
+  },
+  {
+    "market": "phoenix_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.006048235002615295,
+    "half_spread": 0.0015120587506538238,
+    "slope": 0.0009140813862049782
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "1D",
+    "daily_move": 0.5827343866161221,
+    "half_spread": 0.14568359665403052,
+    "slope": 0.08806976839971399
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "3D",
+    "daily_move": 0.31664594906262483,
+    "half_spread": 0.07916148726565621,
+    "slope": 0.04785531116601773
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "1W",
+    "daily_move": 0.19157247962112842,
+    "half_spread": 0.047893119905282104,
+    "slope": 0.028952717223303344
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "2W",
+    "daily_move": 0.1409752776941333,
+    "half_spread": 0.03524381942353332,
+    "slope": 0.021305864801808128
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "1M",
+    "daily_move": 0.0381395927846237,
+    "half_spread": 0.009534898196155925,
+    "slope": 0.005764109996848232
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "3M",
+    "daily_move": 0.015790068410246553,
+    "half_spread": 0.003947517102561638,
+    "slope": 0.0023863834018467383
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "6M",
+    "daily_move": 0.029049478782270457,
+    "half_spread": 0.007262369695567614,
+    "slope": 0.00439030358812909
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.022289327288239305,
+    "half_spread": 0.005572331822059826,
+    "slope": 0.0033686288936194235
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.013151760210589702,
+    "half_spread": 0.0032879400526474255,
+    "slope": 0.001987650810382371
+  },
+  {
+    "market": "phoenix_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.004733729864114541,
+    "half_spread": 0.0011834324660286353,
+    "slope": 0.0007154176969378165
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "daily_move": 1.3908693613127119,
+    "half_spread": 0.34771734032817797,
+    "slope": 0.21020476110286868
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "3D",
+    "daily_move": 1.47782578455827,
+    "half_spread": 0.3694564461395675,
+    "slope": 0.22334665255803812
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1W",
+    "daily_move": 0.7558965947432793,
+    "half_spread": 0.18897414868581983,
+    "slope": 0.11424010589069172
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "2W",
+    "daily_move": 0.5889107347312599,
+    "half_spread": 0.14722768368281497,
+    "slope": 0.08900321176696552
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1M",
+    "daily_move": 0.43257186524842794,
+    "half_spread": 0.10814296631210699,
+    "slope": 0.06537541779520473
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "3M",
+    "daily_move": 0.16030667777807625,
+    "half_spread": 0.04007666944451906,
+    "slope": 0.024227456469190892
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "6M",
+    "daily_move": 0.06816063313801138,
+    "half_spread": 0.017040158284502845,
+    "slope": 0.010301247553453465
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1Y",
+    "daily_move": 0.032448062175785865,
+    "half_spread": 0.008112015543946466,
+    "slope": 0.004903938031588129
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "2Y",
+    "daily_move": 0.016274206341149025,
+    "half_spread": 0.004068551585287256,
+    "slope": 0.002459552098301553
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "daily_move": 0.008591984664506691,
+    "half_spread": 0.002147996166126673,
+    "slope": 0.0012985231640285423
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "1D",
+    "daily_move": 0.9054495555493017,
+    "half_spread": 0.22636238888732543,
+    "slope": 0.13684233243538058
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "3D",
+    "daily_move": 2.098033522168288,
+    "half_spread": 0.524508380542072,
+    "slope": 0.3170798405516394
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "1W",
+    "daily_move": 1.979715666594081,
+    "half_spread": 0.49492891664852023,
+    "slope": 0.29919823552317965
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "2W",
+    "daily_move": 0.9579754958026838,
+    "half_spread": 0.23949387395067095,
+    "slope": 0.14478067878894824
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "1M",
+    "daily_move": 0.7071732331195604,
+    "half_spread": 0.1767933082798901,
+    "slope": 0.10687645055747182
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "3M",
+    "daily_move": 0.35758485922082267,
+    "half_spread": 0.08939621480520567,
+    "slope": 0.0540424873803919
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "6M",
+    "daily_move": 0.1717203839545541,
+    "half_spread": 0.04293009598863853,
+    "slope": 0.025952431831262616
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "1Y",
+    "daily_move": 0.0703972713578353,
+    "half_spread": 0.017599317839458825,
+    "slope": 0.010639274988487263
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "2Y",
+    "daily_move": 0.04323259268869073,
+    "half_spread": 0.010808148172172682,
+    "slope": 0.006533824865770883
+  },
+  {
+    "market": "sierra_nevada_precip",
+    "tenor": "5Y",
+    "daily_move": 0.01761330821103165,
+    "half_spread": 0.004403327052757913,
+    "slope": 0.002661933138879954
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "1D",
+    "daily_move": 0.7116741750845791,
+    "half_spread": 0.17791854377114477,
+    "slope": 0.10755668657158725
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "3D",
+    "daily_move": 0.31846262919245333,
+    "half_spread": 0.07961565729811333,
+    "slope": 0.04812986952736557
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "1W",
+    "daily_move": 0.28471026749108047,
+    "half_spread": 0.07117756687277012,
+    "slope": 0.04302881020041449
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "2W",
+    "daily_move": 0.29927101933951394,
+    "half_spread": 0.07481775483487849,
+    "slope": 0.04522940462639953
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "1M",
+    "daily_move": 0.2852317121394636,
+    "half_spread": 0.0713079280348659,
+    "slope": 0.043107617132819916
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "3M",
+    "daily_move": 0.132713341493821,
+    "half_spread": 0.03317833537345525,
+    "slope": 0.020057222496829404
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "6M",
+    "daily_move": 0.07021147380624095,
+    "half_spread": 0.017552868451560236,
+    "slope": 0.010611195047241359
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.04078442829026988,
+    "half_spread": 0.01019610707256747,
+    "slope": 0.006163829072618243
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.026205968871440704,
+    "half_spread": 0.006551492217860176,
+    "slope": 0.0039605584674691045
+  },
+  {
+    "market": "amsterdam_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.016015061819069937,
+    "half_spread": 0.004003765454767484,
+    "slope": 0.0024203870883660844
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.6050582976499489,
+    "half_spread": 0.15126457441248722,
+    "slope": 0.09144362400130576
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.27497437356478643,
+    "half_spread": 0.06874359339119661,
+    "slope": 0.04155740583000836
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.2606221755643641,
+    "half_spread": 0.06515554389109103,
+    "slope": 0.039388330548105206
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2733207356804363,
+    "half_spread": 0.06833018392010907,
+    "slope": 0.04130748835673654
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2681265383405644,
+    "half_spread": 0.0670316345851411,
+    "slope": 0.04052247932474633
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.1282454139822101,
+    "half_spread": 0.03206135349555252,
+    "slope": 0.019381976020541584
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.06502338306042472,
+    "half_spread": 0.01625584576510618,
+    "slope": 0.009827108916553268
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03941278925462306,
+    "half_spread": 0.009853197313655766,
+    "slope": 0.005956530627611599
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.022777549301568747,
+    "half_spread": 0.005694387325392187,
+    "slope": 0.003442414825304781
+  },
+  {
+    "market": "amsterdam_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.011336033559542087,
+    "half_spread": 0.0028340083898855217,
+    "slope": 0.0017132365501161522
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "1D",
+    "daily_move": 0.6586671072423523,
+    "half_spread": 0.16466677681058808,
+    "slope": 0.0995456264803486
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "3D",
+    "daily_move": 0.29721573600015866,
+    "half_spread": 0.07430393400003966,
+    "slope": 0.044918785703181516
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "1W",
+    "daily_move": 0.2517970182521508,
+    "half_spread": 0.0629492545630377,
+    "slope": 0.03805456755345688
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "2W",
+    "daily_move": 0.24631248195946023,
+    "half_spread": 0.06157812048986506,
+    "slope": 0.0372256790372292
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "1M",
+    "daily_move": 0.1984712299478207,
+    "half_spread": 0.04961780748695518,
+    "slope": 0.029995338625907277
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "3M",
+    "daily_move": 0.07298395404265935,
+    "half_spread": 0.018245988510664838,
+    "slope": 0.01103020531662332
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "6M",
+    "daily_move": 0.04410434522096011,
+    "half_spread": 0.011026086305240027,
+    "slope": 0.006665574502281357
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.025948429758096248,
+    "half_spread": 0.006487107439524062,
+    "slope": 0.003921636086042769
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.019748507844542084,
+    "half_spread": 0.004937126961135521,
+    "slope": 0.002984629965306114
+  },
+  {
+    "market": "dublin_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.01304915620377088,
+    "half_spread": 0.00326228905094272,
+    "slope": 0.0019721440695327544
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.5741803174867876,
+    "half_spread": 0.1435450793716969,
+    "slope": 0.08677697548342449
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.25005517469337646,
+    "half_spread": 0.06251379367334411,
+    "slope": 0.03779131938699705
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.21554109483991388,
+    "half_spread": 0.05388527370997847,
+    "slope": 0.03257514013099914
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2399383462427675,
+    "half_spread": 0.059984586560691874,
+    "slope": 0.03626234364942537
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.19369821330150508,
+    "half_spread": 0.04842455332537627,
+    "slope": 0.029273983442030152
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.0732570763953511,
+    "half_spread": 0.018314269098837776,
+    "slope": 0.011071482822977504
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.04191278993067726,
+    "half_spread": 0.010478197482669316,
+    "slope": 0.006334360537079876
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.02394715818663036,
+    "half_spread": 0.00598678954665759,
+    "slope": 0.0036191800651660766
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.015193267390994816,
+    "half_spread": 0.003798316847748704,
+    "slope": 0.002296187716207824
+  },
+  {
+    "market": "dublin_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.008434079979042315,
+    "half_spread": 0.0021085199947605787,
+    "slope": 0.0012746587252765549
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "1D",
+    "daily_move": 0.9054833254673136,
+    "half_spread": 0.2263708313668284,
+    "slope": 0.1368474361480265
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "3D",
+    "daily_move": 0.36887840366715313,
+    "half_spread": 0.09221960091678828,
+    "slope": 0.055749302469125295
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "1W",
+    "daily_move": 0.2906272118454239,
+    "half_spread": 0.07265680296135597,
+    "slope": 0.043923049378485006
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "2W",
+    "daily_move": 0.2971137991897315,
+    "half_spread": 0.07427844979743288,
+    "slope": 0.04490337979700553
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "1M",
+    "daily_move": 0.29550746089723456,
+    "half_spread": 0.07387686522430864,
+    "slope": 0.04466061080200371
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "3M",
+    "daily_move": 0.13172913223305208,
+    "half_spread": 0.03293228305826302,
+    "slope": 0.019908477058695733
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "6M",
+    "daily_move": 0.06519911371254393,
+    "half_spread": 0.016299778428135982,
+    "slope": 0.00985366742792367
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.03769519375007908,
+    "half_spread": 0.00942379843751977,
+    "slope": 0.005696947116214618
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.022718404739612567,
+    "half_spread": 0.005679601184903142,
+    "slope": 0.003433476193926203
+  },
+  {
+    "market": "frankfurt_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.015675881916389505,
+    "half_spread": 0.003918970479097376,
+    "slope": 0.0023691261774588628
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.718100073374366,
+    "half_spread": 0.1795250183435915,
+    "slope": 0.10852784493659799
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.3034581799193264,
+    "half_spread": 0.0758645449798316,
+    "slope": 0.045862218256392875
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.24647425699791276,
+    "half_spread": 0.06161856424947819,
+    "slope": 0.037250128409870666
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.27479127966431033,
+    "half_spread": 0.06869781991607758,
+    "slope": 0.04152973449675486
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2809585643029265,
+    "half_spread": 0.07023964107573162,
+    "slope": 0.04246180808337133
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.12754202309012577,
+    "half_spread": 0.03188550577253144,
+    "slope": 0.0192756712024579
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.059082054296263405,
+    "half_spread": 0.014770513574065851,
+    "slope": 0.008929184475737763
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.03458269493455148,
+    "half_spread": 0.00864567373363787,
+    "slope": 0.005226549185144052
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.020135336545017223,
+    "half_spread": 0.005033834136254306,
+    "slope": 0.003043092130648779
+  },
+  {
+    "market": "frankfurt_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010630396885263037,
+    "half_spread": 0.002657599221315759,
+    "slope": 0.0016065923226509233
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "1D",
+    "daily_move": 0.8454056259818435,
+    "half_spread": 0.2113514064954609,
+    "slope": 0.12776777790029992
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "3D",
+    "daily_move": 0.34639535458440707,
+    "half_spread": 0.08659883864610177,
+    "slope": 0.052351396028190944
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "1W",
+    "daily_move": 0.32276757497663233,
+    "half_spread": 0.08069189374415808,
+    "slope": 0.048780484261786126
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "2W",
+    "daily_move": 0.2867603953307388,
+    "half_spread": 0.0716900988326847,
+    "slope": 0.043338649963049716
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "1M",
+    "daily_move": 0.24173690634803097,
+    "half_spread": 0.06043422658700774,
+    "slope": 0.03653416349661737
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "3M",
+    "daily_move": 0.09234133132291372,
+    "half_spread": 0.02308533283072843,
+    "slope": 0.013955722967636646
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "6M",
+    "daily_move": 0.05258598183578329,
+    "half_spread": 0.013146495458945822,
+    "slope": 0.007947420553370983
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.03163627846394252,
+    "half_spread": 0.00790906961598563,
+    "slope": 0.004781251598223762
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.018548735326564286,
+    "half_spread": 0.0046371838316410716,
+    "slope": 0.002803306037600004
+  },
+  {
+    "market": "london_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.01413097946636863,
+    "half_spread": 0.0035327448665921574,
+    "slope": 0.0021356420994665367
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.787697430545684,
+    "half_spread": 0.196924357636421,
+    "slope": 0.11904622735590753
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.2894332899176304,
+    "half_spread": 0.0723583224794076,
+    "slope": 0.04374260966172364
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.2722295424632715,
+    "half_spread": 0.06805738561581788,
+    "slope": 0.04114257422755139
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2798705077443165,
+    "half_spread": 0.06996762693607912,
+    "slope": 0.0422973680034251
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.23521181025555565,
+    "half_spread": 0.05880295256388891,
+    "slope": 0.03554801317693709
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.08962579359907284,
+    "half_spread": 0.02240644839976821,
+    "slope": 0.013545318529676303
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.04912220417741301,
+    "half_spread": 0.012280551044353253,
+    "slope": 0.007423933175301206
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.02901739114045105,
+    "half_spread": 0.0072543477851127625,
+    "slope": 0.004385454121119021
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.016352518445814465,
+    "half_spread": 0.004088129611453616,
+    "slope": 0.002471387557267394
+  },
+  {
+    "market": "london_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.009265148789650898,
+    "half_spread": 0.0023162871974127244,
+    "slope": 0.0014002597527009743
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "1D",
+    "daily_move": 1.0070056486056396,
+    "half_spread": 0.2517514121514099,
+    "slope": 0.1521907000630205
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "3D",
+    "daily_move": 0.47137176158829297,
+    "half_spread": 0.11784294039707324,
+    "slope": 0.07123932073806616
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "1W",
+    "daily_move": 0.3529579894993228,
+    "half_spread": 0.0882394973748307,
+    "slope": 0.05334321966229071
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "2W",
+    "daily_move": 0.2651760446990818,
+    "half_spread": 0.06629401117477045,
+    "slope": 0.04007656554715184
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "1M",
+    "daily_move": 0.3062818371049598,
+    "half_spread": 0.07657045927623995,
+    "slope": 0.04628896299651877
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "3M",
+    "daily_move": 0.14136568715896877,
+    "half_spread": 0.03534142178974219,
+    "slope": 0.021364868134954088
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "6M",
+    "daily_move": 0.07427845651437766,
+    "half_spread": 0.018569614128594415,
+    "slope": 0.011225845964396164
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.05379513130238832,
+    "half_spread": 0.01344878282559708,
+    "slope": 0.00813016163735423
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.029270839683073206,
+    "half_spread": 0.007317709920768301,
+    "slope": 0.0044237582867262615
+  },
+  {
+    "market": "new_york_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.012148898306494644,
+    "half_spread": 0.003037224576623661,
+    "slope": 0.0018360863623953154
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.9074395675028503,
+    "half_spread": 0.22685989187571257,
+    "slope": 0.1371430867685501
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4045534630541841,
+    "half_spread": 0.10113836576354603,
+    "slope": 0.061140942794499796
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.2707982942249524,
+    "half_spread": 0.0676995735562381,
+    "slope": 0.04092626692912127
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.2640743796631868,
+    "half_spread": 0.0660185949157967,
+    "slope": 0.039910068791865545
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.29758101899516737,
+    "half_spread": 0.07439525474879184,
+    "slope": 0.04497399162462641
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.13132781811862623,
+    "half_spread": 0.03283195452965656,
+    "slope": 0.019847825684888434
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.06806990406594463,
+    "half_spread": 0.017017476016486156,
+    "slope": 0.010287535494327454
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.0401921465069266,
+    "half_spread": 0.01004803662673165,
+    "slope": 0.006074316387792292
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.02207114414625593,
+    "half_spread": 0.005517786036563982,
+    "slope": 0.003335654455823193
+  },
+  {
+    "market": "new_york_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010607648558474052,
+    "half_spread": 0.002651912139618513,
+    "slope": 0.001603154324280138
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "1D",
+    "daily_move": 1.4222883869329572,
+    "half_spread": 0.3555720967332393,
+    "slope": 0.21495317886106508
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "3D",
+    "daily_move": 0.6488455400314714,
+    "half_spread": 0.16221138500786786,
+    "slope": 0.09806127414170018
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "1W",
+    "daily_move": 0.4537840048512865,
+    "half_spread": 0.11344600121282163,
+    "slope": 0.06858124924258902
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "2W",
+    "daily_move": 0.49506510417706673,
+    "half_spread": 0.12376627604426668,
+    "slope": 0.0748201411638616
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "1M",
+    "daily_move": 0.3306481686135407,
+    "half_spread": 0.08266204215338517,
+    "slope": 0.04997149353186714
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "3M",
+    "daily_move": 0.1331595637813636,
+    "half_spread": 0.0332898909453409,
+    "slope": 0.02012466092919457
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "6M",
+    "daily_move": 0.07498124835947045,
+    "half_spread": 0.018745312089867613,
+    "slope": 0.0113320602473561
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.05690106607229982,
+    "half_spread": 0.014225266518074955,
+    "slope": 0.008599567531588715
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.032956606456888936,
+    "half_spread": 0.008239151614222234,
+    "slope": 0.004980795306680168
+  },
+  {
+    "market": "salt_lake_city_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.021042740473929605,
+    "half_spread": 0.005260685118482401,
+    "slope": 0.003180229831288621
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.8881408688902497,
+    "half_spread": 0.22203521722256242,
+    "slope": 0.13422643733741357
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.4323612327196945,
+    "half_spread": 0.10809030817992363,
+    "slope": 0.06534358449610816
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.3015582222833529,
+    "half_spread": 0.07538955557083822,
+    "slope": 0.04557507400540553
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.3758307882141565,
+    "half_spread": 0.09395769705353912,
+    "slope": 0.05680002971457904
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.2804020092068827,
+    "half_spread": 0.07010050230172067,
+    "slope": 0.042377694841496436
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.11722298988732137,
+    "half_spread": 0.029305747471830342,
+    "slope": 0.017716135871863763
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.05725115675666294,
+    "half_spread": 0.014312789189165735,
+    "slope": 0.00865247740991218
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.040601602672182484,
+    "half_spread": 0.010150400668045621,
+    "slope": 0.006136198285398029
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.024375378617924763,
+    "half_spread": 0.006093844654481191,
+    "slope": 0.0036838978423803597
+  },
+  {
+    "market": "salt_lake_city_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.013903462920034968,
+    "half_spread": 0.003475865730008742,
+    "slope": 0.0021012570863234766
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "1D",
+    "daily_move": 0.3714820507062224,
+    "half_spread": 0.0928705126765556,
+    "slope": 0.05614279665273949
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "3D",
+    "daily_move": 0.21905400840944428,
+    "half_spread": 0.05476350210236107,
+    "slope": 0.033106053513806875
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "1W",
+    "daily_move": 0.12382583233860268,
+    "half_spread": 0.03095645808465067,
+    "slope": 0.018714036148250266
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "2W",
+    "daily_move": 0.07593622626054125,
+    "half_spread": 0.018984056565135313,
+    "slope": 0.01147638789388909
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "1M",
+    "daily_move": 0.04550721299824081,
+    "half_spread": 0.011376803249560202,
+    "slope": 0.006877592607061437
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "3M",
+    "daily_move": 0.020759076492622534,
+    "half_spread": 0.005189769123155634,
+    "slope": 0.0031373591483311192
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "6M",
+    "daily_move": 0.0119775007216319,
+    "half_spread": 0.002994375180407975,
+    "slope": 0.001810182715811514
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.013963260404972588,
+    "half_spread": 0.003490815101243147,
+    "slope": 0.0021102943952077567
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.00826069733995943,
+    "half_spread": 0.0020651743349898574,
+    "slope": 0.0012484550736313674
+  },
+  {
+    "market": "singapore_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.0039008092293723565,
+    "half_spread": 0.0009752023073430891,
+    "slope": 0.0005895367997711802
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.23605714416093515,
+    "half_spread": 0.05901428604023379,
+    "slope": 0.03567577011556484
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.09753924408205467,
+    "half_spread": 0.024384811020513666,
+    "slope": 0.014741293518085428
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.052506444089115985,
+    "half_spread": 0.013126611022278996,
+    "slope": 0.007935399860772591
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.03799119893099618,
+    "half_spread": 0.009497799732749045,
+    "slope": 0.005741682948400299
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.032042758855554646,
+    "half_spread": 0.008010689713888661,
+    "slope": 0.00484268376143655
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.020413779084681477,
+    "half_spread": 0.005103444771170369,
+    "slope": 0.0030851736870903985
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.01344507401370454,
+    "half_spread": 0.003361268503426135,
+    "slope": 0.002031979889465497
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.01426042041394541,
+    "half_spread": 0.0035651051034863526,
+    "slope": 0.0021552047587781384
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.007585794713682132,
+    "half_spread": 0.001896448678420533,
+    "slope": 0.0011464557419396965
+  },
+  {
+    "market": "singapore_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.002833492612182268,
+    "half_spread": 0.000708373153045567,
+    "slope": 0.00042823118705294713
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "1D",
+    "daily_move": 0.6846792472807881,
+    "half_spread": 0.17116981182019703,
+    "slope": 0.10347689122356873
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "3D",
+    "daily_move": 0.28660729186787176,
+    "half_spread": 0.07165182296696794,
+    "slope": 0.04331551114230121
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "1W",
+    "daily_move": 0.21448656890744985,
+    "half_spread": 0.05362164222686246,
+    "slope": 0.032415767599058995
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "2W",
+    "daily_move": 0.23491590125046452,
+    "half_spread": 0.05872897531261613,
+    "slope": 0.03550329187998892
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "1M",
+    "daily_move": 0.15133961180772273,
+    "half_spread": 0.037834902951930684,
+    "slope": 0.02287224654615914
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "3M",
+    "daily_move": 0.07065123042353484,
+    "half_spread": 0.01766280760588371,
+    "slope": 0.010677656310428883
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "6M",
+    "daily_move": 0.042560820800732806,
+    "half_spread": 0.010640205200183201,
+    "slope": 0.0064322986885815715
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "1Y",
+    "daily_move": 0.02691594534010296,
+    "half_spread": 0.00672898633502574,
+    "slope": 0.004067858576404537
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "2Y",
+    "daily_move": 0.01647004899979078,
+    "half_spread": 0.004117512249947695,
+    "slope": 0.0024891501758914475
+  },
+  {
+    "market": "tokyo_tavg",
+    "tenor": "5Y",
+    "daily_move": 0.00919756225995979,
+    "half_spread": 0.0022993905649899473,
+    "slope": 0.001390045270505405
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "1D",
+    "daily_move": 0.5258667129520953,
+    "half_spread": 0.13146667823802383,
+    "slope": 0.07947524752699846
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "3D",
+    "daily_move": 0.24729168846880545,
+    "half_spread": 0.06182292211720136,
+    "slope": 0.03737366839992034
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "1W",
+    "daily_move": 0.17006123017953098,
+    "half_spread": 0.042515307544882745,
+    "slope": 0.025701680730826775
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "2W",
+    "daily_move": 0.24489078544244625,
+    "half_spread": 0.06122269636061156,
+    "slope": 0.03701081530880711
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "1M",
+    "daily_move": 0.16446281994162584,
+    "half_spread": 0.04111570498540646,
+    "slope": 0.024855582226288565
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "3M",
+    "daily_move": 0.07042021346977123,
+    "half_spread": 0.017605053367442808,
+    "slope": 0.01064274227397994
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "6M",
+    "daily_move": 0.04260814996770908,
+    "half_spread": 0.01065203749192727,
+    "slope": 0.006439451636596799
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "1Y",
+    "daily_move": 0.026662776687997998,
+    "half_spread": 0.0066656941719994995,
+    "slope": 0.004029596711189364
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "2Y",
+    "daily_move": 0.01836459756947495,
+    "half_spread": 0.004591149392368737,
+    "slope": 0.002775476944289292
+  },
+  {
+    "market": "tokyo_wetbulb",
+    "tenor": "5Y",
+    "daily_move": 0.010679508468405893,
+    "half_spread": 0.0026698771171014732,
+    "slope": 0.0016140146506488488
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "1D",
+    "daily_move": 287.9034402404819,
+    "half_spread": 71.97586006012048,
+    "slope": 43.51140053824078
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "3D",
+    "daily_move": 219.80055480650375,
+    "half_spread": 54.95013870162594,
+    "slope": 33.21888050634195
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "1W",
+    "daily_move": 98.33114220773815,
+    "half_spread": 24.58278555193454,
+    "slope": 14.860974604575105
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "2W",
+    "daily_move": 95.89776576787314,
+    "half_spread": 23.974441441968285,
+    "slope": 14.493213744035039
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "1M",
+    "daily_move": 61.63209518323878,
+    "half_spread": 15.408023795809695,
+    "slope": 9.31457705850578
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "3M",
+    "daily_move": 32.250696852056585,
+    "half_spread": 8.062674213014146,
+    "slope": 4.874109830695596
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "6M",
+    "daily_move": 14.465280446827137,
+    "half_spread": 3.6163201117067842,
+    "slope": 2.186165649476591
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "1Y",
+    "daily_move": 5.6516354784800225,
+    "half_spread": 1.4129088696200056,
+    "slope": 0.8541425374940655
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "2Y",
+    "daily_move": 2.757522697089904,
+    "half_spread": 0.689380674272476,
+    "slope": 0.41674970770112374
+  },
+  {
+    "market": "germany_north_sea_coast_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.8838363007265202,
+    "half_spread": 0.22095907518163005,
+    "slope": 0.13357587967349766
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "1D",
+    "daily_move": 276.262677860068,
+    "half_spread": 69.065669465017,
+    "slope": 41.752109735457736
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "3D",
+    "daily_move": 185.23647035530107,
+    "half_spread": 46.309117588825266,
+    "slope": 27.99514395933283
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "1W",
+    "daily_move": 125.75549795003789,
+    "half_spread": 31.438874487509473,
+    "slope": 19.00567022269513
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "2W",
+    "daily_move": 126.14946847824903,
+    "half_spread": 31.53736711956226,
+    "slope": 19.06521174619669
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "1M",
+    "daily_move": 130.7892435380822,
+    "half_spread": 32.69731088452055,
+    "slope": 19.76642987289608
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "3M",
+    "daily_move": 55.21631184756744,
+    "half_spread": 13.80407796189186,
+    "slope": 8.344947385960749
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "6M",
+    "daily_move": 24.644026242534224,
+    "half_spread": 6.161006560633556,
+    "slope": 3.724499074474931
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "1Y",
+    "daily_move": 9.462143555369524,
+    "half_spread": 2.365535888842381,
+    "slope": 1.4300319504488037
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "2Y",
+    "daily_move": 5.63583839752803,
+    "half_spread": 1.4089595993820074,
+    "slope": 0.8517550942733003
+  },
+  {
+    "market": "uk_north_sea_wind3",
+    "tenor": "5Y",
+    "daily_move": 1.7524296379542612,
+    "half_spread": 0.4381074094885653,
+    "slope": 0.26484806096245656
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "1D",
+    "daily_move": 310.97437659271367,
+    "half_spread": 77.74359414817842,
+    "slope": 46.99815551267149
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "3D",
+    "daily_move": 184.3777833812725,
+    "half_spread": 46.09444584531813,
+    "slope": 27.86536894576329
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "1W",
+    "daily_move": 83.18458730954303,
+    "half_spread": 20.79614682738576,
+    "slope": 12.571846637228392
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "2W",
+    "daily_move": 97.98749884939595,
+    "half_spread": 24.496874712348987,
+    "slope": 14.809039123030859
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "1M",
+    "daily_move": 103.38802899780906,
+    "half_spread": 25.847007249452265,
+    "slope": 15.625231629136966
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "3M",
+    "daily_move": 53.66786565726789,
+    "half_spread": 13.416966414316972,
+    "slope": 8.110927735685785
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "6M",
+    "daily_move": 24.392587887938166,
+    "half_spread": 6.098146971984542,
+    "slope": 3.6864987124494997
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "1Y",
+    "daily_move": 9.605203189395276,
+    "half_spread": 2.401300797348819,
+    "slope": 1.4516528280310554
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "2Y",
+    "daily_move": 4.68759510676,
+    "half_spread": 1.17189877669,
+    "slope": 0.7084452623454711
+  },
+  {
+    "market": "denmark_jutland_wind3",
+    "tenor": "5Y",
+    "daily_move": 1.627452112668359,
+    "half_spread": 0.40686302816708975,
+    "slope": 0.24595996724446986
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "1D",
+    "daily_move": 127.24104888750794,
+    "half_spread": 31.810262221876986,
+    "slope": 19.230184392467564
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "3D",
+    "daily_move": 190.40013494287933,
+    "half_spread": 47.60003373571983,
+    "slope": 28.775538517756917
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "1W",
+    "daily_move": 208.25896096539964,
+    "half_spread": 52.06474024134991,
+    "slope": 31.474577235597764
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "2W",
+    "daily_move": 106.87857490112026,
+    "half_spread": 26.719643725280065,
+    "slope": 16.1527645435378
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "1M",
+    "daily_move": 115.38133468063675,
+    "half_spread": 28.84533367015919,
+    "slope": 17.437802979125642
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "3M",
+    "daily_move": 52.35868127289429,
+    "half_spread": 13.089670318223572,
+    "slope": 7.913068182221233
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "6M",
+    "daily_move": 24.085780572883518,
+    "half_spread": 6.0214451432208795,
+    "slope": 3.6401303329599934
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "1Y",
+    "daily_move": 10.204745894762253,
+    "half_spread": 2.551186473690563,
+    "slope": 1.5422628699646044
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "2Y",
+    "daily_move": 5.267707936737225,
+    "half_spread": 1.3169269841843063,
+    "slope": 0.7961188298493103
+  },
+  {
+    "market": "netherlands_offshore_wind3",
+    "tenor": "5Y",
+    "daily_move": 2.200527672146145,
+    "half_spread": 0.5501319180365363,
+    "slope": 0.33256997852563497
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "1D",
+    "daily_move": 56.77844041462231,
+    "half_spread": 14.194610103655577,
+    "slope": 8.581034880144834
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "3D",
+    "daily_move": 80.40182358130558,
+    "half_spread": 20.100455895326395,
+    "slope": 12.151282203953505
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "1W",
+    "daily_move": 100.05825516198993,
+    "half_spread": 25.014563790497483,
+    "slope": 15.121996506447697
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "2W",
+    "daily_move": 32.048742296306855,
+    "half_spread": 8.012185574076714,
+    "slope": 4.843588050343096
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "1M",
+    "daily_move": 36.317477007197965,
+    "half_spread": 9.079369251799491,
+    "slope": 5.4887301356267235
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "3M",
+    "daily_move": 16.673031517769434,
+    "half_spread": 4.168257879442359,
+    "slope": 2.5198273141522916
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "6M",
+    "daily_move": 8.149941107195994,
+    "half_spread": 2.0374852767989986,
+    "slope": 1.23171627119868
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "1Y",
+    "daily_move": 3.5770222211230753,
+    "half_spread": 0.8942555552807688,
+    "slope": 0.5406022465986121
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.795608540922201,
+    "half_spread": 0.4489021352305502,
+    "slope": 0.27137377159748943
+  },
+  {
+    "market": "france_hauts_de_france_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.8347545645813225,
+    "half_spread": 0.20868864114533062,
+    "slope": 0.1261580625097219
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "1D",
+    "daily_move": 157.3955191048106,
+    "half_spread": 39.34887977620265,
+    "slope": 23.787487460980948
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "3D",
+    "daily_move": 86.26610620649203,
+    "half_spread": 21.566526551623006,
+    "slope": 13.03756251363233
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "1W",
+    "daily_move": 85.63470244061709,
+    "half_spread": 21.408675610154273,
+    "slope": 12.942137248358009
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "2W",
+    "daily_move": 56.449764944737694,
+    "half_spread": 14.112441236184424,
+    "slope": 8.531361524365206
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "1M",
+    "daily_move": 27.770888817317992,
+    "half_spread": 6.942722204329498,
+    "slope": 4.197067828102212
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "3M",
+    "daily_move": 11.075516346748287,
+    "half_spread": 2.768879086687072,
+    "slope": 1.673864082793397
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "6M",
+    "daily_move": 4.576381360872767,
+    "half_spread": 1.1440953402181917,
+    "slope": 0.6916373150746239
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "1Y",
+    "daily_move": 2.015058964720922,
+    "half_spread": 0.5037647411802305,
+    "slope": 0.304539736131352
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.1149841084983207,
+    "half_spread": 0.2787460271245802,
+    "slope": 0.16850969234032148
+  },
+  {
+    "market": "spain_aragon_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.6090345788219387,
+    "half_spread": 0.15225864470548467,
+    "slope": 0.09204456702089107
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "1D",
+    "daily_move": 85.13613231884214,
+    "half_spread": 21.284033079710536,
+    "slope": 12.866787387144717
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "3D",
+    "daily_move": 50.826276867127625,
+    "half_spread": 12.706569216781906,
+    "slope": 7.681472957689759
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "1W",
+    "daily_move": 104.48993827273443,
+    "half_spread": 26.12248456818361,
+    "slope": 15.791765296737573
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "2W",
+    "daily_move": 26.756668554419274,
+    "half_spread": 6.689167138604819,
+    "slope": 4.043786769507968
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "1M",
+    "daily_move": 15.507288502921428,
+    "half_spread": 3.876822125730357,
+    "slope": 2.343646330690129
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "3M",
+    "daily_move": 5.956854911348313,
+    "half_spread": 1.4892137278370783,
+    "slope": 0.9002709372953803
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "6M",
+    "daily_move": 3.2942167487801517,
+    "half_spread": 0.8235541871950379,
+    "slope": 0.4978613117517033
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "1Y",
+    "daily_move": 1.5109490988768248,
+    "half_spread": 0.3777372747192062,
+    "slope": 0.22835264274441738
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "2Y",
+    "daily_move": 0.7389799016661143,
+    "half_spread": 0.18474497541652857,
+    "slope": 0.1116834535365268
+  },
+  {
+    "market": "italy_puglia_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.35203933108014296,
+    "half_spread": 0.08800983277003574,
+    "slope": 0.05320438104889529
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "1D",
+    "daily_move": 49.110685524814095,
+    "half_spread": 12.277671381203524,
+    "slope": 7.422192339184506
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "3D",
+    "daily_move": 25.16321394585609,
+    "half_spread": 6.290803486464022,
+    "slope": 3.8029649104333245
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "1W",
+    "daily_move": 16.516403095116733,
+    "half_spread": 4.129100773779183,
+    "slope": 2.4961557594531816
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "2W",
+    "daily_move": 29.239877835668892,
+    "half_spread": 7.309969458917223,
+    "slope": 4.419078963190955
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "1M",
+    "daily_move": 11.283188659275933,
+    "half_spread": 2.820797164818983,
+    "slope": 1.7052499987225203
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "3M",
+    "daily_move": 4.167035638330061,
+    "half_spread": 1.0417589095825153,
+    "slope": 0.6297721088885021
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "6M",
+    "daily_move": 2.0983374296122053,
+    "half_spread": 0.5245843574030513,
+    "slope": 0.31712577066802766
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "1Y",
+    "daily_move": 2.283486206234357,
+    "half_spread": 0.5708715515585893,
+    "slope": 0.3451076613048418
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "2Y",
+    "daily_move": 1.15739577198966,
+    "half_spread": 0.289348942997415,
+    "slope": 0.17491944859791717
+  },
+  {
+    "market": "australia_victoria_west_wind3",
+    "tenor": "5Y",
+    "daily_move": 0.4725702302209052,
+    "half_spread": 0.1181425575552263,
+    "slope": 0.0714204476070697
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "1D",
+    "daily_move": 0.45681053681572564,
+    "half_spread": 0.11420263420393141,
+    "slope": 0.06903865483814738
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "3D",
+    "daily_move": 0.23389457670283484,
+    "half_spread": 0.05847364417570871,
+    "slope": 0.03534893713718233
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "1W",
+    "daily_move": 0.2039610569627135,
+    "half_spread": 0.050990264240678373,
+    "slope": 0.030825026739155003
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "2W",
+    "daily_move": 0.2739971457197253,
+    "half_spread": 0.06849928642993132,
+    "slope": 0.0414097155066553
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "1M",
+    "daily_move": 0.23718587563457746,
+    "half_spread": 0.059296468908644366,
+    "slope": 0.03584635747363443
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "3M",
+    "daily_move": 0.09408823048327336,
+    "half_spread": 0.02352205762081834,
+    "slope": 0.014219735196885571
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "6M",
+    "daily_move": 0.05299463308000145,
+    "half_spread": 0.013248658270000362,
+    "slope": 0.008009180801712493
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.029048361243371127,
+    "half_spread": 0.007262090310842782,
+    "slope": 0.004390134692326298
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.017686802685072552,
+    "half_spread": 0.004421700671268138,
+    "slope": 0.0026730405000656
+  },
+  {
+    "market": "london_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.01218594352064287,
+    "half_spread": 0.0030464858801607176,
+    "slope": 0.0018416850768444445
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "1D",
+    "daily_move": 0.145084049516748,
+    "half_spread": 0.036271012379187,
+    "slope": 0.02192683138819103
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "3D",
+    "daily_move": 0.0822559127602105,
+    "half_spread": 0.020563978190052627,
+    "slope": 0.012431494266822793
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "1W",
+    "daily_move": 0.06189242787969412,
+    "half_spread": 0.01547310696992353,
+    "slope": 0.009353921639519494
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "2W",
+    "daily_move": 0.021535996619599214,
+    "half_spread": 0.0053839991548998035,
+    "slope": 0.003254776581074772
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "1M",
+    "daily_move": 0.0066030735705578415,
+    "half_spread": 0.0016507683926394604,
+    "slope": 0.000997935205887184
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "3M",
+    "daily_move": 0.0012530263109685358,
+    "half_spread": 0.00031325657774213396,
+    "slope": 0.00018937227584347582
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "6M",
+    "daily_move": 0.0004972222194324009,
+    "half_spread": 0.00012430555485810023,
+    "slope": 7.514615014035592e-05
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.005773645946157408,
+    "half_spread": 0.001443411486539352,
+    "slope": 0.0008725822140902688
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.0033903252962319565,
+    "half_spread": 0.0008475813240579891,
+    "slope": 0.0005123863813369469
+  },
+  {
+    "market": "london_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.002472187241500687,
+    "half_spread": 0.0006180468103751717,
+    "slope": 0.00037362641162125244
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "1D",
+    "daily_move": 0.4886349067866703,
+    "half_spread": 0.12215872669666758,
+    "slope": 0.07384833306750893
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "3D",
+    "daily_move": 0.24431463412697627,
+    "half_spread": 0.061078658531744066,
+    "slope": 0.036923740452608426
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "1W",
+    "daily_move": 0.2043143939374193,
+    "half_spread": 0.05107859848435482,
+    "slope": 0.030878427235580305
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "2W",
+    "daily_move": 0.24450905535271775,
+    "half_spread": 0.06112726383817944,
+    "slope": 0.03695312370631079
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "1M",
+    "daily_move": 0.19889415710850009,
+    "half_spread": 0.04972353927712502,
+    "slope": 0.03005925642095499
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "3M",
+    "daily_move": 0.07440552981785942,
+    "half_spread": 0.018601382454464854,
+    "slope": 0.011245050797102899
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "6M",
+    "daily_move": 0.04382827483867984,
+    "half_spread": 0.01095706870966996,
+    "slope": 0.006623851454546643
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.02513308918605807,
+    "half_spread": 0.006283272296514517,
+    "slope": 0.003798412097557608
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.01904454747555142,
+    "half_spread": 0.004761136868887855,
+    "slope": 0.0028782390810825173
+  },
+  {
+    "market": "dublin_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.012513149383394788,
+    "half_spread": 0.003128287345848697,
+    "slope": 0.0018911363280721726
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "1D",
+    "daily_move": 0.10547722675755242,
+    "half_spread": 0.026369306689388104,
+    "slope": 0.015940976103922876
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "3D",
+    "daily_move": 0.04525571735717595,
+    "half_spread": 0.011313929339293987,
+    "slope": 0.0068395835872218196
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "1W",
+    "daily_move": 0.027056766811270155,
+    "half_spread": 0.006764191702817539,
+    "slope": 0.004089141196130171
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "2W",
+    "daily_move": 0.009562724915789711,
+    "half_spread": 0.002390681228947428,
+    "slope": 0.0014452330048588112
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "1M",
+    "daily_move": 0.002166903360181247,
+    "half_spread": 0.0005417258400453118,
+    "slope": 0.00032748827160158646
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "3M",
+    "daily_move": 0.00041027672556992695,
+    "half_spread": 0.00010256918139248174,
+    "slope": 6.200591046386832e-05
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "6M",
+    "daily_move": 0.0001473867778667314,
+    "half_spread": 3.684669446668285e-05,
+    "slope": 2.227484715168173e-05
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.0016378531666403472,
+    "half_spread": 0.0004094632916600868,
+    "slope": 0.00024753189853162996
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.000994304226640299,
+    "half_spread": 0.00024857605666007477,
+    "slope": 0.00015027110973760613
+  },
+  {
+    "market": "dublin_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.0006373869028564066,
+    "half_spread": 0.00015934672571410165,
+    "slope": 9.632950827141338e-05
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "1D",
+    "daily_move": 0.49023001357343854,
+    "half_spread": 0.12255750339335963,
+    "slope": 0.07408940462345269
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "3D",
+    "daily_move": 0.24926201802387468,
+    "half_spread": 0.06231550450596867,
+    "slope": 0.037671448094360044
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "1W",
+    "daily_move": 0.20858808409140314,
+    "half_spread": 0.052147021022850785,
+    "slope": 0.03152431824650745
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "2W",
+    "daily_move": 0.2989193755360661,
+    "half_spread": 0.07472984388401653,
+    "slope": 0.045176260022202264
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "1M",
+    "daily_move": 0.28412869946835456,
+    "half_spread": 0.07103217486708864,
+    "slope": 0.04294091670683233
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "3M",
+    "daily_move": 0.1337255406726461,
+    "half_spread": 0.03343138516816153,
+    "slope": 0.02021019810510123
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "6M",
+    "daily_move": 0.0710954454242164,
+    "half_spread": 0.0177738613560541,
+    "slope": 0.010744791377670893
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.04046186949827838,
+    "half_spread": 0.010115467374569595,
+    "slope": 0.006115080142130471
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.026145038377444075,
+    "half_spread": 0.006536259594361019,
+    "slope": 0.003951349924747053
+  },
+  {
+    "market": "amsterdam_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.015254497926223385,
+    "half_spread": 0.0038136244815558462,
+    "slope": 0.002305441604738213
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "1D",
+    "daily_move": 0.08993539350777774,
+    "half_spread": 0.022483848376944435,
+    "slope": 0.013592108959214103
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "3D",
+    "daily_move": 0.040983237368585536,
+    "half_spread": 0.010245809342146384,
+    "slope": 0.006193875470917634
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "1W",
+    "daily_move": 0.03865983241516627,
+    "half_spread": 0.009664958103791567,
+    "slope": 0.005842734812590261
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "2W",
+    "daily_move": 0.01366724666866057,
+    "half_spread": 0.0034168116671651426,
+    "slope": 0.002065557270028791
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "1M",
+    "daily_move": 0.004713049217698396,
+    "half_spread": 0.001178262304424599,
+    "slope": 0.0007122921910777581
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "3M",
+    "daily_move": 0.0008740818828966282,
+    "half_spread": 0.00021852047072415704,
+    "slope": 0.00013210167574992084
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "6M",
+    "daily_move": 0.0004984615617695059,
+    "half_spread": 0.00012461539044237647,
+    "slope": 7.533345433091622e-05
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.006365991124976929,
+    "half_spread": 0.0015914977812442322,
+    "slope": 0.0009621044799964473
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.00291279138695134,
+    "half_spread": 0.000728197846737835,
+    "slope": 0.00044021576336883536
+  },
+  {
+    "market": "amsterdam_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.0018705939181776548,
+    "half_spread": 0.0004676484795444137,
+    "slope": 0.00028270645585283505
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "1D",
+    "daily_move": 0.5635335785470279,
+    "half_spread": 0.14088339463675698,
+    "slope": 0.08516791335465305
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "3D",
+    "daily_move": 0.29009674196374796,
+    "half_spread": 0.07252418549093699,
+    "slope": 0.04384287844521725
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "1W",
+    "daily_move": 0.22217686985256888,
+    "half_spread": 0.05554421746314222,
+    "slope": 0.03357801756871266
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "2W",
+    "daily_move": 0.2808034315501273,
+    "half_spread": 0.07020085788753183,
+    "slope": 0.042438362572133244
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "1M",
+    "daily_move": 0.28956912934326223,
+    "half_spread": 0.07239228233581556,
+    "slope": 0.04376313933532745
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "3M",
+    "daily_move": 0.1323192496797491,
+    "half_spread": 0.03307981241993727,
+    "slope": 0.01999766264316249
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "6M",
+    "daily_move": 0.06584603614672604,
+    "half_spread": 0.01646150903668151,
+    "slope": 0.009951438059380383
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.032806775664078684,
+    "half_spread": 0.008201693916019671,
+    "slope": 0.004958151090850432
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.020072864265707105,
+    "half_spread": 0.005018216066426776,
+    "slope": 0.0030336505749475728
+  },
+  {
+    "market": "frankfurt_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.011022848016492918,
+    "half_spread": 0.0027557120041232295,
+    "slope": 0.001665904216765025
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "1D",
+    "daily_move": 0.13274635450698488,
+    "half_spread": 0.03318658862674622,
+    "slope": 0.02006221181699018
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "3D",
+    "daily_move": 0.06321583012766913,
+    "half_spread": 0.01580395753191728,
+    "slope": 0.009553929966049911
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "1W",
+    "daily_move": 0.05386771886853499,
+    "half_spread": 0.013466929717133747,
+    "slope": 0.008141131935805911
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "2W",
+    "daily_move": 0.018967084784620655,
+    "half_spread": 0.004741771196155164,
+    "slope": 0.0028665319956477507
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "1M",
+    "daily_move": 0.007169641230837686,
+    "half_spread": 0.0017924103077094215,
+    "slope": 0.001083561665848408
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "3M",
+    "daily_move": 0.0013632432851257415,
+    "half_spread": 0.00034081082128143537,
+    "slope": 0.0002060295790860537
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "6M",
+    "daily_move": 0.0006950250426590273,
+    "half_spread": 0.00017375626066475682,
+    "slope": 0.0001050404711731978
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.015427538838030653,
+    "half_spread": 0.0038568847095076632,
+    "slope": 0.0023315936104831235
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.008662838736304395,
+    "half_spread": 0.0021657096840760988,
+    "slope": 0.0013092314761458965
+  },
+  {
+    "market": "frankfurt_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.005388747736137142,
+    "half_spread": 0.0013471869340342855,
+    "slope": 0.0008144118074822242
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "1D",
+    "daily_move": 0.6023552481575332,
+    "half_spread": 0.1505888120393833,
+    "slope": 0.09103510693377456
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "3D",
+    "daily_move": 0.2570829313595042,
+    "half_spread": 0.06427073283987605,
+    "slope": 0.03885343776574847
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "1W",
+    "daily_move": 0.2190025989734129,
+    "half_spread": 0.054750649743353225,
+    "slope": 0.03309828390688332
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "2W",
+    "daily_move": 0.2561272568116267,
+    "half_spread": 0.06403181420290667,
+    "slope": 0.038709004833643985
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "1M",
+    "daily_move": 0.30872557224806796,
+    "half_spread": 0.07718139306201699,
+    "slope": 0.04665828938779891
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "3M",
+    "daily_move": 0.14801603169097483,
+    "half_spread": 0.037004007922743706,
+    "slope": 0.02236994749214312
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "6M",
+    "daily_move": 0.07911045513506754,
+    "half_spread": 0.019777613783766884,
+    "slope": 0.011956115207477967
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.04713118622327939,
+    "half_spread": 0.011782796555819847,
+    "slope": 0.007123026803328803
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.026199176200813464,
+    "half_spread": 0.006549794050203366,
+    "slope": 0.0039595318780954614
+  },
+  {
+    "market": "new_york_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.011206207682630354,
+    "half_spread": 0.0028015519206575886,
+    "slope": 0.0016936157156939714
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "1D",
+    "daily_move": 0.2102811151044214,
+    "half_spread": 0.05257027877610535,
+    "slope": 0.03178018927906465
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "3D",
+    "daily_move": 0.10738486142171286,
+    "half_spread": 0.026846215355428214,
+    "slope": 0.016229280598942405
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "1W",
+    "daily_move": 0.0801261436862031,
+    "half_spread": 0.020031535921550776,
+    "slope": 0.012109618171296846
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "2W",
+    "daily_move": 0.028177595451871915,
+    "half_spread": 0.007044398862967979,
+    "slope": 0.00425853418384584
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "1M",
+    "daily_move": 0.00916029644224303,
+    "half_spread": 0.0022900741105607576,
+    "slope": 0.0013844132158147612
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "3M",
+    "daily_move": 0.001776961042800098,
+    "half_spread": 0.0004442402607000245,
+    "slope": 0.0002685555393486869
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "6M",
+    "daily_move": 0.0024641101770948443,
+    "half_spread": 0.0006160275442737111,
+    "slope": 0.0003724057093460652
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.01558649353197144,
+    "half_spread": 0.00389662338299286,
+    "slope": 0.002355616739035231
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.008522241297645086,
+    "half_spread": 0.0021305603244112714,
+    "slope": 0.001287982714883975
+  },
+  {
+    "market": "new_york_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.002805669345411937,
+    "half_spread": 0.0007014173363529843,
+    "slope": 0.00042402620324408756
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "1D",
+    "daily_move": 1.1802704672150965,
+    "half_spread": 0.29506761680377414,
+    "slope": 0.1783765452734997
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "3D",
+    "daily_move": 0.5769427433193888,
+    "half_spread": 0.1442356858298472,
+    "slope": 0.08719446621142377
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "1W",
+    "daily_move": 0.34418435391142826,
+    "half_spread": 0.08604608847785707,
+    "slope": 0.05201724324491075
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "2W",
+    "daily_move": 0.5027258847618695,
+    "half_spread": 0.12568147119046738,
+    "slope": 0.07597792966469542
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "1M",
+    "daily_move": 0.3371475300171963,
+    "half_spread": 0.08428688250429907,
+    "slope": 0.0509537545185404
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "3M",
+    "daily_move": 0.1392206241273645,
+    "half_spread": 0.034805156031841124,
+    "slope": 0.021040680634207498
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "6M",
+    "daily_move": 0.0763392649042346,
+    "half_spread": 0.01908481622605865,
+    "slope": 0.011537299899120713
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.05537609943502765,
+    "half_spread": 0.013844024858756913,
+    "slope": 0.008369096391312033
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.0297552909596572,
+    "half_spread": 0.0074388227399143,
+    "slope": 0.004496974339716462
+  },
+  {
+    "market": "salt_lake_city_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.01849916797289178,
+    "half_spread": 0.004624791993222945,
+    "slope": 0.0027958148281255236
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "1D",
+    "daily_move": 0.2797578161216487,
+    "half_spread": 0.06993945403041217,
+    "slope": 0.04228033670179457
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "3D",
+    "daily_move": 0.11928488491929312,
+    "half_spread": 0.02982122122982328,
+    "slope": 0.01802775403290065
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "1W",
+    "daily_move": 0.0731932098752919,
+    "half_spread": 0.018298302468822976,
+    "slope": 0.011061830552990875
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "2W",
+    "daily_move": 0.025876873732367023,
+    "half_spread": 0.006469218433091756,
+    "slope": 0.003910821686277945
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "1M",
+    "daily_move": 0.009521466107599613,
+    "half_spread": 0.002380366526899903,
+    "slope": 0.0014389974818397385
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "3M",
+    "daily_move": 0.0024707416359107145,
+    "half_spread": 0.0006176854089776786,
+    "slope": 0.000373407934468659
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "6M",
+    "daily_move": 0.006544869837632132,
+    "half_spread": 0.001636217459408033,
+    "slope": 0.0009891387638091178
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.015373990679172814,
+    "half_spread": 0.0038434976697932035,
+    "slope": 0.002323500774266222
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.010772732404590743,
+    "half_spread": 0.0026931831011476857,
+    "slope": 0.0016281037633864466
+  },
+  {
+    "market": "salt_lake_city_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.004453261033228366,
+    "half_spread": 0.0011133152583070916,
+    "slope": 0.000673029903207436
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "1D",
+    "daily_move": 0.4795371956037821,
+    "half_spread": 0.11988429890094553,
+    "slope": 0.07247337848228676
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "3D",
+    "daily_move": 0.2315969694467598,
+    "half_spread": 0.05789924236168995,
+    "slope": 0.03500169533446145
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "1W",
+    "daily_move": 0.14254972701708873,
+    "half_spread": 0.035637431754272184,
+    "slope": 0.021543814355523272
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "2W",
+    "daily_move": 0.22600243831300304,
+    "half_spread": 0.05650060957825076,
+    "slope": 0.03415618308639238
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "1M",
+    "daily_move": 0.14595134427292838,
+    "half_spread": 0.036487836068232096,
+    "slope": 0.022057907312429237
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "3M",
+    "daily_move": 0.06331605363663166,
+    "half_spread": 0.015829013409157915,
+    "slope": 0.009569076937681002
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "6M",
+    "daily_move": 0.036097156626552204,
+    "half_spread": 0.009024289156638051,
+    "slope": 0.005455432692841712
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.017526219980404916,
+    "half_spread": 0.004381554995101229,
+    "slope": 0.002648771327121812
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.01188194600215242,
+    "half_spread": 0.002970486500538105,
+    "slope": 0.0017957413473126938
+  },
+  {
+    "market": "tokyo_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.007922081703241747,
+    "half_spread": 0.0019805204258104368,
+    "slope": 0.001197279441324134
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "1D",
+    "daily_move": 0.17181531128385838,
+    "half_spread": 0.042953827820964595,
+    "slope": 0.025966778381077842
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "3D",
+    "daily_move": 0.09105248703633802,
+    "half_spread": 0.022763121759084504,
+    "slope": 0.013760937452264628
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "1W",
+    "daily_move": 0.07873174099189108,
+    "half_spread": 0.01968293524797277,
+    "slope": 0.011898879410783481
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "2W",
+    "daily_move": 0.03419109757913113,
+    "half_spread": 0.008547774394782782,
+    "slope": 0.005167366323809785
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "1M",
+    "daily_move": 0.016329539165821753,
+    "half_spread": 0.004082384791455438,
+    "slope": 0.002467914654494825
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "3M",
+    "daily_move": 0.0034285481522866477,
+    "half_spread": 0.0008571370380716619,
+    "slope": 0.0005181630750719088
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "6M",
+    "daily_move": 0.006553207095764273,
+    "half_spread": 0.0016383017739410683,
+    "slope": 0.0009903987896624918
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.016931663168329773,
+    "half_spread": 0.004232915792082443,
+    "slope": 0.002558914812828922
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.011888115227509535,
+    "half_spread": 0.0029720288068773837,
+    "slope": 0.0017966737142038288
+  },
+  {
+    "market": "tokyo_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.006579578913329604,
+    "half_spread": 0.001644894728332401,
+    "slope": 0.000994384413161982
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "1D",
+    "daily_move": 0.5861714621894943,
+    "half_spread": 0.14654286554737359,
+    "slope": 0.0885892202403321
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "3D",
+    "daily_move": 0.2632045098191358,
+    "half_spread": 0.06580112745478395,
+    "slope": 0.039778603689645774
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "1W",
+    "daily_move": 0.15047533268878713,
+    "half_spread": 0.03761883317219678,
+    "slope": 0.022741626380976557
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "2W",
+    "daily_move": 0.07593638589555786,
+    "half_spread": 0.018984096473889465,
+    "slope": 0.011476412019836115
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "1M",
+    "daily_move": 0.04550626270019136,
+    "half_spread": 0.01137656567504784,
+    "slope": 0.006877448986689879
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "3M",
+    "daily_move": 0.020758085250545837,
+    "half_spread": 0.005189521312636459,
+    "slope": 0.0031372093400099904
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "6M",
+    "daily_move": 0.011977501196613855,
+    "half_spread": 0.002994375299153464,
+    "slope": 0.0018101827875964503
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "1Y",
+    "daily_move": 0.01396326040497482,
+    "half_spread": 0.003490815101243705,
+    "slope": 0.002110294395208094
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "2Y",
+    "daily_move": 0.008260697339949337,
+    "half_spread": 0.0020651743349873342,
+    "slope": 0.001248455073629842
+  },
+  {
+    "market": "singapore_cdd",
+    "tenor": "5Y",
+    "daily_move": 0.003900809229365899,
+    "half_spread": 0.0009752023073414747,
+    "slope": 0.0005895367997702043
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "1D",
+    "daily_move": 0.5092228353559578,
+    "half_spread": 0.12730570883898945,
+    "slope": 0.076959826301083
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "3D",
+    "daily_move": 0.2488180853369598,
+    "half_spread": 0.06220452133423995,
+    "slope": 0.03760435569374046
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "1W",
+    "daily_move": 0.21582042724206346,
+    "half_spread": 0.053955106810515865,
+    "slope": 0.0326173561740693
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "2W",
+    "daily_move": 0.3073066999887777,
+    "half_spread": 0.07682667499719442,
+    "slope": 0.04644385249487742
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "1M",
+    "daily_move": 0.2236724016928531,
+    "half_spread": 0.055918100423213275,
+    "slope": 0.033804040171519854
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "3M",
+    "daily_move": 0.0912680394961673,
+    "half_spread": 0.022817009874041824,
+    "slope": 0.013793514310008326
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "6M",
+    "daily_move": 0.053394261642658855,
+    "half_spread": 0.013348565410664714,
+    "slope": 0.008069577434839848
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.029978749737001598,
+    "half_spread": 0.007494687434250399,
+    "slope": 0.004530746094429418
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.0205152277550642,
+    "half_spread": 0.00512880693876605,
+    "slope": 0.0031005058197228104
+  },
+  {
+    "market": "manchester_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.014049429297099559,
+    "half_spread": 0.0035123573242748897,
+    "slope": 0.0021233172655706163
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "1D",
+    "daily_move": 0.4735970526996541,
+    "half_spread": 0.11839926317491352,
+    "slope": 0.0715756332627784
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "3D",
+    "daily_move": 0.23776790724344368,
+    "half_spread": 0.05944197681086092,
+    "slope": 0.03593432102988142
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "1W",
+    "daily_move": 0.20522781491407127,
+    "half_spread": 0.05130695372851782,
+    "slope": 0.031016474304215322
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "2W",
+    "daily_move": 0.28737748974377003,
+    "half_spread": 0.07184437243594251,
+    "slope": 0.04343191262831305
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "1M",
+    "daily_move": 0.22498407786404115,
+    "half_spread": 0.05624601946601029,
+    "slope": 0.03400227631351717
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "3M",
+    "daily_move": 0.09020199915737431,
+    "half_spread": 0.022550499789343578,
+    "slope": 0.013632401583698425
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "6M",
+    "daily_move": 0.050987329196914934,
+    "half_spread": 0.012746832299228733,
+    "slope": 0.007705813105980934
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.028193692618963907,
+    "half_spread": 0.007048423154740977,
+    "slope": 0.004260966979661985
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.019502994824657748,
+    "half_spread": 0.004875748706164437,
+    "slope": 0.0029475251105095988
+  },
+  {
+    "market": "birmingham_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.014089133451733645,
+    "half_spread": 0.0035222833629334114,
+    "slope": 0.002129317830808298
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "1D",
+    "daily_move": 0.49820766666147254,
+    "half_spread": 0.12455191666536813,
+    "slope": 0.07529508267501968
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "3D",
+    "daily_move": 0.23374460245081444,
+    "half_spread": 0.05843615061270361,
+    "slope": 0.035326271240086304
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "1W",
+    "daily_move": 0.1986688295837941,
+    "half_spread": 0.04966720739594852,
+    "slope": 0.03002520223885982
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "2W",
+    "daily_move": 0.30151377554353515,
+    "half_spread": 0.07537844388588379,
+    "slope": 0.045568356684149436
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "1M",
+    "daily_move": 0.22292541262317722,
+    "half_spread": 0.055731353155794305,
+    "slope": 0.033691146277021036
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "3M",
+    "daily_move": 0.08869820694050125,
+    "half_spread": 0.022174551735125312,
+    "slope": 0.013405130574293331
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "6M",
+    "daily_move": 0.0510920693728842,
+    "half_spread": 0.01277301734322105,
+    "slope": 0.007721642690181934
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "1Y",
+    "daily_move": 0.02728481731139076,
+    "half_spread": 0.00682120432784769,
+    "slope": 0.004123606906735801
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "2Y",
+    "daily_move": 0.018949999168441263,
+    "half_spread": 0.004737499792110316,
+    "slope": 0.0028639498136203206
+  },
+  {
+    "market": "glasgow_hdd",
+    "tenor": "5Y",
+    "daily_move": 0.012836695178603945,
+    "half_spread": 0.003209173794650986,
+    "slope": 0.001940034426254154
+  }
+]

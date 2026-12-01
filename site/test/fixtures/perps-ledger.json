@@ -1,0 +1,1165 @@
+{
+  "markets": {
+    "as_of": "2026-11-28T12:00:00Z",
+    "notice": "A test on Solana devnet. The tokens are test tokens and are worth nothing.",
+    "rows": [
+      {
+        "days": 7,
+        "market": "dallas_tavg",
+        "move_value": 10000000,
+        "number": 5,
+        "open_interest": {
+          "by_source": {
+            "agent": {
+              "lots": 0,
+              "notional": 0
+            },
+            "direct": {
+              "lots": 0,
+              "notional": 0
+            },
+            "partner": {
+              "lots": 2000,
+              "notional": 2000000000
+            },
+            "rwa_vault": {
+              "lots": 0,
+              "notional": 0
+            }
+          },
+          "long_lots": 2000,
+          "lots": 2000,
+          "notional": 2000000000,
+          "short_lots": 0
+        },
+        "periods": {
+          "last_24h": {
+            "collected": {
+              "daily_fee": 0,
+              "net_protocol_revenue": 0,
+              "penalties_to_insurance_fund": 3000000,
+              "penalties_to_keepers": 3000000,
+              "risk_vault_share": 0,
+              "split_not_known": 160000,
+              "taker_fees": 160000,
+              "to_insurance_fund": 0,
+              "to_treasury": 0
+            },
+            "computed": {
+              "agent_fees": 0,
+              "daily_fee": 0,
+              "data_feed": 0,
+              "fee_holidays": 0,
+              "fees_not_charged_on_chain": 400000,
+              "funding_cut": 0,
+              "gross_fees": 560000,
+              "liquidation_cut": 600000,
+              "maker_fees": 0,
+              "maker_rebates": 80000,
+              "net_protocol_revenue": 1080000,
+              "net_trading_fees": 480000,
+              "partner_share": 0,
+              "risk_vault_share": 0,
+              "rwa_vault_fees": 0,
+              "taker_fees": 560000
+            },
+            "measured": {
+              "funding_accrued": 0,
+              "funding_from_traders": 0,
+              "funding_to_traders": 0,
+              "insurance_fund_paid_in": 0,
+              "insurance_fund_paid_out": 0,
+              "left_unpaid": 0,
+              "liquidation_penalties": 6000000,
+              "makers_bore": 0,
+              "treasury_withdrawn": 0
+            },
+            "open_interest_average": {
+              "by_source": {
+                "agent": 0,
+                "direct": 1200000000,
+                "partner": 2000000000,
+                "rwa_vault": 0
+              },
+              "notional": 3200000000
+            },
+            "rates": {
+              "collected_fee_bps": 2.0,
+              "funding_a_year": 0.0,
+              "gross_fee_bps": 7.0,
+              "net_take_rate_bps": 6.0,
+              "turnover_daily": 0.25
+            },
+            "seconds_measured": 86400,
+            "volume": {
+              "by_source": {
+                "agent": 0,
+                "direct": 800000000,
+                "partner": 0,
+                "rwa_vault": 0
+              },
+              "liquidation_notional": 1200000000,
+              "liquidations": 1,
+              "lots": 800,
+              "lots_with_no_notional": 0,
+              "notional": 800000000,
+              "pool_reduction_notional": 0,
+              "pool_reductions": 0,
+              "trades": 1
+            },
+            "waterfall": [
+              {
+                "amount": 560000,
+                "basis": "computed",
+                "key": "gross_fees",
+                "step": "start"
+              },
+              {
+                "amount": -80000,
+                "basis": "computed",
+                "key": "maker_rebates",
+                "step": "deduction"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "partner_share",
+                "step": "deduction"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "fee_holidays",
+                "step": "deduction"
+              },
+              {
+                "amount": 480000,
+                "basis": "computed",
+                "key": "net_trading_fees",
+                "step": "subtotal"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "daily_fee",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "funding_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 600000,
+                "basis": "computed",
+                "key": "liquidation_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "agent_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "rwa_vault_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "collected",
+                "key": "risk_vault_share",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "data_feed",
+                "step": "addition"
+              },
+              {
+                "amount": 1080000,
+                "basis": "computed",
+                "key": "net_protocol_revenue",
+                "step": "total"
+              }
+            ]
+          },
+          "to_date": {
+            "collected": {
+              "daily_fee": 0,
+              "net_protocol_revenue": 720000,
+              "penalties_to_insurance_fund": 3000000,
+              "penalties_to_keepers": 3000000,
+              "risk_vault_share": 0,
+              "split_not_known": 160000,
+              "taker_fees": 960000,
+              "to_insurance_fund": 80000,
+              "to_treasury": 720000
+            },
+            "computed": {
+              "agent_fees": 0,
+              "daily_fee": 200000,
+              "data_feed": 0,
+              "fee_holidays": 700000,
+              "fees_not_charged_on_chain": 1700000,
+              "funding_cut": 0,
+              "gross_fees": 3360000,
+              "liquidation_cut": 600000,
+              "maker_fees": 0,
+              "maker_rebates": 480000,
+              "net_protocol_revenue": 2805000,
+              "net_trading_fees": 2005000,
+              "partner_share": 175000,
+              "risk_vault_share": 0,
+              "rwa_vault_fees": 0,
+              "taker_fees": 3360000
+            },
+            "measured": {
+              "funding_accrued": 20000000,
+              "funding_from_traders": 0,
+              "funding_to_traders": 20000000,
+              "insurance_fund_paid_in": 0,
+              "insurance_fund_paid_out": 0,
+              "left_unpaid": 0,
+              "liquidation_penalties": 6000000,
+              "makers_bore": 0,
+              "treasury_withdrawn": 0
+            },
+            "open_interest_average": {
+              "by_source": {
+                "agent": 0,
+                "direct": 1733333333,
+                "partner": 1319444444,
+                "rwa_vault": 0
+              },
+              "notional": 3052777778
+            },
+            "rates": {
+              "collected_fee_bps": 2.0,
+              "funding_a_year": 0.797088,
+              "gross_fee_bps": 7.0,
+              "net_take_rate_bps": 4.177083,
+              "turnover_daily": 0.524113
+            },
+            "seconds_measured": 259200,
+            "volume": {
+              "by_source": {
+                "agent": 0,
+                "direct": 2800000000,
+                "partner": 2000000000,
+                "rwa_vault": 0
+              },
+              "liquidation_notional": 1200000000,
+              "liquidations": 1,
+              "lots": 4800,
+              "lots_with_no_notional": 0,
+              "notional": 4800000000,
+              "pool_reduction_notional": 0,
+              "pool_reductions": 0,
+              "trades": 4
+            },
+            "waterfall": [
+              {
+                "amount": 3360000,
+                "basis": "computed",
+                "key": "gross_fees",
+                "step": "start"
+              },
+              {
+                "amount": -480000,
+                "basis": "computed",
+                "key": "maker_rebates",
+                "step": "deduction"
+              },
+              {
+                "amount": -175000,
+                "basis": "computed",
+                "key": "partner_share",
+                "step": "deduction"
+              },
+              {
+                "amount": -700000,
+                "basis": "computed",
+                "key": "fee_holidays",
+                "step": "deduction"
+              },
+              {
+                "amount": 2005000,
+                "basis": "computed",
+                "key": "net_trading_fees",
+                "step": "subtotal"
+              },
+              {
+                "amount": 200000,
+                "basis": "computed",
+                "key": "daily_fee",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "funding_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 600000,
+                "basis": "computed",
+                "key": "liquidation_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "agent_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "rwa_vault_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "collected",
+                "key": "risk_vault_share",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "data_feed",
+                "step": "addition"
+              },
+              {
+                "amount": 2805000,
+                "basis": "computed",
+                "key": "net_protocol_revenue",
+                "step": "total"
+              }
+            ]
+          },
+          "window": {
+            "collected": {
+              "daily_fee": 0,
+              "net_protocol_revenue": 720000,
+              "penalties_to_insurance_fund": 3000000,
+              "penalties_to_keepers": 3000000,
+              "risk_vault_share": 0,
+              "split_not_known": 160000,
+              "taker_fees": 960000,
+              "to_insurance_fund": 80000,
+              "to_treasury": 720000
+            },
+            "computed": {
+              "agent_fees": 0,
+              "daily_fee": 200000,
+              "data_feed": 0,
+              "fee_holidays": 700000,
+              "fees_not_charged_on_chain": 1700000,
+              "funding_cut": 0,
+              "gross_fees": 3360000,
+              "liquidation_cut": 600000,
+              "maker_fees": 0,
+              "maker_rebates": 480000,
+              "net_protocol_revenue": 2805000,
+              "net_trading_fees": 2005000,
+              "partner_share": 175000,
+              "risk_vault_share": 0,
+              "rwa_vault_fees": 0,
+              "taker_fees": 3360000
+            },
+            "measured": {
+              "funding_accrued": 20000000,
+              "funding_from_traders": 0,
+              "funding_to_traders": 20000000,
+              "insurance_fund_paid_in": 0,
+              "insurance_fund_paid_out": 0,
+              "left_unpaid": 0,
+              "liquidation_penalties": 6000000,
+              "makers_bore": 0,
+              "treasury_withdrawn": 0
+            },
+            "open_interest_average": {
+              "by_source": {
+                "agent": 0,
+                "direct": 1733333333,
+                "partner": 1319444444,
+                "rwa_vault": 0
+              },
+              "notional": 3052777778
+            },
+            "rates": {
+              "collected_fee_bps": 2.0,
+              "funding_a_year": 0.797088,
+              "gross_fee_bps": 7.0,
+              "net_take_rate_bps": 4.177083,
+              "turnover_daily": 0.524113
+            },
+            "seconds_measured": 259200,
+            "volume": {
+              "by_source": {
+                "agent": 0,
+                "direct": 2800000000,
+                "partner": 2000000000,
+                "rwa_vault": 0
+              },
+              "liquidation_notional": 1200000000,
+              "liquidations": 1,
+              "lots": 4800,
+              "lots_with_no_notional": 0,
+              "notional": 4800000000,
+              "pool_reduction_notional": 0,
+              "pool_reductions": 0,
+              "trades": 4
+            },
+            "waterfall": [
+              {
+                "amount": 3360000,
+                "basis": "computed",
+                "key": "gross_fees",
+                "step": "start"
+              },
+              {
+                "amount": -480000,
+                "basis": "computed",
+                "key": "maker_rebates",
+                "step": "deduction"
+              },
+              {
+                "amount": -175000,
+                "basis": "computed",
+                "key": "partner_share",
+                "step": "deduction"
+              },
+              {
+                "amount": -700000,
+                "basis": "computed",
+                "key": "fee_holidays",
+                "step": "deduction"
+              },
+              {
+                "amount": 2005000,
+                "basis": "computed",
+                "key": "net_trading_fees",
+                "step": "subtotal"
+              },
+              {
+                "amount": 200000,
+                "basis": "computed",
+                "key": "daily_fee",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "funding_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 600000,
+                "basis": "computed",
+                "key": "liquidation_cut",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "agent_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "rwa_vault_fees",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "collected",
+                "key": "risk_vault_share",
+                "step": "addition"
+              },
+              {
+                "amount": 0,
+                "basis": "computed",
+                "key": "data_feed",
+                "step": "addition"
+              },
+              {
+                "amount": 2805000,
+                "basis": "computed",
+                "key": "net_protocol_revenue",
+                "step": "total"
+              }
+            ]
+          }
+        },
+        "point_value": 20000000,
+        "tenor": "1W"
+      }
+    ],
+    "unit": "Money is in millionths of a test USDC and sizes in thousandths of a lot."
+  },
+  "summary": {
+    "as_of": "2026-11-28T12:00:00Z",
+    "as_of_unix": 1795867200,
+    "basis": "collected: moved on chain by the perps program, which charges a taker fee as an amount per lot and splits it between the treasury and the insurance fund, and pays the treasury the protocol's share of a risk vault depositor's gain. computed: what the fee schedule gives for the same trades. Nothing computed is charged or paid on chain. Rebates are owed to makers and revenue share to partners.",
+    "daily_fee": {
+      "bps_a_day": 0.5,
+      "charged_on_chain": false
+    },
+    "founding": {
+      "months": 6,
+      "places": 10,
+      "taken": 1
+    },
+    "history": {
+      "differences": [],
+      "first": "2026-11-25T12:00:00Z",
+      "last": "2026-11-28T06:00:00Z",
+      "positions_agree_with_chain": true,
+      "records": 6,
+      "slot": 1006
+    },
+    "measured": {
+      "daily_fee_bps_a_day": 0.5,
+      "from_schedule": [
+        "protocol_funding_cut",
+        "daily_fee_bps_a_day"
+      ],
+      "funding_a_year": 0.797088,
+      "net_fee_rate_bps": 4.177083,
+      "open_interest": 2000000000,
+      "over_days": 3.0,
+      "protocol_funding_cut": 0.0,
+      "turnover_daily": 0.524113
+    },
+    "net_protocol_revenue": {
+      "collected_to_date": 720000,
+      "computed_to_date": 2805000
+    },
+    "network": "localnet",
+    "notice": "A test on Solana devnet. The tokens are test tokens and are worth nothing.",
+    "notional": {
+      "daily_moves": 100.0,
+      "definition": "A weather index has no price to multiply a size by: it can be near zero or below it. So the notional of a lot is 100 of its market's daily moves, at the market's point value, so one daily move is 1% of notional. This definition was decided on 25 November 2026. The daily move is the price file's. Volume and open interest are in this notional, and a fee in basis points is a share of it."
+    },
+    "on_chain": {
+      "insurance_fund": 3080000,
+      "insurance_fund_share_above_target": 0.0,
+      "insurance_fund_share_of_fee": 0.1,
+      "insurance_fund_target": 1000000000,
+      "treasury": 720000,
+      "treasury_withdrawn": 0
+    },
+    "open_interest": {
+      "by_source": {
+        "agent": {
+          "lots": 0,
+          "notional": 0
+        },
+        "direct": {
+          "lots": 0,
+          "notional": 0
+        },
+        "partner": {
+          "lots": 2000,
+          "notional": 2000000000
+        },
+        "rwa_vault": {
+          "lots": 0,
+          "notional": 0
+        }
+      },
+      "long_lots": 2000,
+      "lots": 2000,
+      "lots_with_no_notional": 0,
+      "markets_open": 1,
+      "notional": 2000000000,
+      "short_lots": 0
+    },
+    "periods": {
+      "last_24h": {
+        "collected": {
+          "daily_fee": 0,
+          "net_protocol_revenue": 0,
+          "penalties_to_insurance_fund": 3000000,
+          "penalties_to_keepers": 3000000,
+          "risk_vault_share": 0,
+          "split_not_known": 160000,
+          "taker_fees": 160000,
+          "to_insurance_fund": 0,
+          "to_treasury": 0
+        },
+        "computed": {
+          "agent_fees": 0,
+          "daily_fee": 0,
+          "data_feed": 0,
+          "fee_holidays": 0,
+          "fees_not_charged_on_chain": 400000,
+          "funding_cut": 0,
+          "gross_fees": 560000,
+          "liquidation_cut": 600000,
+          "maker_fees": 0,
+          "maker_rebates": 80000,
+          "net_protocol_revenue": 1080000,
+          "net_trading_fees": 480000,
+          "partner_share": 0,
+          "risk_vault_share": 0,
+          "rwa_vault_fees": 0,
+          "taker_fees": 560000
+        },
+        "measured": {
+          "funding_accrued": 0,
+          "funding_from_traders": 0,
+          "funding_to_traders": 0,
+          "insurance_fund_paid_in": 0,
+          "insurance_fund_paid_out": 0,
+          "left_unpaid": 0,
+          "liquidation_penalties": 6000000,
+          "makers_bore": 0,
+          "treasury_withdrawn": 0
+        },
+        "open_interest_average": {
+          "by_source": {
+            "agent": 0,
+            "direct": 1200000000,
+            "partner": 2000000000,
+            "rwa_vault": 0
+          },
+          "notional": 3200000000
+        },
+        "rates": {
+          "collected_fee_bps": 2.0,
+          "funding_a_year": 0.0,
+          "gross_fee_bps": 7.0,
+          "net_take_rate_bps": 6.0,
+          "turnover_daily": 0.25
+        },
+        "seconds_measured": 86400,
+        "volume": {
+          "by_source": {
+            "agent": 0,
+            "direct": 800000000,
+            "partner": 0,
+            "rwa_vault": 0
+          },
+          "liquidation_notional": 1200000000,
+          "liquidations": 1,
+          "lots": 800,
+          "lots_with_no_notional": 0,
+          "notional": 800000000,
+          "pool_reduction_notional": 0,
+          "pool_reductions": 0,
+          "trades": 1
+        },
+        "waterfall": [
+          {
+            "amount": 560000,
+            "basis": "computed",
+            "key": "gross_fees",
+            "step": "start"
+          },
+          {
+            "amount": -80000,
+            "basis": "computed",
+            "key": "maker_rebates",
+            "step": "deduction"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "partner_share",
+            "step": "deduction"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "fee_holidays",
+            "step": "deduction"
+          },
+          {
+            "amount": 480000,
+            "basis": "computed",
+            "key": "net_trading_fees",
+            "step": "subtotal"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "daily_fee",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "funding_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 600000,
+            "basis": "computed",
+            "key": "liquidation_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "agent_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "rwa_vault_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "collected",
+            "key": "risk_vault_share",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "data_feed",
+            "step": "addition"
+          },
+          {
+            "amount": 1080000,
+            "basis": "computed",
+            "key": "net_protocol_revenue",
+            "step": "total"
+          }
+        ]
+      },
+      "to_date": {
+        "collected": {
+          "daily_fee": 0,
+          "net_protocol_revenue": 720000,
+          "penalties_to_insurance_fund": 3000000,
+          "penalties_to_keepers": 3000000,
+          "risk_vault_share": 0,
+          "split_not_known": 160000,
+          "taker_fees": 960000,
+          "to_insurance_fund": 80000,
+          "to_treasury": 720000
+        },
+        "computed": {
+          "agent_fees": 0,
+          "daily_fee": 200000,
+          "data_feed": 0,
+          "fee_holidays": 700000,
+          "fees_not_charged_on_chain": 1700000,
+          "funding_cut": 0,
+          "gross_fees": 3360000,
+          "liquidation_cut": 600000,
+          "maker_fees": 0,
+          "maker_rebates": 480000,
+          "net_protocol_revenue": 2805000,
+          "net_trading_fees": 2005000,
+          "partner_share": 175000,
+          "risk_vault_share": 0,
+          "rwa_vault_fees": 0,
+          "taker_fees": 3360000
+        },
+        "measured": {
+          "funding_accrued": 20000000,
+          "funding_from_traders": 0,
+          "funding_to_traders": 20000000,
+          "insurance_fund_paid_in": 0,
+          "insurance_fund_paid_out": 0,
+          "left_unpaid": 0,
+          "liquidation_penalties": 6000000,
+          "makers_bore": 0,
+          "treasury_withdrawn": 0
+        },
+        "open_interest_average": {
+          "by_source": {
+            "agent": 0,
+            "direct": 1733333333,
+            "partner": 1319444444,
+            "rwa_vault": 0
+          },
+          "notional": 3052777778
+        },
+        "rates": {
+          "collected_fee_bps": 2.0,
+          "funding_a_year": 0.797088,
+          "gross_fee_bps": 7.0,
+          "net_take_rate_bps": 4.177083,
+          "turnover_daily": 0.524113
+        },
+        "seconds_measured": 259200,
+        "volume": {
+          "by_source": {
+            "agent": 0,
+            "direct": 2800000000,
+            "partner": 2000000000,
+            "rwa_vault": 0
+          },
+          "liquidation_notional": 1200000000,
+          "liquidations": 1,
+          "lots": 4800,
+          "lots_with_no_notional": 0,
+          "notional": 4800000000,
+          "pool_reduction_notional": 0,
+          "pool_reductions": 0,
+          "trades": 4
+        },
+        "waterfall": [
+          {
+            "amount": 3360000,
+            "basis": "computed",
+            "key": "gross_fees",
+            "step": "start"
+          },
+          {
+            "amount": -480000,
+            "basis": "computed",
+            "key": "maker_rebates",
+            "step": "deduction"
+          },
+          {
+            "amount": -175000,
+            "basis": "computed",
+            "key": "partner_share",
+            "step": "deduction"
+          },
+          {
+            "amount": -700000,
+            "basis": "computed",
+            "key": "fee_holidays",
+            "step": "deduction"
+          },
+          {
+            "amount": 2005000,
+            "basis": "computed",
+            "key": "net_trading_fees",
+            "step": "subtotal"
+          },
+          {
+            "amount": 200000,
+            "basis": "computed",
+            "key": "daily_fee",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "funding_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 600000,
+            "basis": "computed",
+            "key": "liquidation_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "agent_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "rwa_vault_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "collected",
+            "key": "risk_vault_share",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "data_feed",
+            "step": "addition"
+          },
+          {
+            "amount": 2805000,
+            "basis": "computed",
+            "key": "net_protocol_revenue",
+            "step": "total"
+          }
+        ]
+      },
+      "window": {
+        "collected": {
+          "daily_fee": 0,
+          "net_protocol_revenue": 720000,
+          "penalties_to_insurance_fund": 3000000,
+          "penalties_to_keepers": 3000000,
+          "risk_vault_share": 0,
+          "split_not_known": 160000,
+          "taker_fees": 960000,
+          "to_insurance_fund": 80000,
+          "to_treasury": 720000
+        },
+        "computed": {
+          "agent_fees": 0,
+          "daily_fee": 200000,
+          "data_feed": 0,
+          "fee_holidays": 700000,
+          "fees_not_charged_on_chain": 1700000,
+          "funding_cut": 0,
+          "gross_fees": 3360000,
+          "liquidation_cut": 600000,
+          "maker_fees": 0,
+          "maker_rebates": 480000,
+          "net_protocol_revenue": 2805000,
+          "net_trading_fees": 2005000,
+          "partner_share": 175000,
+          "risk_vault_share": 0,
+          "rwa_vault_fees": 0,
+          "taker_fees": 3360000
+        },
+        "measured": {
+          "funding_accrued": 20000000,
+          "funding_from_traders": 0,
+          "funding_to_traders": 20000000,
+          "insurance_fund_paid_in": 0,
+          "insurance_fund_paid_out": 0,
+          "left_unpaid": 0,
+          "liquidation_penalties": 6000000,
+          "makers_bore": 0,
+          "treasury_withdrawn": 0
+        },
+        "open_interest_average": {
+          "by_source": {
+            "agent": 0,
+            "direct": 1733333333,
+            "partner": 1319444444,
+            "rwa_vault": 0
+          },
+          "notional": 3052777778
+        },
+        "rates": {
+          "collected_fee_bps": 2.0,
+          "funding_a_year": 0.797088,
+          "gross_fee_bps": 7.0,
+          "net_take_rate_bps": 4.177083,
+          "turnover_daily": 0.524113
+        },
+        "seconds_measured": 259200,
+        "volume": {
+          "by_source": {
+            "agent": 0,
+            "direct": 2800000000,
+            "partner": 2000000000,
+            "rwa_vault": 0
+          },
+          "liquidation_notional": 1200000000,
+          "liquidations": 1,
+          "lots": 4800,
+          "lots_with_no_notional": 0,
+          "notional": 4800000000,
+          "pool_reduction_notional": 0,
+          "pool_reductions": 0,
+          "trades": 4
+        },
+        "waterfall": [
+          {
+            "amount": 3360000,
+            "basis": "computed",
+            "key": "gross_fees",
+            "step": "start"
+          },
+          {
+            "amount": -480000,
+            "basis": "computed",
+            "key": "maker_rebates",
+            "step": "deduction"
+          },
+          {
+            "amount": -175000,
+            "basis": "computed",
+            "key": "partner_share",
+            "step": "deduction"
+          },
+          {
+            "amount": -700000,
+            "basis": "computed",
+            "key": "fee_holidays",
+            "step": "deduction"
+          },
+          {
+            "amount": 2005000,
+            "basis": "computed",
+            "key": "net_trading_fees",
+            "step": "subtotal"
+          },
+          {
+            "amount": 200000,
+            "basis": "computed",
+            "key": "daily_fee",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "funding_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 600000,
+            "basis": "computed",
+            "key": "liquidation_cut",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "agent_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "rwa_vault_fees",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "collected",
+            "key": "risk_vault_share",
+            "step": "addition"
+          },
+          {
+            "amount": 0,
+            "basis": "computed",
+            "key": "data_feed",
+            "step": "addition"
+          },
+          {
+            "amount": 2805000,
+            "basis": "computed",
+            "key": "net_protocol_revenue",
+            "step": "total"
+          }
+        ]
+      }
+    },
+    "program": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "risk_vault": {
+      "as_of": null,
+      "deposited": 0,
+      "deposits": 0,
+      "note": "A maker's pool opened to depositors. A deposit and a withdrawal are not trades: they are not volume or open interest. On a withdrawal the depositor keeps their tier's share of a gain and the rest is paid into the treasury, which is the protocol's collected revenue, with no partner share.",
+      "protocol_share_of_gains": 0,
+      "vaults": [],
+      "withdrawals": 0,
+      "withdrawn": 0
+    },
+    "run_rate": {
+      "collected_a_year": 87600000,
+      "computed_a_year": 341275000,
+      "days_measured": 3.0
+    },
+    "schedule": {
+      "applied": {
+        "agent_fee_bps": 3.0,
+        "note": "Where the schedule gives a range, the lowest rate is the one applied.",
+        "rwa_vault_fee_bps_a_year": 50.0
+      },
+      "file": {
+        "agent": {
+          "accounts": [],
+          "fee_bps_high": 5.0,
+          "fee_bps_low": 3.0
+        },
+        "daily_fee": {
+          "bps_a_day": 0.5,
+          "charged_on_chain": false
+        },
+        "founding": {
+          "months": 6,
+          "places": 10
+        },
+        "funding": {
+          "protocol_cut": 0.0
+        },
+        "launch": "2026-11-24",
+        "liquidation": {
+          "protocol_cut": 0.1
+        },
+        "notional": {
+          "daily_moves": 100
+        },
+        "partners": {
+          "share_high": 0.3,
+          "share_high_from_tier": 3,
+          "share_low": 0.25
+        },
+        "run_rate_days": 30,
+        "rwa_vault": {
+          "accounts": [],
+          "fee_bps_a_year_high": 75.0,
+          "fee_bps_a_year_low": 50.0
+        },
+        "seeded_makers": {
+          "accounts": "all",
+          "fee_bps": 0.0,
+          "rebates": [
+            {
+              "bps": 1.0,
+              "from_month": 1,
+              "min_tier": 0,
+              "to_month": 6
+            },
+            {
+              "bps": 0.5,
+              "from_month": 7,
+              "min_tier": 2,
+              "to_month": 18
+            }
+          ]
+        },
+        "tier_window_days": 30,
+        "trading": {
+          "blended_gross_bps": 7.0,
+          "tiers": [
+            {
+              "from_volume": 0,
+              "maker_bps": 0.0,
+              "taker_bps": 7.0
+            },
+            {
+              "from_volume": 10000000,
+              "maker_bps": 0.0,
+              "taker_bps": 7.0
+            },
+            {
+              "from_volume": 50000000,
+              "maker_bps": 0.0,
+              "taker_bps": 7.0
+            },
+            {
+              "from_volume": 250000000,
+              "maker_bps": 0.0,
+              "taker_bps": 7.0
+            }
+          ]
+        }
+      }
+    },
+    "streams_not_built": [
+      "agent_fees",
+      "rwa_vault_fees",
+      "data_feed"
+    ],
+    "unit": "Money is in millionths of a test USDC and sizes in thousandths of a lot.",
+    "warnings": [],
+    "window_days": 30
+  }
+}

@@ -1,0 +1,27 @@
+[package]
+name = "whether-kpi"
+version = "0.1.0"
+description = "An index on chain and the contracts that settle on it: attestors post each epoch's observation, the average steps inside a collar, and a binary or a range pays 1.00 a unit, fully backed, to the side that was right, or a slope splits it between its two sides"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+whether-program-core = { path = "../core" }
+# the token program as the program with collateral uses it: a plain mint, counted exactly
+whether-perps-collateral = { path = "../collateral", features = ["no-entrypoint"] }
+pinocchio = { version = "0.10", features = ["cpi"] }
+
+# off chain the program's address derivation needs the curve (on chain it is a syscall), so the
+# processor builds and runs on the host too
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-address = { version = "2", features = ["curve25519"] }
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))']

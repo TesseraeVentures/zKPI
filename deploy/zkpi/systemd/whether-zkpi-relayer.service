@@ -1,0 +1,66 @@
+# The relayer of the perp terminal for the zKPI test on Solana devnet (`perps-relayer`): what
+# a visitor's browser talks to at /perps/api/. It reads the chain for the terminal, gives
+# test tokens, and pays the fee of a transaction the visitor's own browser has signed. The
+# tokens it gives are of the one test mint, which the weekly binary takes too. It serves no
+# page: nginx serves the site from the release. It holds a devnet key of its own, a file only
+# root can read, handed to this unit alone as a credential, with devnet SOL for fees and a
+# stock of test tokens. It cannot sign for a visitor. It listens on the loopback address
+# nginx reaches it on, and writes nothing on the host. Test tokens only: the program checks
+# the cluster's genesis hash before it sends anything and stops on any other.
+#
+# Its limits are set for paper trading, as Ben asked on 28 November 2026: the faucet gives
+# 5,000 test tokens at a time, which is the margin of 25 lots, to one address every ten
+# minutes and 120 times an hour in all, and it relays 120 transactions a minute. It pays a
+# visitor's rent for three markets, which is all there are.
+#
+# It does not start until Ben has put the relayer's key and the settings in place.
+[Unit]
+Description=Whether zKPI, devnet test: the relayer for visitors' trades
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/relayer.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=relayer:/etc/whether-zkpi/relayer.json
+ExecStart=/opt/whether-zkpi/current/bin/perps-relayer --network devnet --program ${WHETHER_ZKPI_PERPS_PROGRAM} --keypair %d/relayer --maker ${WHETHER_ZKPI_MAKER} --registry /var/lib/whether-zkpi/platform/registry.json --prices /var/lib/whether-zkpi/reports/fair_values.json --prefix /perps --listen 127.0.0.1:3196 --faucet-tokens 5000 --faucet-every-secs 600 --faucet-hourly 120 --relays-per-minute 120 --max-positions 3
+Restart=always
+RestartSec=10
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

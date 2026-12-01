@@ -1,0 +1,36 @@
+[package]
+name = "whether-perps-ring-wallet"
+version = "0.1.0"
+description = "A member's wallet for the perps ring: the seed and the keys it gives, the member's notes, account and positions, and the requests it sends to the venue, signed on the member's device"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "whether_perps_ring_wallet"
+crate-type = ["cdylib", "lib"]
+
+[features]
+# Which deployment of the ring the wallet is for, as the SDK's features of the same names.
+default = ["localnet"]
+localnet = ["whether-perps-ring-sdk/localnet"]
+devnet = ["whether-perps-ring-sdk/devnet"]
+# The browser's bindings (wasm-bindgen): the wallet as the page's script calls it.
+browser = ["dep:wasm-bindgen", "dep:js-sys"]
+
+[dependencies]
+anyhow = { workspace = true }
+hex = "0.4"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+solana-address = { workspace = true }
+solana-pubkey = { workspace = true }
+spr-keypair = { workspace = true }
+spr-transaction = { workspace = true }
+js-sys = { version = "0.3", optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+whether-perps-ring-sdk = { path = "../sdk", default-features = false }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+check-cfg = ['cfg(target_os, values("solana"))']

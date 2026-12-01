@@ -1,0 +1,33 @@
+# The house maker: one workspace, one crate per work package (docs/maker_stack_spec.md,
+# section 5). One thread, no async. Outside crates only for what carries no logic of ours.
+[workspace]
+resolver = "3"
+members = ["maker-log", "whether-fill", "maker-state", "maker-pricing", "maker-reconcile", "maker-run", "maker-sim", "maker-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# Pure Rust log, power and square root, so a price is the same bytes on every platform.
+libm = "0.2"
+maker-log = { path = "maker-log" }
+whether-fill = { path = "whether-fill" }
+maker-state = { path = "maker-state" }
+maker-pricing = { path = "maker-pricing" }
+maker-reconcile = { path = "maker-reconcile" }
+maker-run = { path = "maker-run" }
+maker-sim = { path = "maker-sim" }
+whether-program-core = { path = "../program/core" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

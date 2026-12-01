@@ -1,0 +1,7 @@
+{
+  "introducing_broker": {"share": 0.25},
+  "mga": {"share": 0.3},
+  "software": {"share": 0.2},
+  "vault_curator": {"share": 0.15},
+  "rwa_issuer": {"share": 0.15}
+}

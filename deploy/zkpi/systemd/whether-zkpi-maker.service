@@ -1,0 +1,57 @@
+# The house maker for the zKPI test on Solana devnet (`maker run` with a link). It reads the
+# zKPI price file from the log the reader's job keeps, decides each update of the three
+# perps, and leaves it in an outbox. It holds no key and is allowed no network at all: the
+# link (whether-zkpi-link.service) sends for it. It takes no trades itself, so it listens on
+# nothing. Test tokens only.
+#
+# It runs on the maker's own settings and on the quoting settings the price file carries.
+# --lenient is for the same reason as on the weather instance: a release that changes the
+# maker's rules decides differently over an old log by design.
+[Unit]
+Description=Whether zKPI, devnet test: the house maker
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network.target
+
+[Service]
+Type=simple
+User=whether-zkpi
+Group=whether-zkpi
+SupplementaryGroups=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+ExecStart=/opt/whether-zkpi/current/bin/maker run --dir /var/lib/whether-zkpi/maker --inbox /var/lib/whether-zkpi/events --chain-outbox /var/lib/whether-zkpi/outbox --chain-inbox /var/lib/whether-zkpi/chain --network solana-devnet --lenient
+Restart=always
+RestartSec=5
+ReadWritePaths=/var/lib/whether-zkpi/maker /var/lib/whether-zkpi/outbox
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+IPAddressDeny=any
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root
+
+[Install]
+WantedBy=multi-user.target

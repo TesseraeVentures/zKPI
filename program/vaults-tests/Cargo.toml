@@ -1,0 +1,28 @@
+[package]
+name = "whether-vaults-tests"
+version = "0.1.0"
+description = "The vault program, its SBF build on the SVM (LiteSVM) beside the program with collateral: a vault from its making to a gated withdrawal, each rule's trades, and every refusal"
+edition = "2021"
+publish = false
+
+[dependencies]
+whether-vaults = { path = "../vaults", features = ["no-entrypoint"] }
+whether-perps-collateral = { path = "../collateral", features = ["no-entrypoint"] }
+whether-program-core = { path = "../core" }
+
+[dev-dependencies]
+# the program with collateral's SBF build, and its tests' own helpers, which these tests share
+whether-perps-collateral-tests = { path = "../collateral-tests" }
+litesvm = "=0.18.1"
+solana-address = "~2.7.0"
+solana-instruction = "~3.5.0"
+solana-keypair = "3.1.2"
+solana-message = "4.2.4"
+solana-signer = "3.0.1"
+solana-transaction = "4.1.5"
+solana-transaction-error = "~3.4.0"
+solana-account = "4"
+solana-clock = "~3.2.0"
+# LiteSVM 0.18.1 is built against Agave 4.3
+solana-program-runtime = "~4.3.0"
+solana-fee = "~4.3.0"

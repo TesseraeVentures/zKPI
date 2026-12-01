@@ -1,0 +1,15 @@
+{
+  "move_value": 10,
+  "margins": {
+    "default": [20, 5]
+  },
+  "penalty": 0.5,
+  "min_close_share": 0.2,
+  "min_left": 0.1,
+  "mark_max_move": 20,
+  "fee_of_notional": 0.0008,
+  "skew_scale": 100,
+  "skew_cap": 0,
+  "bound_max_inventory": 1000,
+  "bound_slot_cap": 500
+}

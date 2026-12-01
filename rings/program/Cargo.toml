@@ -1,0 +1,46 @@
+[package]
+name = "whether-perps-ring"
+version = "0.1.0"
+description = "The weather perps ring: a custom ring of Helius's shielded pool whose members trade the perps program's markets without the chain naming them"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "whether_perps_ring"
+crate-type = ["cdylib", "lib"]
+
+[features]
+# The committed verifying keys come from an insecure test setup (a fixed public seed): anyone can
+# forge proofs they accept. They compile only with this feature, on by default because this
+# program runs on a localnet only, never a devnet or mainnet deployment.
+default = ["insecure-test-setup"]
+insecure-test-setup = []
+# The devnet deployment: the program's address, the authority's owner hash and the verifying keys
+# come from ../deployments/devnet (../README.md). Build it with
+# `--no-default-features --features devnet`.
+devnet = []
+bpf-entrypoint = []
+no-entrypoint = []
+
+[dependencies]
+groth16-solana = { workspace = true, features = ["bsb22"] }
+pinocchio = { workspace = true, features = ["cpi"] }
+pinocchio-system = "0.6.0"
+solana-program-error = { workspace = true }
+thiserror = { workspace = true }
+wincode = { workspace = true }
+spr-hasher = { workspace = true }
+spr-interface = { workspace = true }
+# the collateral rules' own arithmetic: what a size posts and pays
+whether-program-core = { workspace = true }
+
+[dev-dependencies]
+# the perps program's own layouts, to check the offsets and the instructions this program writes
+whether-perps-collateral = { workspace = true }
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+check-cfg = [
+    'cfg(target_os, values("solana"))',
+    'cfg(feature, values("frozen-abi", "no-entrypoint"))',
+]

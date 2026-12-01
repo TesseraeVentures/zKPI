@@ -1,0 +1,29 @@
+{
+  "move_value": 10,
+  "margins": {
+    "1D": [24, 12],
+    "3D": [16, 8],
+    "1W": [12, 6],
+    "default": [8, 4]
+  },
+  "penalty": 0.5,
+  "min_close_share": 0.2,
+  "min_left": 0.1,
+  "mark_max_move": {
+    "1D": 5,
+    "3D": 8.7,
+    "1W": 13.2,
+    "2W": 18.7,
+    "default": 20
+  },
+  "fee": 0.02,
+  "skew_scale": 20,
+  "skew_cap": 0.05,
+  "bound_max_inventory": 1000,
+  "bound_slot_cap": 500,
+  "fund": {
+    "share": 0.1,
+    "share_above": 0,
+    "target": 1
+  }
+}

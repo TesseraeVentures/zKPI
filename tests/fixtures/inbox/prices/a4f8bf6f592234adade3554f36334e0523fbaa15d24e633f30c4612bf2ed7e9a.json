@@ -1,0 +1,64 @@
+{
+ "issue": "2026-11-12",
+ "live_forecasts": true,
+ "el_nino_index": true,
+ "quoting": {
+  "risk_aversion": 0.1,
+  "fill_decay": 6.0,
+  "arrival": 1.0,
+  "min_half_spread_moves": 0.25,
+  "max_inventory": 20.0,
+  "convex_inventory": 10.0,
+  "slot_cap": 8.0,
+  "surge": 3.0
+ },
+ "rows": [
+  {
+   "target": "dallas_tavg",
+   "market": "dallas",
+   "anchor": "1D",
+   "window_days": 1,
+   "issue": "2026-11-12",
+   "unit": "deg C",
+   "floor": null,
+   "settles_on": "fast",
+   "fair": 19.445166,
+   "normal": 18.445166,
+   "departure": 1.0,
+   "daily_move": 0.806,
+   "roll_per_day": -5.8396
+  },
+  {
+   "target": "dallas_tavg",
+   "market": "dallas",
+   "anchor": "1M",
+   "window_days": 30,
+   "issue": "2026-11-12",
+   "unit": "deg C",
+   "floor": null,
+   "settles_on": "era5",
+   "fair": 13.587994,
+   "normal": 12.587994,
+   "departure": 1.0,
+   "daily_move": 0.2835,
+   "roll_per_day": -0.25516
+  },
+  {
+   "target": "ercot_west_wind3",
+   "market": "ercot_west",
+   "anchor": "1W",
+   "window_days": 7,
+   "issue": "2026-11-12",
+   "unit": "(m/s)^3",
+   "floor": 0.0,
+   "settles_on": "fast",
+   "fair": 371.25,
+   "normal": 370.25,
+   "departure": 1.0,
+   "daily_move": 21.5,
+   "roll_per_day": 3.5
+  }
+ ],
+ "unpriced": [],
+ "live_problems": []
+}

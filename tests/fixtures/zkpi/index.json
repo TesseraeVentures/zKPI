@@ -1,0 +1,6625 @@
+{
+ "alpha": [
+  2,
+  8
+ ],
+ "cards_version": 1,
+ "code_sha256": "bbf39644d7bf1e79b3608f90a8a9c1cbde5be96f1cb02e28ed9e82fd717b0af3",
+ "indices": {
+  "JITO-MEV-PERP": {
+   "cap": "11000",
+   "card_sha256": "5605efb435c3642b502f635beb9db46109f791583c63fbfec773bacd7c205652",
+   "card_version": 1,
+   "collar_status": "approved",
+   "floor": "0",
+   "measure": "tips",
+   "rows": [
+    {
+     "average": "2099.33666",
+     "epoch": 880,
+     "index": "2099.33666",
+     "inputs": [
+      "07189c468e068dc119d038ecd26b9e9e62e18d72ad8020840117c1089c600418"
+     ],
+     "observation": "2099.33666",
+     "source": "trillium"
+    },
+    {
+     "average": "2247.953737",
+     "epoch": 881,
+     "index": "2247.953737",
+     "inputs": [
+      "e36eba63ec510371a75b45f27449606c4e27bb018aa6ad8325ae30587f59bfaa"
+     ],
+     "observation": "2693.80497",
+     "source": "trillium"
+    },
+    {
+     "average": "2351.770462",
+     "epoch": 882,
+     "index": "2351.770462",
+     "inputs": [
+      "03daa1be01806a606f9348a92aa2bf8b15d3b7f34949190e05621b0bd43289ac"
+     ],
+     "observation": "2663.22064",
+     "source": "trillium"
+    },
+    {
+     "average": "2359.684069",
+     "epoch": 883,
+     "index": "2359.684069",
+     "inputs": [
+      "9ae745232357ec4a1847b5281f54f5122507bbbad79bdf6a821e59c219096e79"
+     ],
+     "observation": "2383.42489",
+     "source": "trillium"
+    },
+    {
+     "average": "2262.513819",
+     "epoch": 884,
+     "index": "2262.513819",
+     "inputs": [
+      "a6d33b8277772950bbee90fcd42742cec707557fac5c12322bf36d81f03fac78"
+     ],
+     "observation": "1971.00307",
+     "source": "trillium"
+    },
+    {
+     "average": "2294.419861",
+     "epoch": 885,
+     "index": "2294.419861",
+     "inputs": [
+      "4b079992342a457602198061b8e63794688ff3f6354167cd73a33f7a202e9b56"
+     ],
+     "observation": "2390.13799",
+     "source": "trillium"
+    },
+    {
+     "average": "2267.818703",
+     "epoch": 886,
+     "index": "2267.818703",
+     "inputs": [
+      "fb772a374223a8474c0dcc713375775711c757dbd77db220cda2d30420651eef"
+     ],
+     "observation": "2188.01523",
+     "source": "trillium"
+    },
+    {
+     "average": "2286.655589",
+     "epoch": 887,
+     "index": "2286.655589",
+     "inputs": [
+      "d36466b84f1ad91b84737285b39f1fab63258fff2219211705453871529b551a"
+     ],
+     "observation": "2343.16625",
+     "source": "trillium"
+    },
+    {
+     "average": "2364.053871",
+     "epoch": 888,
+     "index": "2364.053871",
+     "inputs": [
+      "c860dc167232b961ea5cdb4646f8bb400e177de88bc7aa5abe216724beff8a04"
+     ],
+     "observation": "2596.24872",
+     "source": "trillium"
+    },
+    {
+     "average": "2610.74627",
+     "epoch": 889,
+     "index": "2610.74627",
+     "inputs": [
+      "fd569cd162f9af67d66d2a528a490658f98bd30ae23023926408e893ea27c09d"
+     ],
+     "observation": "3350.82347",
+     "source": "trillium"
+    },
+    {
+     "average": "2493.68787",
+     "epoch": 890,
+     "index": "2493.68787",
+     "inputs": [
+      "a6465c88b08422975509bfe8da2a7c270e4e85af515e278d018fdb32e1f00a81"
+     ],
+     "observation": "2142.51267",
+     "source": "trillium"
+    },
+    {
+     "average": "2405.847347",
+     "epoch": 891,
+     "index": "2405.847347",
+     "inputs": [
+      "42bca15a01c3e0a24bffba4445c1f951481ace949be2d94a24c333e1c3e2afee"
+     ],
+     "observation": "2142.32578",
+     "source": "trillium"
+    },
+    {
+     "average": "2414.44551",
+     "epoch": 892,
+     "index": "2414.44551",
+     "inputs": [
+      "bdefb8ccbb8f25187b5095088856bcb8e5a0569f5a5ccfab55202a5d6be97663"
+     ],
+     "observation": "2440.24",
+     "source": "trillium"
+    },
+    {
+     "average": "2637.070897",
+     "epoch": 893,
+     "index": "2637.070897",
+     "inputs": [
+      "df0b2afd6d6fc9fe1d7df0ece253837ab389d5e3ddff7f0150e6343c43d8de15"
+     ],
+     "observation": "3304.94706",
+     "source": "trillium"
+    },
+    {
+     "average": "2580.227012",
+     "epoch": 894,
+     "index": "2580.227012",
+     "inputs": [
+      "bea9c42d72d26f9dbe6fcd618961b0f8b866d96cd7f892db8a2982d1fbcda7dc"
+     ],
+     "observation": "2409.69536",
+     "source": "trillium"
+    },
+    {
+     "average": "2537.930574",
+     "epoch": 895,
+     "index": "2537.930574",
+     "inputs": [
+      "b988e3319cac82650eaa26f3ea711106c1b32397e226dfe8ada65e1f4566ae30"
+     ],
+     "observation": "2411.04126",
+     "source": "trillium"
+    },
+    {
+     "average": "2514.146773",
+     "epoch": 896,
+     "index": "2514.146773",
+     "inputs": [
+      "efa9fb3e04cfe042d9fe2c609964baaee03a418068bea32f5fe5cf37a86c8804"
+     ],
+     "observation": "2442.79537",
+     "source": "trillium"
+    },
+    {
+     "average": "2495.811767",
+     "epoch": 897,
+     "index": "2495.811767",
+     "inputs": [
+      "fadfb1e06db46af94734b5defe743eb356d66247946495a8fe87edfe984a7b95"
+     ],
+     "observation": "2440.80675",
+     "source": "trillium"
+    },
+    {
+     "average": "2373.404107",
+     "epoch": 898,
+     "index": "2373.404107",
+     "inputs": [
+      "ef1c5c16bd0acdf261015ecdb5ffd0df7b22df9856cf550c8b39f668d526875d"
+     ],
+     "observation": "2006.18113",
+     "source": "trillium"
+    },
+    {
+     "average": "2478.61096",
+     "epoch": 899,
+     "index": "2478.61096",
+     "inputs": [
+      "710265331b9fa08108219c7319b2bfa2ef5c224ac8b05f7a89e0a9ad10e4ba1c"
+     ],
+     "observation": "2794.23152",
+     "source": "trillium"
+    },
+    {
+     "average": "2411.072832",
+     "epoch": 900,
+     "index": "2411.072832",
+     "inputs": [
+      "a3bb3b84e7c2977a1831d24989c19357a556268294c0447cd959e67c454c4544"
+     ],
+     "observation": "2208.45845",
+     "source": "trillium"
+    },
+    {
+     "average": "2352.656934",
+     "epoch": 901,
+     "index": "2352.656934",
+     "inputs": [
+      "cd1af7ba88f68176ee6807eb2599e5dc9466987d580be6b59f190ed03d92aad5"
+     ],
+     "observation": "2177.40924",
+     "source": "trillium"
+    },
+    {
+     "average": "2489.30585",
+     "epoch": 902,
+     "index": "2489.30585",
+     "inputs": [
+      "5970e808696c24f8bb3c83c539280195eb7f22498bce1442c139b4768f50f88d"
+     ],
+     "observation": "2899.2526",
+     "source": "trillium"
+    },
+    {
+     "average": "2585.853157",
+     "epoch": 903,
+     "index": "2585.853157",
+     "inputs": [
+      "29b2cd4fbd9328bb30ac9d2b44ae7848dba9a1d9955ec149118e34c296e9165f"
+     ],
+     "observation": "2875.49508",
+     "source": "trillium"
+    },
+    {
+     "average": "2612.593217",
+     "epoch": 904,
+     "index": "2612.593217",
+     "inputs": [
+      "07027f1ec8a53fba9c56030e7fd331f05f57c2fa356c31e4101394d6a51ac402"
+     ],
+     "observation": "2692.8134",
+     "source": "trillium"
+    },
+    {
+     "average": "2828.996592",
+     "epoch": 905,
+     "index": "2828.996592",
+     "inputs": [
+      "9359e0d05965da8e91698f0a1e8c9f37097e7dfa7e005ae5bcf9bf2413228af2"
+     ],
+     "observation": "3478.20672",
+     "source": "trillium"
+    },
+    {
+     "average": "3319.533376",
+     "epoch": 906,
+     "index": "3319.533376",
+     "inputs": [
+      "4145b180927fd5a09ba1c0aa497daa929c8aa43dc4bca9002ec824d5e1be8921"
+     ],
+     "observation": "4791.14373",
+     "source": "trillium"
+    },
+    {
+     "average": "3428.418074",
+     "epoch": 907,
+     "index": "3428.418074",
+     "inputs": [
+      "8c33ea84ff54365c2209f36ad30abfdbb4a269fce702a24b4933d3d9fcab3722"
+     ],
+     "observation": "3755.07217",
+     "source": "trillium"
+    },
+    {
+     "average": "3319.160835",
+     "epoch": 908,
+     "index": "3319.160835",
+     "inputs": [
+      "b97fe52f75dacaee9ce679426f11ca133971906b5d85351a709f625dee0b18b0"
+     ],
+     "observation": "2991.38912",
+     "source": "trillium"
+    },
+    {
+     "average": "3339.046148",
+     "epoch": 909,
+     "index": "3339.046148",
+     "inputs": [
+      "33cf1b9e3151dc84bfee55cd85b8b724acc1de833e683d79a54d2cfc33ceec64"
+     ],
+     "observation": "3398.70209",
+     "source": "trillium"
+    },
+    {
+     "average": "3558.303836",
+     "epoch": 910,
+     "index": "3558.303836",
+     "inputs": [
+      "cab46c8e1118f3679697aa2e49b8042a4d39a9ba83c395bad571a869562c2784"
+     ],
+     "observation": "4216.0769",
+     "source": "trillium"
+    },
+    {
+     "average": "4003.282922",
+     "epoch": 911,
+     "index": "4003.282922",
+     "inputs": [
+      "17e8b7d34b4d2bafc154a510f3cff7420d77f7f957c3b96ffb2ae95e2155d667"
+     ],
+     "observation": "5338.22018",
+     "source": "trillium"
+    },
+    {
+     "average": "3930.712341",
+     "epoch": 912,
+     "index": "3930.712341",
+     "inputs": [
+      "1a8db63a290a976499306fe7817344e285a21bb83f1918b10c0ffc1017fb1d36"
+     ],
+     "observation": "3713.0006",
+     "source": "trillium"
+    },
+    {
+     "average": "4132.813065",
+     "epoch": 913,
+     "index": "4132.813065",
+     "inputs": [
+      "64a6d93e1f008e2103be20530ad71ec6886a817065493c28c49409c5e517e696"
+     ],
+     "observation": "4739.11524",
+     "source": "trillium"
+    },
+    {
+     "average": "4093.027201",
+     "epoch": 914,
+     "index": "4093.027201",
+     "inputs": [
+      "c9cc3a31de41acb0409f6fc76885a17f6f3af132d12bbc6501ef1f3919fc6703"
+     ],
+     "observation": "3973.66961",
+     "source": "trillium"
+    },
+    {
+     "average": "4148.548158",
+     "epoch": 915,
+     "index": "4148.548158",
+     "inputs": [
+      "64b99f29c6599f0cbcc794e1c6026830f640fa508d6ca99f120f6c8eeda6fc5f"
+     ],
+     "observation": "4315.11103",
+     "source": "trillium"
+    },
+    {
+     "average": "5249.338221",
+     "epoch": 916,
+     "index": "5249.338221",
+     "inputs": [
+      "fae667333ef834ee11327b393f07c6075c40130c824f14e433777d7110477e3c"
+     ],
+     "observation": "8551.70841",
+     "source": "trillium"
+    },
+    {
+     "average": "5737.954108",
+     "epoch": 917,
+     "index": "5737.954108",
+     "inputs": [
+      "30e601438c49026cd98431e4df1a9dc1c52ff1bb3f9f686c6695be55ab02fbae"
+     ],
+     "observation": "7203.80177",
+     "source": "trillium"
+    },
+    {
+     "average": "6145.853471",
+     "epoch": 918,
+     "index": "6145.853471",
+     "inputs": [
+      "33a3a10305f7b48cd3b84226c43c00cad18b56c4eaf6d34b9803a5b9ee1f2bfd"
+     ],
+     "observation": "7369.55156",
+     "source": "trillium"
+    },
+    {
+     "average": "6179.127415",
+     "epoch": 919,
+     "index": "6179.127415",
+     "inputs": [
+      "f0d64fa3a29a3ef66f63a9aab3e0b7d26f340900b143e930ad243f2e4ddde074"
+     ],
+     "observation": "6278.94925",
+     "source": "trillium"
+    },
+    {
+     "average": "6088.546231",
+     "epoch": 920,
+     "index": "6088.546231",
+     "inputs": [
+      "5250af8e952ca0ee4b8c4bd90fdb9eab16c99517e7d51dc3aed99fb29d47688b"
+     ],
+     "observation": "5816.80268",
+     "source": "trillium"
+    },
+    {
+     "average": "6451.115195",
+     "epoch": 921,
+     "index": "6451.115195",
+     "inputs": [
+      "6d5f8807be7d87ffb3b56c401967ef77bef0a2c2b4040791b62454aa7ca20369"
+     ],
+     "observation": "7538.82209",
+     "source": "trillium"
+    },
+    {
+     "average": "7210.957038",
+     "epoch": 922,
+     "index": "7210.957038",
+     "inputs": [
+      "35371e3b458f6f7a77b679ac0eca95eefb1b97c93ef51dd0fa20782da8c08baf"
+     ],
+     "observation": "9490.48257",
+     "source": "trillium"
+    },
+    {
+     "average": "6381.920248",
+     "epoch": 923,
+     "index": "6381.920248",
+     "inputs": [
+      "b1b8fef94de27e7b1f9787e08180f6856c07498b07cc475a07f81a36810d73f8"
+     ],
+     "observation": "3894.80988",
+     "source": "trillium"
+    },
+    {
+     "average": "5839.852681",
+     "epoch": 924,
+     "index": "5839.852681",
+     "inputs": [
+      "826cd6edc16d9c0853ed541a6e33c48bbdd5b5fc82fc052ae10baef63bb4cecc"
+     ],
+     "observation": "4213.64998",
+     "source": "trillium"
+    },
+    {
+     "average": "5251.507983",
+     "epoch": 925,
+     "index": "5251.507983",
+     "inputs": [
+      "9371615414bb1031b26e207557545f84253429f083f2bd98211365bffb70a2fb"
+     ],
+     "observation": "3486.47389",
+     "source": "trillium"
+    },
+    {
+     "average": "4615.970089",
+     "epoch": 926,
+     "index": "4615.970089",
+     "inputs": [
+      "207afa03453d8015c1c1ba9bca2990338afea63b0ca56c7752f050916d9b4663"
+     ],
+     "observation": "2709.35641",
+     "source": "trillium"
+    },
+    {
+     "average": "4322.982181",
+     "epoch": 927,
+     "index": "4322.982181",
+     "inputs": [
+      "7af91b2d4ed4041757251415d171d257f9924df023fd0f3de74f85a3766d2344"
+     ],
+     "observation": "3444.01846",
+     "source": "trillium"
+    },
+    {
+     "average": "4321.751793",
+     "epoch": 928,
+     "index": "4321.751793",
+     "inputs": [
+      "07fff86e0a5f801a24f3e8b566c8a8c9ff03a5484c3094c12d0df632f2571176"
+     ],
+     "observation": "4318.06063",
+     "source": "trillium"
+    },
+    {
+     "average": "4197.095319",
+     "epoch": 929,
+     "index": "4197.095319",
+     "inputs": [
+      "d0cad6d7dedf6a6b4437cf093a8ba1e33b08895e3678c1e5ec96d8f7641a54df"
+     ],
+     "observation": "3823.1259",
+     "source": "trillium"
+    },
+    {
+     "average": "4021.424344",
+     "epoch": 930,
+     "index": "4021.424344",
+     "inputs": [
+      "7a2650ec8ae0294be2c3c36fefb121bc67623edae793feeaacab3f5be7b8d3b1"
+     ],
+     "observation": "3494.41142",
+     "source": "trillium"
+    },
+    {
+     "average": "4064.23505",
+     "epoch": 931,
+     "index": "4064.23505",
+     "inputs": [
+      "dd1105f6569c9681d8507591d7c6e539f29edd9141060f9e04f279d7f1b72039"
+     ],
+     "observation": "4192.66717",
+     "source": "trillium"
+    },
+    {
+     "average": "4051.852832",
+     "epoch": 932,
+     "index": "4051.852832",
+     "inputs": [
+      "ff4c90db5a3e0a4b2f0035bde85385cb94dcbb6c932a2429f0e96009549c0e36"
+     ],
+     "observation": "4014.70618",
+     "source": "trillium"
+    },
+    {
+     "average": "3981.632819",
+     "epoch": 933,
+     "index": "3981.632819",
+     "inputs": [
+      "dcb4d3890cd7a40060228922b90554489854505bac651872dfe0de8d712c120e"
+     ],
+     "observation": "3770.97278",
+     "source": "trillium"
+    },
+    {
+     "average": "3841.124691",
+     "epoch": 934,
+     "index": "3841.124691",
+     "inputs": [
+      "f76ef26b664d35a1f00335b9ff944ffb5819ab71485883477404f8fc42e38914"
+     ],
+     "observation": "3419.60031",
+     "source": "trillium"
+    },
+    {
+     "average": "3735.217143",
+     "epoch": 935,
+     "index": "3735.217143",
+     "inputs": [
+      "ced6201800644acd598b32cda3a9c805171556db80b30c213a15284d7bf0ab02"
+     ],
+     "observation": "3417.4945",
+     "source": "trillium"
+    },
+    {
+     "average": "3559.264887",
+     "epoch": 936,
+     "index": "3559.264887",
+     "inputs": [
+      "0d17998e644ef146fe8f382ba84f9b040d068aae4712b3f918986e9b9f26dc42"
+     ],
+     "observation": "3031.40812",
+     "source": "trillium"
+    },
+    {
+     "average": "3268.712475",
+     "epoch": 937,
+     "index": "3268.712475",
+     "inputs": [
+      "ba4c5a69688883992b7de32b02a3d2845a7379aa0642d9f8f2eb16bd2cd88b4b"
+     ],
+     "observation": "2397.05524",
+     "source": "trillium"
+    },
+    {
+     "average": "3645.814631",
+     "epoch": 938,
+     "index": "3645.814631",
+     "inputs": [
+      "dfc765e226d8d01766f029ae3cfc54f5a7f72716c1e48cd6b2b8a25f843d9403"
+     ],
+     "observation": "4777.1211",
+     "source": "trillium"
+    },
+    {
+     "average": "3540.60743",
+     "epoch": 939,
+     "index": "3540.60743",
+     "inputs": [
+      "5982e8613501f067b7866ba65aab19eef5353cb273a8dc26ff239ad0fbfc2818"
+     ],
+     "observation": "3224.98583",
+     "source": "trillium"
+    },
+    {
+     "average": "3384.091485",
+     "epoch": 940,
+     "index": "3384.091485",
+     "inputs": [
+      "eba8f06c07a5805574a43751be4c75bc00766a483b58b95dd686f7f1db7b401b"
+     ],
+     "observation": "2914.54365",
+     "source": "trillium"
+    },
+    {
+     "average": "3259.357996",
+     "epoch": 941,
+     "index": "3259.357996",
+     "inputs": [
+      "ab6fce1a9facf4d053f8bcbb1a163a4a540a4ecbca3447037a2365a6f0ab6ce1"
+     ],
+     "observation": "2885.15753",
+     "source": "trillium"
+    },
+    {
+     "average": "3044.156992",
+     "epoch": 942,
+     "index": "3044.156992",
+     "inputs": [
+      "37fb0d28f700771b662cd8a3b6bd5630efe427c8dd3159b5e994fea81a765999"
+     ],
+     "observation": "2398.55398",
+     "source": "trillium"
+    },
+    {
+     "average": "2798.099839",
+     "epoch": 943,
+     "index": "2798.099839",
+     "inputs": [
+      "0528b0930a2391c67a9875ce85a0fd1f25d5f05ccf1e22a8b9c1911e7f72b905"
+     ],
+     "observation": "2059.92838",
+     "source": "trillium"
+    },
+    {
+     "average": "2516.777984",
+     "epoch": 944,
+     "index": "2516.777984",
+     "inputs": [
+      "982f49471795c1d8278e8f111a496a29aeeebfe9e98183a03562f3a6fe6c4482"
+     ],
+     "observation": "1672.81242",
+     "source": "trillium"
+    },
+    {
+     "average": "2549.206088",
+     "epoch": 945,
+     "index": "2549.206088",
+     "inputs": [
+      "aa360bd3b3fc74bcfed2f77d30cb44785d2ecfff7a826d926a30f0704ba5f521"
+     ],
+     "observation": "2646.4904",
+     "source": "trillium"
+    },
+    {
+     "average": "2483.955396",
+     "epoch": 946,
+     "index": "2483.955396",
+     "inputs": [
+      "c0ff951739d171a0c2aca62edb6169eb017e99c81ec8c9df1191f7206c55dbf0"
+     ],
+     "observation": "2288.20332",
+     "source": "trillium"
+    },
+    {
+     "average": "2364.539167",
+     "epoch": 947,
+     "index": "2364.539167",
+     "inputs": [
+      "065769820e53e211d62696202d7441464d4cda8f83356284d39e0a665969a66d"
+     ],
+     "observation": "2006.29048",
+     "source": "trillium"
+    },
+    {
+     "average": "2513.73612",
+     "epoch": 948,
+     "index": "2513.73612",
+     "inputs": [
+      "e082e3d1f0dcd6628ab0cb8153636cbdf520f0cee286656f997e7e220f21a53a"
+     ],
+     "observation": "2961.32698",
+     "source": "trillium"
+    },
+    {
+     "average": "3048.091305",
+     "epoch": 949,
+     "index": "3048.091305",
+     "inputs": [
+      "3f9994f546615693fdd26db7760ce2d56a5084924e2fbfd8883619e4c920aeb6"
+     ],
+     "observation": "4651.15686",
+     "source": "trillium"
+    },
+    {
+     "average": "2895.940751",
+     "epoch": 950,
+     "index": "2895.940751",
+     "inputs": [
+      "942519b7ec3d4aacde74d13ce0d43899dd1845b5349132349e1a9f3e381e3d06"
+     ],
+     "observation": "2439.48909",
+     "source": "trillium"
+    },
+    {
+     "average": "2739.461848",
+     "epoch": 951,
+     "index": "2739.461848",
+     "inputs": [
+      "a569a2de98faddf6a963203625e0bfba80f59ef898a922b649daa7e9e118522d"
+     ],
+     "observation": "2270.02514",
+     "source": "trillium"
+    },
+    {
+     "average": "2695.167406",
+     "epoch": 952,
+     "index": "2695.167406",
+     "inputs": [
+      "ca7a582a40e24f6683e64db5abe4c7c0bbe7e3c98068a5a239d20a87f9994e0a"
+     ],
+     "observation": "2562.28408",
+     "source": "trillium"
+    },
+    {
+     "average": "2673.190844",
+     "epoch": 953,
+     "index": "2673.190844",
+     "inputs": [
+      "8593e64aa45ca5504e2b2508748dac2cfca7454ab2341bcfa74baeeb65b87cd9"
+     ],
+     "observation": "2607.26116",
+     "source": "trillium"
+    },
+    {
+     "average": "2603.630825",
+     "epoch": 954,
+     "index": "2603.630825",
+     "inputs": [
+      "555bb2e8fdaeeb06dd67665e8e8474c490cadb0ab247cb106967e2bfd9ca4bf6"
+     ],
+     "observation": "2394.95077",
+     "source": "trillium"
+    },
+    {
+     "average": "2437.435753",
+     "epoch": 955,
+     "index": "2437.435753",
+     "inputs": [
+      "f34f90b7060b21df093307d6da2d3b6c828fc4587d823e2e24d89ce09b0c11a8"
+     ],
+     "observation": "1938.85054",
+     "source": "trillium"
+    },
+    {
+     "average": "2470.027179",
+     "epoch": 956,
+     "index": "2470.027179",
+     "inputs": [
+      "8f4d4934946d0318962d1071bb5b9ea3b5dd72535e5bd0dc6423d07bc15887eb"
+     ],
+     "observation": "2567.80146",
+     "source": "trillium"
+    },
+    {
+     "average": "2554.156629",
+     "epoch": 957,
+     "index": "2554.156629",
+     "inputs": [
+      "32c585f08317afa0ba940cc883980e1e2578d0b42ac888af676df7743a8d8880"
+     ],
+     "observation": "2806.54498",
+     "source": "trillium"
+    },
+    {
+     "average": "2423.314586",
+     "epoch": 958,
+     "index": "2423.314586",
+     "inputs": [
+      "00d1dd708df0b4440f1f29da6135f364711a81a3d8f1f86e32f128dec67b3afc"
+     ],
+     "observation": "2030.78846",
+     "source": "trillium"
+    },
+    {
+     "average": "2347.305612",
+     "epoch": 959,
+     "index": "2347.305612",
+     "inputs": [
+      "eaa3fb09e7ad38aed000e881e0bb5ff06198848f525d6583150824a325dabe8f"
+     ],
+     "observation": "2119.27869",
+     "source": "trillium"
+    },
+    {
+     "average": "2285.263456",
+     "epoch": 960,
+     "index": "2285.263456",
+     "inputs": [
+      "a5e227a33ef3b6817ae9eeca2f848c39f6cf62107adbc113d0499e09ac7ef382"
+     ],
+     "observation": "2099.13699",
+     "source": "trillium"
+    },
+    {
+     "average": "2252.740797",
+     "epoch": 961,
+     "index": "2252.740797",
+     "inputs": [
+      "61e8e40234b0f394e0cce31c5be0f1f2f678c2b10e48737e39dbf2b7c53e4676"
+     ],
+     "observation": "2155.17282",
+     "source": "trillium"
+    },
+    {
+     "average": "2188.11864",
+     "epoch": 962,
+     "index": "2188.11864",
+     "inputs": [
+      "b0698a62c288ecb3a195b314ffc225a2928e9a3b0b0752c4bad7524c4b1d2de8"
+     ],
+     "observation": "1994.25217",
+     "source": "trillium"
+    },
+    {
+     "average": "2670.640807",
+     "epoch": 963,
+     "index": "2670.640807",
+     "inputs": [
+      "ab830cc44d3ed502d8b9e8476e19f29fc8f0bce81d469b044f59555d898df982"
+     ],
+     "observation": "4118.20731",
+     "source": "trillium"
+    },
+    {
+     "average": "2740.655502",
+     "epoch": 964,
+     "index": "2740.655502",
+     "inputs": [
+      "8cd7f83b61bfbc791cdfcc618d043876bfdea1fdd9ea6561b771c99ad5ba1968"
+     ],
+     "observation": "2950.69959",
+     "source": "trillium"
+    },
+    {
+     "average": "2797.608599",
+     "epoch": 965,
+     "index": "2797.608599",
+     "inputs": [
+      "b3423078bb6cce014c8246d9951ac50b8561777c2605990721fe1e2040da792e"
+     ],
+     "observation": "2968.46789",
+     "source": "trillium"
+    },
+    {
+     "average": "2724.780499",
+     "epoch": 966,
+     "index": "2724.780499",
+     "inputs": [
+      "5dca15869cb42330b0310d491695d54d5f7ea05909a61bbf92c60ea6d18a091c"
+     ],
+     "observation": "2506.2962",
+     "source": "trillium"
+    },
+    {
+     "average": "2816.304089",
+     "epoch": 967,
+     "index": "2816.304089",
+     "inputs": [
+      "24c0b1dcdacd1ae6b4724ddb004b606eaaa073df3987beaa650e565d6aaff705"
+     ],
+     "observation": "3090.87486",
+     "source": "trillium"
+    },
+    {
+     "average": "2960.357219",
+     "epoch": 968,
+     "index": "2960.357219",
+     "inputs": [
+      "bdb501e8f09b2c967640712127b70193746f6025288c25069920f04a49611d25"
+     ],
+     "observation": "3392.51661",
+     "source": "trillium"
+    },
+    {
+     "average": "2948.940686",
+     "epoch": 969,
+     "index": "2948.940686",
+     "inputs": [
+      "a3f08ac0a403f2797d087e764a80d715a3d0e3b3f1aae893c876e9c30c20fcad"
+     ],
+     "observation": "2914.69109",
+     "source": "trillium"
+    },
+    {
+     "average": "3170.903847",
+     "epoch": 970,
+     "index": "3170.903847",
+     "inputs": [
+      "5ca1a13d5d5878a37251018b92e11d86e5e88c11c3956a23c272e547492f8dd8"
+     ],
+     "observation": "3836.79333",
+     "source": "trillium"
+    },
+    {
+     "average": "3096.088365",
+     "epoch": 971,
+     "index": "3096.088365",
+     "inputs": [
+      "4ebd63b8780b152ce89257f23978ecacaded428a1efa41eb237b4913887c9a4a"
+     ],
+     "observation": "2871.64192",
+     "source": "trillium"
+    },
+    {
+     "average": "2974.431421",
+     "epoch": 972,
+     "index": "2974.431421",
+     "inputs": [
+      "81c6afa8259db18a47085ffb310b487d94d6ca444a1689751eb7ef5afccb93a9"
+     ],
+     "observation": "2609.46059",
+     "source": "trillium"
+    },
+    {
+     "average": "2865.626528",
+     "epoch": 973,
+     "index": "2865.626528",
+     "inputs": [
+      "9d232870b6f6565bf67d748f2635f7d9883288948e3e24f636154e0cd95d9008"
+     ],
+     "observation": "2539.21185",
+     "source": "trillium"
+    },
+    {
+     "average": "2765.850986",
+     "epoch": 974,
+     "index": "2765.850986",
+     "inputs": [
+      "b6763b4e343d5429931392f3e9957c949bfb327cecdd20cea65e77e0e2374f5e"
+     ],
+     "observation": "2466.52436",
+     "source": "trillium"
+    },
+    {
+     "average": "2638.207342",
+     "epoch": 975,
+     "index": "2638.207342",
+     "inputs": [
+      "6f3930b2e13612b8827a0814365789e625a7b52c7b5c10914ba855aa7b49ed18"
+     ],
+     "observation": "2255.27641",
+     "source": "trillium"
+    },
+    {
+     "average": "2492.872589",
+     "epoch": 976,
+     "index": "2492.872589",
+     "inputs": [
+      "783ddc4f43d209d2a135d7893ed39f09e2b5d01ff013eb47d0408546b027ab65"
+     ],
+     "observation": "2056.86833",
+     "source": "trillium"
+    },
+    {
+     "average": "2437.265619",
+     "epoch": 977,
+     "index": "2437.265619",
+     "inputs": [
+      "c7877db6fed96e0150c048a9b5e0c038fbba29a4b7fdb4bc90f9896c67fa79b4"
+     ],
+     "observation": "2270.44471",
+     "source": "trillium"
+    },
+    {
+     "average": "2506.847584",
+     "epoch": 978,
+     "index": "2506.847584",
+     "inputs": [
+      "b3d3d567ff939ddaaf557d9e90ef59a6f6282c90afeab4e9b2fab34d1379a8aa"
+     ],
+     "observation": "2715.59348",
+     "source": "trillium"
+    },
+    {
+     "average": "2372.15582",
+     "epoch": 979,
+     "index": "2372.15582",
+     "inputs": [
+      "6b40c55b6d4980ccbf8ec2904e689ebe17039943e715b0001fc01d166879f086"
+     ],
+     "observation": "1968.08053",
+     "source": "trillium"
+    },
+    {
+     "average": "2351.63031",
+     "epoch": 980,
+     "index": "2351.63031",
+     "inputs": [
+      "3de8ca90dc5dd33a5d5261ecac3e1d342cb6ffde425b2af5b7c413ba23958822"
+     ],
+     "observation": "2290.05378",
+     "source": "trillium"
+    },
+    {
+     "average": "2362.91069",
+     "epoch": 981,
+     "index": "2362.91069",
+     "inputs": [
+      "e1be0ec61228c2c2aea345b470a2b1a0ddbf2af36f72de00d04da489391ba331"
+     ],
+     "observation": "2396.75183",
+     "source": "trillium"
+    },
+    {
+     "average": "2480.560552",
+     "epoch": 982,
+     "index": "2480.560552",
+     "inputs": [
+      "466008d0102b915baf08ee6c55d579a6ac7428d17869b284b9bb6f39b62eeb99"
+     ],
+     "observation": "2833.51014",
+     "source": "trillium"
+    },
+    {
+     "average": "2312.396171",
+     "epoch": 983,
+     "index": "2312.396171",
+     "inputs": [
+      "9c4f0eb53f62a3beb2b2dfa00a21d34b7b3af53c68c3fdc0b7b0ec3f589af774"
+     ],
+     "observation": "1807.90303",
+     "source": "trillium"
+    },
+    {
+     "average": "2286.608118",
+     "epoch": 984,
+     "index": "2286.608118",
+     "inputs": [
+      "f5b67410d1aec2ea369de59914e1efccb6abc30a57b999ab8a723a9aafcd14c1"
+     ],
+     "observation": "2209.24396",
+     "source": "trillium"
+    },
+    {
+     "average": "2373.677503",
+     "epoch": 985,
+     "index": "2373.677503",
+     "inputs": [
+      "60359c0cfd04011b439394e9fae52eb57d41b2087e5b0353713befa78cd7c749"
+     ],
+     "observation": "2634.88566",
+     "source": "trillium"
+    },
+    {
+     "average": "2392.826322",
+     "epoch": 986,
+     "index": "2392.826322",
+     "inputs": [
+      "7bd88778cbc5223ac39ac8d3690a8b1c2b6cbd93d0a041625d47f2d1ec00435f"
+     ],
+     "observation": "2450.27278",
+     "source": "trillium"
+    },
+    {
+     "average": "2432.748144",
+     "epoch": 987,
+     "index": "2432.748144",
+     "inputs": [
+      "8cf01e7a1ecdfdfec25cf87f8da59ace5e16fae70378be2804ac9d6a7ba72e88"
+     ],
+     "observation": "2552.51361",
+     "source": "trillium"
+    },
+    {
+     "average": "2413.09103",
+     "epoch": 988,
+     "index": "2413.09103",
+     "inputs": [
+      "c1a52ef8911151e7eff8a57819a9e65e75e358866d681087188b9efbfcfce940"
+     ],
+     "observation": "2354.11969",
+     "source": "trillium"
+    },
+    {
+     "average": "2358.45307",
+     "epoch": 989,
+     "index": "2358.45307",
+     "inputs": [
+      "61863b4e879b54ed4d554cf6e6affb2a26348dec2e2b3e201c5fe8f7faac62fe"
+     ],
+     "observation": "2194.53919",
+     "source": "trillium"
+    },
+    {
+     "average": "2244.249392",
+     "epoch": 990,
+     "index": "2244.249392",
+     "inputs": [
+      "9ae7f180daca5de2fc2c3167e95ff130e878fec57f84e7fa2afdbeac77ec383e"
+     ],
+     "observation": "1901.63836",
+     "source": "trillium"
+    },
+    {
+     "average": "2309.795089",
+     "epoch": 991,
+     "index": "2309.795089",
+     "inputs": [
+      "990d46569b6fb39a7e12ed28538d38760b6002d2b619137c54243f133a1eed39"
+     ],
+     "observation": "2506.43218",
+     "source": "trillium"
+    },
+    {
+     "average": "2372.288861",
+     "epoch": 992,
+     "index": "2372.288861",
+     "inputs": [
+      "a3be831de97c1896b459f23354d84140bcc84e95f8dabff2636e60c8a951f279"
+     ],
+     "observation": "2559.77018",
+     "source": "trillium"
+    },
+    {
+     "average": "2378.695393",
+     "epoch": 993,
+     "index": "2378.695393",
+     "inputs": [
+      "a70d59d9337be6b8f44f256f2ce251952cf832a94bf2a567e69995c64a038bbe"
+     ],
+     "observation": "2397.91499",
+     "source": "trillium"
+    },
+    {
+     "average": "2721.523702",
+     "epoch": 994,
+     "index": "2721.523702",
+     "inputs": [
+      "41d46c52a3e5067b4d66582acb1def86b36347e91a7f09f46e07db5c73b9f8de"
+     ],
+     "observation": "3750.00863",
+     "source": "trillium"
+    },
+    {
+     "average": "2923.490946",
+     "epoch": 995,
+     "index": "2923.490946",
+     "inputs": [
+      "36379f7c1080b46ca72f51e2a1eeb4d6514c63611e026046233833603ed39afc"
+     ],
+     "observation": "3529.39268",
+     "source": "trillium"
+    },
+    {
+     "average": "3004.802387",
+     "epoch": 996,
+     "index": "3004.802387",
+     "inputs": [
+      "3dcf213514f0134134a6489cba70d65bb5f10df4515eae9cc57f67bcc5ed573b"
+     ],
+     "observation": "3248.73671",
+     "source": "trillium"
+    },
+    {
+     "average": "2946.951725",
+     "epoch": 997,
+     "index": "2946.951725",
+     "inputs": [
+      "a3332251e7ea6da577611bddb9573b38cdc673e674fc70e37c4de1b9baa50343"
+     ],
+     "observation": "2773.39974",
+     "source": "trillium"
+    },
+    {
+     "average": "2984.280148",
+     "epoch": 998,
+     "index": "2984.280148",
+     "inputs": [
+      "99287a18e71b4a5a6773866bc0afdfacb4a32a4ae6e0796d178768b215c199b4"
+     ],
+     "observation": "3096.26542",
+     "source": "trillium"
+    },
+    {
+     "average": "2765.165463",
+     "epoch": 999,
+     "index": "2765.165463",
+     "inputs": [
+      "5d467f2fdd5d07a0edc3034a5b52954eb81734d8466edf88852a523abddc45b9"
+     ],
+     "observation": "2107.82141",
+     "source": "trillium"
+    },
+    {
+     "average": "2493.446017",
+     "epoch": 1000,
+     "index": "2493.446017",
+     "inputs": [
+      "c2484fa1679c18f94c746a0ccdea03f2003573f0816034bfe3ae7b568b478e3a"
+     ],
+     "observation": "1678.28768",
+     "source": "trillium"
+    },
+    {
+     "average": "2411.23652",
+     "epoch": 1001,
+     "index": "2411.23652",
+     "inputs": [
+      "5571043d5b4c3d7c4a3c62a94234b3fc256013c5ac59a49db484016e3125c32a"
+     ],
+     "observation": "2164.60803",
+     "source": "trillium"
+    },
+    {
+     "average": "2442.137272",
+     "epoch": 1002,
+     "index": "2442.137272",
+     "inputs": [
+      "23c6ff28c961525e3f0d40ccea4365b5963a6e7b158bb00ed31b3769cee031df"
+     ],
+     "observation": "2534.83953",
+     "source": "trillium"
+    },
+    {
+     "average": "2392.471776",
+     "epoch": 1003,
+     "index": "2392.471776",
+     "inputs": [
+      "31f5ed4e2f86985bbc242ecef9961137fae49d134ae1f1874f5ca8cd85d4cdc8"
+     ],
+     "observation": "2243.47529",
+     "source": "trillium"
+    },
+    {
+     "average": "2402.222442",
+     "epoch": 1004,
+     "index": "2402.222442",
+     "inputs": [
+      "19c1e3dcf1e8f06cc89695bdeddd523e5ecae98b059048718a65864c199e3335"
+     ],
+     "observation": "2431.47444",
+     "source": "trillium"
+    },
+    {
+     "average": "2442.682659",
+     "epoch": 1005,
+     "index": "2442.682659",
+     "inputs": [
+      "b61be4ef5d33c7e1b25e998d6f6848fa79b631625e6859de240369401394bbfa"
+     ],
+     "observation": "2564.06331",
+     "source": "trillium"
+    },
+    {
+     "average": "2568.589836",
+     "epoch": 1006,
+     "index": "2568.589836",
+     "inputs": [
+      "398bcafdecad3a0b082d48efc2a93eab942ac65d6858324ccf8fb9644e9789b7"
+     ],
+     "observation": "2946.31137",
+     "source": "trillium"
+    },
+    {
+     "average": "2671.535457",
+     "epoch": 1007,
+     "index": "2671.535457",
+     "inputs": [
+      "016f8e0bdb6355eaa302c123c7b3174c69789b2fd62e7e092d7398d4dc115ccf"
+     ],
+     "observation": "2980.37232",
+     "source": "trillium"
+    },
+    {
+     "average": "2938.479355",
+     "epoch": 1008,
+     "index": "2938.479355",
+     "inputs": [
+      "b2e3faa99394aa6ea371cc841b9358ba2d898c96d7989ff6e7d2790cf8ad3a26"
+     ],
+     "observation": "3739.31105",
+     "source": "trillium"
+    },
+    {
+     "average": "3056.928238",
+     "epoch": 1009,
+     "index": "3056.928238",
+     "inputs": [
+      "241792f254a8eaa7d4030d7880844489bbd5e4836070104b9cffdcc50b021460"
+     ],
+     "observation": "3412.27489",
+     "source": "trillium"
+    },
+    {
+     "average": "3001.710861",
+     "epoch": 1010,
+     "index": "3001.710861",
+     "inputs": [
+      "f8fa1d77bf1504bc6a06d7c41e03d276dae42e01d2a599fe8718db8518093f3e"
+     ],
+     "observation": "2836.05873",
+     "source": "trillium"
+    },
+    {
+     "average": "3139.322878",
+     "epoch": 1011,
+     "index": "3139.322878",
+     "inputs": [
+      "7b62b49bf1d0964a7ae88bb64b440830e2db59124929846a32eb464f839271e0"
+     ],
+     "observation": "3552.15893",
+     "source": "trillium"
+    },
+    {
+     "average": "3183.218598",
+     "epoch": 1012,
+     "index": "3183.218598",
+     "inputs": [
+      "378d65dbc4ca8e891a59df4609363b113d16dab6edaaaad20a599ada9701a9a1"
+     ],
+     "observation": "3314.90576",
+     "source": "trillium"
+    },
+    {
+     "average": "3139.998883",
+     "epoch": 1013,
+     "index": "3139.998883",
+     "inputs": [
+      "89db5f38bfbea85e96003f97958cb22ac3c9efffc0108287c7255dc02edb94d1"
+     ],
+     "observation": "3010.33974",
+     "source": "trillium"
+    },
+    {
+     "average": "3291.030192",
+     "epoch": 1014,
+     "index": "3291.030192",
+     "inputs": [
+      "ba61ae2534910620445f4b257cf64821c47d1fc73d1130fd4f89e36573c8e9d0"
+     ],
+     "observation": "3744.12412",
+     "source": "trillium"
+    },
+    {
+     "average": "3439.613771",
+     "epoch": 1015,
+     "index": "3439.613771",
+     "inputs": [
+      "599ce692892c269d51083db0604f18bb66c9c32a45c338c33b8518156d965ddd"
+     ],
+     "observation": "3885.36451",
+     "source": "trillium"
+    },
+    {
+     "average": "3327.307343",
+     "epoch": 1016,
+     "index": "3327.307343",
+     "inputs": [
+      "30195b27a058856761b01c6ed6e229880716150849eee248b52f326197f7d928"
+     ],
+     "observation": "2990.38806",
+     "source": "trillium"
+    },
+    {
+     "average": "3037.936847",
+     "epoch": 1017,
+     "index": "3037.936847",
+     "inputs": [
+      "12f98035e13c5a9ffbd29d706a70f83ad052b140ce6bf107278e491ace72560d"
+     ],
+     "observation": "2169.82536",
+     "source": "trillium"
+    },
+    {
+     "average": "3076.89505",
+     "epoch": 1018,
+     "index": "3076.89505",
+     "inputs": [
+      "ef6af6e17327276611aa03e78738e7a1dff4f479ee0b819cf95a536cb82bf4d2"
+     ],
+     "observation": "3193.76966",
+     "source": "trillium"
+    },
+    {
+     "average": "3284.305345",
+     "epoch": 1019,
+     "index": "3284.305345",
+     "inputs": [
+      "fc93f10c681328e567dbfd1d8e25617be11abdabf06e77d8274dc6559281ffd3"
+     ],
+     "observation": "3906.53623",
+     "source": "trillium"
+    },
+    {
+     "average": "3310.709568",
+     "epoch": 1020,
+     "index": "3310.709568",
+     "inputs": [
+      "a30f68b4dff06c4fc832dc9a5a1094d414591233e8577430692510cf8a667d5f"
+     ],
+     "observation": "3389.92224",
+     "source": "trillium"
+    },
+    {
+     "average": "3177.250863",
+     "epoch": 1021,
+     "index": "3177.250863",
+     "inputs": [
+      "cd7c43f49c8d03860ac5fc3afda898ef55c20439d4b5a5ea0998715787c5f22f"
+     ],
+     "observation": "2776.87475",
+     "source": "trillium"
+    },
+    {
+     "average": "3344.298514",
+     "epoch": 1022,
+     "index": "3344.298514",
+     "inputs": [
+      "28f7afa85a338cab984231aeb1c8bd0154cb6fe8be33a75b3e386f9eb75fe1ad"
+     ],
+     "observation": "3845.44147",
+     "source": "trillium"
+    },
+    {
+     "average": "3629.22661",
+     "epoch": 1023,
+     "index": "3629.22661",
+     "inputs": [
+      "690283b79b129f2548ecf5153004cc5bc2cb198c963c4f56a6ee7c0f81e4ee83"
+     ],
+     "observation": "4484.0109",
+     "source": "trillium"
+    },
+    {
+     "average": "3407.95792",
+     "epoch": 1024,
+     "index": "3407.95792",
+     "inputs": [
+      "6ff9c803590812effab567030ccdf21f1a3fcfc397db1456661d4ded5e62b287"
+     ],
+     "observation": "2744.15185",
+     "source": "trillium"
+    },
+    {
+     "average": "3121.16648",
+     "epoch": 1025,
+     "index": "3121.16648",
+     "inputs": [
+      "57e7366f42c983b4a9346c0e36ef2c803e45a37839c8259e14800275f21937ac"
+     ],
+     "observation": "2260.79216",
+     "source": "trillium"
+    },
+    {
+     "average": "2985.739685",
+     "epoch": 1026,
+     "index": "2985.739685",
+     "inputs": [
+      "ade8911f46948ad4c42f3d40e5901f9adcc336d5ff9a34e66489c8b9fcf6640b"
+     ],
+     "observation": "2579.4593",
+     "source": "trillium"
+    },
+    {
+     "average": "2639.969213",
+     "epoch": 1027,
+     "index": "2639.969213",
+     "inputs": [
+      "79e9ea4fa00c428b82b96b7a82babc76d0d3e1549dffb2f1819a46d99e0efc6e"
+     ],
+     "observation": "1602.6578",
+     "source": "trillium"
+    },
+    {
+     "average": "2298.720727",
+     "epoch": 1028,
+     "index": "2298.720727",
+     "inputs": [
+      "8c9707c35439ba3c2284d30521125eed7ae93b7060fd9a9faa5a22f25bb3cdf7"
+     ],
+     "observation": "1274.97527",
+     "source": "trillium"
+    },
+    {
+     "average": "2112.597317",
+     "epoch": 1029,
+     "index": "2112.597317",
+     "inputs": [
+      "69d6cfde63256a7a033039dbddeaf32407eb2f8ca552d7f95f3eb0eea522acb9"
+     ],
+     "observation": "1554.22709",
+     "source": "trillium"
+    },
+    {
+     "average": "2016.56128",
+     "epoch": 1030,
+     "index": "2016.56128",
+     "inputs": [
+      "078539048292df6a8002bc9eadbffafb7926441fff228d019b171d419756e6dd"
+     ],
+     "observation": "1728.45317",
+     "source": "trillium"
+    },
+    {
+     "average": "2166.32313",
+     "epoch": 1031,
+     "index": "2166.32313",
+     "inputs": [
+      "8847010a4b3cb122f75d95e121a58931ff3e6de83d02a14ba76bc39c7f2e046a"
+     ],
+     "observation": "2615.60868",
+     "source": "trillium"
+    },
+    {
+     "average": "2152.354175",
+     "epoch": 1032,
+     "index": "2152.354175",
+     "inputs": [
+      "79066ea4040bd58792326ae7d4c2705556c86164290b085f98aa3a85dc0e4bda"
+     ],
+     "observation": "2110.44731",
+     "source": "trillium"
+    },
+    {
+     "average": "1985.927631",
+     "epoch": 1033,
+     "index": "1985.927631",
+     "inputs": [
+      "b6801e76b420843899b2f5291ca5679a87a8cb1d4b906faab024e1149ad0d637"
+     ],
+     "observation": "1486.648",
+     "source": "trillium"
+    },
+    {
+     "average": "1921.070345",
+     "epoch": 1034,
+     "index": "1921.070345",
+     "inputs": [
+      "45c3572f4dc864159be5458f4301baacfc954d81d09ea503e1b918f4bd73e73f"
+     ],
+     "observation": "1726.49849",
+     "source": "trillium"
+    },
+    {
+     "average": "1986.692723",
+     "epoch": 1035,
+     "index": "1986.692723",
+     "inputs": [
+      "2ebe70b7b90bb42ccb9a8a3674d1aed90d8f0311ce3749d5ce1985f96a0d9697"
+     ],
+     "observation": "2183.55986",
+     "source": "trillium"
+    },
+    {
+     "average": "2216.672434",
+     "epoch": 1036,
+     "index": "2216.672434",
+     "inputs": [
+      "9ae896ea5eb5209b1fcc99cb3684512835da1dadaaab71f30b4e43e538cd8e7c"
+     ],
+     "observation": "2906.61157",
+     "source": "trillium"
+    },
+    {
+     "average": "2136.479933",
+     "epoch": 1037,
+     "index": "2136.479933",
+     "inputs": [
+      "3d1d9744688c53e8ba8cd74daa6634a50da72c84f379298afacdda04327b0483"
+     ],
+     "observation": "1895.90243",
+     "source": "trillium"
+    },
+    {
+     "average": "2072.564452",
+     "epoch": 1038,
+     "index": "2072.564452",
+     "inputs": [
+      "6deee664f6a73a7fb2b913974087fc5feeb48d9fdda6ec0d7a2a818394f88b7d"
+     ],
+     "observation": "1880.81801",
+     "source": "trillium"
+    },
+    {
+     "average": "2219.327801",
+     "epoch": 1039,
+     "index": "2219.327801",
+     "inputs": [
+      "a1ce705e8faafec91099b415e7816add162a82bf2b3aca9376748918dffa2c56"
+     ],
+     "observation": "2659.61785",
+     "source": "trillium"
+    },
+    {
+     "average": "2282.630743",
+     "epoch": 1040,
+     "index": "2282.630743",
+     "inputs": [
+      "da6465b82b1455eef6763ee73c227ed76aaec65f75790a4d08af596e6c9785ba"
+     ],
+     "observation": "2472.53957",
+     "source": "trillium"
+    },
+    {
+     "average": "2394.855302",
+     "epoch": 1041,
+     "index": "2394.855302",
+     "inputs": [
+      "0254b204e339390093ee6601f357d6d8746089842d418d95852bf23e3c6b4196"
+     ],
+     "observation": "2731.52898",
+     "source": "trillium"
+    },
+    {
+     "average": "2469.663164",
+     "epoch": 1042,
+     "index": "2469.663164",
+     "inputs": [
+      "219f864d30a0ef217e80f5bc07bbffcc84786d3150ac05c30121eb4ac0cd0bc0"
+     ],
+     "observation": "2694.08675",
+     "source": "trillium"
+    },
+    {
+     "average": "2512.471615",
+     "epoch": 1043,
+     "index": "2512.471615",
+     "inputs": [
+      "cf5b6a4f0787a6d93cb8f1df5ab0d1b73dc5abe2c24a1f2aa3e642f329a7b458"
+     ],
+     "observation": "2640.89697",
+     "source": "trillium"
+    },
+    {
+     "average": "2556.825736",
+     "epoch": 1044,
+     "index": "2556.825736",
+     "inputs": [
+      "f8ee911368ca943295c083152a2ae669fc9515b953a20ab456f78686b2315ab3"
+     ],
+     "observation": "2689.8881",
+     "source": "trillium"
+    },
+    {
+     "average": "2517.605517",
+     "epoch": 1045,
+     "index": "2517.605517",
+     "inputs": [
+      "2106964d38195c024b47815426300cce1c7bd08b0012578486419470c09507a6"
+     ],
+     "observation": "2399.94486",
+     "source": "trillium"
+    },
+    {
+     "average": "2527.398307",
+     "epoch": 1046,
+     "index": "2527.398307",
+     "inputs": [
+      "e1444bf3f44ad8cb9112bc1ae0e029d1759eca2ac1c57a4ece7b6d6bdba1c966"
+     ],
+     "observation": "2556.77668",
+     "source": "trillium"
+    },
+    {
+     "average": "2756.220665",
+     "epoch": 1047,
+     "index": "2756.220665",
+     "inputs": [
+      "911c49be53eabd83bfd313c8e2396360ba3b22d72a346ef83130d10160982284"
+     ],
+     "observation": "3442.68774",
+     "source": "trillium"
+    },
+    {
+     "average": "2665.771753",
+     "epoch": 1048,
+     "index": "2665.771753",
+     "inputs": [
+      "45aeeb867533de93283910f12b40f3623fcdb8d6882d4f73ba468f087ebee663"
+     ],
+     "observation": "2394.42502",
+     "source": "trillium"
+    },
+    {
+     "average": "2679.810819",
+     "epoch": 1049,
+     "index": "2679.810819",
+     "inputs": [
+      "2b6c3210fbfe36a4bc5f379ebbc1ee9547a6fa97e2cd85defdc78bbc2eb3fc14"
+     ],
+     "observation": "2721.92802",
+     "source": "trillium"
+    },
+    {
+     "average": "2855.399126",
+     "epoch": 1050,
+     "index": "2855.399126",
+     "inputs": [
+      "f4caa1610505b50e9e518c2fb2253f48d5ded42e9a35840d95b5f451dde7d414"
+     ],
+     "observation": "3382.16405",
+     "source": "trillium"
+    },
+    {
+     "average": "2801.228829",
+     "epoch": 1051,
+     "index": "2801.228829",
+     "inputs": [
+      "71bf0ec4088b5b1b9c820d1645f3dcaab65b5cbb93aedab9775e0abb651b9f07"
+     ],
+     "observation": "2638.71794",
+     "source": "trillium"
+    },
+    {
+     "average": "2782.161829",
+     "epoch": 1052,
+     "index": "2782.161829",
+     "inputs": [
+      "abed080f10245e509a15f25a29452bd0bed6e7dfc283d75ca2b6f6cfe3f50320"
+     ],
+     "observation": "2724.96083",
+     "source": "trillium"
+    },
+    {
+     "average": "2583.172869",
+     "epoch": 1053,
+     "index": "2583.172869",
+     "inputs": [
+      "b31d596a6f5b61c51e61c15911712f90cf5e4c3d32141518623756cbf44de15b"
+     ],
+     "observation": "1986.20599",
+     "source": "trillium"
+    },
+    {
+     "average": "2366.666314",
+     "epoch": 1054,
+     "index": "2366.666314",
+     "inputs": [
+      "c8a9eacf6c0662e86997aab114ae5a5d95bdcd5ff79540a094fe0b79529fd26f"
+     ],
+     "observation": "1717.14665",
+     "source": "trillium"
+    },
+    {
+     "average": "2314.447803",
+     "epoch": 1055,
+     "index": "2314.447803",
+     "inputs": [
+      "4c1af5367236524990207ae50d0fd0f5daaedab7ea4e67a9d96c1fd44290be5b"
+     ],
+     "observation": "2157.79227",
+     "source": "trillium"
+    },
+    {
+     "average": "2272.346167",
+     "epoch": 1056,
+     "index": "2272.346167",
+     "inputs": [
+      "4deb8b964b8daf4af6da74d848ab104261aca68dd8d5e5e011d27f8df947df71"
+     ],
+     "observation": "2146.04126",
+     "source": "trillium"
+    },
+    {
+     "average": "2171.079495",
+     "epoch": 1057,
+     "index": "2171.079495",
+     "inputs": [
+      "7bdc65c8ec43cba814d976c8abcc3e626d35bee6fdd6e5659e10dd66e1224f07"
+     ],
+     "observation": "1867.27948",
+     "source": "trillium"
+    },
+    {
+     "average": "2167.223096",
+     "epoch": 1058,
+     "index": "2167.223096",
+     "inputs": [
+      "d752e8cc40190d664567c22cde77063a2d0637d720fd4d30b3d8e7cc38f45d43"
+     ],
+     "observation": "2155.6539",
+     "source": "trillium"
+    },
+    {
+     "average": "1979.448487",
+     "epoch": 1059,
+     "index": "1979.448487",
+     "inputs": [
+      "d2695bd898d5163e03e5519be72bcfe06fa28b20b84bc1e81fbcd16e3c08817f"
+     ],
+     "observation": "1416.12466",
+     "source": "trillium"
+    },
+    {
+     "average": "1791.267727",
+     "epoch": 1060,
+     "index": "1791.267727",
+     "inputs": [
+      "0aeeb4672c4a96105c30a252eaa39c610dfc6f8248ee4527632b50204058cb39"
+     ],
+     "observation": "1226.72545",
+     "source": "trillium"
+    },
+    {
+     "average": "1675.577412",
+     "epoch": 1061,
+     "index": "1675.577412",
+     "inputs": [
+      "eec8cae51d4feca648fc049c51c340477787c8f499cfd2aa4a76d640e50cf6ad"
+     ],
+     "observation": "1328.50647",
+     "source": "trillium"
+    },
+    {
+     "average": "1668.699171",
+     "epoch": 1062,
+     "index": "1668.699171",
+     "inputs": [
+      "4bdaa2634c6458917fe0916afb20f4058c804f4567ef148d715b292997b170d4"
+     ],
+     "observation": "1648.06445",
+     "source": "trillium"
+    },
+    {
+     "average": "1609.43136",
+     "epoch": 1063,
+     "index": "1609.43136",
+     "inputs": [
+      "1726dedbb54bb528825f7d3af82002bcf42dccd1edf67ead085adce7df13d38f"
+     ],
+     "observation": "1431.62793",
+     "source": "trillium"
+    },
+    {
+     "average": "1576.326762",
+     "epoch": 1064,
+     "index": "1576.326762",
+     "inputs": [
+      "2c39b1aa56c4217d1bbb025395b5bdbbd364b87af6a556cde449b3b1af6c30a7"
+     ],
+     "observation": "1477.01297",
+     "source": "trillium"
+    },
+    {
+     "average": "1533.499641",
+     "epoch": 1065,
+     "index": "1533.499641",
+     "inputs": [
+      "7c50a1780b7b6ab90df5097750f48d77327cdb2173d7627d7f4a0fb4ad919a85"
+     ],
+     "observation": "1405.01828",
+     "source": "trillium"
+    },
+    {
+     "average": "1488.579273",
+     "epoch": 1066,
+     "index": "1488.579273",
+     "inputs": [
+      "4b54c22909610c28c7ed79609d90652bdf09bfc23754ab578c335a78d409d227"
+     ],
+     "observation": "1353.81817",
+     "source": "trillium"
+    },
+    {
+     "average": "1385.402339",
+     "epoch": 1067,
+     "index": "1385.402339",
+     "inputs": [
+      "e721c413550907074ad29a3ecef7a306506ad7e15fc589a5ae886d317a4b7f93"
+     ],
+     "observation": "1075.87154",
+     "source": "trillium"
+    },
+    {
+     "average": "1409.022296",
+     "epoch": 1068,
+     "index": "1409.022296",
+     "inputs": [
+      "19c91d7f323c5a0ea2628569e2f709ef11dfa9a74c045d1fd926e5c31cdeb01f"
+     ],
+     "observation": "1479.88217",
+     "source": "trillium"
+    },
+    {
+     "average": "1412.871994",
+     "epoch": 1069,
+     "index": "1412.871994",
+     "inputs": [
+      "72f1dd6719f9954384089865863ddf0dfd32c27ab6da59ba2b07017bb30a8d69"
+     ],
+     "observation": "1424.42109",
+     "source": "trillium"
+    },
+    {
+     "average": "1406.865468",
+     "epoch": 1070,
+     "index": "1406.865468",
+     "inputs": [
+      "998074fe23bd844fc55a5ca6c97dc91b3dd63c7b618128e3a061a4ee1a3373b5"
+     ],
+     "observation": "1388.84589",
+     "source": "trillium"
+    },
+    {
+     "average": "1464.268228",
+     "epoch": 1071,
+     "index": "1464.268228",
+     "inputs": [
+      "49bc970a98738bbcd9bc236200f14e0946e04e148236f81ac64805ea621a53c1"
+     ],
+     "observation": "1636.47651",
+     "source": "trillium"
+    },
+    {
+     "average": "1369.110801",
+     "epoch": 1072,
+     "index": "1369.110801",
+     "inputs": [
+      "f1a3980e2d6c82401a3cc1a553e40db923d19c60c684df344f35a28cd9f79dc3"
+     ],
+     "observation": "1083.63852",
+     "source": "trillium"
+    },
+    {
+     "average": "1235.537175",
+     "epoch": 1073,
+     "index": "1235.537175",
+     "inputs": [
+      "a6d0264b55b361e208afd9b5ef58c868a017112cb48737d28542a2e6904a426a"
+     ],
+     "observation": "834.8163",
+     "source": "trillium"
+    },
+    {
+     "average": "1175.761013",
+     "epoch": 1074,
+     "index": "1175.761013",
+     "inputs": [
+      "8e2657b3549e7eb09fb3e1c02334e3ea4a43200ebd6e810942e5aa85abbdd992"
+     ],
+     "observation": "996.43253",
+     "source": "trillium"
+    },
+    {
+     "average": "1203.390599",
+     "epoch": 1075,
+     "index": "1203.390599",
+     "inputs": [
+      "9d449024d2b834295a0c9443ff1931b7603f44eef1654aedd9112b5f13fe2500"
+     ],
+     "observation": "1286.27936",
+     "source": "trillium"
+    },
+    {
+     "average": "1289.790106",
+     "epoch": 1076,
+     "index": "1289.790106",
+     "inputs": [
+      "f4f7c8f34285f6baf5cd60a7ab6c174d885d516306d58fd4be532fbdd25a8bcf"
+     ],
+     "observation": "1548.98863",
+     "source": "trillium"
+    },
+    {
+     "average": "1332.187394",
+     "epoch": 1077,
+     "index": "1332.187394",
+     "inputs": [
+      "91e1174f373e740278ed66d0217a4dbf90b28d3aa65dedf45633cd5e4e8e9291"
+     ],
+     "observation": "1459.37926",
+     "source": "trillium"
+    },
+    {
+     "average": "1365.035918",
+     "epoch": 1078,
+     "index": "1365.035918",
+     "inputs": [
+      "87c10295ed5fa257eac15cf2ebb7c752f5a33c22b5d0bfc0dbd89762bc72bf2e"
+     ],
+     "observation": "1463.58149",
+     "source": "trillium"
+    },
+    {
+     "average": "1358.609948",
+     "epoch": 1079,
+     "index": "1358.609948",
+     "inputs": [
+      "99a8e401b97fb3d05e78fe0ae0d4ac4fc55d52fd6b0c7a40718c373b0568ad78"
+     ],
+     "observation": "1339.33204",
+     "source": "trillium"
+    },
+    {
+     "average": "1334.136061",
+     "epoch": 1080,
+     "index": "1334.136061",
+     "inputs": [
+      "3b543222ff3c1ad855ecf1cb821e441feb6791d4983e4f2fac41a918ec36a891"
+     ],
+     "observation": "1260.7144",
+     "source": "trillium"
+    },
+    {
+     "average": "1342.158153",
+     "epoch": 1081,
+     "index": "1342.158153",
+     "inputs": [
+      "7c96690bc7354d6fc43311f4b77daf9247a34ff3b79a9c27bc429bdad2231f1e"
+     ],
+     "observation": "1366.22443",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.805164",
+     "epoch": 1082,
+     "index": "1384.805164",
+     "inputs": [
+      "d938521564119e38abffecdefaba6a9ca6769f0f920ccdb620ca1bfd12e09018"
+     ],
+     "observation": "1512.7462",
+     "source": "trillium"
+    },
+    {
+     "average": "1449.658183",
+     "epoch": 1083,
+     "index": "1449.658183",
+     "inputs": [
+      "09c72ccbc73816790d39770f1c53db5a1643e23ffec988f3fa160f1f37d8d6b1"
+     ],
+     "observation": "1644.21724",
+     "source": "trillium"
+    },
+    {
+     "average": "1472.912884",
+     "epoch": 1084,
+     "index": "1472.912884",
+     "inputs": [
+      "852708afdaf20319c3cee584aa6967a231a98199fab52da893e332e7a51e2319"
+     ],
+     "observation": "1542.67699",
+     "source": "trillium"
+    },
+    {
+     "average": "1480.65006",
+     "epoch": 1085,
+     "index": "1480.65006",
+     "inputs": [
+      "ce8d4ba1666856af89f906afc053b63475be13ec55a90690c737c8d94ae1c45e"
+     ],
+     "observation": "1503.86159",
+     "source": "trillium"
+    },
+    {
+     "average": "1480.907597",
+     "epoch": 1086,
+     "index": "1480.907597",
+     "inputs": [
+      "cda8e61d09cd8e2c6938df22ecfa96c28905a094e2cf21e343c563d2aac5efd9"
+     ],
+     "observation": "1481.68021",
+     "source": "trillium"
+    },
+    {
+     "average": "1479.610792",
+     "epoch": 1087,
+     "index": "1479.610792",
+     "inputs": [
+      "eb885aa654f9c1f2e13de8e024e066908ce2a5a30b5f4a67e62b662578a3f1d4"
+     ],
+     "observation": "1475.72038",
+     "source": "trillium"
+    },
+    {
+     "average": "1565.259814",
+     "epoch": 1088,
+     "index": "1565.259814",
+     "inputs": [
+      "06dc442b8c1f951af53cf6ee23f072b00bf194665132e74fbe94c0f1dbe4e092"
+     ],
+     "observation": "1822.20688",
+     "source": "trillium"
+    },
+    {
+     "average": "1581.74691",
+     "epoch": 1089,
+     "index": "1581.74691",
+     "inputs": [
+      "f01b23ddafbb29171b6946400a7abb9594e00e1433e2dcb29c2d6feb63a05fa8"
+     ],
+     "observation": "1631.2082",
+     "source": "trillium"
+    },
+    {
+     "average": "1698.419692",
+     "epoch": 1090,
+     "index": "1698.419692",
+     "inputs": [
+      "9951f85a745d0d74dda0969fce5ac8ecef32e8451fb24c848596757b66673970"
+     ],
+     "observation": "2048.43804",
+     "source": "trillium"
+    },
+    {
+     "average": "1693.426819",
+     "epoch": 1091,
+     "index": "1693.426819",
+     "inputs": [
+      "3b0091e3d3847b863734146134d7b7c842d6172114fd77afa6d1156ec26214f5"
+     ],
+     "observation": "1678.4482",
+     "source": "trillium"
+    },
+    {
+     "average": "1685.681289",
+     "epoch": 1092,
+     "index": "1685.681289",
+     "inputs": [
+      "e9d3309483cd2a4623eb75c80db62d90adca8eddb115dcf66fae9ada502b8138"
+     ],
+     "observation": "1662.4447",
+     "source": "trillium"
+    },
+    {
+     "average": "1548.135746",
+     "epoch": 1093,
+     "index": "1548.135746",
+     "inputs": [
+      "d22e295ea1acca9ba87ac80cee2840c8b46753045677011b2ad7fbaaf45ffc33"
+     ],
+     "observation": "1135.49912",
+     "source": "trillium"
+    },
+    {
+     "average": "1563.618589",
+     "epoch": 1094,
+     "index": "1563.618589",
+     "inputs": [
+      "51703dbce7fe84339aedaec0368165bee082104dc5b419bc1aaed6a58f2cf280"
+     ],
+     "observation": "1610.06712",
+     "source": "trillium"
+    },
+    {
+     "average": "1591.096484",
+     "epoch": 1095,
+     "index": "1591.096484",
+     "inputs": [
+      "5efa202a950f5c4641900d5ca9237137370e3895a4946ee956f22395a6389947"
+     ],
+     "observation": "1673.53017",
+     "source": "trillium"
+    },
+    {
+     "average": "1595.835035",
+     "epoch": 1096,
+     "index": "1595.835035",
+     "inputs": [
+      "b997de4874fdcdca49a94e123a84913f3fe3773b6c8187d694be22f860e89f65",
+      "7c23e67206bd04fc58c4bf5ea5c559b4ffda2b0e442268a59238b1daaaa2dea8"
+     ],
+     "observation": "1610.05069",
+     "source": "chain"
+    },
+    {
+     "average": "1531.909951",
+     "epoch": 1097,
+     "index": "1531.909951",
+     "inputs": [
+      "9095dd8b7d49be136150f59669eec393a65f1d233d26a4cab5afc82e167a2bfd",
+      "a9a7428ebfc9a1a43c39f055200ba2e729dce1115b25cd4268574e26544cf6f1"
+     ],
+     "observation": "1340.1347",
+     "source": "chain"
+    },
+    {
+     "average": "1478.442565",
+     "epoch": 1098,
+     "index": "1478.442565",
+     "inputs": [
+      "2be5fc2b7cd235670f29f9317e54b5414f0a6bc4694dac0e9c9189b5be12d55f",
+      "ca99c0bece7d02cf5651e7a77b297ee563cce79d44aff1a0d59769e7e0097e07"
+     ],
+     "observation": "1318.040408",
+     "source": "chain"
+    }
+   ],
+   "title": "Jito tips",
+   "unit": "SOL an epoch"
+  },
+  "SOL-APY-PERP": {
+   "cap": "7.2",
+   "card_sha256": "b3ed24b0f9240104f8ef8aad9e224d20e00f50b3d232a8c7e4e2049e7acfc2a8",
+   "card_version": 1,
+   "collar_status": "approved",
+   "floor": "4.1",
+   "measure": "apy",
+   "rows": [
+    {
+     "average": "6.248069",
+     "epoch": 880,
+     "index": "6.248069",
+     "inputs": [
+      "07189c468e068dc119d038ecd26b9e9e62e18d72ad8020840117c1089c600418"
+     ],
+     "observation": "6.248069",
+     "source": "trillium"
+    },
+    {
+     "average": "6.26483",
+     "epoch": 881,
+     "index": "6.26483",
+     "inputs": [
+      "e36eba63ec510371a75b45f27449606c4e27bb018aa6ad8325ae30587f59bfaa"
+     ],
+     "observation": "6.315116",
+     "source": "trillium"
+    },
+    {
+     "average": "6.309625",
+     "epoch": 882,
+     "index": "6.309625",
+     "inputs": [
+      "03daa1be01806a606f9348a92aa2bf8b15d3b7f34949190e05621b0bd43289ac"
+     ],
+     "observation": "6.444013",
+     "source": "trillium"
+    },
+    {
+     "average": "6.325724",
+     "epoch": 883,
+     "index": "6.325724",
+     "inputs": [
+      "9ae745232357ec4a1847b5281f54f5122507bbbad79bdf6a821e59c219096e79"
+     ],
+     "observation": "6.374024",
+     "source": "trillium"
+    },
+    {
+     "average": "6.321363",
+     "epoch": 884,
+     "index": "6.321363",
+     "inputs": [
+      "a6d33b8277772950bbee90fcd42742cec707557fac5c12322bf36d81f03fac78"
+     ],
+     "observation": "6.308282",
+     "source": "trillium"
+    },
+    {
+     "average": "6.342133",
+     "epoch": 885,
+     "index": "6.342133",
+     "inputs": [
+      "4b079992342a457602198061b8e63794688ff3f6354167cd73a33f7a202e9b56"
+     ],
+     "observation": "6.404443",
+     "source": "trillium"
+    },
+    {
+     "average": "6.339819",
+     "epoch": 886,
+     "index": "6.339819",
+     "inputs": [
+      "fb772a374223a8474c0dcc713375775711c757dbd77db220cda2d30420651eef"
+     ],
+     "observation": "6.332877",
+     "source": "trillium"
+    },
+    {
+     "average": "6.342572",
+     "epoch": 887,
+     "index": "6.342572",
+     "inputs": [
+      "d36466b84f1ad91b84737285b39f1fab63258fff2219211705453871529b551a"
+     ],
+     "observation": "6.350831",
+     "source": "trillium"
+    },
+    {
+     "average": "6.35101",
+     "epoch": 888,
+     "index": "6.35101",
+     "inputs": [
+      "c860dc167232b961ea5cdb4646f8bb400e177de88bc7aa5abe216724beff8a04"
+     ],
+     "observation": "6.376324",
+     "source": "trillium"
+    },
+    {
+     "average": "6.372435",
+     "epoch": 889,
+     "index": "6.372435",
+     "inputs": [
+      "fd569cd162f9af67d66d2a528a490658f98bd30ae23023926408e893ea27c09d"
+     ],
+     "observation": "6.436711",
+     "source": "trillium"
+    },
+    {
+     "average": "6.372503",
+     "epoch": 890,
+     "index": "6.372503",
+     "inputs": [
+      "a6465c88b08422975509bfe8da2a7c270e4e85af515e278d018fdb32e1f00a81"
+     ],
+     "observation": "6.372709",
+     "source": "trillium"
+    },
+    {
+     "average": "6.369884",
+     "epoch": 891,
+     "index": "6.369884",
+     "inputs": [
+      "42bca15a01c3e0a24bffba4445c1f951481ace949be2d94a24c333e1c3e2afee"
+     ],
+     "observation": "6.362029",
+     "source": "trillium"
+    },
+    {
+     "average": "6.368802",
+     "epoch": 892,
+     "index": "6.368802",
+     "inputs": [
+      "bdefb8ccbb8f25187b5095088856bcb8e5a0569f5a5ccfab55202a5d6be97663"
+     ],
+     "observation": "6.365558",
+     "source": "trillium"
+    },
+    {
+     "average": "6.391024",
+     "epoch": 893,
+     "index": "6.391024",
+     "inputs": [
+      "df0b2afd6d6fc9fe1d7df0ece253837ab389d5e3ddff7f0150e6343c43d8de15"
+     ],
+     "observation": "6.457693",
+     "source": "trillium"
+    },
+    {
+     "average": "6.393249",
+     "epoch": 894,
+     "index": "6.393249",
+     "inputs": [
+      "bea9c42d72d26f9dbe6fcd618961b0f8b866d96cd7f892db8a2982d1fbcda7dc"
+     ],
+     "observation": "6.399924",
+     "source": "trillium"
+    },
+    {
+     "average": "6.380854",
+     "epoch": 895,
+     "index": "6.380854",
+     "inputs": [
+      "b988e3319cac82650eaa26f3ea711106c1b32397e226dfe8ada65e1f4566ae30"
+     ],
+     "observation": "6.343669",
+     "source": "trillium"
+    },
+    {
+     "average": "6.366128",
+     "epoch": 896,
+     "index": "6.366128",
+     "inputs": [
+      "efa9fb3e04cfe042d9fe2c609964baaee03a418068bea32f5fe5cf37a86c8804"
+     ],
+     "observation": "6.321953",
+     "source": "trillium"
+    },
+    {
+     "average": "6.35093",
+     "epoch": 897,
+     "index": "6.35093",
+     "inputs": [
+      "fadfb1e06db46af94734b5defe743eb356d66247946495a8fe87edfe984a7b95"
+     ],
+     "observation": "6.305339",
+     "source": "trillium"
+    },
+    {
+     "average": "6.330168",
+     "epoch": 898,
+     "index": "6.330168",
+     "inputs": [
+      "ef1c5c16bd0acdf261015ecdb5ffd0df7b22df9856cf550c8b39f668d526875d"
+     ],
+     "observation": "6.267883",
+     "source": "trillium"
+    },
+    {
+     "average": "6.3189",
+     "epoch": 899,
+     "index": "6.3189",
+     "inputs": [
+      "710265331b9fa08108219c7319b2bfa2ef5c224ac8b05f7a89e0a9ad10e4ba1c"
+     ],
+     "observation": "6.285099",
+     "source": "trillium"
+    },
+    {
+     "average": "6.302251",
+     "epoch": 900,
+     "index": "6.302251",
+     "inputs": [
+      "a3bb3b84e7c2977a1831d24989c19357a556268294c0447cd959e67c454c4544"
+     ],
+     "observation": "6.252307",
+     "source": "trillium"
+    },
+    {
+     "average": "6.281966",
+     "epoch": 901,
+     "index": "6.281966",
+     "inputs": [
+      "cd1af7ba88f68176ee6807eb2599e5dc9466987d580be6b59f190ed03d92aad5"
+     ],
+     "observation": "6.221111",
+     "source": "trillium"
+    },
+    {
+     "average": "6.268383",
+     "epoch": 902,
+     "index": "6.268383",
+     "inputs": [
+      "5970e808696c24f8bb3c83c539280195eb7f22498bce1442c139b4768f50f88d"
+     ],
+     "observation": "6.227636",
+     "source": "trillium"
+    },
+    {
+     "average": "6.254424",
+     "epoch": 903,
+     "index": "6.254424",
+     "inputs": [
+      "29b2cd4fbd9328bb30ac9d2b44ae7848dba9a1d9955ec149118e34c296e9165f"
+     ],
+     "observation": "6.212548",
+     "source": "trillium"
+    },
+    {
+     "average": "6.23822",
+     "epoch": 904,
+     "index": "6.23822",
+     "inputs": [
+      "07027f1ec8a53fba9c56030e7fd331f05f57c2fa356c31e4101394d6a51ac402"
+     ],
+     "observation": "6.189608",
+     "source": "trillium"
+    },
+    {
+     "average": "6.224122",
+     "epoch": 905,
+     "index": "6.224122",
+     "inputs": [
+      "9359e0d05965da8e91698f0a1e8c9f37097e7dfa7e005ae5bcf9bf2413228af2"
+     ],
+     "observation": "6.181831",
+     "source": "trillium"
+    },
+    {
+     "average": "6.223153",
+     "epoch": 906,
+     "index": "6.223153",
+     "inputs": [
+      "4145b180927fd5a09ba1c0aa497daa929c8aa43dc4bca9002ec824d5e1be8921"
+     ],
+     "observation": "6.220248",
+     "source": "trillium"
+    },
+    {
+     "average": "6.207191",
+     "epoch": 907,
+     "index": "6.207191",
+     "inputs": [
+      "8c33ea84ff54365c2209f36ad30abfdbb4a269fce702a24b4933d3d9fcab3722"
+     ],
+     "observation": "6.159306",
+     "source": "trillium"
+    },
+    {
+     "average": "6.186426",
+     "epoch": 908,
+     "index": "6.186426",
+     "inputs": [
+      "b97fe52f75dacaee9ce679426f11ca133971906b5d85351a709f625dee0b18b0"
+     ],
+     "observation": "6.124131",
+     "source": "trillium"
+    },
+    {
+     "average": "6.175562",
+     "epoch": 909,
+     "index": "6.175562",
+     "inputs": [
+      "33cf1b9e3151dc84bfee55cd85b8b724acc1de833e683d79a54d2cfc33ceec64"
+     ],
+     "observation": "6.142972",
+     "source": "trillium"
+    },
+    {
+     "average": "6.177162",
+     "epoch": 910,
+     "index": "6.177162",
+     "inputs": [
+      "cab46c8e1118f3679697aa2e49b8042a4d39a9ba83c395bad571a869562c2784"
+     ],
+     "observation": "6.181962",
+     "source": "trillium"
+    },
+    {
+     "average": "6.186583",
+     "epoch": 911,
+     "index": "6.186583",
+     "inputs": [
+      "17e8b7d34b4d2bafc154a510f3cff7420d77f7f957c3b96ffb2ae95e2155d667"
+     ],
+     "observation": "6.214846",
+     "source": "trillium"
+    },
+    {
+     "average": "6.169117",
+     "epoch": 912,
+     "index": "6.169117",
+     "inputs": [
+      "1a8db63a290a976499306fe7817344e285a21bb83f1918b10c0ffc1017fb1d36"
+     ],
+     "observation": "6.116721",
+     "source": "trillium"
+    },
+    {
+     "average": "6.162024",
+     "epoch": 913,
+     "index": "6.162024",
+     "inputs": [
+      "64a6d93e1f008e2103be20530ad71ec6886a817065493c28c49409c5e517e696"
+     ],
+     "observation": "6.140746",
+     "source": "trillium"
+    },
+    {
+     "average": "6.148243",
+     "epoch": 914,
+     "index": "6.148243",
+     "inputs": [
+      "c9cc3a31de41acb0409f6fc76885a17f6f3af132d12bbc6501ef1f3919fc6703"
+     ],
+     "observation": "6.106902",
+     "source": "trillium"
+    },
+    {
+     "average": "6.133868",
+     "epoch": 915,
+     "index": "6.133868",
+     "inputs": [
+      "64b99f29c6599f0cbcc794e1c6026830f640fa508d6ca99f120f6c8eeda6fc5f"
+     ],
+     "observation": "6.090743",
+     "source": "trillium"
+    },
+    {
+     "average": "6.159327",
+     "epoch": 916,
+     "index": "6.159327",
+     "inputs": [
+      "fae667333ef834ee11327b393f07c6075c40130c824f14e433777d7110477e3c"
+     ],
+     "observation": "6.235707",
+     "source": "trillium"
+    },
+    {
+     "average": "6.167332",
+     "epoch": 917,
+     "index": "6.167332",
+     "inputs": [
+      "30e601438c49026cd98431e4df1a9dc1c52ff1bb3f9f686c6695be55ab02fbae"
+     ],
+     "observation": "6.191349",
+     "source": "trillium"
+    },
+    {
+     "average": "6.174537",
+     "epoch": 918,
+     "index": "6.174537",
+     "inputs": [
+      "33a3a10305f7b48cd3b84226c43c00cad18b56c4eaf6d34b9803a5b9ee1f2bfd"
+     ],
+     "observation": "6.196152",
+     "source": "trillium"
+    },
+    {
+     "average": "6.161854",
+     "epoch": 919,
+     "index": "6.161854",
+     "inputs": [
+      "f0d64fa3a29a3ef66f63a9aab3e0b7d26f340900b143e930ad243f2e4ddde074"
+     ],
+     "observation": "6.123808",
+     "source": "trillium"
+    },
+    {
+     "average": "6.155536",
+     "epoch": 920,
+     "index": "6.155536",
+     "inputs": [
+      "5250af8e952ca0ee4b8c4bd90fdb9eab16c99517e7d51dc3aed99fb29d47688b"
+     ],
+     "observation": "6.136582",
+     "source": "trillium"
+    },
+    {
+     "average": "6.183387",
+     "epoch": 921,
+     "index": "6.183387",
+     "inputs": [
+      "6d5f8807be7d87ffb3b56c401967ef77bef0a2c2b4040791b62454aa7ca20369"
+     ],
+     "observation": "6.266941",
+     "source": "trillium"
+    },
+    {
+     "average": "6.234352",
+     "epoch": 922,
+     "index": "6.234352",
+     "inputs": [
+      "35371e3b458f6f7a77b679ac0eca95eefb1b97c93ef51dd0fa20782da8c08baf"
+     ],
+     "observation": "6.387248",
+     "source": "trillium"
+    },
+    {
+     "average": "6.218361",
+     "epoch": 923,
+     "index": "6.218361",
+     "inputs": [
+      "b1b8fef94de27e7b1f9787e08180f6856c07498b07cc475a07f81a36810d73f8"
+     ],
+     "observation": "6.17039",
+     "source": "trillium"
+    },
+    {
+     "average": "6.217304",
+     "epoch": 924,
+     "index": "6.217304",
+     "inputs": [
+      "826cd6edc16d9c0853ed541a6e33c48bbdd5b5fc82fc052ae10baef63bb4cecc"
+     ],
+     "observation": "6.214133",
+     "source": "trillium"
+    },
+    {
+     "average": "6.202686",
+     "epoch": 925,
+     "index": "6.202686",
+     "inputs": [
+      "9371615414bb1031b26e207557545f84253429f083f2bd98211365bffb70a2fb"
+     ],
+     "observation": "6.158833",
+     "source": "trillium"
+    },
+    {
+     "average": "6.197992",
+     "epoch": 926,
+     "index": "6.197992",
+     "inputs": [
+      "207afa03453d8015c1c1ba9bca2990338afea63b0ca56c7752f050916d9b4663"
+     ],
+     "observation": "6.183911",
+     "source": "trillium"
+    },
+    {
+     "average": "6.195949",
+     "epoch": 927,
+     "index": "6.195949",
+     "inputs": [
+      "7af91b2d4ed4041757251415d171d257f9924df023fd0f3de74f85a3766d2344"
+     ],
+     "observation": "6.189822",
+     "source": "trillium"
+    },
+    {
+     "average": "6.196382",
+     "epoch": 928,
+     "index": "6.196382",
+     "inputs": [
+      "07fff86e0a5f801a24f3e8b566c8a8c9ff03a5484c3094c12d0df632f2571176"
+     ],
+     "observation": "6.197682",
+     "source": "trillium"
+    },
+    {
+     "average": "6.195857",
+     "epoch": 929,
+     "index": "6.195857",
+     "inputs": [
+      "d0cad6d7dedf6a6b4437cf093a8ba1e33b08895e3678c1e5ec96d8f7641a54df"
+     ],
+     "observation": "6.194285",
+     "source": "trillium"
+    },
+    {
+     "average": "6.191612",
+     "epoch": 930,
+     "index": "6.191612",
+     "inputs": [
+      "7a2650ec8ae0294be2c3c36fefb121bc67623edae793feeaacab3f5be7b8d3b1"
+     ],
+     "observation": "6.178878",
+     "source": "trillium"
+    },
+    {
+     "average": "6.195092",
+     "epoch": 931,
+     "index": "6.195092",
+     "inputs": [
+      "dd1105f6569c9681d8507591d7c6e539f29edd9141060f9e04f279d7f1b72039"
+     ],
+     "observation": "6.205532",
+     "source": "trillium"
+    },
+    {
+     "average": "6.198301",
+     "epoch": 932,
+     "index": "6.198301",
+     "inputs": [
+      "ff4c90db5a3e0a4b2f0035bde85385cb94dcbb6c932a2429f0e96009549c0e36"
+     ],
+     "observation": "6.207928",
+     "source": "trillium"
+    },
+    {
+     "average": "6.178747",
+     "epoch": 933,
+     "index": "6.178747",
+     "inputs": [
+      "dcb4d3890cd7a40060228922b90554489854505bac651872dfe0de8d712c120e"
+     ],
+     "observation": "6.120085",
+     "source": "trillium"
+    },
+    {
+     "average": "6.154157",
+     "epoch": 934,
+     "index": "6.154157",
+     "inputs": [
+      "f76ef26b664d35a1f00335b9ff944ffb5819ab71485883477404f8fc42e38914"
+     ],
+     "observation": "6.080389",
+     "source": "trillium"
+    },
+    {
+     "average": "6.135549",
+     "epoch": 935,
+     "index": "6.135549",
+     "inputs": [
+      "ced6201800644acd598b32cda3a9c805171556db80b30c213a15284d7bf0ab02"
+     ],
+     "observation": "6.079727",
+     "source": "trillium"
+    },
+    {
+     "average": "6.146875",
+     "epoch": 936,
+     "index": "6.146875",
+     "inputs": [
+      "0d17998e644ef146fe8f382ba84f9b040d068aae4712b3f918986e9b9f26dc42"
+     ],
+     "observation": "6.180854",
+     "source": "trillium"
+    },
+    {
+     "average": "6.121576",
+     "epoch": 937,
+     "index": "6.121576",
+     "inputs": [
+      "ba4c5a69688883992b7de32b02a3d2845a7379aa0642d9f8f2eb16bd2cd88b4b"
+     ],
+     "observation": "6.045681",
+     "source": "trillium"
+    },
+    {
+     "average": "6.130838",
+     "epoch": 938,
+     "index": "6.130838",
+     "inputs": [
+      "dfc765e226d8d01766f029ae3cfc54f5a7f72716c1e48cd6b2b8a25f843d9403"
+     ],
+     "observation": "6.158627",
+     "source": "trillium"
+    },
+    {
+     "average": "6.118501",
+     "epoch": 939,
+     "index": "6.118501",
+     "inputs": [
+      "5982e8613501f067b7866ba65aab19eef5353cb273a8dc26ff239ad0fbfc2818"
+     ],
+     "observation": "6.081493",
+     "source": "trillium"
+    },
+    {
+     "average": "6.100927",
+     "epoch": 940,
+     "index": "6.100927",
+     "inputs": [
+      "eba8f06c07a5805574a43751be4c75bc00766a483b58b95dd686f7f1db7b401b"
+     ],
+     "observation": "6.048205",
+     "source": "trillium"
+    },
+    {
+     "average": "6.079467",
+     "epoch": 941,
+     "index": "6.079467",
+     "inputs": [
+      "ab6fce1a9facf4d053f8bcbb1a163a4a540a4ecbca3447037a2365a6f0ab6ce1"
+     ],
+     "observation": "6.015088",
+     "source": "trillium"
+    },
+    {
+     "average": "6.05094",
+     "epoch": 942,
+     "index": "6.05094",
+     "inputs": [
+      "37fb0d28f700771b662cd8a3b6bd5630efe427c8dd3159b5e994fea81a765999"
+     ],
+     "observation": "5.965361",
+     "source": "trillium"
+    },
+    {
+     "average": "6.031798",
+     "epoch": 943,
+     "index": "6.031798",
+     "inputs": [
+      "0528b0930a2391c67a9875ce85a0fd1f25d5f05ccf1e22a8b9c1911e7f72b905"
+     ],
+     "observation": "5.974375",
+     "source": "trillium"
+    },
+    {
+     "average": "6.006126",
+     "epoch": 944,
+     "index": "6.006126",
+     "inputs": [
+      "982f49471795c1d8278e8f111a496a29aeeebfe9e98183a03562f3a6fe6c4482"
+     ],
+     "observation": "5.929112",
+     "source": "trillium"
+    },
+    {
+     "average": "6.008154",
+     "epoch": 945,
+     "index": "6.008154",
+     "inputs": [
+      "aa360bd3b3fc74bcfed2f77d30cb44785d2ecfff7a826d926a30f0704ba5f521"
+     ],
+     "observation": "6.014241",
+     "source": "trillium"
+    },
+    {
+     "average": "6.00095",
+     "epoch": 946,
+     "index": "6.00095",
+     "inputs": [
+      "c0ff951739d171a0c2aca62edb6169eb017e99c81ec8c9df1191f7206c55dbf0"
+     ],
+     "observation": "5.979338",
+     "source": "trillium"
+    },
+    {
+     "average": "5.983124",
+     "epoch": 947,
+     "index": "5.983124",
+     "inputs": [
+      "065769820e53e211d62696202d7441464d4cda8f83356284d39e0a665969a66d"
+     ],
+     "observation": "5.929647",
+     "source": "trillium"
+    },
+    {
+     "average": "5.980452",
+     "epoch": 948,
+     "index": "5.980452",
+     "inputs": [
+      "e082e3d1f0dcd6628ab0cb8153636cbdf520f0cee286656f997e7e220f21a53a"
+     ],
+     "observation": "5.972438",
+     "source": "trillium"
+    },
+    {
+     "average": "6.002511",
+     "epoch": 949,
+     "index": "6.002511",
+     "inputs": [
+      "3f9994f546615693fdd26db7760ce2d56a5084924e2fbfd8883619e4c920aeb6"
+     ],
+     "observation": "6.068689",
+     "source": "trillium"
+    },
+    {
+     "average": "6.003238",
+     "epoch": 950,
+     "index": "6.003238",
+     "inputs": [
+      "942519b7ec3d4aacde74d13ce0d43899dd1845b5349132349e1a9f3e381e3d06"
+     ],
+     "observation": "6.005422",
+     "source": "trillium"
+    },
+    {
+     "average": "5.99764",
+     "epoch": 951,
+     "index": "5.99764",
+     "inputs": [
+      "a569a2de98faddf6a963203625e0bfba80f59ef898a922b649daa7e9e118522d"
+     ],
+     "observation": "5.980849",
+     "source": "trillium"
+    },
+    {
+     "average": "5.990152",
+     "epoch": 952,
+     "index": "5.990152",
+     "inputs": [
+      "ca7a582a40e24f6683e64db5abe4c7c0bbe7e3c98068a5a239d20a87f9994e0a"
+     ],
+     "observation": "5.967691",
+     "source": "trillium"
+    },
+    {
+     "average": "5.983976",
+     "epoch": 953,
+     "index": "5.983976",
+     "inputs": [
+      "8593e64aa45ca5504e2b2508748dac2cfca7454ab2341bcfa74baeeb65b87cd9"
+     ],
+     "observation": "5.965448",
+     "source": "trillium"
+    },
+    {
+     "average": "5.970582",
+     "epoch": 954,
+     "index": "5.970582",
+     "inputs": [
+      "555bb2e8fdaeeb06dd67665e8e8474c490cadb0ab247cb106967e2bfd9ca4bf6"
+     ],
+     "observation": "5.930403",
+     "source": "trillium"
+    },
+    {
+     "average": "5.954002",
+     "epoch": 955,
+     "index": "5.954002",
+     "inputs": [
+      "f34f90b7060b21df093307d6da2d3b6c828fc4587d823e2e24d89ce09b0c11a8"
+     ],
+     "observation": "5.904264",
+     "source": "trillium"
+    },
+    {
+     "average": "5.946454",
+     "epoch": 956,
+     "index": "5.946454",
+     "inputs": [
+      "8f4d4934946d0318962d1071bb5b9ea3b5dd72535e5bd0dc6423d07bc15887eb"
+     ],
+     "observation": "5.923811",
+     "source": "trillium"
+    },
+    {
+     "average": "5.941592",
+     "epoch": 957,
+     "index": "5.941592",
+     "inputs": [
+      "32c585f08317afa0ba940cc883980e1e2578d0b42ac888af676df7743a8d8880"
+     ],
+     "observation": "5.927007",
+     "source": "trillium"
+    },
+    {
+     "average": "5.920474",
+     "epoch": 958,
+     "index": "5.920474",
+     "inputs": [
+      "00d1dd708df0b4440f1f29da6135f364711a81a3d8f1f86e32f128dec67b3afc"
+     ],
+     "observation": "5.857121",
+     "source": "trillium"
+    },
+    {
+     "average": "5.89685",
+     "epoch": 959,
+     "index": "5.89685",
+     "inputs": [
+      "eaa3fb09e7ad38aed000e881e0bb5ff06198848f525d6583150824a325dabe8f"
+     ],
+     "observation": "5.825979",
+     "source": "trillium"
+    },
+    {
+     "average": "5.883792",
+     "epoch": 960,
+     "index": "5.883792",
+     "inputs": [
+      "a5e227a33ef3b6817ae9eeca2f848c39f6cf62107adbc113d0499e09ac7ef382"
+     ],
+     "observation": "5.844618",
+     "source": "trillium"
+    },
+    {
+     "average": "5.880449",
+     "epoch": 961,
+     "index": "5.880449",
+     "inputs": [
+      "61e8e40234b0f394e0cce31c5be0f1f2f678c2b10e48737e39dbf2b7c53e4676"
+     ],
+     "observation": "5.870422",
+     "source": "trillium"
+    },
+    {
+     "average": "5.862537",
+     "epoch": 962,
+     "index": "5.862537",
+     "inputs": [
+      "b0698a62c288ecb3a195b314ffc225a2928e9a3b0b0752c4bad7524c4b1d2de8"
+     ],
+     "observation": "5.808802",
+     "source": "trillium"
+    },
+    {
+     "average": "5.870559",
+     "epoch": 963,
+     "index": "5.870559",
+     "inputs": [
+      "ab830cc44d3ed502d8b9e8476e19f29fc8f0bce81d469b044f59555d898df982"
+     ],
+     "observation": "5.894626",
+     "source": "trillium"
+    },
+    {
+     "average": "5.871641",
+     "epoch": 964,
+     "index": "5.871641",
+     "inputs": [
+      "8cd7f83b61bfbc791cdfcc618d043876bfdea1fdd9ea6561b771c99ad5ba1968"
+     ],
+     "observation": "5.874888",
+     "source": "trillium"
+    },
+    {
+     "average": "5.871342",
+     "epoch": 965,
+     "index": "5.871342",
+     "inputs": [
+      "b3423078bb6cce014c8246d9951ac50b8561777c2605990721fe1e2040da792e"
+     ],
+     "observation": "5.870446",
+     "source": "trillium"
+    },
+    {
+     "average": "5.860555",
+     "epoch": 966,
+     "index": "5.860555",
+     "inputs": [
+      "5dca15869cb42330b0310d491695d54d5f7ea05909a61bbf92c60ea6d18a091c"
+     ],
+     "observation": "5.828197",
+     "source": "trillium"
+    },
+    {
+     "average": "5.849088",
+     "epoch": 967,
+     "index": "5.849088",
+     "inputs": [
+      "24c0b1dcdacd1ae6b4724ddb004b606eaaa073df3987beaa650e565d6aaff705"
+     ],
+     "observation": "5.81469",
+     "source": "trillium"
+    },
+    {
+     "average": "5.833305",
+     "epoch": 968,
+     "index": "5.833305",
+     "inputs": [
+      "bdb501e8f09b2c967640712127b70193746f6025288c25069920f04a49611d25"
+     ],
+     "observation": "5.785956",
+     "source": "trillium"
+    },
+    {
+     "average": "5.809635",
+     "epoch": 969,
+     "index": "5.809635",
+     "inputs": [
+      "a3f08ac0a403f2797d087e764a80d715a3d0e3b3f1aae893c876e9c30c20fcad"
+     ],
+     "observation": "5.738628",
+     "source": "trillium"
+    },
+    {
+     "average": "5.803559",
+     "epoch": 970,
+     "index": "5.803559",
+     "inputs": [
+      "5ca1a13d5d5878a37251018b92e11d86e5e88c11c3956a23c272e547492f8dd8"
+     ],
+     "observation": "5.785332",
+     "source": "trillium"
+    },
+    {
+     "average": "5.792516",
+     "epoch": 971,
+     "index": "5.792516",
+     "inputs": [
+      "4ebd63b8780b152ce89257f23978ecacaded428a1efa41eb237b4913887c9a4a"
+     ],
+     "observation": "5.75939",
+     "source": "trillium"
+    },
+    {
+     "average": "5.780609",
+     "epoch": 972,
+     "index": "5.780609",
+     "inputs": [
+      "81c6afa8259db18a47085ffb310b487d94d6ca444a1689751eb7ef5afccb93a9"
+     ],
+     "observation": "5.74489",
+     "source": "trillium"
+    },
+    {
+     "average": "5.770425",
+     "epoch": 973,
+     "index": "5.770425",
+     "inputs": [
+      "9d232870b6f6565bf67d748f2635f7d9883288948e3e24f636154e0cd95d9008"
+     ],
+     "observation": "5.739875",
+     "source": "trillium"
+    },
+    {
+     "average": "5.757193",
+     "epoch": 974,
+     "index": "5.757193",
+     "inputs": [
+      "b6763b4e343d5429931392f3e9957c949bfb327cecdd20cea65e77e0e2374f5e"
+     ],
+     "observation": "5.717498",
+     "source": "trillium"
+    },
+    {
+     "average": "5.757569",
+     "epoch": 975,
+     "index": "5.757569",
+     "inputs": [
+      "6f3930b2e13612b8827a0814365789e625a7b52c7b5c10914ba855aa7b49ed18"
+     ],
+     "observation": "5.758699",
+     "source": "trillium"
+    },
+    {
+     "average": "5.740723",
+     "epoch": 976,
+     "index": "5.740723",
+     "inputs": [
+      "783ddc4f43d209d2a135d7893ed39f09e2b5d01ff013eb47d0408546b027ab65"
+     ],
+     "observation": "5.690188",
+     "source": "trillium"
+    },
+    {
+     "average": "5.737163",
+     "epoch": 977,
+     "index": "5.737163",
+     "inputs": [
+      "c7877db6fed96e0150c048a9b5e0c038fbba29a4b7fdb4bc90f9896c67fa79b4"
+     ],
+     "observation": "5.726483",
+     "source": "trillium"
+    },
+    {
+     "average": "5.740494",
+     "epoch": 978,
+     "index": "5.740494",
+     "inputs": [
+      "b3d3d567ff939ddaaf557d9e90ef59a6f6282c90afeab4e9b2fab34d1379a8aa"
+     ],
+     "observation": "5.750487",
+     "source": "trillium"
+    },
+    {
+     "average": "5.733014",
+     "epoch": 979,
+     "index": "5.733014",
+     "inputs": [
+      "6b40c55b6d4980ccbf8ec2904e689ebe17039943e715b0001fc01d166879f086"
+     ],
+     "observation": "5.710575",
+     "source": "trillium"
+    },
+    {
+     "average": "5.73158",
+     "epoch": 980,
+     "index": "5.73158",
+     "inputs": [
+      "3de8ca90dc5dd33a5d5261ecac3e1d342cb6ffde425b2af5b7c413ba23958822"
+     ],
+     "observation": "5.727278",
+     "source": "trillium"
+    },
+    {
+     "average": "5.725732",
+     "epoch": 981,
+     "index": "5.725732",
+     "inputs": [
+      "e1be0ec61228c2c2aea345b470a2b1a0ddbf2af36f72de00d04da489391ba331"
+     ],
+     "observation": "5.70819",
+     "source": "trillium"
+    },
+    {
+     "average": "5.72775",
+     "epoch": 982,
+     "index": "5.72775",
+     "inputs": [
+      "466008d0102b915baf08ee6c55d579a6ac7428d17869b284b9bb6f39b62eeb99"
+     ],
+     "observation": "5.733806",
+     "source": "trillium"
+    },
+    {
+     "average": "5.725728",
+     "epoch": 983,
+     "index": "5.725728",
+     "inputs": [
+      "9c4f0eb53f62a3beb2b2dfa00a21d34b7b3af53c68c3fdc0b7b0ec3f589af774"
+     ],
+     "observation": "5.719662",
+     "source": "trillium"
+    },
+    {
+     "average": "5.735569",
+     "epoch": 984,
+     "index": "5.735569",
+     "inputs": [
+      "f5b67410d1aec2ea369de59914e1efccb6abc30a57b999ab8a723a9aafcd14c1"
+     ],
+     "observation": "5.765094",
+     "source": "trillium"
+    },
+    {
+     "average": "5.744453",
+     "epoch": 985,
+     "index": "5.744453",
+     "inputs": [
+      "60359c0cfd04011b439394e9fae52eb57d41b2087e5b0353713befa78cd7c749"
+     ],
+     "observation": "5.771105",
+     "source": "trillium"
+    },
+    {
+     "average": "5.743359",
+     "epoch": 986,
+     "index": "5.743359",
+     "inputs": [
+      "7bd88778cbc5223ac39ac8d3690a8b1c2b6cbd93d0a041625d47f2d1ec00435f"
+     ],
+     "observation": "5.740078",
+     "source": "trillium"
+    },
+    {
+     "average": "5.743785",
+     "epoch": 987,
+     "index": "5.743785",
+     "inputs": [
+      "8cf01e7a1ecdfdfec25cf87f8da59ace5e16fae70378be2804ac9d6a7ba72e88"
+     ],
+     "observation": "5.745064",
+     "source": "trillium"
+    },
+    {
+     "average": "5.742257",
+     "epoch": 988,
+     "index": "5.742257",
+     "inputs": [
+      "c1a52ef8911151e7eff8a57819a9e65e75e358866d681087188b9efbfcfce940"
+     ],
+     "observation": "5.737676",
+     "source": "trillium"
+    },
+    {
+     "average": "5.738069",
+     "epoch": 989,
+     "index": "5.738069",
+     "inputs": [
+      "61863b4e879b54ed4d554cf6e6affb2a26348dec2e2b3e201c5fe8f7faac62fe"
+     ],
+     "observation": "5.725508",
+     "source": "trillium"
+    },
+    {
+     "average": "5.724611",
+     "epoch": 990,
+     "index": "5.724611",
+     "inputs": [
+      "9ae7f180daca5de2fc2c3167e95ff130e878fec57f84e7fa2afdbeac77ec383e"
+     ],
+     "observation": "5.684237",
+     "source": "trillium"
+    },
+    {
+     "average": "5.714969",
+     "epoch": 991,
+     "index": "5.714969",
+     "inputs": [
+      "990d46569b6fb39a7e12ed28538d38760b6002d2b619137c54243f133a1eed39"
+     ],
+     "observation": "5.686046",
+     "source": "trillium"
+    },
+    {
+     "average": "5.700013",
+     "epoch": 992,
+     "index": "5.700013",
+     "inputs": [
+      "a3be831de97c1896b459f23354d84140bcc84e95f8dabff2636e60c8a951f279"
+     ],
+     "observation": "5.655145",
+     "source": "trillium"
+    },
+    {
+     "average": "5.681511",
+     "epoch": 993,
+     "index": "5.681511",
+     "inputs": [
+      "a70d59d9337be6b8f44f256f2ce251952cf832a94bf2a567e69995c64a038bbe"
+     ],
+     "observation": "5.626005",
+     "source": "trillium"
+    },
+    {
+     "average": "5.671859",
+     "epoch": 994,
+     "index": "5.671859",
+     "inputs": [
+      "41d46c52a3e5067b4d66582acb1def86b36347e91a7f09f46e07db5c73b9f8de"
+     ],
+     "observation": "5.642905",
+     "source": "trillium"
+    },
+    {
+     "average": "5.66439",
+     "epoch": 995,
+     "index": "5.66439",
+     "inputs": [
+      "36379f7c1080b46ca72f51e2a1eeb4d6514c63611e026046233833603ed39afc"
+     ],
+     "observation": "5.641983",
+     "source": "trillium"
+    },
+    {
+     "average": "5.652114",
+     "epoch": 996,
+     "index": "5.652114",
+     "inputs": [
+      "3dcf213514f0134134a6489cba70d65bb5f10df4515eae9cc57f67bcc5ed573b"
+     ],
+     "observation": "5.615287",
+     "source": "trillium"
+    },
+    {
+     "average": "5.632813",
+     "epoch": 997,
+     "index": "5.632813",
+     "inputs": [
+      "a3332251e7ea6da577611bddb9573b38cdc673e674fc70e37c4de1b9baa50343"
+     ],
+     "observation": "5.57491",
+     "source": "trillium"
+    },
+    {
+     "average": "5.612723",
+     "epoch": 998,
+     "index": "5.612723",
+     "inputs": [
+      "99287a18e71b4a5a6773866bc0afdfacb4a32a4ae6e0796d178768b215c199b4"
+     ],
+     "observation": "5.552456",
+     "source": "trillium"
+    },
+    {
+     "average": "5.575645",
+     "epoch": 999,
+     "index": "5.575645",
+     "inputs": [
+      "5d467f2fdd5d07a0edc3034a5b52954eb81734d8466edf88852a523abddc45b9"
+     ],
+     "observation": "5.464413",
+     "source": "trillium"
+    },
+    {
+     "average": "5.544757",
+     "epoch": 1000,
+     "index": "5.544757",
+     "inputs": [
+      "c2484fa1679c18f94c746a0ccdea03f2003573f0816034bfe3ae7b568b478e3a"
+     ],
+     "observation": "5.452094",
+     "source": "trillium"
+    },
+    {
+     "average": "5.51876",
+     "epoch": 1001,
+     "index": "5.51876",
+     "inputs": [
+      "5571043d5b4c3d7c4a3c62a94234b3fc256013c5ac59a49db484016e3125c32a"
+     ],
+     "observation": "5.44077",
+     "source": "trillium"
+    },
+    {
+     "average": "5.507593",
+     "epoch": 1002,
+     "index": "5.507593",
+     "inputs": [
+      "23c6ff28c961525e3f0d40ccea4365b5963a6e7b158bb00ed31b3769cee031df"
+     ],
+     "observation": "5.474092",
+     "source": "trillium"
+    },
+    {
+     "average": "5.484162",
+     "epoch": 1003,
+     "index": "5.484162",
+     "inputs": [
+      "31f5ed4e2f86985bbc242ecef9961137fae49d134ae1f1874f5ca8cd85d4cdc8"
+     ],
+     "observation": "5.41387",
+     "source": "trillium"
+    },
+    {
+     "average": "5.44051",
+     "epoch": 1004,
+     "index": "5.44051",
+     "inputs": [
+      "19c1e3dcf1e8f06cc89695bdeddd523e5ecae98b059048718a65864c199e3335"
+     ],
+     "observation": "5.309557",
+     "source": "trillium"
+    },
+    {
+     "average": "5.419643",
+     "epoch": 1005,
+     "index": "5.419643",
+     "inputs": [
+      "b61be4ef5d33c7e1b25e998d6f6848fa79b631625e6859de240369401394bbfa"
+     ],
+     "observation": "5.357043",
+     "source": "trillium"
+    },
+    {
+     "average": "5.404726",
+     "epoch": 1006,
+     "index": "5.404726",
+     "inputs": [
+      "398bcafdecad3a0b082d48efc2a93eab942ac65d6858324ccf8fb9644e9789b7"
+     ],
+     "observation": "5.359975",
+     "source": "trillium"
+    },
+    {
+     "average": "5.387645",
+     "epoch": 1007,
+     "index": "5.387645",
+     "inputs": [
+      "016f8e0bdb6355eaa302c123c7b3174c69789b2fd62e7e092d7398d4dc115ccf"
+     ],
+     "observation": "5.336404",
+     "source": "trillium"
+    },
+    {
+     "average": "5.375812",
+     "epoch": 1008,
+     "index": "5.375812",
+     "inputs": [
+      "b2e3faa99394aa6ea371cc841b9358ba2d898c96d7989ff6e7d2790cf8ad3a26"
+     ],
+     "observation": "5.340314",
+     "source": "trillium"
+    },
+    {
+     "average": "5.363489",
+     "epoch": 1009,
+     "index": "5.363489",
+     "inputs": [
+      "241792f254a8eaa7d4030d7880844489bbd5e4836070104b9cffdcc50b021460"
+     ],
+     "observation": "5.326522",
+     "source": "trillium"
+    },
+    {
+     "average": "5.334562",
+     "epoch": 1010,
+     "index": "5.334562",
+     "inputs": [
+      "f8fa1d77bf1504bc6a06d7c41e03d276dae42e01d2a599fe8718db8518093f3e"
+     ],
+     "observation": "5.247781",
+     "source": "trillium"
+    },
+    {
+     "average": "5.317589",
+     "epoch": 1011,
+     "index": "5.317589",
+     "inputs": [
+      "7b62b49bf1d0964a7ae88bb64b440830e2db59124929846a32eb464f839271e0"
+     ],
+     "observation": "5.26667",
+     "source": "trillium"
+    },
+    {
+     "average": "5.294729",
+     "epoch": 1012,
+     "index": "5.294729",
+     "inputs": [
+      "378d65dbc4ca8e891a59df4609363b113d16dab6edaaaad20a599ada9701a9a1"
+     ],
+     "observation": "5.226149",
+     "source": "trillium"
+    },
+    {
+     "average": "5.274852",
+     "epoch": 1013,
+     "index": "5.274852",
+     "inputs": [
+      "89db5f38bfbea85e96003f97958cb22ac3c9efffc0108287c7255dc02edb94d1"
+     ],
+     "observation": "5.215223",
+     "source": "trillium"
+    },
+    {
+     "average": "5.267683",
+     "epoch": 1014,
+     "index": "5.267683",
+     "inputs": [
+      "ba61ae2534910620445f4b257cf64821c47d1fc73d1130fd4f89e36573c8e9d0"
+     ],
+     "observation": "5.246177",
+     "source": "trillium"
+    },
+    {
+     "average": "5.266312",
+     "epoch": 1015,
+     "index": "5.266312",
+     "inputs": [
+      "599ce692892c269d51083db0604f18bb66c9c32a45c338c33b8518156d965ddd"
+     ],
+     "observation": "5.262202",
+     "source": "trillium"
+    },
+    {
+     "average": "5.269804",
+     "epoch": 1016,
+     "index": "5.269804",
+     "inputs": [
+      "30195b27a058856761b01c6ed6e229880716150849eee248b52f326197f7d928"
+     ],
+     "observation": "5.280282",
+     "source": "trillium"
+    },
+    {
+     "average": "5.262728",
+     "epoch": 1017,
+     "index": "5.262728",
+     "inputs": [
+      "12f98035e13c5a9ffbd29d706a70f83ad052b140ce6bf107278e491ace72560d"
+     ],
+     "observation": "5.241503",
+     "source": "trillium"
+    },
+    {
+     "average": "5.267122",
+     "epoch": 1018,
+     "index": "5.267122",
+     "inputs": [
+      "ef6af6e17327276611aa03e78738e7a1dff4f479ee0b819cf95a536cb82bf4d2"
+     ],
+     "observation": "5.280306",
+     "source": "trillium"
+    },
+    {
+     "average": "5.27638",
+     "epoch": 1019,
+     "index": "5.27638",
+     "inputs": [
+      "fc93f10c681328e567dbfd1d8e25617be11abdabf06e77d8274dc6559281ffd3"
+     ],
+     "observation": "5.304154",
+     "source": "trillium"
+    },
+    {
+     "average": "5.277196",
+     "epoch": 1020,
+     "index": "5.277196",
+     "inputs": [
+      "a30f68b4dff06c4fc832dc9a5a1094d414591233e8577430692510cf8a667d5f"
+     ],
+     "observation": "5.279645",
+     "source": "trillium"
+    },
+    {
+     "average": "5.275202",
+     "epoch": 1021,
+     "index": "5.275202",
+     "inputs": [
+      "cd7c43f49c8d03860ac5fc3afda898ef55c20439d4b5a5ea0998715787c5f22f"
+     ],
+     "observation": "5.269222",
+     "source": "trillium"
+    },
+    {
+     "average": "5.279597",
+     "epoch": 1022,
+     "index": "5.279597",
+     "inputs": [
+      "28f7afa85a338cab984231aeb1c8bd0154cb6fe8be33a75b3e386f9eb75fe1ad"
+     ],
+     "observation": "5.292784",
+     "source": "trillium"
+    },
+    {
+     "average": "5.282524",
+     "epoch": 1023,
+     "index": "5.282524",
+     "inputs": [
+      "690283b79b129f2548ecf5153004cc5bc2cb198c963c4f56a6ee7c0f81e4ee83"
+     ],
+     "observation": "5.291305",
+     "source": "trillium"
+    },
+    {
+     "average": "5.25645",
+     "epoch": 1024,
+     "index": "5.25645",
+     "inputs": [
+      "6ff9c803590812effab567030ccdf21f1a3fcfc397db1456661d4ded5e62b287"
+     ],
+     "observation": "5.178229",
+     "source": "trillium"
+    },
+    {
+     "average": "5.227446",
+     "epoch": 1025,
+     "index": "5.227446",
+     "inputs": [
+      "57e7366f42c983b4a9346c0e36ef2c803e45a37839c8259e14800275f21937ac"
+     ],
+     "observation": "5.140434",
+     "source": "trillium"
+    },
+    {
+     "average": "5.207696",
+     "epoch": 1026,
+     "index": "5.207696",
+     "inputs": [
+      "ade8911f46948ad4c42f3d40e5901f9adcc336d5ff9a34e66489c8b9fcf6640b"
+     ],
+     "observation": "5.148448",
+     "source": "trillium"
+    },
+    {
+     "average": "5.186159",
+     "epoch": 1027,
+     "index": "5.186159",
+     "inputs": [
+      "79e9ea4fa00c428b82b96b7a82babc76d0d3e1549dffb2f1819a46d99e0efc6e"
+     ],
+     "observation": "5.12155",
+     "source": "trillium"
+    },
+    {
+     "average": "5.169085",
+     "epoch": 1028,
+     "index": "5.169085",
+     "inputs": [
+      "8c9707c35439ba3c2284d30521125eed7ae93b7060fd9a9faa5a22f25bb3cdf7"
+     ],
+     "observation": "5.117863",
+     "source": "trillium"
+    },
+    {
+     "average": "5.147177",
+     "epoch": 1029,
+     "index": "5.147177",
+     "inputs": [
+      "69d6cfde63256a7a033039dbddeaf32407eb2f8ca552d7f95f3eb0eea522acb9"
+     ],
+     "observation": "5.081455",
+     "source": "trillium"
+    },
+    {
+     "average": "5.131281",
+     "epoch": 1030,
+     "index": "5.131281",
+     "inputs": [
+      "078539048292df6a8002bc9eadbffafb7926441fff228d019b171d419756e6dd"
+     ],
+     "observation": "5.083593",
+     "source": "trillium"
+    },
+    {
+     "average": "5.131695",
+     "epoch": 1031,
+     "index": "5.131695",
+     "inputs": [
+      "8847010a4b3cb122f75d95e121a58931ff3e6de83d02a14ba76bc39c7f2e046a"
+     ],
+     "observation": "5.132937",
+     "source": "trillium"
+    },
+    {
+     "average": "5.124169",
+     "epoch": 1032,
+     "index": "5.124169",
+     "inputs": [
+      "79066ea4040bd58792326ae7d4c2705556c86164290b085f98aa3a85dc0e4bda"
+     ],
+     "observation": "5.101592",
+     "source": "trillium"
+    },
+    {
+     "average": "5.117355",
+     "epoch": 1033,
+     "index": "5.117355",
+     "inputs": [
+      "b6801e76b420843899b2f5291ca5679a87a8cb1d4b906faab024e1149ad0d637"
+     ],
+     "observation": "5.096913",
+     "source": "trillium"
+    },
+    {
+     "average": "5.111032",
+     "epoch": 1034,
+     "index": "5.111032",
+     "inputs": [
+      "45c3572f4dc864159be5458f4301baacfc954d81d09ea503e1b918f4bd73e73f"
+     ],
+     "observation": "5.092064",
+     "source": "trillium"
+    },
+    {
+     "average": "5.107713",
+     "epoch": 1035,
+     "index": "5.107713",
+     "inputs": [
+      "2ebe70b7b90bb42ccb9a8a3674d1aed90d8f0311ce3749d5ce1985f96a0d9697"
+     ],
+     "observation": "5.097756",
+     "source": "trillium"
+    },
+    {
+     "average": "5.110122",
+     "epoch": 1036,
+     "index": "5.110122",
+     "inputs": [
+      "9ae896ea5eb5209b1fcc99cb3684512835da1dadaaab71f30b4e43e538cd8e7c"
+     ],
+     "observation": "5.117349",
+     "source": "trillium"
+    },
+    {
+     "average": "5.093144",
+     "epoch": 1037,
+     "index": "5.093144",
+     "inputs": [
+      "3d1d9744688c53e8ba8cd74daa6634a50da72c84f379298afacdda04327b0483"
+     ],
+     "observation": "5.042211",
+     "source": "trillium"
+    },
+    {
+     "average": "5.076138",
+     "epoch": 1038,
+     "index": "5.076138",
+     "inputs": [
+      "6deee664f6a73a7fb2b913974087fc5feeb48d9fdda6ec0d7a2a818394f88b7d"
+     ],
+     "observation": "5.02512",
+     "source": "trillium"
+    },
+    {
+     "average": "5.074533",
+     "epoch": 1039,
+     "index": "5.074533",
+     "inputs": [
+      "a1ce705e8faafec91099b415e7816add162a82bf2b3aca9376748918dffa2c56"
+     ],
+     "observation": "5.069718",
+     "source": "trillium"
+    },
+    {
+     "average": "5.073986",
+     "epoch": 1040,
+     "index": "5.073986",
+     "inputs": [
+      "da6465b82b1455eef6763ee73c227ed76aaec65f75790a4d08af596e6c9785ba"
+     ],
+     "observation": "5.072348",
+     "source": "trillium"
+    },
+    {
+     "average": "5.078412",
+     "epoch": 1041,
+     "index": "5.078412",
+     "inputs": [
+      "0254b204e339390093ee6601f357d6d8746089842d418d95852bf23e3c6b4196"
+     ],
+     "observation": "5.091692",
+     "source": "trillium"
+    },
+    {
+     "average": "5.069137",
+     "epoch": 1042,
+     "index": "5.069137",
+     "inputs": [
+      "219f864d30a0ef217e80f5bc07bbffcc84786d3150ac05c30121eb4ac0cd0bc0"
+     ],
+     "observation": "5.041313",
+     "source": "trillium"
+    },
+    {
+     "average": "5.06927",
+     "epoch": 1043,
+     "index": "5.06927",
+     "inputs": [
+      "cf5b6a4f0787a6d93cb8f1df5ab0d1b73dc5abe2c24a1f2aa3e642f329a7b458"
+     ],
+     "observation": "5.069671",
+     "source": "trillium"
+    },
+    {
+     "average": "5.059427",
+     "epoch": 1044,
+     "index": "5.059427",
+     "inputs": [
+      "f8ee911368ca943295c083152a2ae669fc9515b953a20ab456f78686b2315ab3"
+     ],
+     "observation": "5.029901",
+     "source": "trillium"
+    },
+    {
+     "average": "5.047887",
+     "epoch": 1045,
+     "index": "5.047887",
+     "inputs": [
+      "2106964d38195c024b47815426300cce1c7bd08b0012578486419470c09507a6"
+     ],
+     "observation": "5.013269",
+     "source": "trillium"
+    },
+    {
+     "average": "5.044518",
+     "epoch": 1046,
+     "index": "5.044518",
+     "inputs": [
+      "e1444bf3f44ad8cb9112bc1ae0e029d1759eca2ac1c57a4ece7b6d6bdba1c966"
+     ],
+     "observation": "5.034411",
+     "source": "trillium"
+    },
+    {
+     "average": "5.051746",
+     "epoch": 1047,
+     "index": "5.051746",
+     "inputs": [
+      "911c49be53eabd83bfd313c8e2396360ba3b22d72a346ef83130d10160982284"
+     ],
+     "observation": "5.073431",
+     "source": "trillium"
+    },
+    {
+     "average": "5.040199",
+     "epoch": 1048,
+     "index": "5.040199",
+     "inputs": [
+      "45aeeb867533de93283910f12b40f3623fcdb8d6882d4f73ba468f087ebee663"
+     ],
+     "observation": "5.00556",
+     "source": "trillium"
+    },
+    {
+     "average": "5.035062",
+     "epoch": 1049,
+     "index": "5.035062",
+     "inputs": [
+      "2b6c3210fbfe36a4bc5f379ebbc1ee9547a6fa97e2cd85defdc78bbc2eb3fc14"
+     ],
+     "observation": "5.019652",
+     "source": "trillium"
+    },
+    {
+     "average": "5.036407",
+     "epoch": 1050,
+     "index": "5.036407",
+     "inputs": [
+      "f4caa1610505b50e9e518c2fb2253f48d5ded42e9a35840d95b5f451dde7d414"
+     ],
+     "observation": "5.040442",
+     "source": "trillium"
+    },
+    {
+     "average": "5.032216",
+     "epoch": 1051,
+     "index": "5.032216",
+     "inputs": [
+      "71bf0ec4088b5b1b9c820d1645f3dcaab65b5cbb93aedab9775e0abb651b9f07"
+     ],
+     "observation": "5.019646",
+     "source": "trillium"
+    },
+    {
+     "average": "5.031399",
+     "epoch": 1052,
+     "index": "5.031399",
+     "inputs": [
+      "abed080f10245e509a15f25a29452bd0bed6e7dfc283d75ca2b6f6cfe3f50320"
+     ],
+     "observation": "5.028949",
+     "source": "trillium"
+    },
+    {
+     "average": "5.009643",
+     "epoch": 1053,
+     "index": "5.009643",
+     "inputs": [
+      "b31d596a6f5b61c51e61c15911712f90cf5e4c3d32141518623756cbf44de15b"
+     ],
+     "observation": "4.944378",
+     "source": "trillium"
+    },
+    {
+     "average": "4.985007",
+     "epoch": 1054,
+     "index": "4.985007",
+     "inputs": [
+      "c8a9eacf6c0662e86997aab114ae5a5d95bdcd5ff79540a094fe0b79529fd26f"
+     ],
+     "observation": "4.911101",
+     "source": "trillium"
+    },
+    {
+     "average": "4.973037",
+     "epoch": 1055,
+     "index": "4.973037",
+     "inputs": [
+      "4c1af5367236524990207ae50d0fd0f5daaedab7ea4e67a9d96c1fd44290be5b"
+     ],
+     "observation": "4.937127",
+     "source": "trillium"
+    },
+    {
+     "average": "4.964146",
+     "epoch": 1056,
+     "index": "4.964146",
+     "inputs": [
+      "4deb8b964b8daf4af6da74d848ab104261aca68dd8d5e5e011d27f8df947df71"
+     ],
+     "observation": "4.937475",
+     "source": "trillium"
+    },
+    {
+     "average": "4.962244",
+     "epoch": 1057,
+     "index": "4.962244",
+     "inputs": [
+      "7bdc65c8ec43cba814d976c8abcc3e626d35bee6fdd6e5659e10dd66e1224f07"
+     ],
+     "observation": "4.95654",
+     "source": "trillium"
+    },
+    {
+     "average": "4.970009",
+     "epoch": 1058,
+     "index": "4.970009",
+     "inputs": [
+      "d752e8cc40190d664567c22cde77063a2d0637d720fd4d30b3d8e7cc38f45d43"
+     ],
+     "observation": "4.993304",
+     "source": "trillium"
+    },
+    {
+     "average": "4.962815",
+     "epoch": 1059,
+     "index": "4.962815",
+     "inputs": [
+      "d2695bd898d5163e03e5519be72bcfe06fa28b20b84bc1e81fbcd16e3c08817f"
+     ],
+     "observation": "4.941233",
+     "source": "trillium"
+    },
+    {
+     "average": "4.945648",
+     "epoch": 1060,
+     "index": "4.945648",
+     "inputs": [
+      "0aeeb4672c4a96105c30a252eaa39c610dfc6f8248ee4527632b50204058cb39"
+     ],
+     "observation": "4.894147",
+     "source": "trillium"
+    },
+    {
+     "average": "4.93943",
+     "epoch": 1061,
+     "index": "4.93943",
+     "inputs": [
+      "eec8cae51d4feca648fc049c51c340477787c8f499cfd2aa4a76d640e50cf6ad"
+     ],
+     "observation": "4.920777",
+     "source": "trillium"
+    },
+    {
+     "average": "4.934054",
+     "epoch": 1062,
+     "index": "4.934054",
+     "inputs": [
+      "4bdaa2634c6458917fe0916afb20f4058c804f4567ef148d715b292997b170d4"
+     ],
+     "observation": "4.917929",
+     "source": "trillium"
+    },
+    {
+     "average": "4.930041",
+     "epoch": 1063,
+     "index": "4.930041",
+     "inputs": [
+      "1726dedbb54bb528825f7d3af82002bcf42dccd1edf67ead085adce7df13d38f"
+     ],
+     "observation": "4.918003",
+     "source": "trillium"
+    },
+    {
+     "average": "4.94188",
+     "epoch": 1064,
+     "index": "4.94188",
+     "inputs": [
+      "2c39b1aa56c4217d1bbb025395b5bdbbd364b87af6a556cde449b3b1af6c30a7"
+     ],
+     "observation": "4.977399",
+     "source": "trillium"
+    },
+    {
+     "average": "4.954974",
+     "epoch": 1065,
+     "index": "4.954974",
+     "inputs": [
+      "7c50a1780b7b6ab90df5097750f48d77327cdb2173d7627d7f4a0fb4ad919a85"
+     ],
+     "observation": "4.994259",
+     "source": "trillium"
+    },
+    {
+     "average": "4.962686",
+     "epoch": 1066,
+     "index": "4.962686",
+     "inputs": [
+      "4b54c22909610c28c7ed79609d90652bdf09bfc23754ab578c335a78d409d227"
+     ],
+     "observation": "4.985822",
+     "source": "trillium"
+    },
+    {
+     "average": "4.96244",
+     "epoch": 1067,
+     "index": "4.96244",
+     "inputs": [
+      "e721c413550907074ad29a3ecef7a306506ad7e15fc589a5ae886d317a4b7f93"
+     ],
+     "observation": "4.961703",
+     "source": "trillium"
+    },
+    {
+     "average": "4.958032",
+     "epoch": 1068,
+     "index": "4.958032",
+     "inputs": [
+      "19c91d7f323c5a0ea2628569e2f709ef11dfa9a74c045d1fd926e5c31cdeb01f"
+     ],
+     "observation": "4.94481",
+     "source": "trillium"
+    },
+    {
+     "average": "4.952173",
+     "epoch": 1069,
+     "index": "4.952173",
+     "inputs": [
+      "72f1dd6719f9954384089865863ddf0dfd32c27ab6da59ba2b07017bb30a8d69"
+     ],
+     "observation": "4.934598",
+     "source": "trillium"
+    },
+    {
+     "average": "4.957153",
+     "epoch": 1070,
+     "index": "4.957153",
+     "inputs": [
+      "998074fe23bd844fc55a5ca6c97dc91b3dd63c7b618128e3a061a4ee1a3373b5"
+     ],
+     "observation": "4.972094",
+     "source": "trillium"
+    },
+    {
+     "average": "4.956752",
+     "epoch": 1071,
+     "index": "4.956752",
+     "inputs": [
+      "49bc970a98738bbcd9bc236200f14e0946e04e148236f81ac64805ea621a53c1"
+     ],
+     "observation": "4.955549",
+     "source": "trillium"
+    },
+    {
+     "average": "4.94936",
+     "epoch": 1072,
+     "index": "4.94936",
+     "inputs": [
+      "f1a3980e2d6c82401a3cc1a553e40db923d19c60c684df344f35a28cd9f79dc3"
+     ],
+     "observation": "4.927186",
+     "source": "trillium"
+    },
+    {
+     "average": "4.94431",
+     "epoch": 1073,
+     "index": "4.94431",
+     "inputs": [
+      "a6d0264b55b361e208afd9b5ef58c868a017112cb48737d28542a2e6904a426a"
+     ],
+     "observation": "4.92916",
+     "source": "trillium"
+    },
+    {
+     "average": "4.94897",
+     "epoch": 1074,
+     "index": "4.94897",
+     "inputs": [
+      "8e2657b3549e7eb09fb3e1c02334e3ea4a43200ebd6e810942e5aa85abbdd992"
+     ],
+     "observation": "4.96295",
+     "source": "trillium"
+    },
+    {
+     "average": "4.955286",
+     "epoch": 1075,
+     "index": "4.955286",
+     "inputs": [
+      "9d449024d2b834295a0c9443ff1931b7603f44eef1654aedd9112b5f13fe2500"
+     ],
+     "observation": "4.974236",
+     "source": "trillium"
+    },
+    {
+     "average": "4.963322",
+     "epoch": 1076,
+     "index": "4.963322",
+     "inputs": [
+      "f4f7c8f34285f6baf5cd60a7ab6c174d885d516306d58fd4be532fbdd25a8bcf"
+     ],
+     "observation": "4.987431",
+     "source": "trillium"
+    },
+    {
+     "average": "4.972244",
+     "epoch": 1077,
+     "index": "4.972244",
+     "inputs": [
+      "91e1174f373e740278ed66d0217a4dbf90b28d3aa65dedf45633cd5e4e8e9291"
+     ],
+     "observation": "4.999012",
+     "source": "trillium"
+    },
+    {
+     "average": "4.986845",
+     "epoch": 1078,
+     "index": "4.986845",
+     "inputs": [
+      "87c10295ed5fa257eac15cf2ebb7c752f5a33c22b5d0bfc0dbd89762bc72bf2e"
+     ],
+     "observation": "5.03065",
+     "source": "trillium"
+    },
+    {
+     "average": "4.978476",
+     "epoch": 1079,
+     "index": "4.978476",
+     "inputs": [
+      "99a8e401b97fb3d05e78fe0ae0d4ac4fc55d52fd6b0c7a40718c373b0568ad78"
+     ],
+     "observation": "4.95337",
+     "source": "trillium"
+    },
+    {
+     "average": "4.971458",
+     "epoch": 1080,
+     "index": "4.971458",
+     "inputs": [
+      "3b543222ff3c1ad855ecf1cb821e441feb6791d4983e4f2fac41a918ec36a891"
+     ],
+     "observation": "4.950404",
+     "source": "trillium"
+    },
+    {
+     "average": "4.969485",
+     "epoch": 1081,
+     "index": "4.969485",
+     "inputs": [
+      "7c96690bc7354d6fc43311f4b77daf9247a34ff3b79a9c27bc429bdad2231f1e"
+     ],
+     "observation": "4.963566",
+     "source": "trillium"
+    },
+    {
+     "average": "4.968229",
+     "epoch": 1082,
+     "index": "4.968229",
+     "inputs": [
+      "d938521564119e38abffecdefaba6a9ca6769f0f920ccdb620ca1bfd12e09018"
+     ],
+     "observation": "4.964464",
+     "source": "trillium"
+    },
+    {
+     "average": "4.970467",
+     "epoch": 1083,
+     "index": "4.970467",
+     "inputs": [
+      "09c72ccbc73816790d39770f1c53db5a1643e23ffec988f3fa160f1f37d8d6b1"
+     ],
+     "observation": "4.977183",
+     "source": "trillium"
+    },
+    {
+     "average": "4.970241",
+     "epoch": 1084,
+     "index": "4.970241",
+     "inputs": [
+      "852708afdaf20319c3cee584aa6967a231a98199fab52da893e332e7a51e2319"
+     ],
+     "observation": "4.969563",
+     "source": "trillium"
+    },
+    {
+     "average": "4.970786",
+     "epoch": 1085,
+     "index": "4.970786",
+     "inputs": [
+      "ce8d4ba1666856af89f906afc053b63475be13ec55a90690c737c8d94ae1c45e"
+     ],
+     "observation": "4.972424",
+     "source": "trillium"
+    },
+    {
+     "average": "4.980954",
+     "epoch": 1086,
+     "index": "4.980954",
+     "inputs": [
+      "cda8e61d09cd8e2c6938df22ecfa96c28905a094e2cf21e343c563d2aac5efd9"
+     ],
+     "observation": "5.011458",
+     "source": "trillium"
+    },
+    {
+     "average": "4.990602",
+     "epoch": 1087,
+     "index": "4.990602",
+     "inputs": [
+      "eb885aa654f9c1f2e13de8e024e066908ce2a5a30b5f4a67e62b662578a3f1d4"
+     ],
+     "observation": "5.019547",
+     "source": "trillium"
+    },
+    {
+     "average": "5.005326",
+     "epoch": 1088,
+     "index": "5.005326",
+     "inputs": [
+      "06dc442b8c1f951af53cf6ee23f072b00bf194665132e74fbe94c0f1dbe4e092"
+     ],
+     "observation": "5.049501",
+     "source": "trillium"
+    },
+    {
+     "average": "5.00946",
+     "epoch": 1089,
+     "index": "5.00946",
+     "inputs": [
+      "f01b23ddafbb29171b6946400a7abb9594e00e1433e2dcb29c2d6feb63a05fa8"
+     ],
+     "observation": "5.021865",
+     "source": "trillium"
+    },
+    {
+     "average": "5.019462",
+     "epoch": 1090,
+     "index": "5.019462",
+     "inputs": [
+      "9951f85a745d0d74dda0969fce5ac8ecef32e8451fb24c848596757b66673970"
+     ],
+     "observation": "5.049469",
+     "source": "trillium"
+    },
+    {
+     "average": "5.021188",
+     "epoch": 1091,
+     "index": "5.021188",
+     "inputs": [
+      "3b0091e3d3847b863734146134d7b7c842d6172114fd77afa6d1156ec26214f5"
+     ],
+     "observation": "5.026366",
+     "source": "trillium"
+    },
+    {
+     "average": "5.022536",
+     "epoch": 1092,
+     "index": "5.022536",
+     "inputs": [
+      "e9d3309483cd2a4623eb75c80db62d90adca8eddb115dcf66fae9ada502b8138"
+     ],
+     "observation": "5.026581",
+     "source": "trillium"
+    },
+    {
+     "average": "5.01488",
+     "epoch": 1093,
+     "index": "5.01488",
+     "inputs": [
+      "d22e295ea1acca9ba87ac80cee2840c8b46753045677011b2ad7fbaaf45ffc33"
+     ],
+     "observation": "4.991914",
+     "source": "trillium"
+    },
+    {
+     "average": "5.023594",
+     "epoch": 1094,
+     "index": "5.023594",
+     "inputs": [
+      "51703dbce7fe84339aedaec0368165bee082104dc5b419bc1aaed6a58f2cf280"
+     ],
+     "observation": "5.049736",
+     "source": "trillium"
+    },
+    {
+     "average": "5.031658",
+     "epoch": 1095,
+     "index": "5.031658",
+     "inputs": [
+      "5efa202a950f5c4641900d5ca9237137370e3895a4946ee956f22395a6389947"
+     ],
+     "observation": "5.055851",
+     "source": "trillium"
+    },
+    {
+     "average": "5.039885",
+     "epoch": 1096,
+     "index": "5.039885",
+     "inputs": [
+      "26f6f34bb5feedda89aeba2747089ffa72b4252e7bc3e48750caf019cb48322d"
+     ],
+     "observation": "5.064568",
+     "source": "trillium"
+    },
+    {
+     "average": "5.043085",
+     "epoch": 1097,
+     "index": "5.043085",
+     "inputs": [
+      "4af89e7bccd94ffac24ea07477f636d3654bbee517fb2eae065c77600dfc7092"
+     ],
+     "observation": "5.052687",
+     "source": "trillium"
+    },
+    {
+     "average": "5.044975",
+     "epoch": 1098,
+     "index": "5.044975",
+     "inputs": [
+      "0e6dae48855916b94158fcc53c684ab4affb5fdba6b7fb6127a9f70aeb1db00a"
+     ],
+     "observation": "5.050646",
+     "source": "trillium"
+    }
+   ],
+   "title": "Solana staking return",
+   "unit": "percent a year"
+  },
+  "SOL-REV-PERP": {
+   "cap": "2400",
+   "card_sha256": "c08e5d7dd1341f6af917a74dcee73977f9bfe70860c6f0766509ce45f68ff954",
+   "card_version": 1,
+   "collar_status": "approved",
+   "floor": "0",
+   "measure": "burn",
+   "rows": [
+    {
+     "average": "1313.482377",
+     "epoch": 880,
+     "index": "1313.482377",
+     "inputs": [
+      "07189c468e068dc119d038ecd26b9e9e62e18d72ad8020840117c1089c600418"
+     ],
+     "observation": "1313.482377",
+     "source": "trillium"
+    },
+    {
+     "average": "1325.294449",
+     "epoch": 881,
+     "index": "1325.294449",
+     "inputs": [
+      "e36eba63ec510371a75b45f27449606c4e27bb018aa6ad8325ae30587f59bfaa"
+     ],
+     "observation": "1360.730665",
+     "source": "trillium"
+    },
+    {
+     "average": "1342.361276",
+     "epoch": 882,
+     "index": "1342.361276",
+     "inputs": [
+      "03daa1be01806a606f9348a92aa2bf8b15d3b7f34949190e05621b0bd43289ac"
+     ],
+     "observation": "1393.561757",
+     "source": "trillium"
+    },
+    {
+     "average": "1353.136608",
+     "epoch": 883,
+     "index": "1353.136608",
+     "inputs": [
+      "9ae745232357ec4a1847b5281f54f5122507bbbad79bdf6a821e59c219096e79"
+     ],
+     "observation": "1385.462607",
+     "source": "trillium"
+    },
+    {
+     "average": "1350.839796",
+     "epoch": 884,
+     "index": "1350.839796",
+     "inputs": [
+      "a6d33b8277772950bbee90fcd42742cec707557fac5c12322bf36d81f03fac78"
+     ],
+     "observation": "1343.94936",
+     "source": "trillium"
+    },
+    {
+     "average": "1351.222474",
+     "epoch": 885,
+     "index": "1351.222474",
+     "inputs": [
+      "4b079992342a457602198061b8e63794688ff3f6354167cd73a33f7a202e9b56"
+     ],
+     "observation": "1352.37051",
+     "source": "trillium"
+    },
+    {
+     "average": "1342.841391",
+     "epoch": 886,
+     "index": "1342.841391",
+     "inputs": [
+      "fb772a374223a8474c0dcc713375775711c757dbd77db220cda2d30420651eef"
+     ],
+     "observation": "1317.698142",
+     "source": "trillium"
+    },
+    {
+     "average": "1328.173005",
+     "epoch": 887,
+     "index": "1328.173005",
+     "inputs": [
+      "d36466b84f1ad91b84737285b39f1fab63258fff2219211705453871529b551a"
+     ],
+     "observation": "1284.16785",
+     "source": "trillium"
+    },
+    {
+     "average": "1330.816565",
+     "epoch": 888,
+     "index": "1330.816565",
+     "inputs": [
+      "c860dc167232b961ea5cdb4646f8bb400e177de88bc7aa5abe216724beff8a04"
+     ],
+     "observation": "1338.747247",
+     "source": "trillium"
+    },
+    {
+     "average": "1331.361962",
+     "epoch": 889,
+     "index": "1331.361962",
+     "inputs": [
+      "fd569cd162f9af67d66d2a528a490658f98bd30ae23023926408e893ea27c09d"
+     ],
+     "observation": "1332.998155",
+     "source": "trillium"
+    },
+    {
+     "average": "1323.503707",
+     "epoch": 890,
+     "index": "1323.503707",
+     "inputs": [
+      "a6465c88b08422975509bfe8da2a7c270e4e85af515e278d018fdb32e1f00a81"
+     ],
+     "observation": "1299.928942",
+     "source": "trillium"
+    },
+    {
+     "average": "1321.407495",
+     "epoch": 891,
+     "index": "1321.407495",
+     "inputs": [
+      "42bca15a01c3e0a24bffba4445c1f951481ace949be2d94a24c333e1c3e2afee"
+     ],
+     "observation": "1315.11886",
+     "source": "trillium"
+    },
+    {
+     "average": "1322.10162",
+     "epoch": 892,
+     "index": "1322.10162",
+     "inputs": [
+      "bdefb8ccbb8f25187b5095088856bcb8e5a0569f5a5ccfab55202a5d6be97663"
+     ],
+     "observation": "1324.183997",
+     "source": "trillium"
+    },
+    {
+     "average": "1322.441294",
+     "epoch": 893,
+     "index": "1322.441294",
+     "inputs": [
+      "df0b2afd6d6fc9fe1d7df0ece253837ab389d5e3ddff7f0150e6343c43d8de15"
+     ],
+     "observation": "1323.460317",
+     "source": "trillium"
+    },
+    {
+     "average": "1307.293539",
+     "epoch": 894,
+     "index": "1307.293539",
+     "inputs": [
+      "bea9c42d72d26f9dbe6fcd618961b0f8b866d96cd7f892db8a2982d1fbcda7dc"
+     ],
+     "observation": "1261.850277",
+     "source": "trillium"
+    },
+    {
+     "average": "1301.391219",
+     "epoch": 895,
+     "index": "1301.391219",
+     "inputs": [
+      "b988e3319cac82650eaa26f3ea711106c1b32397e226dfe8ada65e1f4566ae30"
+     ],
+     "observation": "1283.684262",
+     "source": "trillium"
+    },
+    {
+     "average": "1294.607932",
+     "epoch": 896,
+     "index": "1294.607932",
+     "inputs": [
+      "efa9fb3e04cfe042d9fe2c609964baaee03a418068bea32f5fe5cf37a86c8804"
+     ],
+     "observation": "1274.258072",
+     "source": "trillium"
+    },
+    {
+     "average": "1291.089067",
+     "epoch": 897,
+     "index": "1291.089067",
+     "inputs": [
+      "fadfb1e06db46af94734b5defe743eb356d66247946495a8fe87edfe984a7b95"
+     ],
+     "observation": "1280.532475",
+     "source": "trillium"
+    },
+    {
+     "average": "1273.124495",
+     "epoch": 898,
+     "index": "1273.124495",
+     "inputs": [
+      "ef1c5c16bd0acdf261015ecdb5ffd0df7b22df9856cf550c8b39f668d526875d"
+     ],
+     "observation": "1219.23078",
+     "source": "trillium"
+    },
+    {
+     "average": "1277.127464",
+     "epoch": 899,
+     "index": "1277.127464",
+     "inputs": [
+      "710265331b9fa08108219c7319b2bfa2ef5c224ac8b05f7a89e0a9ad10e4ba1c"
+     ],
+     "observation": "1289.136372",
+     "source": "trillium"
+    },
+    {
+     "average": "1273.934273",
+     "epoch": 900,
+     "index": "1273.934273",
+     "inputs": [
+      "a3bb3b84e7c2977a1831d24989c19357a556268294c0447cd959e67c454c4544"
+     ],
+     "observation": "1264.354702",
+     "source": "trillium"
+    },
+    {
+     "average": "1262.308646",
+     "epoch": 901,
+     "index": "1262.308646",
+     "inputs": [
+      "cd1af7ba88f68176ee6807eb2599e5dc9466987d580be6b59f190ed03d92aad5"
+     ],
+     "observation": "1227.431765",
+     "source": "trillium"
+    },
+    {
+     "average": "1260.981007",
+     "epoch": 902,
+     "index": "1260.981007",
+     "inputs": [
+      "5970e808696c24f8bb3c83c539280195eb7f22498bce1442c139b4768f50f88d"
+     ],
+     "observation": "1256.998092",
+     "source": "trillium"
+    },
+    {
+     "average": "1260.998293",
+     "epoch": 903,
+     "index": "1260.998293",
+     "inputs": [
+      "29b2cd4fbd9328bb30ac9d2b44ae7848dba9a1d9955ec149118e34c296e9165f"
+     ],
+     "observation": "1261.050152",
+     "source": "trillium"
+    },
+    {
+     "average": "1261.333296",
+     "epoch": 904,
+     "index": "1261.333296",
+     "inputs": [
+      "07027f1ec8a53fba9c56030e7fd331f05f57c2fa356c31e4101394d6a51ac402"
+     ],
+     "observation": "1262.338305",
+     "source": "trillium"
+    },
+    {
+     "average": "1270.492724",
+     "epoch": 905,
+     "index": "1270.492724",
+     "inputs": [
+      "9359e0d05965da8e91698f0a1e8c9f37097e7dfa7e005ae5bcf9bf2413228af2"
+     ],
+     "observation": "1297.97101",
+     "source": "trillium"
+    },
+    {
+     "average": "1295.502193",
+     "epoch": 906,
+     "index": "1295.502193",
+     "inputs": [
+      "4145b180927fd5a09ba1c0aa497daa929c8aa43dc4bca9002ec824d5e1be8921"
+     ],
+     "observation": "1370.5306",
+     "source": "trillium"
+    },
+    {
+     "average": "1312.399796",
+     "epoch": 907,
+     "index": "1312.399796",
+     "inputs": [
+      "8c33ea84ff54365c2209f36ad30abfdbb4a269fce702a24b4933d3d9fcab3722"
+     ],
+     "observation": "1363.092605",
+     "source": "trillium"
+    },
+    {
+     "average": "1308.445505",
+     "epoch": 908,
+     "index": "1308.445505",
+     "inputs": [
+      "b97fe52f75dacaee9ce679426f11ca133971906b5d85351a709f625dee0b18b0"
+     ],
+     "observation": "1296.582635",
+     "source": "trillium"
+    },
+    {
+     "average": "1316.347562",
+     "epoch": 909,
+     "index": "1316.347562",
+     "inputs": [
+      "33cf1b9e3151dc84bfee55cd85b8b724acc1de833e683d79a54d2cfc33ceec64"
+     ],
+     "observation": "1340.053735",
+     "source": "trillium"
+    },
+    {
+     "average": "1342.829819",
+     "epoch": 910,
+     "index": "1342.829819",
+     "inputs": [
+      "cab46c8e1118f3679697aa2e49b8042a4d39a9ba83c395bad571a869562c2784"
+     ],
+     "observation": "1422.27659",
+     "source": "trillium"
+    },
+    {
+     "average": "1364.324536",
+     "epoch": 911,
+     "index": "1364.324536",
+     "inputs": [
+      "17e8b7d34b4d2bafc154a510f3cff7420d77f7f957c3b96ffb2ae95e2155d667"
+     ],
+     "observation": "1428.808687",
+     "source": "trillium"
+    },
+    {
+     "average": "1374.855933",
+     "epoch": 912,
+     "index": "1374.855933",
+     "inputs": [
+      "1a8db63a290a976499306fe7817344e285a21bb83f1918b10c0ffc1017fb1d36"
+     ],
+     "observation": "1406.450125",
+     "source": "trillium"
+    },
+    {
+     "average": "1395.125798",
+     "epoch": 913,
+     "index": "1395.125798",
+     "inputs": [
+      "64a6d93e1f008e2103be20530ad71ec6886a817065493c28c49409c5e517e696"
+     ],
+     "observation": "1455.935395",
+     "source": "trillium"
+    },
+    {
+     "average": "1422.379926",
+     "epoch": 914,
+     "index": "1422.379926",
+     "inputs": [
+      "c9cc3a31de41acb0409f6fc76885a17f6f3af132d12bbc6501ef1f3919fc6703"
+     ],
+     "observation": "1504.14231",
+     "source": "trillium"
+    },
+    {
+     "average": "1434.439593",
+     "epoch": 915,
+     "index": "1434.439593",
+     "inputs": [
+      "64b99f29c6599f0cbcc794e1c6026830f640fa508d6ca99f120f6c8eeda6fc5f"
+     ],
+     "observation": "1470.618595",
+     "source": "trillium"
+    },
+    {
+     "average": "1469.947298",
+     "epoch": 916,
+     "index": "1469.947298",
+     "inputs": [
+      "fae667333ef834ee11327b393f07c6075c40130c824f14e433777d7110477e3c"
+     ],
+     "observation": "1576.470415",
+     "source": "trillium"
+    },
+    {
+     "average": "1489.525292",
+     "epoch": 917,
+     "index": "1489.525292",
+     "inputs": [
+      "30e601438c49026cd98431e4df1a9dc1c52ff1bb3f9f686c6695be55ab02fbae"
+     ],
+     "observation": "1548.259277",
+     "source": "trillium"
+    },
+    {
+     "average": "1523.37964",
+     "epoch": 918,
+     "index": "1523.37964",
+     "inputs": [
+      "33a3a10305f7b48cd3b84226c43c00cad18b56c4eaf6d34b9803a5b9ee1f2bfd"
+     ],
+     "observation": "1624.942687",
+     "source": "trillium"
+    },
+    {
+     "average": "1547.855691",
+     "epoch": 919,
+     "index": "1547.855691",
+     "inputs": [
+      "f0d64fa3a29a3ef66f63a9aab3e0b7d26f340900b143e930ad243f2e4ddde074"
+     ],
+     "observation": "1621.283847",
+     "source": "trillium"
+    },
+    {
+     "average": "1576.505576",
+     "epoch": 920,
+     "index": "1576.505576",
+     "inputs": [
+      "5250af8e952ca0ee4b8c4bd90fdb9eab16c99517e7d51dc3aed99fb29d47688b"
+     ],
+     "observation": "1662.455232",
+     "source": "trillium"
+    },
+    {
+     "average": "1594.845915",
+     "epoch": 921,
+     "index": "1594.845915",
+     "inputs": [
+      "6d5f8807be7d87ffb3b56c401967ef77bef0a2c2b4040791b62454aa7ca20369"
+     ],
+     "observation": "1649.866932",
+     "source": "trillium"
+    },
+    {
+     "average": "1600.529001",
+     "epoch": 922,
+     "index": "1600.529001",
+     "inputs": [
+      "35371e3b458f6f7a77b679ac0eca95eefb1b97c93ef51dd0fa20782da8c08baf"
+     ],
+     "observation": "1617.578262",
+     "source": "trillium"
+    },
+    {
+     "average": "1573.638996",
+     "epoch": 923,
+     "index": "1573.638996",
+     "inputs": [
+      "b1b8fef94de27e7b1f9787e08180f6856c07498b07cc475a07f81a36810d73f8"
+     ],
+     "observation": "1492.968982",
+     "source": "trillium"
+    },
+    {
+     "average": "1563.229109",
+     "epoch": 924,
+     "index": "1563.229109",
+     "inputs": [
+      "826cd6edc16d9c0853ed541a6e33c48bbdd5b5fc82fc052ae10baef63bb4cecc"
+     ],
+     "observation": "1531.99945",
+     "source": "trillium"
+    },
+    {
+     "average": "1543.760019",
+     "epoch": 925,
+     "index": "1543.760019",
+     "inputs": [
+      "9371615414bb1031b26e207557545f84253429f083f2bd98211365bffb70a2fb"
+     ],
+     "observation": "1485.352752",
+     "source": "trillium"
+    },
+    {
+     "average": "1510.440812",
+     "epoch": 926,
+     "index": "1510.440812",
+     "inputs": [
+      "207afa03453d8015c1c1ba9bca2990338afea63b0ca56c7752f050916d9b4663"
+     ],
+     "observation": "1410.483192",
+     "source": "trillium"
+    },
+    {
+     "average": "1485.822341",
+     "epoch": 927,
+     "index": "1485.822341",
+     "inputs": [
+      "7af91b2d4ed4041757251415d171d257f9924df023fd0f3de74f85a3766d2344"
+     ],
+     "observation": "1411.96693",
+     "source": "trillium"
+    },
+    {
+     "average": "1474.184644",
+     "epoch": 928,
+     "index": "1474.184644",
+     "inputs": [
+      "07fff86e0a5f801a24f3e8b566c8a8c9ff03a5484c3094c12d0df632f2571176"
+     ],
+     "observation": "1439.271555",
+     "source": "trillium"
+    },
+    {
+     "average": "1474.889771",
+     "epoch": 929,
+     "index": "1474.889771",
+     "inputs": [
+      "d0cad6d7dedf6a6b4437cf093a8ba1e33b08895e3678c1e5ec96d8f7641a54df"
+     ],
+     "observation": "1477.005155",
+     "source": "trillium"
+    },
+    {
+     "average": "1479.263242",
+     "epoch": 930,
+     "index": "1479.263242",
+     "inputs": [
+      "7a2650ec8ae0294be2c3c36fefb121bc67623edae793feeaacab3f5be7b8d3b1"
+     ],
+     "observation": "1492.383655",
+     "source": "trillium"
+    },
+    {
+     "average": "1496.16615",
+     "epoch": 931,
+     "index": "1496.16615",
+     "inputs": [
+      "dd1105f6569c9681d8507591d7c6e539f29edd9141060f9e04f279d7f1b72039"
+     ],
+     "observation": "1546.874875",
+     "source": "trillium"
+    },
+    {
+     "average": "1513.901211",
+     "epoch": 932,
+     "index": "1513.901211",
+     "inputs": [
+      "ff4c90db5a3e0a4b2f0035bde85385cb94dcbb6c932a2429f0e96009549c0e36"
+     ],
+     "observation": "1567.106397",
+     "source": "trillium"
+    },
+    {
+     "average": "1530.86837",
+     "epoch": 933,
+     "index": "1530.86837",
+     "inputs": [
+      "dcb4d3890cd7a40060228922b90554489854505bac651872dfe0de8d712c120e"
+     ],
+     "observation": "1581.76985",
+     "source": "trillium"
+    },
+    {
+     "average": "1538.190348",
+     "epoch": 934,
+     "index": "1538.190348",
+     "inputs": [
+      "f76ef26b664d35a1f00335b9ff944ffb5819ab71485883477404f8fc42e38914"
+     ],
+     "observation": "1560.156282",
+     "source": "trillium"
+    },
+    {
+     "average": "1550.828311",
+     "epoch": 935,
+     "index": "1550.828311",
+     "inputs": [
+      "ced6201800644acd598b32cda3a9c805171556db80b30c213a15284d7bf0ab02"
+     ],
+     "observation": "1588.7422",
+     "source": "trillium"
+    },
+    {
+     "average": "1548.883368",
+     "epoch": 936,
+     "index": "1548.883368",
+     "inputs": [
+      "0d17998e644ef146fe8f382ba84f9b040d068aae4712b3f918986e9b9f26dc42"
+     ],
+     "observation": "1543.048542",
+     "source": "trillium"
+    },
+    {
+     "average": "1534.045337",
+     "epoch": 937,
+     "index": "1534.045337",
+     "inputs": [
+      "ba4c5a69688883992b7de32b02a3d2845a7379aa0642d9f8f2eb16bd2cd88b4b"
+     ],
+     "observation": "1489.531245",
+     "source": "trillium"
+    },
+    {
+     "average": "1539.657874",
+     "epoch": 938,
+     "index": "1539.657874",
+     "inputs": [
+      "dfc765e226d8d01766f029ae3cfc54f5a7f72716c1e48cd6b2b8a25f843d9403"
+     ],
+     "observation": "1556.495487",
+     "source": "trillium"
+    },
+    {
+     "average": "1542.048804",
+     "epoch": 939,
+     "index": "1542.048804",
+     "inputs": [
+      "5982e8613501f067b7866ba65aab19eef5353cb273a8dc26ff239ad0fbfc2818"
+     ],
+     "observation": "1549.221597",
+     "source": "trillium"
+    },
+    {
+     "average": "1536.541998",
+     "epoch": 940,
+     "index": "1536.541998",
+     "inputs": [
+      "eba8f06c07a5805574a43751be4c75bc00766a483b58b95dd686f7f1db7b401b"
+     ],
+     "observation": "1520.021582",
+     "source": "trillium"
+    },
+    {
+     "average": "1534.669861",
+     "epoch": 941,
+     "index": "1534.669861",
+     "inputs": [
+      "ab6fce1a9facf4d053f8bcbb1a163a4a540a4ecbca3447037a2365a6f0ab6ce1"
+     ],
+     "observation": "1529.05345",
+     "source": "trillium"
+    },
+    {
+     "average": "1519.63325",
+     "epoch": 942,
+     "index": "1519.63325",
+     "inputs": [
+      "37fb0d28f700771b662cd8a3b6bd5630efe427c8dd3159b5e994fea81a765999"
+     ],
+     "observation": "1474.523417",
+     "source": "trillium"
+    },
+    {
+     "average": "1501.302263",
+     "epoch": 943,
+     "index": "1501.302263",
+     "inputs": [
+      "0528b0930a2391c67a9875ce85a0fd1f25d5f05ccf1e22a8b9c1911e7f72b905"
+     ],
+     "observation": "1446.309302",
+     "source": "trillium"
+    },
+    {
+     "average": "1472.516431",
+     "epoch": 944,
+     "index": "1472.516431",
+     "inputs": [
+      "982f49471795c1d8278e8f111a496a29aeeebfe9e98183a03562f3a6fe6c4482"
+     ],
+     "observation": "1386.158937",
+     "source": "trillium"
+    },
+    {
+     "average": "1478.10147",
+     "epoch": 945,
+     "index": "1478.10147",
+     "inputs": [
+      "aa360bd3b3fc74bcfed2f77d30cb44785d2ecfff7a826d926a30f0704ba5f521"
+     ],
+     "observation": "1494.856587",
+     "source": "trillium"
+    },
+    {
+     "average": "1473.056221",
+     "epoch": 946,
+     "index": "1473.056221",
+     "inputs": [
+      "c0ff951739d171a0c2aca62edb6169eb017e99c81ec8c9df1191f7206c55dbf0"
+     ],
+     "observation": "1457.920477",
+     "source": "trillium"
+    },
+    {
+     "average": "1453.319451",
+     "epoch": 947,
+     "index": "1453.319451",
+     "inputs": [
+      "065769820e53e211d62696202d7441464d4cda8f83356284d39e0a665969a66d"
+     ],
+     "observation": "1394.109142",
+     "source": "trillium"
+    },
+    {
+     "average": "1449.713619",
+     "epoch": 948,
+     "index": "1449.713619",
+     "inputs": [
+      "e082e3d1f0dcd6628ab0cb8153636cbdf520f0cee286656f997e7e220f21a53a"
+     ],
+     "observation": "1438.896125",
+     "source": "trillium"
+    },
+    {
+     "average": "1463.423515",
+     "epoch": 949,
+     "index": "1463.423515",
+     "inputs": [
+      "3f9994f546615693fdd26db7760ce2d56a5084924e2fbfd8883619e4c920aeb6"
+     ],
+     "observation": "1504.553205",
+     "source": "trillium"
+    },
+    {
+     "average": "1439.918613",
+     "epoch": 950,
+     "index": "1439.918613",
+     "inputs": [
+      "942519b7ec3d4aacde74d13ce0d43899dd1845b5349132349e1a9f3e381e3d06"
+     ],
+     "observation": "1369.40391",
+     "source": "trillium"
+    },
+    {
+     "average": "1406.060221",
+     "epoch": 951,
+     "index": "1406.060221",
+     "inputs": [
+      "a569a2de98faddf6a963203625e0bfba80f59ef898a922b649daa7e9e118522d"
+     ],
+     "observation": "1304.485045",
+     "source": "trillium"
+    },
+    {
+     "average": "1401.627535",
+     "epoch": 952,
+     "index": "1401.627535",
+     "inputs": [
+      "ca7a582a40e24f6683e64db5abe4c7c0bbe7e3c98068a5a239d20a87f9994e0a"
+     ],
+     "observation": "1388.32948",
+     "source": "trillium"
+    },
+    {
+     "average": "1401.125413",
+     "epoch": 953,
+     "index": "1401.125413",
+     "inputs": [
+      "8593e64aa45ca5504e2b2508748dac2cfca7454ab2341bcfa74baeeb65b87cd9"
+     ],
+     "observation": "1399.61905",
+     "source": "trillium"
+    },
+    {
+     "average": "1396.388761",
+     "epoch": 954,
+     "index": "1396.388761",
+     "inputs": [
+      "555bb2e8fdaeeb06dd67665e8e8474c490cadb0ab247cb106967e2bfd9ca4bf6"
+     ],
+     "observation": "1382.178807",
+     "source": "trillium"
+    },
+    {
+     "average": "1382.428068",
+     "epoch": 955,
+     "index": "1382.428068",
+     "inputs": [
+      "f34f90b7060b21df093307d6da2d3b6c828fc4587d823e2e24d89ce09b0c11a8"
+     ],
+     "observation": "1340.545992",
+     "source": "trillium"
+    },
+    {
+     "average": "1382.371497",
+     "epoch": 956,
+     "index": "1382.371497",
+     "inputs": [
+      "8f4d4934946d0318962d1071bb5b9ea3b5dd72535e5bd0dc6423d07bc15887eb"
+     ],
+     "observation": "1382.201785",
+     "source": "trillium"
+    },
+    {
+     "average": "1395.635612",
+     "epoch": 957,
+     "index": "1395.635612",
+     "inputs": [
+      "32c585f08317afa0ba940cc883980e1e2578d0b42ac888af676df7743a8d8880"
+     ],
+     "observation": "1435.42796",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.908239",
+     "epoch": 958,
+     "index": "1384.908239",
+     "inputs": [
+      "00d1dd708df0b4440f1f29da6135f364711a81a3d8f1f86e32f128dec67b3afc"
+     ],
+     "observation": "1352.72612",
+     "source": "trillium"
+    },
+    {
+     "average": "1377.168311",
+     "epoch": 959,
+     "index": "1377.168311",
+     "inputs": [
+      "eaa3fb09e7ad38aed000e881e0bb5ff06198848f525d6583150824a325dabe8f"
+     ],
+     "observation": "1353.948527",
+     "source": "trillium"
+    },
+    {
+     "average": "1371.138057",
+     "epoch": 960,
+     "index": "1371.138057",
+     "inputs": [
+      "a5e227a33ef3b6817ae9eeca2f848c39f6cf62107adbc113d0499e09ac7ef382"
+     ],
+     "observation": "1353.047295",
+     "source": "trillium"
+    },
+    {
+     "average": "1365.185507",
+     "epoch": 961,
+     "index": "1365.185507",
+     "inputs": [
+      "61e8e40234b0f394e0cce31c5be0f1f2f678c2b10e48737e39dbf2b7c53e4676"
+     ],
+     "observation": "1347.327857",
+     "source": "trillium"
+    },
+    {
+     "average": "1360.008261",
+     "epoch": 962,
+     "index": "1360.008261",
+     "inputs": [
+      "b0698a62c288ecb3a195b314ffc225a2928e9a3b0b0752c4bad7524c4b1d2de8"
+     ],
+     "observation": "1344.476525",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.900489",
+     "epoch": 963,
+     "index": "1384.900489",
+     "inputs": [
+      "ab830cc44d3ed502d8b9e8476e19f29fc8f0bce81d469b044f59555d898df982"
+     ],
+     "observation": "1459.577175",
+     "source": "trillium"
+    },
+    {
+     "average": "1383.864069",
+     "epoch": 964,
+     "index": "1383.864069",
+     "inputs": [
+      "8cd7f83b61bfbc791cdfcc618d043876bfdea1fdd9ea6561b771c99ad5ba1968"
+     ],
+     "observation": "1380.75481",
+     "source": "trillium"
+    },
+    {
+     "average": "1362.919281",
+     "epoch": 965,
+     "index": "1362.919281",
+     "inputs": [
+      "b3423078bb6cce014c8246d9951ac50b8561777c2605990721fe1e2040da792e"
+     ],
+     "observation": "1300.084917",
+     "source": "trillium"
+    },
+    {
+     "average": "1351.825492",
+     "epoch": 966,
+     "index": "1351.825492",
+     "inputs": [
+      "5dca15869cb42330b0310d491695d54d5f7ea05909a61bbf92c60ea6d18a091c"
+     ],
+     "observation": "1318.544125",
+     "source": "trillium"
+    },
+    {
+     "average": "1362.640667",
+     "epoch": 967,
+     "index": "1362.640667",
+     "inputs": [
+      "24c0b1dcdacd1ae6b4724ddb004b606eaaa073df3987beaa650e565d6aaff705"
+     ],
+     "observation": "1395.086192",
+     "source": "trillium"
+    },
+    {
+     "average": "1378.096444",
+     "epoch": 968,
+     "index": "1378.096444",
+     "inputs": [
+      "bdb501e8f09b2c967640712127b70193746f6025288c25069920f04a49611d25"
+     ],
+     "observation": "1424.463775",
+     "source": "trillium"
+    },
+    {
+     "average": "1375.190513",
+     "epoch": 969,
+     "index": "1375.190513",
+     "inputs": [
+      "a3f08ac0a403f2797d087e764a80d715a3d0e3b3f1aae893c876e9c30c20fcad"
+     ],
+     "observation": "1366.47272",
+     "source": "trillium"
+    },
+    {
+     "average": "1385.64938",
+     "epoch": 970,
+     "index": "1385.64938",
+     "inputs": [
+      "5ca1a13d5d5878a37251018b92e11d86e5e88c11c3956a23c272e547492f8dd8"
+     ],
+     "observation": "1417.025982",
+     "source": "trillium"
+    },
+    {
+     "average": "1387.525642",
+     "epoch": 971,
+     "index": "1387.525642",
+     "inputs": [
+      "4ebd63b8780b152ce89257f23978ecacaded428a1efa41eb237b4913887c9a4a"
+     ],
+     "observation": "1393.15443",
+     "source": "trillium"
+    },
+    {
+     "average": "1381.764624",
+     "epoch": 972,
+     "index": "1381.764624",
+     "inputs": [
+      "81c6afa8259db18a47085ffb310b487d94d6ca444a1689751eb7ef5afccb93a9"
+     ],
+     "observation": "1364.48157",
+     "source": "trillium"
+    },
+    {
+     "average": "1377.020393",
+     "epoch": 973,
+     "index": "1377.020393",
+     "inputs": [
+      "9d232870b6f6565bf67d748f2635f7d9883288948e3e24f636154e0cd95d9008"
+     ],
+     "observation": "1362.7877",
+     "source": "trillium"
+    },
+    {
+     "average": "1370.035726",
+     "epoch": 974,
+     "index": "1370.035726",
+     "inputs": [
+      "b6763b4e343d5429931392f3e9957c949bfb327cecdd20cea65e77e0e2374f5e"
+     ],
+     "observation": "1349.081725",
+     "source": "trillium"
+    },
+    {
+     "average": "1372.120737",
+     "epoch": 975,
+     "index": "1372.120737",
+     "inputs": [
+      "6f3930b2e13612b8827a0814365789e625a7b52c7b5c10914ba855aa7b49ed18"
+     ],
+     "observation": "1378.37577",
+     "source": "trillium"
+    },
+    {
+     "average": "1366.948708",
+     "epoch": 976,
+     "index": "1366.948708",
+     "inputs": [
+      "783ddc4f43d209d2a135d7893ed39f09e2b5d01ff013eb47d0408546b027ab65"
+     ],
+     "observation": "1351.432622",
+     "source": "trillium"
+    },
+    {
+     "average": "1361.069566",
+     "epoch": 977,
+     "index": "1361.069566",
+     "inputs": [
+      "c7877db6fed96e0150c048a9b5e0c038fbba29a4b7fdb4bc90f9896c67fa79b4"
+     ],
+     "observation": "1343.432142",
+     "source": "trillium"
+    },
+    {
+     "average": "1364.856371",
+     "epoch": 978,
+     "index": "1364.856371",
+     "inputs": [
+      "b3d3d567ff939ddaaf557d9e90ef59a6f6282c90afeab4e9b2fab34d1379a8aa"
+     ],
+     "observation": "1376.216787",
+     "source": "trillium"
+    },
+    {
+     "average": "1350.061905",
+     "epoch": 979,
+     "index": "1350.061905",
+     "inputs": [
+      "6b40c55b6d4980ccbf8ec2904e689ebe17039943e715b0001fc01d166879f086"
+     ],
+     "observation": "1305.678507",
+     "source": "trillium"
+    },
+    {
+     "average": "1359.288393",
+     "epoch": 980,
+     "index": "1359.288393",
+     "inputs": [
+      "3de8ca90dc5dd33a5d5261ecac3e1d342cb6ffde425b2af5b7c413ba23958822"
+     ],
+     "observation": "1386.96786",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.697357",
+     "epoch": 981,
+     "index": "1384.697357",
+     "inputs": [
+      "e1be0ec61228c2c2aea345b470a2b1a0ddbf2af36f72de00d04da489391ba331"
+     ],
+     "observation": "1460.924252",
+     "source": "trillium"
+    },
+    {
+     "average": "1422.80949",
+     "epoch": 982,
+     "index": "1422.80949",
+     "inputs": [
+      "466008d0102b915baf08ee6c55d579a6ac7428d17869b284b9bb6f39b62eeb99"
+     ],
+     "observation": "1537.145892",
+     "source": "trillium"
+    },
+    {
+     "average": "1414.297083",
+     "epoch": 983,
+     "index": "1414.297083",
+     "inputs": [
+      "9c4f0eb53f62a3beb2b2dfa00a21d34b7b3af53c68c3fdc0b7b0ec3f589af774"
+     ],
+     "observation": "1388.759865",
+     "source": "trillium"
+    },
+    {
+     "average": "1412.276297",
+     "epoch": 984,
+     "index": "1412.276297",
+     "inputs": [
+      "f5b67410d1aec2ea369de59914e1efccb6abc30a57b999ab8a723a9aafcd14c1"
+     ],
+     "observation": "1406.213942",
+     "source": "trillium"
+    },
+    {
+     "average": "1416.687881",
+     "epoch": 985,
+     "index": "1416.687881",
+     "inputs": [
+      "60359c0cfd04011b439394e9fae52eb57d41b2087e5b0353713befa78cd7c749"
+     ],
+     "observation": "1429.922635",
+     "source": "trillium"
+    },
+    {
+     "average": "1405.2348",
+     "epoch": 986,
+     "index": "1405.2348",
+     "inputs": [
+      "7bd88778cbc5223ac39ac8d3690a8b1c2b6cbd93d0a041625d47f2d1ec00435f"
+     ],
+     "observation": "1370.87556",
+     "source": "trillium"
+    },
+    {
+     "average": "1408.887833",
+     "epoch": 987,
+     "index": "1408.887833",
+     "inputs": [
+      "8cf01e7a1ecdfdfec25cf87f8da59ace5e16fae70378be2804ac9d6a7ba72e88"
+     ],
+     "observation": "1419.846932",
+     "source": "trillium"
+    },
+    {
+     "average": "1425.63986",
+     "epoch": 988,
+     "index": "1425.63986",
+     "inputs": [
+      "c1a52ef8911151e7eff8a57819a9e65e75e358866d681087188b9efbfcfce940"
+     ],
+     "observation": "1475.895942",
+     "source": "trillium"
+    },
+    {
+     "average": "1430.961423",
+     "epoch": 989,
+     "index": "1430.961423",
+     "inputs": [
+      "61863b4e879b54ed4d554cf6e6affb2a26348dec2e2b3e201c5fe8f7faac62fe"
+     ],
+     "observation": "1446.926112",
+     "source": "trillium"
+    },
+    {
+     "average": "1417.441829",
+     "epoch": 990,
+     "index": "1417.441829",
+     "inputs": [
+      "9ae7f180daca5de2fc2c3167e95ff130e878fec57f84e7fa2afdbeac77ec383e"
+     ],
+     "observation": "1376.883047",
+     "source": "trillium"
+    },
+    {
+     "average": "1431.798393",
+     "epoch": 991,
+     "index": "1431.798393",
+     "inputs": [
+      "990d46569b6fb39a7e12ed28538d38760b6002d2b619137c54243f133a1eed39"
+     ],
+     "observation": "1474.868085",
+     "source": "trillium"
+    },
+    {
+     "average": "1467.805052",
+     "epoch": 992,
+     "index": "1467.805052",
+     "inputs": [
+      "a3be831de97c1896b459f23354d84140bcc84e95f8dabff2636e60c8a951f279"
+     ],
+     "observation": "1575.825032",
+     "source": "trillium"
+    },
+    {
+     "average": "1480.395071",
+     "epoch": 993,
+     "index": "1480.395071",
+     "inputs": [
+      "a70d59d9337be6b8f44f256f2ce251952cf832a94bf2a567e69995c64a038bbe"
+     ],
+     "observation": "1518.16513",
+     "source": "trillium"
+    },
+    {
+     "average": "1520.955592",
+     "epoch": 994,
+     "index": "1520.955592",
+     "inputs": [
+      "41d46c52a3e5067b4d66582acb1def86b36347e91a7f09f46e07db5c73b9f8de"
+     ],
+     "observation": "1642.637157",
+     "source": "trillium"
+    },
+    {
+     "average": "1530.95835",
+     "epoch": 995,
+     "index": "1530.95835",
+     "inputs": [
+      "36379f7c1080b46ca72f51e2a1eeb4d6514c63611e026046233833603ed39afc"
+     ],
+     "observation": "1560.966627",
+     "source": "trillium"
+    },
+    {
+     "average": "1535.200075",
+     "epoch": 996,
+     "index": "1535.200075",
+     "inputs": [
+      "3dcf213514f0134134a6489cba70d65bb5f10df4515eae9cc57f67bcc5ed573b"
+     ],
+     "observation": "1547.92525",
+     "source": "trillium"
+    },
+    {
+     "average": "1524.806461",
+     "epoch": 997,
+     "index": "1524.806461",
+     "inputs": [
+      "a3332251e7ea6da577611bddb9573b38cdc673e674fc70e37c4de1b9baa50343"
+     ],
+     "observation": "1493.625622",
+     "source": "trillium"
+    },
+    {
+     "average": "1548.018327",
+     "epoch": 998,
+     "index": "1548.018327",
+     "inputs": [
+      "99287a18e71b4a5a6773866bc0afdfacb4a32a4ae6e0796d178768b215c199b4"
+     ],
+     "observation": "1617.653925",
+     "source": "trillium"
+    },
+    {
+     "average": "1548.504662",
+     "epoch": 999,
+     "index": "1548.504662",
+     "inputs": [
+      "5d467f2fdd5d07a0edc3034a5b52954eb81734d8466edf88852a523abddc45b9"
+     ],
+     "observation": "1549.963667",
+     "source": "trillium"
+    },
+    {
+     "average": "1522.594047",
+     "epoch": 1000,
+     "index": "1522.594047",
+     "inputs": [
+      "c2484fa1679c18f94c746a0ccdea03f2003573f0816034bfe3ae7b568b478e3a"
+     ],
+     "observation": "1444.862205",
+     "source": "trillium"
+    },
+    {
+     "average": "1528.176376",
+     "epoch": 1001,
+     "index": "1528.176376",
+     "inputs": [
+      "5571043d5b4c3d7c4a3c62a94234b3fc256013c5ac59a49db484016e3125c32a"
+     ],
+     "observation": "1544.923365",
+     "source": "trillium"
+    },
+    {
+     "average": "1537.767645",
+     "epoch": 1002,
+     "index": "1537.767645",
+     "inputs": [
+      "23c6ff28c961525e3f0d40ccea4365b5963a6e7b158bb00ed31b3769cee031df"
+     ],
+     "observation": "1566.541452",
+     "source": "trillium"
+    },
+    {
+     "average": "1531.926009",
+     "epoch": 1003,
+     "index": "1531.926009",
+     "inputs": [
+      "31f5ed4e2f86985bbc242ecef9961137fae49d134ae1f1874f5ca8cd85d4cdc8"
+     ],
+     "observation": "1514.401102",
+     "source": "trillium"
+    },
+    {
+     "average": "1517.586039",
+     "epoch": 1004,
+     "index": "1517.586039",
+     "inputs": [
+      "19c1e3dcf1e8f06cc89695bdeddd523e5ecae98b059048718a65864c199e3335"
+     ],
+     "observation": "1474.566132",
+     "source": "trillium"
+    },
+    {
+     "average": "1504.781357",
+     "epoch": 1005,
+     "index": "1504.781357",
+     "inputs": [
+      "b61be4ef5d33c7e1b25e998d6f6848fa79b631625e6859de240369401394bbfa"
+     ],
+     "observation": "1466.367312",
+     "source": "trillium"
+    },
+    {
+     "average": "1508.90859",
+     "epoch": 1006,
+     "index": "1508.90859",
+     "inputs": [
+      "398bcafdecad3a0b082d48efc2a93eab942ac65d6858324ccf8fb9644e9789b7"
+     ],
+     "observation": "1521.29029",
+     "source": "trillium"
+    },
+    {
+     "average": "1490.980095",
+     "epoch": 1007,
+     "index": "1490.980095",
+     "inputs": [
+      "016f8e0bdb6355eaa302c123c7b3174c69789b2fd62e7e092d7398d4dc115ccf"
+     ],
+     "observation": "1437.194612",
+     "source": "trillium"
+    },
+    {
+     "average": "1525.994531",
+     "epoch": 1008,
+     "index": "1525.994531",
+     "inputs": [
+      "b2e3faa99394aa6ea371cc841b9358ba2d898c96d7989ff6e7d2790cf8ad3a26"
+     ],
+     "observation": "1631.03784",
+     "source": "trillium"
+    },
+    {
+     "average": "1553.050767",
+     "epoch": 1009,
+     "index": "1553.050767",
+     "inputs": [
+      "241792f254a8eaa7d4030d7880844489bbd5e4836070104b9cffdcc50b021460"
+     ],
+     "observation": "1634.219475",
+     "source": "trillium"
+    },
+    {
+     "average": "1532.372035",
+     "epoch": 1010,
+     "index": "1532.372035",
+     "inputs": [
+      "f8fa1d77bf1504bc6a06d7c41e03d276dae42e01d2a599fe8718db8518093f3e"
+     ],
+     "observation": "1470.33584",
+     "source": "trillium"
+    },
+    {
+     "average": "1548.087322",
+     "epoch": 1011,
+     "index": "1548.087322",
+     "inputs": [
+      "7b62b49bf1d0964a7ae88bb64b440830e2db59124929846a32eb464f839271e0"
+     ],
+     "observation": "1595.233185",
+     "source": "trillium"
+    },
+    {
+     "average": "1573.957868",
+     "epoch": 1012,
+     "index": "1573.957868",
+     "inputs": [
+      "378d65dbc4ca8e891a59df4609363b113d16dab6edaaaad20a599ada9701a9a1"
+     ],
+     "observation": "1651.569507",
+     "source": "trillium"
+    },
+    {
+     "average": "1592.779712",
+     "epoch": 1013,
+     "index": "1592.779712",
+     "inputs": [
+      "89db5f38bfbea85e96003f97958cb22ac3c9efffc0108287c7255dc02edb94d1"
+     ],
+     "observation": "1649.245247",
+     "source": "trillium"
+    },
+    {
+     "average": "1625.081152",
+     "epoch": 1014,
+     "index": "1625.081152",
+     "inputs": [
+      "ba61ae2534910620445f4b257cf64821c47d1fc73d1130fd4f89e36573c8e9d0"
+     ],
+     "observation": "1721.985475",
+     "source": "trillium"
+    },
+    {
+     "average": "1650.378777",
+     "epoch": 1015,
+     "index": "1650.378777",
+     "inputs": [
+      "599ce692892c269d51083db0604f18bb66c9c32a45c338c33b8518156d965ddd"
+     ],
+     "observation": "1726.271652",
+     "source": "trillium"
+    },
+    {
+     "average": "1666.232674",
+     "epoch": 1016,
+     "index": "1666.232674",
+     "inputs": [
+      "30195b27a058856761b01c6ed6e229880716150849eee248b52f326197f7d928"
+     ],
+     "observation": "1713.794367",
+     "source": "trillium"
+    },
+    {
+     "average": "1629.934148",
+     "epoch": 1017,
+     "index": "1629.934148",
+     "inputs": [
+      "12f98035e13c5a9ffbd29d706a70f83ad052b140ce6bf107278e491ace72560d"
+     ],
+     "observation": "1521.03857",
+     "source": "trillium"
+    },
+    {
+     "average": "1648.367622",
+     "epoch": 1018,
+     "index": "1648.367622",
+     "inputs": [
+      "ef6af6e17327276611aa03e78738e7a1dff4f479ee0b819cf95a536cb82bf4d2"
+     ],
+     "observation": "1703.668047",
+     "source": "trillium"
+    },
+    {
+     "average": "1711.264658",
+     "epoch": 1019,
+     "index": "1711.264658",
+     "inputs": [
+      "fc93f10c681328e567dbfd1d8e25617be11abdabf06e77d8274dc6559281ffd3"
+     ],
+     "observation": "1899.955767",
+     "source": "trillium"
+    },
+    {
+     "average": "1709.603942",
+     "epoch": 1020,
+     "index": "1709.603942",
+     "inputs": [
+      "a30f68b4dff06c4fc832dc9a5a1094d414591233e8577430692510cf8a667d5f"
+     ],
+     "observation": "1704.621795",
+     "source": "trillium"
+    },
+    {
+     "average": "1682.033156",
+     "epoch": 1021,
+     "index": "1682.033156",
+     "inputs": [
+      "cd7c43f49c8d03860ac5fc3afda898ef55c20439d4b5a5ea0998715787c5f22f"
+     ],
+     "observation": "1599.3208",
+     "source": "trillium"
+    },
+    {
+     "average": "1673.315658",
+     "epoch": 1022,
+     "index": "1673.315658",
+     "inputs": [
+      "28f7afa85a338cab984231aeb1c8bd0154cb6fe8be33a75b3e386f9eb75fe1ad"
+     ],
+     "observation": "1647.163165",
+     "source": "trillium"
+    },
+    {
+     "average": "1673.390699",
+     "epoch": 1023,
+     "index": "1673.390699",
+     "inputs": [
+      "690283b79b129f2548ecf5153004cc5bc2cb198c963c4f56a6ee7c0f81e4ee83"
+     ],
+     "observation": "1673.615825",
+     "source": "trillium"
+    },
+    {
+     "average": "1620.791329",
+     "epoch": 1024,
+     "index": "1620.791329",
+     "inputs": [
+      "6ff9c803590812effab567030ccdf21f1a3fcfc397db1456661d4ded5e62b287"
+     ],
+     "observation": "1462.993222",
+     "source": "trillium"
+    },
+    {
+     "average": "1570.686767",
+     "epoch": 1025,
+     "index": "1570.686767",
+     "inputs": [
+      "57e7366f42c983b4a9346c0e36ef2c803e45a37839c8259e14800275f21937ac"
+     ],
+     "observation": "1420.373082",
+     "source": "trillium"
+    },
+    {
+     "average": "1532.626599",
+     "epoch": 1026,
+     "index": "1532.626599",
+     "inputs": [
+      "ade8911f46948ad4c42f3d40e5901f9adcc336d5ff9a34e66489c8b9fcf6640b"
+     ],
+     "observation": "1418.446095",
+     "source": "trillium"
+    },
+    {
+     "average": "1487.635516",
+     "epoch": 1027,
+     "index": "1487.635516",
+     "inputs": [
+      "79e9ea4fa00c428b82b96b7a82babc76d0d3e1549dffb2f1819a46d99e0efc6e"
+     ],
+     "observation": "1352.662267",
+     "source": "trillium"
+    },
+    {
+     "average": "1424.16292",
+     "epoch": 1028,
+     "index": "1424.16292",
+     "inputs": [
+      "8c9707c35439ba3c2284d30521125eed7ae93b7060fd9a9faa5a22f25bb3cdf7"
+     ],
+     "observation": "1233.745132",
+     "source": "trillium"
+    },
+    {
+     "average": "1395.10176",
+     "epoch": 1029,
+     "index": "1395.10176",
+     "inputs": [
+      "69d6cfde63256a7a033039dbddeaf32407eb2f8ca552d7f95f3eb0eea522acb9"
+     ],
+     "observation": "1307.91828",
+     "source": "trillium"
+    },
+    {
+     "average": "1387.749486",
+     "epoch": 1030,
+     "index": "1387.749486",
+     "inputs": [
+      "078539048292df6a8002bc9eadbffafb7926441fff228d019b171d419756e6dd"
+     ],
+     "observation": "1365.692667",
+     "source": "trillium"
+    },
+    {
+     "average": "1411.889634",
+     "epoch": 1031,
+     "index": "1411.889634",
+     "inputs": [
+      "8847010a4b3cb122f75d95e121a58931ff3e6de83d02a14ba76bc39c7f2e046a"
+     ],
+     "observation": "1484.31008",
+     "source": "trillium"
+    },
+    {
+     "average": "1419.374148",
+     "epoch": 1032,
+     "index": "1419.374148",
+     "inputs": [
+      "79066ea4040bd58792326ae7d4c2705556c86164290b085f98aa3a85dc0e4bda"
+     ],
+     "observation": "1441.82769",
+     "source": "trillium"
+    },
+    {
+     "average": "1394.540711",
+     "epoch": 1033,
+     "index": "1394.540711",
+     "inputs": [
+      "b6801e76b420843899b2f5291ca5679a87a8cb1d4b906faab024e1149ad0d637"
+     ],
+     "observation": "1320.0404",
+     "source": "trillium"
+    },
+    {
+     "average": "1392.725835",
+     "epoch": 1034,
+     "index": "1392.725835",
+     "inputs": [
+      "45c3572f4dc864159be5458f4301baacfc954d81d09ea503e1b918f4bd73e73f"
+     ],
+     "observation": "1387.281207",
+     "source": "trillium"
+    },
+    {
+     "average": "1399.852996",
+     "epoch": 1035,
+     "index": "1399.852996",
+     "inputs": [
+      "2ebe70b7b90bb42ccb9a8a3674d1aed90d8f0311ce3749d5ce1985f96a0d9697"
+     ],
+     "observation": "1421.234482",
+     "source": "trillium"
+    },
+    {
+     "average": "1434.899193",
+     "epoch": 1036,
+     "index": "1434.899193",
+     "inputs": [
+      "9ae896ea5eb5209b1fcc99cb3684512835da1dadaaab71f30b4e43e538cd8e7c"
+     ],
+     "observation": "1540.037785",
+     "source": "trillium"
+    },
+    {
+     "average": "1407.715744",
+     "epoch": 1037,
+     "index": "1407.715744",
+     "inputs": [
+      "3d1d9744688c53e8ba8cd74daa6634a50da72c84f379298afacdda04327b0483"
+     ],
+     "observation": "1326.1654",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.781205",
+     "epoch": 1038,
+     "index": "1384.781205",
+     "inputs": [
+      "6deee664f6a73a7fb2b913974087fc5feeb48d9fdda6ec0d7a2a818394f88b7d"
+     ],
+     "observation": "1315.97759",
+     "source": "trillium"
+    },
+    {
+     "average": "1384.667356",
+     "epoch": 1039,
+     "index": "1384.667356",
+     "inputs": [
+      "a1ce705e8faafec91099b415e7816add162a82bf2b3aca9376748918dffa2c56"
+     ],
+     "observation": "1384.32581",
+     "source": "trillium"
+    },
+    {
+     "average": "1365.942075",
+     "epoch": 1040,
+     "index": "1365.942075",
+     "inputs": [
+      "da6465b82b1455eef6763ee73c227ed76aaec65f75790a4d08af596e6c9785ba"
+     ],
+     "observation": "1309.766232",
+     "source": "trillium"
+    },
+    {
+     "average": "1368.839502",
+     "epoch": 1041,
+     "index": "1368.839502",
+     "inputs": [
+      "0254b204e339390093ee6601f357d6d8746089842d418d95852bf23e3c6b4196"
+     ],
+     "observation": "1377.531785",
+     "source": "trillium"
+    },
+    {
+     "average": "1368.993776",
+     "epoch": 1042,
+     "index": "1368.993776",
+     "inputs": [
+      "219f864d30a0ef217e80f5bc07bbffcc84786d3150ac05c30121eb4ac0cd0bc0"
+     ],
+     "observation": "1369.4566",
+     "source": "trillium"
+    },
+    {
+     "average": "1358.274215",
+     "epoch": 1043,
+     "index": "1358.274215",
+     "inputs": [
+      "cf5b6a4f0787a6d93cb8f1df5ab0d1b73dc5abe2c24a1f2aa3e642f329a7b458"
+     ],
+     "observation": "1326.115535",
+     "source": "trillium"
+    },
+    {
+     "average": "1367.117835",
+     "epoch": 1044,
+     "index": "1367.117835",
+     "inputs": [
+      "f8ee911368ca943295c083152a2ae669fc9515b953a20ab456f78686b2315ab3"
+     ],
+     "observation": "1393.648697",
+     "source": "trillium"
+    },
+    {
+     "average": "1354.87005",
+     "epoch": 1045,
+     "index": "1354.87005",
+     "inputs": [
+      "2106964d38195c024b47815426300cce1c7bd08b0012578486419470c09507a6"
+     ],
+     "observation": "1318.126697",
+     "source": "trillium"
+    },
+    {
+     "average": "1347.067015",
+     "epoch": 1046,
+     "index": "1347.067015",
+     "inputs": [
+      "e1444bf3f44ad8cb9112bc1ae0e029d1759eca2ac1c57a4ece7b6d6bdba1c966"
+     ],
+     "observation": "1323.657912",
+     "source": "trillium"
+    },
+    {
+     "average": "1367.069381",
+     "epoch": 1047,
+     "index": "1367.069381",
+     "inputs": [
+      "911c49be53eabd83bfd313c8e2396360ba3b22d72a346ef83130d10160982284"
+     ],
+     "observation": "1427.07648",
+     "source": "trillium"
+    },
+    {
+     "average": "1350.2481",
+     "epoch": 1048,
+     "index": "1350.2481",
+     "inputs": [
+      "45aeeb867533de93283910f12b40f3623fcdb8d6882d4f73ba468f087ebee663"
+     ],
+     "observation": "1299.78426",
+     "source": "trillium"
+    },
+    {
+     "average": "1339.034529",
+     "epoch": 1049,
+     "index": "1339.034529",
+     "inputs": [
+      "2b6c3210fbfe36a4bc5f379ebbc1ee9547a6fa97e2cd85defdc78bbc2eb3fc14"
+     ],
+     "observation": "1305.393817",
+     "source": "trillium"
+    },
+    {
+     "average": "1352.684992",
+     "epoch": 1050,
+     "index": "1352.684992",
+     "inputs": [
+      "f4caa1610505b50e9e518c2fb2253f48d5ded42e9a35840d95b5f451dde7d414"
+     ],
+     "observation": "1393.636382",
+     "source": "trillium"
+    },
+    {
+     "average": "1355.054659",
+     "epoch": 1051,
+     "index": "1355.054659",
+     "inputs": [
+      "71bf0ec4088b5b1b9c820d1645f3dcaab65b5cbb93aedab9775e0abb651b9f07"
+     ],
+     "observation": "1362.16366",
+     "source": "trillium"
+    },
+    {
+     "average": "1350.55414",
+     "epoch": 1052,
+     "index": "1350.55414",
+     "inputs": [
+      "abed080f10245e509a15f25a29452bd0bed6e7dfc283d75ca2b6f6cfe3f50320"
+     ],
+     "observation": "1337.052585",
+     "source": "trillium"
+    },
+    {
+     "average": "1310.505728",
+     "epoch": 1053,
+     "index": "1310.505728",
+     "inputs": [
+      "b31d596a6f5b61c51e61c15911712f90cf5e4c3d32141518623756cbf44de15b"
+     ],
+     "observation": "1190.360495",
+     "source": "trillium"
+    },
+    {
+     "average": "1274.031409",
+     "epoch": 1054,
+     "index": "1274.031409",
+     "inputs": [
+      "c8a9eacf6c0662e86997aab114ae5a5d95bdcd5ff79540a094fe0b79529fd26f"
+     ],
+     "observation": "1164.608455",
+     "source": "trillium"
+    },
+    {
+     "average": "1263.148529",
+     "epoch": 1055,
+     "index": "1263.148529",
+     "inputs": [
+      "4c1af5367236524990207ae50d0fd0f5daaedab7ea4e67a9d96c1fd44290be5b"
+     ],
+     "observation": "1230.49989",
+     "source": "trillium"
+    },
+    {
+     "average": "1255.062116",
+     "epoch": 1056,
+     "index": "1255.062116",
+     "inputs": [
+      "4deb8b964b8daf4af6da74d848ab104261aca68dd8d5e5e011d27f8df947df71"
+     ],
+     "observation": "1230.80288",
+     "source": "trillium"
+    },
+    {
+     "average": "1242.695437",
+     "epoch": 1057,
+     "index": "1242.695437",
+     "inputs": [
+      "7bdc65c8ec43cba814d976c8abcc3e626d35bee6fdd6e5659e10dd66e1224f07"
+     ],
+     "observation": "1205.595402",
+     "source": "trillium"
+    },
+    {
+     "average": "1240.554235",
+     "epoch": 1058,
+     "index": "1240.554235",
+     "inputs": [
+      "d752e8cc40190d664567c22cde77063a2d0637d720fd4d30b3d8e7cc38f45d43"
+     ],
+     "observation": "1234.13063",
+     "source": "trillium"
+    },
+    {
+     "average": "1229.368171",
+     "epoch": 1059,
+     "index": "1229.368171",
+     "inputs": [
+      "d2695bd898d5163e03e5519be72bcfe06fa28b20b84bc1e81fbcd16e3c08817f"
+     ],
+     "observation": "1195.80998",
+     "source": "trillium"
+    },
+    {
+     "average": "1207.979545",
+     "epoch": 1060,
+     "index": "1207.979545",
+     "inputs": [
+      "0aeeb4672c4a96105c30a252eaa39c610dfc6f8248ee4527632b50204058cb39"
+     ],
+     "observation": "1143.81367",
+     "source": "trillium"
+    },
+    {
+     "average": "1194.975782",
+     "epoch": 1061,
+     "index": "1194.975782",
+     "inputs": [
+      "eec8cae51d4feca648fc049c51c340477787c8f499cfd2aa4a76d640e50cf6ad"
+     ],
+     "observation": "1155.964495",
+     "source": "trillium"
+    },
+    {
+     "average": "1196.569212",
+     "epoch": 1062,
+     "index": "1196.569212",
+     "inputs": [
+      "4bdaa2634c6458917fe0916afb20f4058c804f4567ef148d715b292997b170d4"
+     ],
+     "observation": "1201.349502",
+     "source": "trillium"
+    },
+    {
+     "average": "1204.141919",
+     "epoch": 1063,
+     "index": "1204.141919",
+     "inputs": [
+      "1726dedbb54bb528825f7d3af82002bcf42dccd1edf67ead085adce7df13d38f"
+     ],
+     "observation": "1226.860042",
+     "source": "trillium"
+    },
+    {
+     "average": "1031.742659",
+     "epoch": 1064,
+     "index": "1031.742659",
+     "inputs": [
+      "2c39b1aa56c4217d1bbb025395b5bdbbd364b87af6a556cde449b3b1af6c30a7"
+     ],
+     "observation": "514.54488",
+     "source": "trillium"
+    },
+    {
+     "average": "894.853025",
+     "epoch": 1065,
+     "index": "894.853025",
+     "inputs": [
+      "7c50a1780b7b6ab90df5097750f48d77327cdb2173d7627d7f4a0fb4ad919a85"
+     ],
+     "observation": "484.184125",
+     "source": "trillium"
+    },
+    {
+     "average": "779.38276",
+     "epoch": 1066,
+     "index": "779.38276",
+     "inputs": [
+      "4b54c22909610c28c7ed79609d90652bdf09bfc23754ab578c335a78d409d227"
+     ],
+     "observation": "432.971965",
+     "source": "trillium"
+    },
+    {
+     "average": "681.451706",
+     "epoch": 1067,
+     "index": "681.451706",
+     "inputs": [
+      "e721c413550907074ad29a3ecef7a306506ad7e15fc589a5ae886d317a4b7f93"
+     ],
+     "observation": "387.658545",
+     "source": "trillium"
+    },
+    {
+     "average": "627.554395",
+     "epoch": 1068,
+     "index": "627.554395",
+     "inputs": [
+      "19c91d7f323c5a0ea2628569e2f709ef11dfa9a74c045d1fd926e5c31cdeb01f"
+     ],
+     "observation": "465.862465",
+     "source": "trillium"
+    },
+    {
+     "average": "581.198995",
+     "epoch": 1069,
+     "index": "581.198995",
+     "inputs": [
+      "72f1dd6719f9954384089865863ddf0dfd32c27ab6da59ba2b07017bb30a8d69"
+     ],
+     "observation": "442.132795",
+     "source": "trillium"
+    },
+    {
+     "average": "544.397025",
+     "epoch": 1070,
+     "index": "544.397025",
+     "inputs": [
+      "998074fe23bd844fc55a5ca6c97dc91b3dd63c7b618128e3a061a4ee1a3373b5"
+     ],
+     "observation": "433.991117",
+     "source": "trillium"
+    },
+    {
+     "average": "526.849781",
+     "epoch": 1071,
+     "index": "526.849781",
+     "inputs": [
+      "49bc970a98738bbcd9bc236200f14e0946e04e148236f81ac64805ea621a53c1"
+     ],
+     "observation": "474.208052",
+     "source": "trillium"
+    },
+    {
+     "average": "499.816209",
+     "epoch": 1072,
+     "index": "499.816209",
+     "inputs": [
+      "f1a3980e2d6c82401a3cc1a553e40db923d19c60c684df344f35a28cd9f79dc3"
+     ],
+     "observation": "418.715495",
+     "source": "trillium"
+    },
+    {
+     "average": "462.506409",
+     "epoch": 1073,
+     "index": "462.506409",
+     "inputs": [
+      "a6d0264b55b361e208afd9b5ef58c868a017112cb48737d28542a2e6904a426a"
+     ],
+     "observation": "350.577012",
+     "source": "trillium"
+    },
+    {
+     "average": "443.920804",
+     "epoch": 1074,
+     "index": "443.920804",
+     "inputs": [
+      "8e2657b3549e7eb09fb3e1c02334e3ea4a43200ebd6e810942e5aa85abbdd992"
+     ],
+     "observation": "388.163992",
+     "source": "trillium"
+    },
+    {
+     "average": "441.439911",
+     "epoch": 1075,
+     "index": "441.439911",
+     "inputs": [
+      "9d449024d2b834295a0c9443ff1931b7603f44eef1654aedd9112b5f13fe2500"
+     ],
+     "observation": "433.997232",
+     "source": "trillium"
+    },
+    {
+     "average": "450.196492",
+     "epoch": 1076,
+     "index": "450.196492",
+     "inputs": [
+      "f4f7c8f34285f6baf5cd60a7ab6c174d885d516306d58fd4be532fbdd25a8bcf"
+     ],
+     "observation": "476.466237",
+     "source": "trillium"
+    },
+    {
+     "average": "452.744434",
+     "epoch": 1077,
+     "index": "452.744434",
+     "inputs": [
+      "91e1174f373e740278ed66d0217a4dbf90b28d3aa65dedf45633cd5e4e8e9291"
+     ],
+     "observation": "460.388262",
+     "source": "trillium"
+    },
+    {
+     "average": "460.816859",
+     "epoch": 1078,
+     "index": "460.816859",
+     "inputs": [
+      "87c10295ed5fa257eac15cf2ebb7c752f5a33c22b5d0bfc0dbd89762bc72bf2e"
+     ],
+     "observation": "485.034137",
+     "source": "trillium"
+    },
+    {
+     "average": "446.626196",
+     "epoch": 1079,
+     "index": "446.626196",
+     "inputs": [
+      "99a8e401b97fb3d05e78fe0ae0d4ac4fc55d52fd6b0c7a40718c373b0568ad78"
+     ],
+     "observation": "404.05421",
+     "source": "trillium"
+    },
+    {
+     "average": "425.310272",
+     "epoch": 1080,
+     "index": "425.310272",
+     "inputs": [
+      "3b543222ff3c1ad855ecf1cb821e441feb6791d4983e4f2fac41a918ec36a891"
+     ],
+     "observation": "361.3625",
+     "source": "trillium"
+    },
+    {
+     "average": "422.344722",
+     "epoch": 1081,
+     "index": "422.344722",
+     "inputs": [
+      "7c96690bc7354d6fc43311f4b77daf9247a34ff3b79a9c27bc429bdad2231f1e"
+     ],
+     "observation": "413.448075",
+     "source": "trillium"
+    },
+    {
+     "average": "419.188295",
+     "epoch": 1082,
+     "index": "419.188295",
+     "inputs": [
+      "d938521564119e38abffecdefaba6a9ca6769f0f920ccdb620ca1bfd12e09018"
+     ],
+     "observation": "409.719015",
+     "source": "trillium"
+    },
+    {
+     "average": "429.437382",
+     "epoch": 1083,
+     "index": "429.437382",
+     "inputs": [
+      "09c72ccbc73816790d39770f1c53db5a1643e23ffec988f3fa160f1f37d8d6b1"
+     ],
+     "observation": "460.184645",
+     "source": "trillium"
+    },
+    {
+     "average": "435.938488",
+     "epoch": 1084,
+     "index": "435.938488",
+     "inputs": [
+      "852708afdaf20319c3cee584aa6967a231a98199fab52da893e332e7a51e2319"
+     ],
+     "observation": "455.441807",
+     "source": "trillium"
+    },
+    {
+     "average": "443.019045",
+     "epoch": 1085,
+     "index": "443.019045",
+     "inputs": [
+      "ce8d4ba1666856af89f906afc053b63475be13ec55a90690c737c8d94ae1c45e"
+     ],
+     "observation": "464.260717",
+     "source": "trillium"
+    },
+    {
+     "average": "439.460873",
+     "epoch": 1086,
+     "index": "439.460873",
+     "inputs": [
+      "cda8e61d09cd8e2c6938df22ecfa96c28905a094e2cf21e343c563d2aac5efd9"
+     ],
+     "observation": "428.78636",
+     "source": "trillium"
+    },
+    {
+     "average": "427.190172",
+     "epoch": 1087,
+     "index": "427.190172",
+     "inputs": [
+      "eb885aa654f9c1f2e13de8e024e066908ce2a5a30b5f4a67e62b662578a3f1d4"
+     ],
+     "observation": "390.378072",
+     "source": "trillium"
+    },
+    {
+     "average": "431.260881",
+     "epoch": 1088,
+     "index": "431.260881",
+     "inputs": [
+      "06dc442b8c1f951af53cf6ee23f072b00bf194665132e74fbe94c0f1dbe4e092"
+     ],
+     "observation": "443.47301",
+     "source": "trillium"
+    },
+    {
+     "average": "428.908336",
+     "epoch": 1089,
+     "index": "428.908336",
+     "inputs": [
+      "f01b23ddafbb29171b6946400a7abb9594e00e1433e2dcb29c2d6feb63a05fa8"
+     ],
+     "observation": "421.850702",
+     "source": "trillium"
+    },
+    {
+     "average": "441.224317",
+     "epoch": 1090,
+     "index": "441.224317",
+     "inputs": [
+      "9951f85a745d0d74dda0969fce5ac8ecef32e8451fb24c848596757b66673970"
+     ],
+     "observation": "478.17226",
+     "source": "trillium"
+    },
+    {
+     "average": "447.075425",
+     "epoch": 1091,
+     "index": "447.075425",
+     "inputs": [
+      "3b0091e3d3847b863734146134d7b7c842d6172114fd77afa6d1156ec26214f5"
+     ],
+     "observation": "464.62875",
+     "source": "trillium"
+    },
+    {
+     "average": "447.247382",
+     "epoch": 1092,
+     "index": "447.247382",
+     "inputs": [
+      "e9d3309483cd2a4623eb75c80db62d90adca8eddb115dcf66fae9ada502b8138"
+     ],
+     "observation": "447.763255",
+     "source": "trillium"
+    },
+    {
+     "average": "425.38555",
+     "epoch": 1093,
+     "index": "425.38555",
+     "inputs": [
+      "d22e295ea1acca9ba87ac80cee2840c8b46753045677011b2ad7fbaaf45ffc33"
+     ],
+     "observation": "359.800055",
+     "source": "trillium"
+    },
+    {
+     "average": "428.932509",
+     "epoch": 1094,
+     "index": "428.932509",
+     "inputs": [
+      "51703dbce7fe84339aedaec0368165bee082104dc5b419bc1aaed6a58f2cf280"
+     ],
+     "observation": "439.573387",
+     "source": "trillium"
+    },
+    {
+     "average": "438.374249",
+     "epoch": 1095,
+     "index": "438.374249",
+     "inputs": [
+      "5efa202a950f5c4641900d5ca9237137370e3895a4946ee956f22395a6389947"
+     ],
+     "observation": "466.69947",
+     "source": "trillium"
+    },
+    {
+     "average": "449.18761",
+     "epoch": 1096,
+     "index": "449.18761",
+     "inputs": [
+      "26f6f34bb5feedda89aeba2747089ffa72b4252e7bc3e48750caf019cb48322d"
+     ],
+     "observation": "481.627695",
+     "source": "trillium"
+    },
+    {
+     "average": "438.713041",
+     "epoch": 1097,
+     "index": "438.713041",
+     "inputs": [
+      "4af89e7bccd94ffac24ea07477f636d3654bbee517fb2eae065c77600dfc7092"
+     ],
+     "observation": "407.289337",
+     "source": "trillium"
+    },
+    {
+     "average": "427.336257",
+     "epoch": 1098,
+     "index": "427.336257",
+     "inputs": [
+      "0e6dae48855916b94158fcc53c684ab4affb5fdba6b7fb6127a9f70aeb1db00a"
+     ],
+     "observation": "393.205907",
+     "source": "trillium"
+    }
+   ],
+   "title": "Solana fee burn",
+   "unit": "SOL an epoch"
+  }
+ },
+ "read_from": "Solana mainnet",
+ "sources": [
+  "chain",
+  "trillium"
+ ],
+ "what": "zKPI indices, for a test on Solana devnet with test tokens worth nothing"
+}

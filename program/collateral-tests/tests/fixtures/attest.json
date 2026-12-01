@@ -1,0 +1,37 @@
+{
+ "note": "Test proofs against the zk-TEE circuit's insecure test keys, from a throwaway test attester whose key is gone. Made by make-attest.sh. A local SVM only.",
+ "desk": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
+ "quoter": "J2xccRtuG43drESLYznHhLhQkLTdfepcKYbiQ9BsJVaf",
+ "caps": [
+  2000,
+  500,
+  72000
+ ],
+ "bounds": [
+  1500,
+  600,
+  54000
+ ],
+ "most_epoch_slots": 2000000,
+ "builds_root": "257402223526f9fbe61a6ca21517d64b17316409612b605dc38fc08011c3fa87",
+ "attester_x": "1a60e2034deaada38a0328878fe58e4c0c892b12994f5a9eb3d894f4a0b3a25b",
+ "attester_y": "04973472a0e6a7cb05270bac17b68ba23cc0e4a0206c53c183a4c2d70f9e96a4",
+ "proofs": [
+  {
+   "nonce": 0,
+   "expires_slot": 1000000,
+   "a": "0aa48b1fa75b7d277869bb3e80a165c9488b566c4f0764cf0e0016d7b2a85a32",
+   "b": "a9ffe627305c3cb116ce8cb41f0af2dae8e98c23d5578eb911fd18097a02352809d7f29823240a2c91116884d850398a5f06948914cfb1920c31db9252a4ec06",
+   "c": "85dea01bc7f767b3c679030b3fb7d70df6e98335191844bf359c270f5015141c",
+   "public_input_hash": "2873eb021ab7a01a3b2dbfb74735549668afbb3002be55115ced90691f6d9291"
+  },
+  {
+   "nonce": 1,
+   "expires_slot": 1500000,
+   "a": "246f93412ee1dcaf4f11538cdc7b0c3832aa3cc041714b5e8835008294c70877",
+   "b": "a46a9e9b638db667eb2b0014a35f128de05d5906791ff1f7558058d1a342b8c92bc93ace270445416718f370ae02cfb558ad2a10316da740f709add22009e3e4",
+   "c": "9107084aafd13912e198611945fa5e4f09d75621831185f4bbb3e1a0291137a8",
+   "public_input_hash": "052705f284530d07b7337e54ff999d6765aaa882381aa9bb1d751c6ef2200010"
+  }
+ ]
+}

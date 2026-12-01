@@ -1,0 +1,197 @@
+{
+  "address": "yjJFUJ121AUn7hPEuvQyFvY6jgKBQXtTaZ74Y8t7M64f3rpXB5PevHV2vuMPmREqCbyKtJDaNzRAw3VQkeTSpTWx3STadjHF6rJwJQ3ZjtNRqg1JAASVCpNESXcPuxQkwhHcvV",
+  "ended": {
+    "amount": 5000000,
+    "blinding": "0002020202020202020202020202020202020202020202020202020202020202",
+    "is": "ended",
+    "leaf": 30
+  },
+  "exit": {
+    "filled": "3.000",
+    "market": "dallas_tavg",
+    "network": "localnet",
+    "price": "100.000000",
+    "refused": "0.000",
+    "ring": {
+      "days": 7,
+      "deadline": 4102444800,
+      "fee": "0.300000",
+      "fee_per_lot": "0.100000",
+      "funding_index": "0.000000",
+      "initial_per_lot": "8.000000",
+      "kind": "close",
+      "limit": "101.500000",
+      "lots": "3.000",
+      "maintenance_per_lot": "4.000000",
+      "maker": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+      "min_close_share": 200,
+      "min_left": "0.100",
+      "number": 4,
+      "penalty_per_lot": "1.000000",
+      "point_value": "1.000000",
+      "sequence": 412,
+      "token": "0a0b"
+    },
+    "sequence": 412,
+    "side": "sell",
+    "tenor": "1W",
+    "test_tokens": true
+  },
+  "expected": {
+    "after_keeper": {
+      "can": [
+        "claim"
+      ],
+      "closed": null,
+      "entry": "100.010000",
+      "exit": null,
+      "id": "0a7244b077f95cb646d1660d3219261635f728fb085bc7073c395054de36f183",
+      "left": "5.000000",
+      "lots": "3.000",
+      "margin": "24.000000",
+      "market": "dallas_tavg",
+      "opened": "a-signature",
+      "paid": null,
+      "side": "buy",
+      "state": "ended",
+      "tenor": "1W"
+    },
+    "challenge": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+    "close_key": "1ab4ab05623a142f9ea6c1011bfc35ea6cf1e24fd9b7b2d695e6c3bd8e11a03f",
+    "funds": {
+      "arriving": {
+        "account_ready": false,
+        "arriving": "500.000000",
+        "balance": "0.000000",
+        "has_account": false,
+        "waiting": "0.000000"
+      },
+      "empty": {
+        "account_ready": false,
+        "arriving": "0.000000",
+        "balance": "0.000000",
+        "has_account": false,
+        "waiting": "0.000000"
+      },
+      "funded": {
+        "account_ready": true,
+        "arriving": "0.000000",
+        "balance": "500.000000",
+        "has_account": true,
+        "waiting": "0.000000"
+      },
+      "traded": {
+        "account_ready": true,
+        "arriving": "0.000000",
+        "balance": "475.700000",
+        "has_account": true,
+        "waiting": "0.000000"
+      },
+      "waiting": {
+        "account_ready": false,
+        "arriving": "0.000000",
+        "balance": "0.000000",
+        "has_account": false,
+        "waiting": "500.000000"
+      }
+    },
+    "held": {
+      "can": [
+        "close",
+        "margin"
+      ],
+      "closed": null,
+      "entry": "100.010000",
+      "exit": null,
+      "id": "0a7244b077f95cb646d1660d3219261635f728fb085bc7073c395054de36f183",
+      "left": null,
+      "lots": "3.000",
+      "margin": "24.000000",
+      "market": "dallas_tavg",
+      "opened": "a-signature",
+      "paid": null,
+      "side": "buy",
+      "state": "open",
+      "tenor": "1W"
+    },
+    "nullifier_secret": "f172e55a6d39bf1602b0ef9d7276882b68c84dea44867b491091056e36cea1",
+    "position": "0a7244b077f95cb646d1660d3219261635f728fb085bc7073c395054de36f183",
+    "shown": {
+      "address": "yjJFUJ121AUn7hPEuvQyFvY6jgKBQXtTaZ74Y8t7M64f3rpXB5PevHV2vuMPmREqCbyKtJDaNzRAw3VQkeTSpTWx3STadjHF6rJwJQ3ZjtNRqg1JAASVCpNESXcPuxQkwhHcvV",
+      "challenge": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "close_key": "1ab4ab05623a142f9ea6c1011bfc35ea6cf1e24fd9b7b2d695e6c3bd8e11a03f",
+      "kind": "position",
+      "signature": "1c3bb9a73ac1ca6c3e320c0e52282d1d015208dc77ece4acbe6a897852a2e29f8524774b671eb7c850184952e408e083542c700bcb61cb4ca73f48843f816c09"
+    },
+    "value": {
+      "into_account": "28.170000",
+      "profit": "4.170000"
+    }
+  },
+  "grant": {
+    "answer": {
+      "amount": 500000000,
+      "blinding": "0001010101010101010101010101010101010101010101010101010101010101",
+      "kind": "grant",
+      "signature": "faucet-signature"
+    },
+    "hash": "0d708cadd3d3025c4bd2e4a55fee59aa5faa555257f42f9f2f862911b1fc52ad",
+    "leaf": 11
+  },
+  "info": {
+    "max_order_lots": "25.000",
+    "network": "localnet",
+    "notices": {
+      "limit": "You trade at your limit price of {limit}."
+    },
+    "test_tokens": true,
+    "wallet": {
+      "relayer": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+      "ring_program": "5K2SGa2Kz4PiT2MaThnawZv4guVCsLPSes8LsZ9jRwK6",
+      "till": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf",
+      "tree": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+      "tree_id": 1,
+      "usdc_asset_id": 2,
+      "usdc_mint": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+      "venue_viewing_key": "04920828ac6abb2b932db3f36e31a9fca2e202309fa156df3e05a1d976ff3b8b6d"
+    }
+  },
+  "proved": {
+    "nullifier_root": "2222222222222222222222222222222222222222222222222222222222222222",
+    "proof": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+    "utxo_root": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "quote": {
+    "filled": "3.000",
+    "market": "dallas_tavg",
+    "network": "localnet",
+    "price": "100.000000",
+    "refused": "0.000",
+    "ring": {
+      "days": 7,
+      "deadline": 4102444800,
+      "fee": "0.300000",
+      "fee_per_lot": "0.100000",
+      "funding_index": "0.000000",
+      "initial_per_lot": "8.000000",
+      "kind": "open",
+      "limit": "100.010000",
+      "lots": "3.000",
+      "maintenance_per_lot": "4.000000",
+      "maker": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+      "margin": "24.000000",
+      "min_close_share": 200,
+      "min_left": "0.100",
+      "number": 4,
+      "penalty_per_lot": "1.000000",
+      "point_value": "1.000000",
+      "sequence": 412,
+      "token": "0a0b"
+    },
+    "sequence": 412,
+    "side": "buy",
+    "tenor": "1W",
+    "test_tokens": true
+  },
+  "seed": "0707070707070707070707070707070707070707070707070707070707070707"
+}

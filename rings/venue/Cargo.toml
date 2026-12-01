@@ -1,0 +1,61 @@
+[package]
+name = "whether-perps-ring-venue"
+version = "0.1.0"
+description = "What the house runs for the perps ring: its set-up beside the perps program with collateral, and the ring service a member's wallet talks to, with its keeper"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "whether_perps_ring_venue"
+path = "src/lib.rs"
+
+[[bin]]
+name = "whether-ring-setup"
+path = "src/bin/whether-ring-setup.rs"
+
+[[bin]]
+name = "whether-ring-venue"
+path = "src/bin/whether-ring-venue.rs"
+
+[[bin]]
+name = "whether-ring-audit"
+path = "src/bin/whether-ring-audit.rs"
+
+[features]
+# Which deployment of the ring these are built for, as the SDK's features of the same names. The
+# binaries on a host are built with `--no-default-features --features devnet`.
+default = ["localnet"]
+localnet = ["whether-perps-ring-sdk/localnet", "whether-perps-ring-wallet/localnet"]
+devnet = ["whether-perps-ring-sdk/devnet", "whether-perps-ring-wallet/devnet"]
+
+[dependencies]
+anyhow = { workspace = true }
+base64 = { workspace = true }
+bs58 = "0.5"
+hex = "0.4"
+hmac = "0.12"
+maker-log = { path = "../../maker/maker-log" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+solana-address = { workspace = true }
+solana-instruction = { workspace = true }
+solana-keypair = { workspace = true }
+solana-message = "4.4"
+solana-pubkey = { workspace = true }
+solana-signature = { workspace = true }
+solana-signer = { workspace = true }
+solana-transaction = { version = "4.1", features = ["wincode"] }
+spl-token-interface = "3.0.0"
+spr-client = { workspace = true, features = ["solana-rpc"] }
+spr-interface = { workspace = true }
+spr-keypair = { workspace = true }
+spr-program = { workspace = true }
+spr-transaction = { workspace = true }
+spr-tree = { workspace = true }
+tiny_http = "0.12"
+whether-perps-ring-sdk = { path = "../sdk", default-features = false, features = ["client"] }
+whether-perps-ring-wallet = { path = "../wallet", default-features = false }
+whether-program-core = { workspace = true }
+wincode = { workspace = true }

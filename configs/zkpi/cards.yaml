@@ -1,0 +1,977 @@
+# The methodology cards of the zKPI markets: what each index is, where every input is read,
+# the formula, the units and the rounding. The reader, the index, the page and the tests all
+# read this file, so a card and the code cannot say different things. docs/zkpi_cards.md is
+# written from it (`python -m zkpi cards`).
+#
+# Everything here is for a test on Solana devnet with test tokens that are worth nothing. The
+# inputs are read from Solana mainnet, by a program that holds no key and sends nothing.
+#
+# A change to a card is a new version of it, and never applies to a contract that is open.
+#
+# The three collars are approved. They were proposed from the measured history
+# (docs/zkpi_calibration.md), and Ben approved them on 28 November 2026 ("Approve collars"),
+# before any market was listed. A market keeps the cap it is listed with.
+
+version: 1
+
+chain:
+  name: Solana mainnet
+  genesis: 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d
+  slots_in_epoch: 432000
+
+# One step of every index for each epoch. An epoch is 432,000 slots, about 25 hours at the
+# slot rate of November 2026.
+index:
+  ema_steps: 7            # alpha = 2 / (7 + 1): the first value seeds the average
+  decimals: 6             # every value is a whole number of millionths, rounded down
+  seconds_in_year: 31536000
+
+# Where the reader looks and when. Slot indices count from the first slot of an epoch.
+readings:
+  supply:
+    method: getSupply
+    commitment: finalized
+    why: >-
+      Total supply falls by every lamport that is burned. Two readings inside one epoch,
+      both taken after the epoch's rewards are paid out, differ by exactly what was burned
+      between them.
+    from_slot_index: 4000         # rewards are paid in the first blocks of an epoch
+    min_span_slots: 216000        # the two readings must be at least half an epoch apart
+  clock:
+    account: SysvarC1ock11111111111111111111111111111111
+    why: The time the epoch began, as the chain itself keeps it.
+  epoch_rewards:
+    account: SysvarEpochRewards1111111111111111111111111
+    why: >-
+      The inflation paid for the epoch that has just ended (`total_rewards`). It is read in
+      the next epoch.
+    from_slot_index: 4000
+  stake_history:
+    account: SysvarStakeHistory1111111111111111111111111
+    why: The stake in effect in each recent epoch (`effective`).
+  tips:
+    program: 4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7
+    why: >-
+      Jito's tip distribution program holds one account for each validator and epoch. Once
+      the epoch's root is posted, each account states the tips it holds for that epoch
+      (`max_total_claim`).
+    from_slot_index: 216000       # roots are posted some hours into the next epoch
+    back_epochs: 3                # an epoch that is not final yet is asked again this long
+    root_flag_offset: 72
+    claim_offset: 105
+    epoch_offset_with_root: 137
+    epoch_offset_without_root: 73
+
+cards:
+  - id: SOL-REV-PERP
+    version: 1
+    kind: perp
+    title: Solana fee burn
+    unit: SOL an epoch
+    measure: burn
+    summary: >-
+      The SOL that Solana destroys in an epoch. The burned half of every transaction's base
+      fee is in it, which is 2,500 lamports for each signature, and so is anything else the
+      chain destroys inside the epoch.
+    formula: >-
+      Take the first and the last supply reading inside the epoch, both at slot index 4,000
+      or later and at least 216,000 slots apart. The observation is the fall in total supply
+      between them, times 432,000, divided by the slots between them, in SOL to six decimals
+      rounded down. The index is the 7-step average of the observations, held inside the
+      collar.
+    includes: >-
+      Every lamport destroyed inside the epoch: the burned half of base fees and anything
+      sent to the incinerator.
+    excludes: >-
+      What happens in an epoch's first 4,000 slots, where the epoch's rewards are minted and
+      the validators' admission fee is burned.
+    missing: >-
+      An epoch with no two readings far enough apart has no observation. The index keeps its
+      value and the page says the epoch is missing.
+    replay: >-
+      Supply can be read only at the present slot, so a reading cannot be taken again. Every
+      raw answer is kept with its hash. Counting the signatures in the epoch's blocks and
+      multiplying by 2,500 lamports gives the fee part alone, which is a lower bound on the
+      observation and not a replay of it.
+    collar:
+      floor: "0"
+      cap: "2400"
+      status: approved
+
+  - id: JITO-MEV-PERP
+    version: 1
+    kind: perp
+    title: Jito tips
+    unit: SOL an epoch
+    measure: tips
+    summary: >-
+      The tips paid to validators through Jito in an epoch, before they are shared between
+      validators and stakers.
+    formula: >-
+      Sum `max_total_claim` over every account of the tip distribution program made for the
+      epoch. The observation is that sum in SOL to six decimals rounded down. It is taken
+      once no account of the epoch is still without a root and at least one has one. The
+      index is the 7-step average of the observations, held inside the collar.
+    includes: Tips received by every validator that runs Jito's client, whole.
+    excludes: Priority fees, which are not tips, and the block engine's own share.
+    missing: >-
+      The accounts of an epoch are closed some epochs after it. An epoch whose total was not
+      read in time has no observation, and the index keeps its value.
+    replay: >-
+      Ask the same program for the same epoch's accounts while they are open. After that,
+      the kept raw answer and its hash are what remain.
+    collar:
+      floor: "0"
+      cap: "11000"
+      status: approved
+
+  - id: SOL-APY-PERP
+    version: 1
+    kind: perp
+    title: Solana staking return
+    unit: percent a year
+    measure: apy
+    summary: >-
+      What staked SOL earned in an epoch, from inflation and from Jito tips, as a simple
+      rate a year. It is before any validator's commission and is not compounded.
+    formula: >-
+      Add the epoch's inflation (`total_rewards` of the epoch rewards sysvar, read in the
+      next epoch) and its tips (the observation of JITO-MEV-PERP). Divide by the stake in
+      effect in the epoch (stake history). Multiply by the seconds in a year of 365 days and
+      divide by the seconds the epoch lasted, which is the difference of the clock sysvar's
+      `epoch_start_timestamp` in the next epoch and in this one. The observation is that
+      rate in percent to six decimals rounded down. The index is the 7-step average of the
+      observations, held inside the collar.
+    includes: Inflation paid to validators and stakers together, and all Jito tips.
+    excludes: Priority fees and base fees kept by validators.
+    missing: >-
+      An epoch with any of its four inputs missing has no observation, and the index keeps
+      its value.
+    replay: >-
+      The two stake sysvars and the clock can be read by anyone during the next epoch. After
+      that, the kept raw answers and their hashes are what remain. A program on mainnet
+      could read all three itself.
+    collar:
+      floor: "4.1"
+      cap: "7.2"
+      status: approved
+
+  - id: SOL-BURN-7E
+    version: 1
+    kind: binary
+    title: Solana fee burn over seven epochs
+    unit: SOL
+    measure: burn
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the side that is right about whether the SOL burned
+      over seven named epochs reaches a level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of SOL-REV-PERP. YES is paid if
+      the value is at or above the level, and NO otherwise. Each pair of one YES and one NO
+      is backed by exactly 1.00 test USDC, locked when it is opened.
+    window: >-
+      The seven epochs are named when the contract is listed. The last is the latest epoch
+      whose observation is expected before Friday 16:00 UTC, so a contract settles on a
+      Friday or within a day of it. The epochs are the term, and the Friday is not.
+    level: >-
+      Set when the contract is listed: over the 28 epochs before the window, form the 22
+      sums of seven epochs in a row, and take their median, the mean of the two middle
+      ones, rounded down to six decimals.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, each
+      side takes back what it locked.
+    replay: As SOL-REV-PERP, for each of the seven epochs.
+
+  - id: JITO-TIPS-7E
+    version: 1
+    kind: binary
+    title: Jito tips over seven epochs
+    unit: SOL
+    measure: tips
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the side that is right about whether the tips paid
+      through Jito over seven named epochs reach a level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of JITO-MEV-PERP. YES is paid if
+      the value is at or above the level, and NO otherwise. Each pair of one YES and one NO
+      is backed by exactly 1.00 test USDC, locked when it is opened.
+    window: >-
+      The seven epochs are named when the contract is listed. The last is the latest epoch
+      whose observation is expected before Friday 16:00 UTC. An epoch's tips are final some
+      hours into the next epoch, later than its burn, so this window may end an epoch before
+      the window of SOL-BURN-7E for the same Friday. The epochs are the term, and the Friday
+      is not.
+    level: >-
+      Set when the contract is listed: over the 28 epochs before the window, form the 22
+      sums of seven epochs in a row, and take their median, the mean of the two middle
+      ones, rounded down to six decimals.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, each
+      side takes back what it locked.
+    replay: As JITO-MEV-PERP, for each of the seven epochs.
+
+  - id: SOL-APY-7E
+    version: 1
+    kind: binary
+    title: Solana staking return over seven epochs
+    unit: percent a year, summed over seven epochs
+    measure: apy
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the side that is right about whether the staking
+      return of seven named epochs, added up, reaches a level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of SOL-APY-PERP, each a rate in
+      percent a year. So the value is a sum of seven percentages and is not itself a rate: a
+      value of 42 is a mean return of 6 percent a year over the seven epochs. The level is a
+      sum of the same kind. YES is paid if the value is at or above the level, and NO
+      otherwise. Each pair of one YES and one NO is backed by exactly 1.00 test USDC, locked
+      when it is opened.
+    window: >-
+      The seven epochs are named when the contract is listed. The last is the latest epoch
+      whose observation is expected before Friday 16:00 UTC. An epoch's return needs its
+      tips, which are final some hours into the next epoch, so this window may end an epoch
+      before the window of SOL-BURN-7E for the same Friday. The epochs are the term, and the
+      Friday is not.
+    level: >-
+      Set when the contract is listed: over the 28 epochs before the window, form the 22
+      sums of seven epochs in a row, and take their median, the mean of the two middle
+      ones, rounded down to six decimals. It is a sum of seven percentages, as the value is.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, each
+      side takes back what it locked.
+    replay: As SOL-APY-PERP, for each of the seven epochs.
+
+  - id: SOL-BURN-RANGE-7E
+    version: 1
+    kind: binary
+    levels: 2
+    title: Solana fee burn over seven epochs, a range of three
+    unit: SOL
+    measure: burn
+    window_epochs: 7
+    summary: >-
+      Pays 1.00 test USDC a contract to the one side of three that is right about where the
+      SOL burned over seven named epochs falls: below a lower level, between two levels, or
+      at or above an upper level.
+    formula: >-
+      The value is the sum of the seven epochs' observations of SOL-REV-PERP. LOW is paid if
+      the value is below the lower level. MID is paid if it is at or above the lower level
+      and below the upper. HIGH is paid if it is at or above the upper level. Each contract
+      is backed by exactly 1.00 test USDC, locked when it is opened by the taker and the
+      maker whose quote the taker took, and the whole of it goes to the taker if their side
+      is paid and to the maker if not.
+    window: >-
+      The seven epochs are named when the contract is listed, by the rule of SOL-BURN-7E, so
+      the range and the over and under of one Friday are on the same seven epochs. The
+      epochs are the term, and the Friday is not.
+    level: >-
+      Two levels, set when the contract is listed from the sums SOL-BURN-7E's level is set
+      from: over the 28 epochs before the window, form the 22 sums of seven epochs in a row
+      and put them in rising order. The lower level is the mean of the 7th and the 8th, and
+      the upper level the mean of the 15th and the 16th, each rounded down to six decimals.
+      So about a third of those sums fall on each side. If the two levels come out equal, no
+      contract is listed.
+    missing: >-
+      If any of the seven epochs has no observation when the contract's time runs out, the
+      taker and the maker each take back what they locked.
+    replay: As SOL-REV-PERP, for each of the seven epochs.
+
+  - id: JITO-TIPS-OPT-7E
+    version: 1
+    kind: options
+    title: Options on Jito tips over seven epochs
+    unit: SOL
+    measure: tips
+    window_epochs: 7
+    strikes: 7
+    cap_steps: 4
+    expiries:
+    - {weeks: 0, lead_epochs: 7}
+    - {weeks: 1, lead_epochs: 14}
+    - {weeks: 4, lead_epochs: 35}
+    summary: >-
+      Capped calls and floored puts on the tips paid through Jito over seven named epochs.
+      Each unit holds exactly 1.00 test USDC, locked by the buyer and the writer together
+      when it is opened, and nobody is ever owed more than that.
+    formula: >-
+      The value is the sum of the seven epochs' observations of JITO-MEV-PERP. A strike, a
+      cap and a floor are sums of the same kind, and the page writes each as a mean an
+      epoch, which is the sum divided by seven. A call struck at K and capped at C pays
+      nothing if the value is at or below K, the whole 1.00 if it is at or above C, and in
+      between the share (value - K) / (C - K) of it, rounded down to the token's smallest
+      unit. A put struck at K and floored at F pays nothing at or above K, the whole 1.00
+      at or below F, and in between the share (K - value) / (K - F), which takes whatever
+      the rounding leaves. What a unit does not pay the buyer it pays the writer.
+    window: >-
+      A chain is named for a Friday: this one, the next, and the one four weeks on. Its
+      seven epochs are the ones a contract of JITO-TIPS-7E for that Friday would name: the
+      last is the latest epoch whose observation is expected before Friday 16:00 UTC. The
+      epochs are the term, and the Friday is not.
+    strike: >-
+      Set from the 28 epochs that end at the chain's strike epoch, which is 7 epochs before
+      its last epoch for this Friday's chain, 14 for next Friday's and 35 for the chain four
+      weeks on. Form the 22 sums of seven epochs in a row, oldest first. The money is the
+      newest of them, the sum of the seven epochs that end at the strike epoch. The move is
+      the 8th smallest of the 15 differences, taken without sign, between each sum and the
+      sum seven epochs after it. The step is the move divided by seven, rounded down to a
+      millionth and then to its two leading digits. The middle strike, as a mean an epoch,
+      is the multiple of the step nearest to the money divided by seven, the upper one if
+      two are as near. The seven strikes are the middle one and three steps either side.
+      Each call is capped four steps above its strike and each put floored four steps below
+      it. A put whose floor would be below nothing is not made. If the step comes out as
+      nothing, no chain is made.
+    missing: >-
+      If any of the seven epochs has no observation when a contract's time runs out, the
+      buyer and the writer each take back what they locked.
+    replay: As JITO-MEV-PERP, for each of the seven epochs.
+
+  - id: SOL-APY-OPT-7E
+    version: 1
+    kind: options
+    title: Options on the Solana staking return over seven epochs
+    unit: percent a year, summed over seven epochs
+    measure: apy
+    window_epochs: 7
+    strikes: 7
+    cap_steps: 4
+    expiries:
+    - {weeks: 0, lead_epochs: 7}
+    - {weeks: 1, lead_epochs: 14}
+    - {weeks: 4, lead_epochs: 35}
+    summary: >-
+      Capped calls and floored puts on the staking return of seven named epochs. Each unit
+      holds exactly 1.00 test USDC, locked by the buyer and the writer together when it is
+      opened, and nobody is ever owed more than that.
+    formula: >-
+      The value is the sum of the seven epochs' observations of SOL-APY-PERP, each a rate in
+      percent a year. So the value is a sum of seven percentages and is not itself a rate. A
+      strike, a cap and a floor are sums of the same kind, and the page writes each as a
+      mean an epoch, which is the sum divided by seven and is a rate. A call struck at K and
+      capped at C pays nothing if the value is at or below K, the whole 1.00 if it is at or
+      above C, and in between the share (value - K) / (C - K) of it, rounded down to the
+      token's smallest unit. A put struck at K and floored at F pays nothing at or above K,
+      the whole 1.00 at or below F, and in between the share (K - value) / (K - F), which
+      takes whatever the rounding leaves. What a unit does not pay the buyer it pays the
+      writer.
+    window: >-
+      A chain is named for a Friday: this one, the next, and the one four weeks on. Its
+      seven epochs are the ones a contract of SOL-APY-7E for that Friday would name: the
+      last is the latest epoch whose observation is expected before Friday 16:00 UTC. The
+      epochs are the term, and the Friday is not.
+    strike: >-
+      Set from the 28 epochs that end at the chain's strike epoch, which is 7 epochs before
+      its last epoch for this Friday's chain, 14 for next Friday's and 35 for the chain four
+      weeks on. Form the 22 sums of seven epochs in a row, oldest first. The money is the
+      newest of them, the sum of the seven epochs that end at the strike epoch. The move is
+      the 8th smallest of the 15 differences, taken without sign, between each sum and the
+      sum seven epochs after it. The step is the move divided by seven, rounded down to a
+      millionth and then to its two leading digits. The middle strike, as a mean an epoch,
+      is the multiple of the step nearest to the money divided by seven, the upper one if
+      two are as near. The seven strikes are the middle one and three steps either side.
+      Each call is capped four steps above its strike and each put floored four steps below
+      it. A put whose floor would be below nothing is not made. If the step comes out as
+      nothing, no chain is made.
+    missing: >-
+      If any of the seven epochs has no observation when a contract's time runs out, the
+      buyer and the writer each take back what they locked.
+    replay: As SOL-APY-PERP, for each of the seven epochs.
+
+# The house's quoting settings for the three perps. Starting values: the weather perps'
+# settings of configs/markets.yaml on 28 November 2026. They are settings, not measurements.
+quoting:
+  risk_aversion: 0.1
+  fill_decay: 6
+  arrival: 1.0
+  min_half_spread_moves: 0.25
+  max_inventory: 20
+  convex_inventory: 10
+  slot_cap: 8
+  surge: 3.0
+
+# The contracts: which cards may be listed, how the house prices a side, and how a contract
+# is scheduled. They are settings of the services, to be judged against docs/zkpi_binary.md.
+# They are no part of a card, and changing one changes no card's hash.
+binary:
+  # The contract cards that may be listed and quoted on chain. A contract card that is not
+  # named here is proposed: it is priced, measured on history and shown as proposed, and the
+  # file for the chain services marks each of its contracts as not to be listed and gives no
+  # price for it. Ben approves a card by adding it to this list. A card of options is
+  # approved the same way, by adding it here: none is.
+  listed:
+  - SOL-BURN-7E
+  min_samples: 20                 # past cases a price is made from, or there is no quote
+  half_spread: "0.06"             # each side is offered at its probability plus this
+  least_price: "0.03"             # no side is offered below this, or above one less it
+  quote_units: 500                # the most units one quote names
+  quote_slots: 150                # how long a quote is good for: about 30 seconds
+  observation_lag_seconds: 21600  # from an epoch's end to its observation being final
+  least_open_seconds: 86400       # a contract is listed only if entries stay open this long
+  timeout_epochs: 4               # after its window, before a contract pays back
+  # What a card sets apart from the settings above. The reader asks for an epoch's tips from
+  # half an epoch into the next one, which is about 13 hours. It runs every three hours, and
+  # a posted value is final after a challenge window of two. So the tips, and the staking
+  # return that needs them, are given 20 hours. A setting, and not a measurement.
+  cards:
+    JITO-TIPS-7E:
+      observation_lag_seconds: 72000
+    SOL-APY-7E:
+      observation_lag_seconds: 72000
+
+# The options: how the house prices a side of one and how a chain is scheduled. Settings of
+# the services, to be judged against docs/zkpi_options.md, and no part of a card. Whether a
+# card of options may be listed is said in `binary.listed` above, with the contract cards.
+# How many units a quote names and how long it is good for are the contracts' settings too.
+option:
+  min_samples: 20                 # past cases a price is made from, or there is no quote
+  half_spread: "0.06"             # each side is offered at its expected share plus this
+  least_price: "0.03"             # no side is offered below this, or above one less it
+  # Both cards need an epoch's tips, which the reader has about 20 hours after the epoch.
+  observation_lag_seconds: 72000
+  least_open_seconds: 86400       # a chain is listed only if entries stay open this long
+  # A chain is listed up to five weeks before it settles, and its times become slots at the
+  # slot time of the day it is listed. Ten epochs leave room for the slots to run faster.
+  timeout_epochs: 10
+
+# Each index's number in `program/kpi`. A number is never given to another index.
+onchain:
+  indices:
+    SOL-REV-PERP: 1
+    JITO-MEV-PERP: 2
+    SOL-APY-PERP: 3
+
+# How the price file's margin move is made: the larger of the measured move of the index in
+# one step and this share of the index. With margins of 20 and 5 moves in the numbers file,
+# that is 20% and 5% of notional where the measured move is the smaller.
+margin:
+  move_share_of_index: "0.01"
+  initial_moves: 20
+  maintenance_moves: 5
+
+# What a protocol collects, counted exactly. Ben's rule of 29 November 2026: "I cant use an
+# estimate for a settlement, it needs to be exact". So each measure here is counted from every
+# transaction of the account a protocol collects into: `listed` are the accounts whose
+# transactions are all read, and `counted` the accounts whose change in each one is added up.
+# A transaction states every balance before and after it, so the sum is exact and anyone can
+# read the same transactions and get the same figure. docs/zkpi_stage2.md, section 3.10, says
+# how each account was found. These are settings of the reader and no part of a card that is
+# live: no hash of the three first cards covers them.
+collected:
+  mints:
+    WSOL: So11111111111111111111111111111111111111112
+    USDC: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+    JUP: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+    JitoSOL: J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn
+    BNSOL: BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85
+    INF: 5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm
+  measures:
+    pump_sol:
+      title: SOL collected by Pump.fun
+      unit: SOL
+      decimals: 9
+      why: >-
+        Pump.fun's fee program pays each trade's protocol fee to one of eight fee recipients.
+        One collector empties all eight through the fee program every few minutes. What the
+        eight lose in those transactions, in SOL and in wrapped SOL, is what Pump.fun
+        collected.
+      listed:
+      - C1oVomP6h1TbAyP9KETVFFhgVYXw2KrUsnLvwDQSC5r9
+      counted:
+      - 2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp
+      - DrcDxWxLi3i7Yd7cTyCyd44DE7pwS9BvFxSsPx1c7XTv
+      - EAN7utdjyxhKVaqA69DRyxW5ffBhnidRZfifmfhwUgPm
+      - Fso3Ggq2Um1pQT6Uzq8wDicgRh62vANYZUT8uqJd2fXh
+      - BWNNnhN6id5j71h5wfkzmXjnV2fgF9zA61FqGJJjnakw
+      - Eh7hTLi6iMbT55jAEYVgtN5QaSb6z9Ytzwxs2LGG5qg4
+      - 3Mqk6qHEj7r3TFNFYjCP85a5venbp2mefYQTSKVVchBC
+      - A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ
+      direction: out
+      native: true
+      mints: [WSOL]
+      invokes: pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ
+    axiom_sol:
+      title: SOL collected by Axiom
+      unit: SOL
+      decimals: 9
+      why: >-
+        Axiom's twenty fee wallets take each trade's fee in SOL and send what they hold to one
+        collector about every twenty minutes. What the collector gains in a transaction that a
+        fee wallet signed is what Axiom collected, before any cashback or referral is paid.
+      listed:
+      - F8g3GFfCCaZjDfSAUAW3oESposRCKnf7mom7vW7mJ1VB
+      counted:
+      - F8g3GFfCCaZjDfSAUAW3oESposRCKnf7mom7vW7mJ1VB
+      direction: in
+      native: true
+      mints: []
+      signed_by:
+      - 7LCZckF6XXGQ1hDY6HFXBKWAtiUgL9QY5vj1C4Bn1Qjj
+      - 4V65jvcDG9DSQioUVqVPiUcUY9v6sb6HKtMnsxSKEz5S
+      - CeA3sPZfWWToFEBmw5n1Y93tnV66Vmp8LacLzsVprgxZ
+      - AaG6of1gbj1pbDumvbSiTuJhRCRkkUNaWVxijSbWvTJW
+      - 7oi1L8U9MRu5zDz5syFahsiLUric47LzvJBQX6r827ws
+      - 9kPrgLggBJ69tx1czYAbp7fezuUmL337BsqQTKETUEhP
+      - DKyUs1xXMDy8Z11zNsLnUg3dy9HZf6hYZidB6WodcaGy
+      - 4FobGn5ZWYquoJkxMzh2VUAWvV36xMgxQ3M7uG1pGGhd
+      - 76sxKrPtgoJHDJvxwFHqb3cAXWfRHFLe3VpKcLCAHSEf
+      - H2cDR3EkJjtTKDQKk8SJS48du9mhsdzQhy8xJx5UMqQK
+      - 8m5GkL7nVy95G4YVUbs79z873oVKqg2afgKRmqxsiiRm
+      - 4kuG6NsAFJNwqEkac8GFDMMheCGKUPEbaRVHHyFHSwWz
+      - 8vFGAKdwpn4hk7kc1cBgfWZzpyW3MEMDATDzVZhddeQb
+      - 86Vh4XGLW2b6nvWbRyDs4ScgMXbuvRCHT7WbUT3RFxKG
+      - DZfEurFKFtSbdWZsKSDTqpqsQgvXxmESpvRtXkAdgLwM
+      - 5L2QKqDn5ukJSWGyqR4RPvFvwnBabKWqAqMzH4heaQNB
+      - DYVeNgXGLAhZdeLMMYnCw1nPnMxkBN7fJnNpHmizTrrF
+      - Hbj6XdxX6eV4nfbYTseysibp4zZJtVRRPn2J3BhGRuK9
+      - 846ah7iBSu9ApuCyEhA5xpnjHHX7d4QJKetWLbwzmJZ8
+      - 5BqYhuD4q1YD3DMAYkc1FeTu9vqQVYYdfBAmkZjamyZg
+    raydium_usdc:
+      title: USDC paid to Raydium's treasury
+      unit: USDC
+      decimals: 6
+      why: >-
+        Raydium's documents name two USDC accounts of its treasury, which two wallets of
+        Raydium's pay the treasury's share of the swap fees into about hourly. What either
+        account gains in a transaction one of those two wallets signed is counted. A
+        payment out counts as nothing, and so does USDC that anyone else sends in, so that
+        nobody can move the figure by a gift.
+      listed:
+      - CHynyGLd4fDo35VP4yftAZ9724Gt49uXYXuqmdWtt68F
+      - FS3HipLdf13nhaeN9NhRfGr1cnH84GdNEam3WHhUXVYJ
+      counted:
+      - CHynyGLd4fDo35VP4yftAZ9724Gt49uXYXuqmdWtt68F
+      - FS3HipLdf13nhaeN9NhRfGr1cnH84GdNEam3WHhUXVYJ
+      direction: in
+      native: false
+      mints: [USDC]
+      signed_by:
+      - FundHfY8oo8J9KYGyfXFFuQCHe7Z1VBNmsj84eMcdYs4
+      - FUNDduJTA7XcckKHKfAoEnnhuSud2JUCUZv6opWEjrBU
+    jupiter_jup:
+      title: JUP bought back by Jupiter
+      unit: JUP
+      decimals: 6
+      why: >-
+        Jupiter turns part of its revenue into JUP and holds it in one account, paid in by
+        two wallets of Jupiter's: its revenue collector and its sweeper. What the account
+        gains in a transaction one of those two signed is the JUP bought back. JUP that
+        leaves it counts as nothing, and so does JUP that anyone else sends in.
+      listed:
+      - DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T
+      counted:
+      - DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T
+      direction: in
+      native: false
+      mints: [JUP]
+      signed_by:
+      - 7JQeyNK55fkUPUmEotupBFpiBGpgEQYLe8Ht1VdSfxcP
+      - 3rA996DAZe5G67HWbC4jdyYPLeNptLXuybtLnx6dvkxn
+
+    # The measures below were found on 30 November 2026, for the thirty Solana protocols
+    # that earn the most (docs/zkpi_stage2.md, section 11). Each account was found from a
+    # public pointer and then read on chain. Their sizes are not yet counted over a history.
+    collector_crypt_bank_usdc:
+      title: USDC the Collector Crypt gacha wallet sends to its bank
+      unit: USDC
+      decimals: 6
+      why: >-
+        The gacha wallet takes pack payments and pays card buybacks, and about twenty times a
+        day it sends 10,000 USDC of what is left to the team's bank vault. Counted: what the
+        bank's USDC account gains in a transaction the gacha wallet signed. Not counted: the
+        marketplace fee paid into the same account, gifts, the other chains and the card rail.
+      listed:
+      - 8YgmKPVmnnf4emLHVTbbyJKDXBLHWnf6NoajF6ELQRZK
+      counted:
+      - 8YgmKPVmnnf4emLHVTbbyJKDXBLHWnf6NoajF6ELQRZK
+      direction: in
+      native: false
+      mints: [USDC]
+      signed_by:
+      - GachaNgyXTU3zFogQ8Z5jR2BLXs8215X2AtEH18VxJq3
+    beezie_swap_usdc:
+      title: USDC swap fee paid to Beezie on Solana
+      unit: USDC
+      decimals: 6
+      why: >-
+        When a player swaps a won card back, the claw's manager wallet pays the buyback and 6%
+        of it goes to Beezie's fee account, about a thousand times a day. Counted: what the fee
+        account gains in a transaction the manager wallet signed. Not counted: the plays
+        themselves, the marketplace cut, Base.
+      listed:
+      - HEcN54bX5HH2H6V5sQP6TX8ZbFJ7Aa1xr7krB6XTqWuf
+      counted:
+      - HEcN54bX5HH2H6V5sQP6TX8ZbFJ7Aa1xr7krB6XTqWuf
+      direction: in
+      native: false
+      mints: [USDC]
+      invokes: BZCjgSRmWWGijSDrSBEzx47Yx9WTvqrhWCff5kVA7VsM
+      signed_by:
+      - 5JBxgSMDiuzFviPvmhScxo8FbJgTkWS6PDy77qsDNmeQ
+    nullmask_sol:
+      title: SOL swept from Nullmask's pool to its fee treasury
+      unit: SOL
+      decimals: 9
+      why: >-
+        The pool keeps its 0.5% fees in its own vault until SweepProtocolFees moves them to the
+        treasury, once every day or three. Counted: SOL the treasury gains in a transaction with
+        a top-level instruction of the pool program. Not counted: fees bridged in from other
+        chains, fees taken in tokens, the ZEC rewards.
+      listed:
+      - 2Xkx9CgdeTiHNZ9Fb5nmjQsGK6TbbJkenVZnvrKC8x1w
+      counted:
+      - 2Xkx9CgdeTiHNZ9Fb5nmjQsGK6TbbJkenVZnvrKC8x1w
+      direction: in
+      native: true
+      mints: []
+      invokes: Ee6we6Bnbok55FzHfa8fU8td7NDwbKa1qgLehP4iH1Uj
+    trojan_sol:
+      title: SOL swept from Trojan's fee wallets to its two collectors
+      unit: SOL
+      decimals: 9
+      why: >-
+        Trojan's bot fee wallet sends what it keeps to one collector at 00:01 and 12:01 UTC, and
+        its five Terminal fee wallets send to a second collector at 00:01 UTC. This counts what
+        the two collectors gain in transactions one of those six wallets signed. Cashback and
+        referral payouts are made from the bot wallet before the sweep and are not in it. Fees
+        taken in USDC and USD1 are not counted.
+      listed:
+      - DrXMnPrFSiHA4JKKrSktTbAFrfvQCixHKvD7zGHxkzJP
+      - 8bQaRpmZxPgCNg5o9F9NZfpzqGGfXem5gmbh1xm9jRAS
+      counted:
+      - DrXMnPrFSiHA4JKKrSktTbAFrfvQCixHKvD7zGHxkzJP
+      - 8bQaRpmZxPgCNg5o9F9NZfpzqGGfXem5gmbh1xm9jRAS
+      direction: in
+      native: true
+      mints: []
+      signed_by:
+      - 9yMwSPk9mrXSN7yDHUuZurAh1sjbJsfpUqjZ7SvVtdco
+      - 92Med3qeK7duC5iiYsHX38H2f2twJfRsSx93oNrza2VH
+      - 2jwHNxavSoMZMEDbT1eV9PcPt5dDcayCqM6MkgaPpmWQ
+      - 65gDv7pZQCZELsNpNYSFEBtNFpWZAbxmRFB6BGMqFkHH
+      - BWgb8wR1FEGiu1jCDSKuHKf752W27b4iN6SvoNCiK4qp
+      - 8jgg7moFJkHyTtAv9M6RBSPMp2oXeXhuiUMKW8YbYCWn
+    dexscreener_sol:
+      title: SOL paid to DEX Screener through its payment program
+      unit: SOL
+      decimals: 9
+      why: >-
+        Projects pay DEX Screener for token profiles and boosts through one payment program, in
+        SOL or USDC, into three wallets that see about 450 transactions a day between them. This
+        counts the SOL the three gain in transactions whose top-level instruction is that
+        program: 99% of what the buyer paid, the processor keeping 1%. Payments in USDC are the
+        second measure, and payments on other chains are not on Solana.
+      listed:
+      - 23vEM5NAmK68uBHFM52nfNtZn7CgpHDSmAGWebsjg5ft
+      - AJENSD55ZJBwipZnEf7UzW2pjxex1cV2jSKPz7aMwJo5
+      - 21wG4F3ZR8gwGC47CkpD6ySBUgH9AABtYMBWFiYdTTgv
+      counted:
+      - 23vEM5NAmK68uBHFM52nfNtZn7CgpHDSmAGWebsjg5ft
+      - AJENSD55ZJBwipZnEf7UzW2pjxex1cV2jSKPz7aMwJo5
+      - 21wG4F3ZR8gwGC47CkpD6ySBUgH9AABtYMBWFiYdTTgv
+      direction: in
+      native: true
+      mints: []
+      invokes: ENicYBBNZQ91toN7ggmTxnDGZW14uv9UkumN7XBGeYJ4
+    dexscreener_usdc:
+      title: USDC paid to DEX Screener through its payment program
+      unit: USDC
+      decimals: 6
+      why: >-
+        The same three wallets and the same payment program, counting the USDC they gain.
+      listed:
+      - 23vEM5NAmK68uBHFM52nfNtZn7CgpHDSmAGWebsjg5ft
+      - AJENSD55ZJBwipZnEf7UzW2pjxex1cV2jSKPz7aMwJo5
+      - 21wG4F3ZR8gwGC47CkpD6ySBUgH9AABtYMBWFiYdTTgv
+      counted:
+      - 23vEM5NAmK68uBHFM52nfNtZn7CgpHDSmAGWebsjg5ft
+      - AJENSD55ZJBwipZnEf7UzW2pjxex1cV2jSKPz7aMwJo5
+      - 21wG4F3ZR8gwGC47CkpD6ySBUgH9AABtYMBWFiYdTTgv
+      direction: in
+      native: false
+      mints: [USDC]
+      invokes: ENicYBBNZQ91toN7ggmTxnDGZW14uv9UkumN7XBGeYJ4
+    phantom_sol:
+      title: SOL swept hourly from Phantom's swap fee wallet to its collector
+      unit: SOL
+      decimals: 9
+      why: >-
+        Phantom's swap fees land in one busy fee wallet. Every hour that wallet sends the native
+        SOL and the wrapped SOL it took in to one collector, in two transactions it signs. This
+        counts what the collector gains in SOL and wrapped SOL in transactions the fee wallet
+        signed. Fees swept in USDC are the second measure. Fees in other tokens, and the fees of
+        Phantom's second fee wallet, are not counted.
+      listed:
+      - ECHhYtSogLASVDZ8NTg1w7oCo2aeJGnNu4pDNvorwB9a
+      - 6iALDRKVH7JFCJKbRxu9iDvTLYa97RgQttNm6mvACqeo
+      counted:
+      - ECHhYtSogLASVDZ8NTg1w7oCo2aeJGnNu4pDNvorwB9a
+      direction: in
+      native: true
+      mints: [WSOL]
+      signed_by:
+      - 9yj3zvLS3fDMqi1F8zhkaWfq8TZpZWHe6cz1Sgt7djXf
+    phantom_usdc:
+      title: USDC swept hourly from Phantom's swap fee wallet to its collector
+      unit: USDC
+      decimals: 6
+      why: >-
+        The same hourly sweep, in USDC: what the collector's USDC account gains in transactions
+        the fee wallet signed.
+      listed:
+      - CW2X6FpEaEryxKFzrtsePEsmKYccuDHi7byF7samNtp3
+      counted:
+      - ECHhYtSogLASVDZ8NTg1w7oCo2aeJGnNu4pDNvorwB9a
+      direction: in
+      native: false
+      mints: [USDC]
+      signed_by:
+      - 9yj3zvLS3fDMqi1F8zhkaWfq8TZpZWHe6cz1Sgt7djXf
+    meteora_usdc:
+      title: USDC claimed to Meteora's treasury
+      unit: USDC
+      decimals: 6
+      why: >-
+        Meteora's operator claims the protocol's share of swap fees from DLMM, DAMM v2 and
+        bonding curve pools about hourly, sells what is not USDC or SOL for USDC, and pays the
+        treasury. Counted is what the treasury's USDC account gains in the operator's
+        transactions. Fees claimed in SOL are the other measure, and fees not yet claimed are
+        not counted.
+      listed:
+      - DVGuLyC4H1fKt1U8oMC1U8sWKyxt2c81PiwGzYtocLc4
+      counted:
+      - DVGuLyC4H1fKt1U8oMC1U8sWKyxt2c81PiwGzYtocLc4
+      direction: in
+      native: false
+      mints: [USDC]
+      invokes: pFee3tb7qh5z53jRF4PbLwmNd148Q8ypLNZbqsMeinA
+      signed_by:
+      - Gb1R1LK1qPmLmc9YX9Qh1QUYw3gUbd4Um19nA1oxURkC
+    meteora_sol:
+      title: SOL claimed to Meteora's treasury
+      unit: SOL
+      decimals: 9
+      why: >-
+        The same operator claims protocol fees that are in wrapped SOL straight to the
+        treasury's wrapped SOL account. Counted is what that account gains, as a token amount,
+        in the operator's transactions.
+      listed:
+      - CcACAw2FNna7CNyKL5dcBWCJTBEzDfjqQzmuNCPHPDsg
+      counted:
+      - CcACAw2FNna7CNyKL5dcBWCJTBEzDfjqQzmuNCPHPDsg
+      direction: in
+      native: false
+      mints: [WSOL]
+      invokes: pFee3tb7qh5z53jRF4PbLwmNd148Q8ypLNZbqsMeinA
+      signed_by:
+      - Gb1R1LK1qPmLmc9YX9Qh1QUYw3gUbd4Um19nA1oxURkC
+    orca_usdc:
+      title: USDC that Orca's fee collector pays out
+      unit: USDC
+      decimals: 6
+      why: >-
+        Orca's fee collector takes the protocol's share of swap fees from the pools, sells it
+        all for USDC, and each hour pays the USDC out: 80% to the treasury, 10% to buy ORCA for
+        xORCA stakers and 10% to a buyback account. Counted is what its USDC account loses in
+        transactions it signed. Tokens it has not yet sold are not counted.
+      listed:
+      - 3iam381oRaKd27DMyktJExEgxBd1TKTitsvHFqHewnKs
+      counted:
+      - 3iam381oRaKd27DMyktJExEgxBd1TKTitsvHFqHewnKs
+      direction: out
+      native: false
+      mints: [USDC]
+      signed_by:
+      - CRQd5wvbf6FKVmjHC7on8w4pzFPzudij2BKXRcMCu7aK
+    gmx_sol_usdc:
+      title: USDC fees claimed by GMX-Solana's treasury
+      unit: USDC
+      decimals: 6
+      why: >-
+        A keeper claims the treasury's share of trading and swap fees from each market into the
+        treasury program's receiver, many times a day. Counted is what the receiver's USDC
+        account gains in the keeper's transactions that call the treasury program. Fees claimed
+        in other tokens are not counted.
+      listed:
+      - D3HijdZ9GrYJS1G5KzY9QbQTAcoTXU5KCWfyYL2kN5G8
+      counted:
+      - D3HijdZ9GrYJS1G5KzY9QbQTAcoTXU5KCWfyYL2kN5G8
+      direction: in
+      native: false
+      mints: [USDC]
+      invokes: GTuvYD5SxkTq4FLG6JV1FQ5dkczr1AfgDcBHaFsBdtBg
+      signed_by:
+      - 5xYnGMAj62B1uFSRCeAygDDYcHM9iBHTJABmwzfSNPGo
+    bonkfun_sol:
+      title: Wrapped SOL that BONK.fun claims from its LaunchLab fee vaults
+      unit: SOL
+      decimals: 9
+      why: >-
+        BONK.fun's platform fee on coins quoted in SOL gathers in LaunchLab vaults, and
+        BONK.fun's fee wallet empties them about 30 times a day. Counts what the vaults lose in
+        that wallet's own transactions, before the fifth it rebates to creators. Fees on coins
+        quoted in USD1, BONK and other tokens are not counted here.
+      listed:
+      - YvWXoyyRpD5fPVZHZV6SY8NS1nuTFmyewxudD3mwuE3
+      counted:
+      - 56XVRVAsgWv6ADaxzoNnbL38LMoWKM5WiSAhrAWUbd2p
+      direction: out
+      native: false
+      mints: [WSOL]
+      signed_by:
+      - YvWXoyyRpD5fPVZHZV6SY8NS1nuTFmyewxudD3mwuE3
+    ore_vaulted_sol:
+      title: SOL the ORE treasury takes from each round
+      unit: SOL
+      decimals: 9
+      why: >-
+        Every round of ORE's mining game ends with one Reset transaction, about every 78
+        seconds, which pays a tenth of the losing squares' SOL to the treasury. Read at the
+        admin fee collector, which every Reset names and nothing else does. The 1% admin fee is
+        not counted, nor is anything sent to the treasury outside a Reset.
+      listed:
+      - DyB4Kv6V613gp2LWQTq1dwDYHGKuUEoDHnCouGUtxFiX
+      counted:
+      - 45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG
+      direction: in
+      native: true
+      mints: []
+      invokes: oreV3EG1i9BEgiAJ8b177Z2S2rMarzak4NMv1kULvWv
+    ore_buyback_sol:
+      title: SOL the ORE treasury spends on buying ORE back
+      unit: SOL
+      decimals: 9
+      why: >-
+        About every five minutes ORE's buyback wallet takes some 4.6 SOL out of the treasury:
+        85% is swapped for ORE, of which nine tenths are burned and one tenth goes to stakers,
+        and 15% goes to ORE's liquidity manager. Read at the liquidity manager's wallet, which
+        every such transaction pays. Counts the treasury's own SOL only, not its wrapped SOL,
+        which comes and goes inside the same transaction.
+      listed:
+      - Ag3AkRaEbqu3yEVibhEQsgEAxoLrC2MyEcxSEXRxfCuu
+      counted:
+      - 45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG
+      direction: out
+      native: true
+      mints: []
+      signed_by:
+      - HNWhK5f8RMWBqcA7mXJPaxdTPGrha3rrqUrri7HSKb3T
+    bonkbot_sol:
+      title: SOL paid to BONKbot's fee wallet
+      unit: SOL
+      decimals: 9
+      why: >-
+        Every trade made through BONKbot pays 1% to one wallet in the same transaction, in SOL
+        on a buy and wrapped SOL on a sell, about 3,200 times a day. Counts all that wallet
+        gains. The referral rewards it later pays out are not taken off, and anything anyone
+        sends it counts.
+      listed:
+      - ZG98FUCjb8mJ824Gbs6RsgVmr1FhXb2oNiJHa2dwmPd
+      counted:
+      - ZG98FUCjb8mJ824Gbs6RsgVmr1FhXb2oNiJHa2dwmPd
+      direction: in
+      native: true
+      mints: [WSOL]
+    jito_pool_fee_jitosol:
+      title: JitoSOL minted to the Jito stake pool's fee account
+      unit: JitoSOL
+      decimals: 9
+      why: >-
+        The stake pool program mints 4% of each epoch's rewards (inflation and MEV) to the
+        pool's manager fee account as JitoSOL, once an epoch in UpdateStakePoolBalance, and pays
+        the 0.1% withdrawal fee into the same account. Counted: what the fee account gains in a
+        transaction with a top-level instruction of the stake pool program. Not counted:
+        withdrawal fees paid through another program (the Interceptor, a router), the
+        Interceptor's own fees, what the Boost program deposits there, TipRouter and block
+        engine fees, JTX fees.
+      listed:
+      - 8yoigZfzZ1nNaadumY9uPVD118225UYHTDpmjpr2nrSa
+      counted:
+      - 8yoigZfzZ1nNaadumY9uPVD118225UYHTDpmjpr2nrSa
+      direction: in
+      native: false
+      mints: [JitoSOL]
+      invokes: SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy
+    bnsol_pool_fee:
+      title: BNSOL minted to the Binance stake pool's fee account
+      unit: BNSOL
+      decimals: 9
+      why: >-
+        The stake pool program mints 10% of each epoch's rewards to the pool's manager fee
+        account as BNSOL, once an epoch in UpdateStakePoolBalance, and pays the 0.1% withdrawal
+        fee into the same account. Counted: what the fee account gains in a transaction with a
+        top-level instruction of the stake pool program. Not counted: withdrawal fees paid
+        through another program, of which Binance's own wrapper is the largest.
+      listed:
+      - 3ZC6mkJr9hnFSrVHzXXcPopw3SArgKGm8agcah1vhy2Z
+      counted:
+      - 3ZC6mkJr9hnFSrVHzXXcPopw3SArgKGm8agcah1vhy2Z
+      direction: in
+      native: false
+      mints: [BNSOL]
+      invokes: SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy
+    marinade_bond_fee_sol:
+      title: SOL claimed from validators' bonds into Marinade's two fee accounts
+      unit: SOL
+      decimals: 9
+      why: >-
+        Validators bid for Marinade's stake and pay from their bonds. Each epoch the validator
+        bonds program settles those payments, and Marinade's cut of each settlement is claimed
+        into two stake accounts that hold SOL and are not delegated: one of the DAO's wallet,
+        one of the wallet that buys back MNDE. About 140 claims a day into the first. Counted:
+        what the two accounts gain in a transaction with a top-level instruction of the
+        validator bonds program. Not counted: the 0.2% unstake fees, which stay in the mSOL
+        pool, and the treasury's cut of instant unstakes, which is dust.
+      listed:
+      - 3gCd7H4P86p962xkwL261NqxUuBSuNJhTEz59v4e8qQC
+      - Uc5ioGWnSes4UxWGnTPLHukbr8HspWHqEVn2B1hSamK
+      counted:
+      - 3gCd7H4P86p962xkwL261NqxUuBSuNJhTEz59v4e8qQC
+      - Uc5ioGWnSes4UxWGnTPLHukbr8HspWHqEVn2B1hSamK
+      direction: in
+      native: true
+      mints: []
+      invokes: vBoNdEvzMrSai7is21XgVYik65mqtaKXuSdMBJ1xkW4
+    marinade_fee_withdrawn_sol:
+      title: SOL withdrawn by Marinade's two fee wallets from their fee accounts
+      unit: SOL
+      decimals: 9
+      why: >-
+        Once a day each wallet withdraws from its fee stake account what the bonds program paid
+        in. Counted: what either wallet gains in a transaction it signed that has a top-level
+        instruction of the stake program. The swaps to mSOL and to MNDE that follow lose SOL and
+        so are not counted.
+      listed:
+      - mDAo14E6YJfEHcVZLcc235RVjviypmKMhftq7jeiLJz
+      - BBaQsiRo744NAYaqL3nKRfgeJayoqVicEQsEnLpfsJ6x
+      counted:
+      - mDAo14E6YJfEHcVZLcc235RVjviypmKMhftq7jeiLJz
+      - BBaQsiRo744NAYaqL3nKRfgeJayoqVicEQsEnLpfsJ6x
+      direction: in
+      native: true
+      mints: []
+      invokes: Stake11111111111111111111111111111111111111
+      signed_by:
+      - mDAo14E6YJfEHcVZLcc235RVjviypmKMhftq7jeiLJz
+      - BBaQsiRo744NAYaqL3nKRfgeJayoqVicEQsEnLpfsJ6x
+    sanctum_infinity_fee_inf:
+      title: INF minted to Sanctum as Infinity's protocol fee
+      unit: INF
+      decimals: 9
+      why: >-
+        Infinity keeps 5% of the pool's yield for Sanctum as a running total in its pool state.
+        Once an epoch, at the first full hour after the epoch starts, Sanctum's beneficiary key
+        calls the controller's withdrawProtocolFeesV2, which mints the total as INF to the
+        beneficiary's INF account and sets the total to zero. Counted: what that account gains
+        in a transaction the beneficiary signed with a top-level instruction of the controller.
+      listed:
+      - etRLqizPcnGKa31iy3V9okmEf5Ue9C3EnrWg6g6Kmqe
+      counted:
+      - etRLqizPcnGKa31iy3V9okmEf5Ue9C3EnrWg6g6Kmqe
+      direction: in
+      native: false
+      mints: [INF]
+      invokes: 5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx
+      signed_by:
+      - 2APFNdwEd3ymNhc1mG2iv5bT8vUB1nRvLf9yWnDJb91c

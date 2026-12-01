@@ -1,0 +1,13 @@
+{"body":{},"seq":0,"source":"timer","ts":1794300000000000000,"type":"clock.tick"}
+{"body":{"model":"ecmwf_ifs025","path":"runs/ecmwf_ifs025/2026111000.csv.gz","run":"2026-11-10T00:00:00Z","sha256":"0000000000000000000000000000000000000000000000000000000000000000"},"seq":1,"source":"feed","ts":1794300001000000000,"type":"forecast.run"}
+{"body":{"issue":"2026-11-10","path":"reports/fair_values.json","rows":310,"sha256":"1111111111111111111111111111111111111111111111111111111111111111"},"seq":2,"source":"pricing","ts":1794300002000000000,"type":"price.file"}
+{"body":{"bundle":true,"issue":"2026-11-10","markets":"all","sequence":1,"tip_lamports":10000},"seq":3,"source":"maker","ts":1794300002000000000,"type":"action.publish_update"}
+{"body":{"bundles":true,"slot":301000001},"seq":4,"source":"chain","ts":1794300003000000000,"type":"chain.slot"}
+{"body":{"sequence":1,"slot":301000001},"seq":5,"source":"chain","ts":1794300003000000000,"type":"chain.update_landed"}
+{"body":{"lots":"2.000","market":"dallas_tavg","price":"13.712345","priority":false,"sequence":1,"side":"buy","slot":301000002,"tenor":"1M","trader":"9f2c4e1ab07d3356"},"seq":6,"source":"chain","ts":1794300004000000000,"type":"chain.fill"}
+{"body":{"lots":"1.000","market":"ercot_west_wind3","price":"371.250000","sequence":1,"side":"sell","tenor":"1W","trader":"00aa11bb22cc33dd"},"seq":7,"source":"demo","ts":1794300005000000000,"type":"paper.fill"}
+{"body":{"date":"2026-11-09","market":"dallas","path":"data/raw/fast_dallas.csv.gz","record":"fast","sha256":"2222222222222222222222222222222222222222222222222222222222222222"},"seq":8,"source":"feed","ts":1794300006000000000,"type":"record.day"}
+{"body":{"market":"dallas_tavg","reason":"bundle not landed: leader skipped","sequence":2},"seq":9,"source":"chain","ts":1794300007000000000,"type":"chain.update_failed"}
+{"body":{"market":"dallas_tavg","reason":"two updates failed"},"seq":10,"source":"maker","ts":1794300007000000000,"type":"action.pause_market"}
+{"body":{"market":"dallas_tavg"},"seq":11,"source":"maker","ts":1794300008000000000,"type":"action.resume_market"}
+{"body":{"hour":"2026-11-10T14:00:00Z","

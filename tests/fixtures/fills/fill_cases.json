@@ -1,0 +1,8822 @@
+[
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 12.808116582814808
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 12.204948301134205
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 12.853658436068269
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 12.159406447880745
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 13.077286436737914
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 11.9357784472111
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 13.367251377656862
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 11.645813506292152
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 13.926580552002717
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 11.086484331946297
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 13.926580552002717
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 11.086484331946297
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 13.926580552002717
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 11.086484331946297
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 11.955361068325306
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 11.292660150696188
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 12.022209769003954
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 11.215660085358659
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 12.26338939498182
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 10.866199236352735
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 12.464721952319865
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 10.45040144709751
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 12.766720788326932
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 9.702323000247237
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 13.716110729938222
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 9.702323000247237
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 13.716110729938222
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 9.702323000247237
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 14.36529808097625
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 13.671138951263064
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 14.458027252355816
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 13.58856114454238
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 14.870404525529878
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 13.284465094396376
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 15.349118738953242
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 13.02231332702913
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 16.19157182205572
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 12.697245135493745
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 16.19157182205572
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 12.246344095622081
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 16.19157182205572
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 11.380580179829643
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 4.287421872833363
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.38878436457371
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 4.472238868827265
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.185291676066175
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.856400200526327
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 6.784417457006377
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 7.8749688092541215
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 10.351149543098181
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 3.1938160039209262
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.524560229794673
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.717241778809594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 4.461752798132576
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.164319534676796
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 6.139524109282951
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 7.292991885698835
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 9.935481700760675
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 20.659083187911655
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 20.651904723466046
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 20.659625193491685
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 20.651362717886016
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 20.662286649175954
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 20.648701262201747
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 20.665737598242874
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 20.645250313134827
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 20.672394321935716
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 20.638593589441985
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 20.672394321935716
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 20.638593589441985
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 20.672394321935716
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 20.638593589441985
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 20.648934320128845
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 20.64104734211664
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 20.649729904107033
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 20.640130944076287
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 20.652600246302853
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 20.635971918550723
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 20.65499635804893
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 20.631023399642505
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 20.658590525668043
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 20.62212032118772
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 20.669889465197635
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 20.62212032118772
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 20.669889465197635
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 20.62212032118772
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 20.67761561469771
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 20.66935424422518
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 20.678719208968225
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 20.66837146401683
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 20.683627019414438
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 20.66475233690036
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 20.689324323243305
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 20.66163239973099
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 20.699350579079063
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 20.657763677640972
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 20.699350579079063
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 20.65239738570966
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 20.699350579079063
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 20.642093701519748
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 20.5576761579248
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 20.546981236460162
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 20.559875713629204
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 20.568361942729886
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 20.576348981883473
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 20.587393559463038
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 20.600372498087616
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 20.62984217661461
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 20.544660866693594
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 20.548597140761935
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 20.55089029458142
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 20.55975091614243
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 20.568112347756337
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 20.579718514026393
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 20.593446237571616
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 20.624895204238857
+  },
+  {
+    "market": "dallas_tavg",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.235167183333495
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 2.6649200080905806
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.278223348523004
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 2.621863842901072
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.4896456655781534
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 2.4104415258459224
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.7637842327086872
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 2.1363029587153886
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 4.292585052295834
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 1.6075021391282416
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 4.292585052295834
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 1.6075021391282416
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 4.292585052295834
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 1.6075021391282416
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.428955321603078
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 1.8024248196079444
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.492155400069478
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 1.7296274410224826
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.7201713694384506
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 1.3992402703835212
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.91051513517255
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 1.0061368496691756
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.1960307837736983
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.2988887497063101
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 4.0936027364954315
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 0.2988887497063101
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 4.0936027364954315
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 0.2988887497063101
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 4.707357246433169
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 4.051085531042081
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 4.795025231716607
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.9730148458777044
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.184894829147472
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 3.6855164497168253
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.637480676653725
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 3.437673004750551
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 6.433952416804449
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 3.13034713299237
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 6.433952416804449
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 2.7040564076503775
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 6.433952416804449
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 1.8855461470771764
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": -4.8204654436604555
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": -5.67005504612525
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": -4.645735814959239
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": -3.97160164465097
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": -3.3371224255373044
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": -2.4597566303566922
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": -1.4287278992969887
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 0.9123021444764555
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": -5.854381974945531
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": -5.541689868512319
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": -5.359524936462113
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": -4.65564955275789
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": -3.9914291202482706
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": -3.06945150497373
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": -1.9789403471221196
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 0.5193215781379305
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 10.470413838252755
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 10.46302374236821
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 10.47097182293551
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 10.462465757685454
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 10.473711742154759
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 10.459725838466206
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 10.477264430155154
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 10.45617315046581
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 10.484117403620404
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 10.44932017700056
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 10.484117403620404
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 10.44932017700056
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 10.484117403620404
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 10.44932017700056
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 10.459965767275628
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 10.451846269827241
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 10.46078480621182
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 10.450902855056864
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 10.463739770216904
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 10.446621215487138
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 10.46620652277767
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 10.441526807136263
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 10.469906651618818
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 10.432361253145295
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 10.48153870010913
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 10.432361253145295
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 10.48153870010913
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 10.432361253145295
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 10.489492627589925
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 10.48098770005392
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 10.490628757404112
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 10.479975946073917
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 10.495681257149078
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 10.476250121893594
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 10.501546525675192
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 10.473038204496765
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 10.511868369929019
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 10.469055426924696
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 10.511868369929019
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 10.463530929002147
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 10.511868369929019
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 10.452923477407948
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 10.366017183418341
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 10.355006960312807
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 10.368281585183107
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 10.377018000502485
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 10.38524050903837
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 10.39661069662315
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 10.409972272993965
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 10.440310759957464
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 10.352618182713856
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 10.356670503793564
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 10.359031263080235
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 10.368153108487233
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 10.376761047110739
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 10.388709379826947
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 10.402841816373002
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 10.43521794373305
+  },
+  {
+    "market": "northern_virginia_wetbulb",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 783.0598006934424
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 673.9177840896166
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 791.3005020945648
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 665.6770826884942
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 831.7655127780861
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 625.2120720049729
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 884.2340515880582
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 572.7435331950009
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 985.4434750401108
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 471.53410974294815
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 985.4434750401108
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 471.53410974294815
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 985.4434750401108
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 471.53410974294815
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 628.7555056099995
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 508.841185258606
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 640.8516356967546
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 494.90818734606927
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 684.4925756175965
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 431.6739906168912
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 720.9232732906471
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 356.4362657612628
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 775.5693198002231
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 221.41318260277023
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 947.3594087653344
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 221.41318260277023
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 947.3594087653344
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 221.41318260277023
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 1064.8284780084434
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 939.2218611456356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 1081.607624176687
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 924.2795828031734
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 1156.2264139286933
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 869.2540498595032
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 1242.8487318071502
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 821.8182455977186
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 1395.2888238619305
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 762.9978483131056
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 1395.2888238619305
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 681.4082649828359
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 1395.2888238619305
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 524.7501273746532
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 50.48832891406948
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 128.68658718716944
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 452.84614496812156
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 0.0
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 47.08052740869356
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 99.12869928644727
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 413.991740559647
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 682.0755823054798
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 681.4252998658179
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 682.1246814844981
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 681.3762006867996
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 682.3657773217112
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 681.1351048495865
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 682.6783917527483
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 680.8224904185494
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 683.281410762724
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 680.2194714085737
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 683.281410762724
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 680.2194714085737
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 683.281410762724
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 680.2194714085737
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 681.1562170914265
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 680.4417518541609
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 681.2282874198669
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 680.3587372264648
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 681.4883058597302
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 679.9819795945403
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 681.7053647312683
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 679.5337033687919
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 682.0309530385755
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 678.7271916667493
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 683.0545009043575
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 678.7271916667493
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 683.0545009043575
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 678.7271916667493
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 683.7543970150323
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 683.0060163290888
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 683.8543693670673
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 682.9169882763096
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 684.2989578963474
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 682.5891389390905
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 684.8150650194515
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 682.3065102001086
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 685.7233230675275
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 681.9560505637711
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 685.7233230675275
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 681.4699291327222
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 685.7233230675275
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 680.5365394163994
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 672.889326476206
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 671.9204953738566
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 673.0885797371882
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 673.857329907219
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 674.5808594790126
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 675.5813652150085
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 676.7571007691732
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 679.4266987861007
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 671.7102978136187
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 672.0668768457687
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 672.2746089689203
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 673.077274587629
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 673.8347196081004
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 674.886098517113
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 676.1296649686334
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 678.9785626575709
+  },
+  {
+    "market": "ercot_west_wind3",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 98.77394144325659
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 90.15561828243979
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 99.42466267744881
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 89.50489704824757
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 102.61995400180086
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 86.30960572389552
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 106.763095546286
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 82.16646417941038
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 114.75502702576323
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 74.17453269993315
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 114.75502702576323
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 74.17453269993315
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 114.75502702576323
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 74.17453269993315
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 86.58941048522652
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 77.1204598779698
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 87.5445729545196
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 76.02025042293378
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 90.99064931432198
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 71.02700621520654
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 93.86737392772227
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 65.08591178734625
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 98.18246084782268
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 54.397050982806256
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 111.74774531476648
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 54.397050982806256
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 111.74774531476648
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 54.397050982806256
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 121.02360837502437
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 111.1051695469238
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 122.34856194048226
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 109.92526296720885
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 128.24078258989707
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 105.58021016571885
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 135.08085345944497
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 101.83447499202057
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 147.11817892651632
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 97.18976337663472
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 147.11817892651632
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 90.7470988778737
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 147.11817892651632
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 78.37669838784187
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.7176809849745
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.7176809849745
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.734309289641614
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 7.7719874682399865
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 17.909225308467946
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 31.756669922906124
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 65.33317982311806
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 0.0
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.7176809849745
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.7176809849745
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.7176809849745
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 4.850846276319798
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 13.049466572822212
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 26.344304365063984
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 60.78746206503073
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 244.5960935222464
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 244.5601381359287
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 244.59880831176218
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 244.55742334641292
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 244.6121389715461
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 244.544092686629
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 244.62942403408334
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 244.52680762409176
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 244.66276613305172
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 244.49346552512338
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 244.66276613305172
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 244.49346552512338
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 244.66276613305172
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 244.49346552512338
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 244.54526002371995
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 244.50575584515127
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 244.54924493295795
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 244.50116580422937
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 244.56362186040485
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 244.480334138821
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 244.575623469404
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 244.4555480706593
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 244.59362588290273
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 244.4109544632542
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 244.6502198437484
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 244.4109544632542
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 244.6502198437484
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 244.4109544632542
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 244.68891846684923
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 244.64753903687446
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 244.6944461334742
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 244.6426165019334
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 244.7190283016948
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 244.62448907167425
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 244.74756487266876
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 244.60886197662327
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 244.79778423429218
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 244.58948437876006
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 244.79778423429218
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 244.56260577527237
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 244.79778423429218
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 244.51099683462067
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 244.08816749347875
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 244.0345989293642
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 244.09918459548967
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 244.14169029402836
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 244.18169565735886
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 244.23701557383933
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 244.30202428925142
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 244.44963157826496
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 244.02297669566934
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 244.0426926468804
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 244.05417856174284
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 244.09855951168765
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 244.14044012642427
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 244.19857292001393
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 244.26733213823823
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 244.42485325635212
+  },
+  {
+    "market": "phoenix_solar",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 12.61761904280997
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 12.257905137651186
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 12.644779021839911
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 12.230745158621245
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 12.778144956135387
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 12.097379224325769
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 12.951072519512008
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 11.924451660949147
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 13.28464191910409
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 11.590882261357066
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 13.28464191910409
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 11.590882261357066
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 13.28464191910409
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 11.590882261357066
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 12.109057791200357
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 11.713840167408076
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 12.148924620916446
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 11.667919327335271
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 12.292757888911751
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 11.45950994886833
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 12.412827399586092
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 11.211538941320246
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 12.592931665597604
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 10.76540437547097
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 13.159123180947061
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 10.76540437547097
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 13.159123180947061
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 10.76540437547097
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 13.54628166443183
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 13.132303179596683
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 13.601582935026068
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 13.08305591935916
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 13.847514035578739
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 12.901700929278125
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 14.133006765212555
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 12.745360420587575
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 14.63542391419043
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 12.551498189811296
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 14.63542391419043
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 12.282592514863552
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 14.63542391419043
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 11.766273390410369
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 7.536097912001814
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 7.000173830388032
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 7.646317970628647
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 8.07156415426694
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 8.471795856514746
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 9.025241257279287
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 9.675617773431968
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 11.152347682319414
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 6.883899761404483
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 7.081147031712316
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 7.196057305599866
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 7.640064350281025
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 8.059056913571697
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 8.640643605900538
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 9.32854184413895
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 10.90445417173968
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 5.705713769023253
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 5.70059658354894
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 5.706100138991668
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 5.700210213580525
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.707997364013992
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 5.698312988558201
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.7104573812741775
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 5.695852971298016
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 5.715202642610445
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 5.691107709961748
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 5.715202642610445
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 5.691107709961748
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 5.715202642610445
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 5.691107709961748
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 5.6984791244565205
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 5.692856873399059
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 5.699046258389917
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 5.692203616873751
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.701092388659426
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 5.6892388456238585
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.702800462623538
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 5.685711282136103
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 5.705362573569705
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 5.67936470145848
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 5.713417049519826
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 5.67936470145848
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 5.713417049519826
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 5.67936470145848
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 5.718924653589429
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 5.713035515975076
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 5.719711353393183
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 5.712334938763233
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.7232098977568615
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 5.709755035379939
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.727271234358401
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 5.707530980739169
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 5.734418474706702
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 5.704773152984614
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 5.734418474706702
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 5.7009477790024885
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 5.734418474706702
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 5.693602773191285
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 5.633425526213986
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 5.625801625979832
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 5.6349934847357295
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.641042913358625
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.646736493238997
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 5.654609646667324
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 5.663861713972929
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 5.68486924448779
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 5.624147544866178
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 5.626953527209344
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 5.628588207370311
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 5.634904522550098
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.640864988987363
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 5.649138472251029
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 5.658924312670419
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 5.681342783449384
+  },
+  {
+    "market": "northern_virginia_hdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.05871194676469239
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.0675779662322027
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.11111352892402014
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.16756346733067937
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.2764528294059966
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 0.2764528294059966
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 0.2764528294059966
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.053919335723570404
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.08943991261686213
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 0.2613367723517739
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 0.2613367723517739
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.3618616978367512
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.2267238429204111
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.3799140733973542
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.2106477197574989
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.4601950604615422
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 0.1514467582686794
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.5533904232405722
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 0.1004114466403867
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.7173979218744456
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.04580366319811354
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 0.7173979218744456
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 0.013651416872289136
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 0.7173979218744456
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 0.0815192322521511
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 0.0
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 0.05065307577935967
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 0.07106720043067676
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.5257471729652083
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 2.5229322339008817
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.5259597132225107
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 2.5227196936435794
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.5270033675625703
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 2.52167603930352
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.5283566111999907
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 2.5203227956660994
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 2.5309669565886717
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 2.5177124502774184
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 2.5309669565886717
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 2.5177124502774184
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 2.5309669565886717
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 2.5177124502774184
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.5217674298604016
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 2.5186746566532268
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.5220794075035484
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 2.518315303387385
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.523204973902354
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 2.516684397013166
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.5241445771570086
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 2.5147439013415864
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 2.525553982038991
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 2.511252677901666
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 2.529984710436171
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 2.511252677901666
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 2.529984710436171
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 2.511252677901666
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.533014416887929
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 2.529774830672215
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.5334471766580418
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 2.529389446524798
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.5353717090493397
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 2.5279702541089133
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.537605830737999
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 2.5267468123710812
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 2.541537493203539
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 2.52522974461617
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 2.541537493203539
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 2.523125424827099
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 2.541537493203539
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 2.5190849725336557
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.485981759028821
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 2.481787888257598
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.4868442854539925
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.490172046980895
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.4933040578297443
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 2.497635041581669
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 2.502724559211049
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 2.5142807004899135
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 2.480877986209731
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.4824215435717303
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.4833207732490368
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.4867953477844793
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.4900741716418686
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 2.4946253749066027
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 2.500008518553063
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 2.5123408112704073
+  },
+  {
+    "market": "northern_virginia_cdd",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 2.0130762568048794
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 1.206998376621056
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 2.073938675544646
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 1.1461359578812889
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 2.3727965402640465
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 0.8472780931618885
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 2.7603075085999786
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 0.45976712482595644
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.5077985303848735
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 3.5077985303848735
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 3.5077985303848735
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.8734484310188484
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.9627854544875674
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 1.2850994215119658
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 1.5541615157236377
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 1.9577546570411455
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 3.2265253382009194
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 3.2265253382009194
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 4.09410339172328
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.1664247707082747
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 4.2180272387939075
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.0560672711292685
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 4.76913081683675
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 2.6496713996637227
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 5.4088874984961235
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 2.2993301311589414
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 6.534747090266183
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 1.8649069582130133
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 6.534747090266183
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 1.2777400840538171
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 6.534747090266183
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 0.24686861450439102
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 1.1279369040315355
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 0.0
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 0.34771734032817797
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 0.9917855195732375
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "1D",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.7746117329193507
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.7696322510373137
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.7749877056620122
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.769256278294652
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.7768338763103566
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 3.767410107646308
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.7792276944430157
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 3.7650162895136488
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.7838452606750956
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 3.7603987232815688
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 3.7838452606750956
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 3.7603987232815688
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 3.7838452606750956
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 0.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 3.7603987232815688
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.767571772823345
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.762100816685948
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.7681236451680573
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.7614651393104808
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.770114714019568
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 3.7585801501309137
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.771776823669524
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 3.755147513467032
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.774269988144459
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 3.7489717194381176
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 3.7821077179403124
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -12.0,
+    "filled": -8.0,
+    "refused": 4.0,
+    "price": 3.7489717194381176
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": 25.0,
+    "filled": 12.0,
+    "refused": 13.0,
+    "price": 3.7821077179403124
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 4.0,
+    "size": -25.0,
+    "filled": -8.0,
+    "refused": 17.0,
+    "price": 3.7489717194381176
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.7874671122432333
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.7817364514730305
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.7882326419351036
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.7810547268119157
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.791637040380282
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -3.0,
+    "filled": -3.0,
+    "refused": 0.0,
+    "price": 3.7785442486947938
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.795589086309775
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -5.0,
+    "filled": -5.0,
+    "refused": 0.0,
+    "price": 3.7763800434214128
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.8025439942371064
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -8.0,
+    "filled": -8.0,
+    "refused": 0.0,
+    "price": 3.7736964288824204
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 12.0,
+    "filled": 8.0,
+    "refused": 4.0,
+    "price": 3.8025439942371064
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -12.0,
+    "filled": -12.0,
+    "refused": 0.0,
+    "price": 3.7699739958122054
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": 25.0,
+    "filled": 8.0,
+    "refused": 17.0,
+    "price": 3.8025439942371064
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": -6.0,
+    "size": -25.0,
+    "filled": -14.0,
+    "refused": 11.0,
+    "price": 3.7628266442956466
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.7042687685769535
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -0.5,
+    "filled": -0.5,
+    "refused": 0.0,
+    "price": 3.6968500276935137
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.705794533294687
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -1.0,
+    "filled": -1.0,
+    "refused": 0.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.711681171638283
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -3.0,
+    "filled": -1.0,
+    "refused": 2.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.7172215371381383
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -5.0,
+    "filled": -1.0,
+    "refused": 4.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.7248828238059066
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -8.0,
+    "filled": -1.0,
+    "refused": 7.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 3.7338859177431716
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -12.0,
+    "filled": -1.0,
+    "refused": 11.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 3.754328135073418
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 19.0,
+    "size": -25.0,
+    "filled": -1.0,
+    "refused": 24.0,
+    "price": 3.695240457945025
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 0.5,
+    "filled": 0.5,
+    "refused": 0.0,
+    "price": 3.6979709312314153
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -0.5,
+    "filled": 0.0,
+    "refused": 0.5,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 1.0,
+    "filled": 1.0,
+    "refused": 0.0,
+    "price": 3.69956162210735
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -1.0,
+    "filled": 0.0,
+    "refused": 1.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 3.0,
+    "filled": 3.0,
+    "refused": 0.0,
+    "price": 3.705707965083752
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -3.0,
+    "filled": 0.0,
+    "refused": 3.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 5.0,
+    "filled": 5.0,
+    "refused": 0.0,
+    "price": 3.7115080352164127
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -5.0,
+    "filled": 0.0,
+    "refused": 5.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 8.0,
+    "filled": 8.0,
+    "refused": 0.0,
+    "price": 3.7195588788333898
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -8.0,
+    "filled": 0.0,
+    "refused": 8.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 12.0,
+    "filled": 12.0,
+    "refused": 0.0,
+    "price": 3.7290813820362656
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -12.0,
+    "filled": 0.0,
+    "refused": 12.0,
+    "price": null
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": 25.0,
+    "filled": 25.0,
+    "refused": 0.0,
+    "price": 3.7508965711919453
+  },
+  {
+    "market": "cascades_precip",
+    "tenor": "5Y",
+    "inventory": 20.0,
+    "size": -25.0,
+    "filled": 0.0,
+    "refused": 25.0,
+    "price": null
+  }
+]

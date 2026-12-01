@@ -1,0 +1,57 @@
+[package]
+name = "whether-perps-ring-test"
+version = "0.1.0"
+description = "The perps ring end to end on a localnet: Helius's pool, prover and indexer beside the perps program with collateral; and the circuits' own tests"
+edition.workspace = true
+publish.workspace = true
+autotests = false
+
+[dependencies]
+anyhow = { workspace = true }
+base64 = { workspace = true }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde_json = { workspace = true }
+solana-address = { workspace = true }
+solana-instruction = { workspace = true }
+solana-keypair = { workspace = true }
+solana-pubkey = { workspace = true }
+solana-signature = { workspace = true }
+solana-signer = { workspace = true }
+solana-system-interface = { version = "3.2", features = ["bincode"] }
+spl-token-interface = "3.0.0"
+spr-client = { workspace = true, features = ["solana-rpc"] }
+spr-interface = { workspace = true }
+spr-keypair = { workspace = true }
+spr-program = { workspace = true }
+spr-program-test = { workspace = true, features = ["localnet"] }
+spr-test-utils = { workspace = true }
+spr-transaction = { workspace = true }
+whether-perps-ring = { path = "../program" }
+whether-perps-ring-prover = { path = "../prover" }
+whether-perps-ring-sdk = { path = "../sdk" }
+whether-perps-ring-venue = { path = "../venue" }
+whether-perps-ring-wallet = { path = "../wallet" }
+whether-program-core = { workspace = true }
+whether-perps-collateral = { workspace = true }
+hex = "0.4"
+wincode = { workspace = true }
+
+[[test]]
+name = "account_circuits"
+path = "tests/account_circuits.rs"
+
+[[test]]
+name = "wallet_circuits"
+path = "tests/wallet_circuits.rs"
+
+[[test]]
+name = "account"
+path = "tests/account.rs"
+
+[[test]]
+name = "position"
+path = "tests/position.rs"
+
+[[test]]
+name = "account_venue"
+path = "tests/account_venue.rs"

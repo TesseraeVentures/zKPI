@@ -1,0 +1,281 @@
+/* The devnet test screen: what it adds to the page's own stylesheet (/assets/style.css). */
+
+/* The header, the test notice and the "not running" line stay in place while the page scrolls. */
+.perps .pinned { position: sticky; top: 0; z-index: 50; background: var(--void); }
+.perps .pinned .top { position: static; }
+.perps .notice { color: var(--warn); border-bottom-color: rgba(232, 179, 58, .35); padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
+.perps main { padding-top: 18px; max-width: 1360px; }
+.perps .panel { margin-bottom: 16px; }
+.perps .panel-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+.perps .panel-head h2 { font-size: 16px; }
+
+/* warnings that stay until they are no longer true, and what was noticed until dismissed */
+.alerts[hidden] { display: none; }
+.alert {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 8px var(--gutter);
+  border-bottom: 1px solid rgba(242, 85, 90, .45); background: rgba(242, 85, 90, .08);
+}
+.alert.is-notice { border-bottom-color: rgba(232, 179, 58, .35); background: rgba(232, 179, 58, .06); }
+.alert-text { margin: 0; font-size: 13px; color: var(--bright); max-width: 100ch; }
+.alert.is-close .alert-text::before, .alert.is-now .alert-text::before { content: "Warning. "; font-weight: 700; color: var(--short); }
+.alert.is-notice .alert-text::before { content: "Noticed. "; font-weight: 700; color: var(--warn); }
+.alert-actions { display: flex; gap: 6px; }
+.alert-more { padding: 0 var(--gutter) 8px; }
+
+/* what only one of the two modes shows */
+.mode-simple .only-full, .mode-simple .col-full { display: none; }
+
+/* simple or full */
+.modes, .units { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; }
+.mode, .unit {
+  font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+  background: transparent; border: 0; border-radius: 999px; padding: 5px 12px;
+}
+.unit { font-size: 11px; padding: 3px 10px; }
+.mode:hover, .unit:hover { color: var(--bright); }
+.mode.on, .unit.on { background: var(--bright); color: var(--void); }
+
+/* the wallet, in one line */
+.wallet-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 18px; }
+.wallet-part { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.wallet-label { font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+.wallet-value { font-size: 18px; color: var(--bright); line-height: 1.1; }
+.wallet-about { margin-left: auto; position: relative; }
+.wallet-about summary { cursor: pointer; font-size: 12px; color: var(--muted); list-style: none; }
+.wallet-about summary::-webkit-details-marker { display: none; }
+.wallet-about summary:hover { color: var(--bright); }
+.wallet-about[open] { flex-basis: 100%; margin-left: 0; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
+.wallet-about p { margin: 8px 0 10px; max-width: 88ch; }
+.ghost-button {
+  font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--bright); cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 7px 12px;
+}
+.ghost-button:hover { border-color: rgba(255, 255, 255, .4); }
+.ghost-button:disabled { color: var(--faint); cursor: not-allowed; border-color: var(--line); }
+
+/* the page: the market and its picture, and the ticket beside them. Full adds the list. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.mode-simple .layout { max-width: 1120px; margin: 0 auto; }
+.mode-simple .wallet-bar, .mode-simple .mine, .mode-simple .how { max-width: 1120px; margin-left: auto; margin-right: auto; }
+.mode-full .layout { grid-template-columns: 270px minmax(0, 1fr) 340px; }
+.centre { min-width: 0; }
+.perps .ticket { position: sticky; top: 118px; }
+
+/* choosing: the place, what is measured there, and the period */
+.instrument { margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+.place-button {
+  display: inline-flex; align-items: baseline; gap: 12px; align-self: flex-start; cursor: pointer; text-align: left;
+  background: none; border: 0; padding: 0; color: var(--bright); font-family: var(--sans);
+}
+.place-name { font-size: 34px; line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
+.place-region-name { font-size: 14px; color: var(--muted); }
+.place-caret { font-size: 16px; color: var(--muted); }
+.place-button:hover .place-caret, .place-button:hover .place-region-name { color: var(--bright); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px;
+}
+.chip:hover { color: var(--bright); border-color: rgba(255, 255, 255, .4); }
+.chip.on { color: var(--void); background: var(--bright); border-color: var(--bright); }
+.chip.dim { opacity: .5; }
+.chip-extra { display: inline-flex; align-items: center; gap: 8px; }
+.chip-extra:empty { display: none; }
+.chip-held { color: #9D8CFF; font-size: 9px; }
+.chip.on .chip-held { color: #5B46D6; }
+.chip-prices { font-size: 11px; font-weight: 400; }
+.chip-sell { color: var(--short); }
+.chip-buy { color: var(--long); }
+.chip-gap { color: var(--faint); }
+.chip.on .chip-sell, .chip.on .chip-buy, .chip.on .chip-gap { color: inherit; opacity: .8; }
+.mode-full .periods .chip { border-radius: var(--radius); flex-direction: column; align-items: flex-start; gap: 3px; padding: 7px 11px; }
+
+/* the house's prices and the picture */
+.two-way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 12px; }
+.way { background: var(--void); padding: 12px 16px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.way-label { font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+.way-value { font-size: 28px; line-height: 1.05; color: var(--bright); overflow-wrap: anywhere; }
+.way.sell .way-value { color: var(--short); }
+.way.buy .way-value { color: var(--long); }
+.way.mark .way-value { color: var(--soft); }
+.perps .chart { min-height: 0; }
+.perps .chart svg { width: 100%; height: auto; }
+.perps .chart .chosen { fill: rgba(255, 255, 255, .05); }
+.perps .chart .press { fill: transparent; cursor: pointer; }
+.perps .chart .press:hover { fill: rgba(255, 255, 255, .04); }
+.perps .chart .touch { stroke-width: 2; }
+.perps .chart .touch.sell { stroke: var(--short); }
+.perps .chart .touch.buy { stroke: var(--long); }
+.touch-key::before { height: 2px; background: linear-gradient(90deg, var(--short) 0 50%, var(--long) 50% 100%); }
+.legend-date { margin-left: auto; }
+#outlook-line { margin-top: 10px; color: var(--muted); }
+#quote-note:empty, #ticket-note:empty, #faucet-note:empty, #size-note:empty, #outlook-line:empty { display: none; }
+#ticket-note.warn, #faucet-note.warn, #quote-note.warn { color: var(--warn); }
+
+/* what the market is, folded under the picture */
+.perps .market-about { padding-top: 12px; padding-bottom: 12px; }
+.market-about[hidden] { display: none; }
+.market-about summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--bright); }
+.about-short { font-size: 12px; font-weight: 400; color: var(--dim); margin-left: 8px; }
+.market-about[open] .about-short { display: none; }
+.about-facts { margin: 14px 0 2px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.about-fact { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 16px; }
+.about-fact dt { color: var(--dim); }
+.about-fact dd { margin: 0; color: var(--text); line-height: 1.5; max-width: 76ch; }
+
+/* the price for a size, and the terms */
+.depth-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 28px; align-items: start; }
+.perps .ladder td { text-align: right; }
+.perps .ladder td.sell { color: var(--short); }
+.perps .ladder td.buy { color: var(--long); }
+.perps .ladder tbody tr { cursor: default; }
+
+/* the list of places, beside the page and in the sheet */
+.sidebar { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 118px; max-height: calc(100vh - 134px); }
+.sidebar .search, .sheet .search { width: 100%; font-size: 13px; font-family: var(--sans); }
+.kinds { display: flex; flex-wrap: wrap; gap: 5px; }
+.kind {
+  font-family: var(--sans); font-size: 11px; padding: 4px 9px; cursor: pointer; color: var(--muted);
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
+}
+.kind:hover { color: var(--bright); }
+.kind.on { color: var(--void); background: var(--bright); border-color: var(--bright); }
+.place-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 120px; border-top: 1px solid var(--line); }
+.place-row { padding: 9px 2px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.place-row-name { font-size: 13px; font-weight: 700; color: var(--bright); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.place-row-region { font-size: 11px; font-weight: 400; color: var(--dim); }
+.place-row-measures { display: flex; flex-wrap: wrap; gap: 4px; }
+.measure-pick {
+  font-family: var(--sans); font-size: 11px; padding: 3px 8px; cursor: pointer; color: var(--soft);
+  background: var(--void); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.measure-pick:hover { color: #ffffff; border-color: rgba(255, 255, 255, .4); }
+.measure-pick.on { color: var(--void); background: var(--bright); border-color: var(--bright); }
+.place-none { padding: 14px 2px; }
+
+/* the ticket */
+.side { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 9px; padding-bottom: 9px; }
+.side-word { font-size: 15px; font-weight: 700; }
+.side-hint { font-size: 10px; font-weight: 400; opacity: .85; }
+.size-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.size-head label { font-size: 10px; letter-spacing: .14em; color: var(--dim); }
+.size-input { width: 100%; font-size: 22px; padding-top: 10px; padding-bottom: 10px; }
+.size-chips .chip { font-family: var(--mono); font-size: 11px; font-weight: 400; padding: 4px 11px; }
+.fact.warn dd { color: var(--warn); }
+.fact.muted dd { color: var(--muted); }
+#facts:empty { display: none; }
+#facts .fact { font-size: 13px; }
+.more summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.more summary:hover { color: var(--bright); }
+.more[hidden] { display: none; }
+.risk { color: var(--muted); border-left: 2px solid rgba(232, 179, 58, .55); padding-left: 10px; }
+.skip-review { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.skip-review input { margin-top: 2px; accent-color: var(--bright); }
+
+/* prices that are not live are greyed, in words as well as colour (the line under the header) */
+.perps.not-live .way .way-value, .perps.not-live .chip-prices span, .perps.not-live .ladder td { color: var(--faint); }
+.perps.not-live .chart { opacity: .45; }
+
+/* positions */
+.perps #positions tbody tr { cursor: default; }
+.perps #positions td:nth-child(2) { text-align: left; color: var(--text); }
+.perps #positions td:nth-child(3) { color: var(--text); }
+.gain { color: var(--long); }
+.loss { color: var(--short); }
+.tag { font-family: var(--sans); font-size: 11px; color: var(--warn); }
+/* how near a position is to liquidation: its price, then the room left as a bar and in words */
+.perps #positions td.liq { white-space: normal; }
+.liq-price { display: block; }
+.liq.is-close .liq-price, .liq.is-now .liq-price { color: var(--short); }
+.liq.is-watch .liq-price { color: var(--warn); }
+.liq-room { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; }
+.liq-away { font-size: 10px; color: var(--dim); white-space: nowrap; }
+.room-bar { flex: none; }
+.room-track { fill: var(--line-strong); }
+.room-left { fill: var(--long); }
+.room-bar.is-watch .room-left { fill: var(--warn); }
+.room-bar.is-close .room-left, .room-bar.is-now .room-left { fill: var(--short); }
+.link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--bright); font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: var(--bright); }
+.margin-row td { background: var(--panel); text-align: left; white-space: normal; }
+.margin-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.margin-form .lots { width: 140px; font-size: 13px; }
+.margin-form label { font-size: 10px; letter-spacing: .14em; color: var(--dim); }
+
+/* how it works, folded away */
+.how { margin: 4px auto 0; color: var(--muted); font-size: 13px; }
+.how summary { cursor: pointer; color: var(--muted); }
+.how summary:hover { color: var(--bright); }
+.how ul { margin: 10px 0 0; padding-left: 18px; max-width: 88ch; display: flex; flex-direction: column; gap: 6px; }
+.how-more { margin: 10px 0 0; max-width: 88ch; }
+.how-more a { color: var(--bright); border-bottom: 1px solid rgba(255, 255, 255, .35); }
+
+/* the place chooser and the review, each a sheet over the page, which stays still behind it */
+body:has(dialog[open]) { overflow: hidden; }
+.sheet {
+  width: min(600px, calc(100vw - 24px)); max-height: min(760px, calc(100vh - 24px));
+  padding: 20px 22px; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.sheet[open] { display: flex; flex-direction: column; gap: 12px; }
+.sheet::backdrop { background: rgba(7, 9, 12, .78); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.review-sentence { margin: 0; font-size: 18px; font-weight: 700; color: var(--bright); line-height: 1.3; }
+.review-why { margin: 0; padding: 10px 12px 10px 28px; color: var(--warn); font-size: 13px; border: 1px solid rgba(232, 179, 58, .35); background: rgba(232, 179, 58, .06); }
+.review-why[hidden] { display: none; }
+.sheet-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: 4px; }
+
+/* the bar of Sell and Buy at the foot of a narrow screen, and the ticket it opens as a sheet */
+.trade-bar, .ticket-shade, .ticket-close { display: none; }
+
+@media (max-width: 1180px) {
+  .mode-full .layout { grid-template-columns: minmax(0, 1fr) 340px; }
+  .mode-full .sidebar { display: none; }
+}
+@media (max-width: 860px) {
+  .layout, .mode-full .layout { grid-template-columns: minmax(0, 1fr); }
+  .depth-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-fact { grid-template-columns: minmax(0, 1fr); }
+  .perps .foot { padding-bottom: 96px; }
+  .perps .toast { bottom: 84px; z-index: 90; }
+  .trade-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--void); border-top: 1px solid var(--line-strong);
+  }
+  .bar-side {
+    display: flex; align-items: baseline; justify-content: center; gap: 10px; cursor: pointer;
+    font-family: var(--sans); padding: 12px 8px; border-radius: var(--radius); color: var(--void); border: 0;
+  }
+  .bar-side.short { background: var(--short); }
+  .bar-side.long { background: var(--long); }
+  .bar-word { font-size: 15px; font-weight: 700; }
+  .bar-price { font-size: 13px; }
+  .perps.not-live .bar-price { opacity: .5; }
+  .perps .ticket {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 70; margin: 0;
+    max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); overflow-y: auto;
+    border-radius: 14px 14px 0 0; border-bottom: 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(100%); visibility: hidden; transition: transform .18s ease-out, visibility 0s .18s;
+  }
+  .ticket-open .ticket { transform: none; visibility: visible; transition: transform .18s ease-out; }
+  .ticket-open .ticket-shade { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(7, 9, 12, .78); }
+  body.ticket-open { overflow: hidden; }
+  .ticket-close { display: inline-block; margin-left: auto; }
+  .perps .ticket:focus { outline: none; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .perps .ticket, .ticket-open .ticket { transition: none; }
+}
+@media (max-width: 760px) {
+  .perps .pinned .top { min-height: 0; }
+  .place-name { font-size: 26px; }
+  .way { padding: 10px 10px; }
+  .way-value { font-size: 16px; overflow-wrap: normal; }
+  .wallet-about { margin-left: 0; }
+  .sheet-actions { grid-template-columns: 1fr; }
+  .sheet-actions .cta { order: -1; }
+  .legend-date { margin-left: 0; }
+}

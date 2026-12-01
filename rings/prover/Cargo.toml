@@ -1,0 +1,27 @@
+[package]
+name = "whether-perps-ring-prover"
+version = "0.1.0"
+description = "The perps ring's circuits (gnark, in circuits/) and their prover, through Helius's gnark FFI bridge"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "whether_perps_ring_prover"
+path = "src/lib.rs"
+
+[[bin]]
+name = "whether-perps-ring-prover-setup"
+path = "src/bin/setup.rs"
+
+# the zk-TEE's epoch proof, for the perps program (docs/zk_tee.md)
+[[bin]]
+name = "whether-perps-attest-prove"
+path = "src/bin/attest.rs"
+
+[dependencies]
+spr-gnark-ffi-prover = { workspace = true }
+spr-client = { workspace = true }
+serde_json = { workspace = true }
+
+[build-dependencies]
+spr-gnark-ffi-prover-build = { workspace = true }

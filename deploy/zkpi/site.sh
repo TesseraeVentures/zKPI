@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# The zKPI site's pages, put together as zkpi.whether.market serves them:
+#
+#   /              the board of the three indices and the weekly binary (site/zkpi)
+#   /options/      the chains of options (site/zkpi/options)
+#   /strategies/   the vaults (site/zkpi/strategies)
+#   /portfolio/    what one address holds across the test (site/zkpi/portfolio)
+#   /perps/        the perp terminal's own scripts and styles (site/perps), under the page
+#                  that words it for these markets (site/zkpi/perps/index.html)
+#   /assets/       the site's stylesheet and fonts
+#
+#   deploy/zkpi/site.sh DEST
+#
+# DEST is a folder that is not there yet, or is empty. The deploy runs this on the release it
+# packs, and program/run-zkpi-demo.sh on this machine, so the pages tried here are the ones a
+# host is given. It copies files of this repository and reads nothing else.
+set -euo pipefail
+
+dest="${1:?name the folder to put the site in}"
+src="$(cd "$(dirname "$0")/../.." && pwd)/site"
+if [ -e "$dest" ] && [ -n "$(ls -A "$dest")" ]; then
+  echo "$dest is not empty: name a new folder"
+  exit 1
+fi
+install -d -m 0755 "$dest" "$dest/options" "$dest/strategies" "$dest/portfolio" "$dest/perps" "$dest/assets/fonts"
+for file in index.html app.js model.js zkpi.css; do
+  install -m 0644 "$src/zkpi/$file" "$dest/$file"
+done
+# the options page, which takes the board's model and styles from the folder above it
+for file in index.html app.js model.js options.css; do
+  install -m 0644 "$src/zkpi/options/$file" "$dest/options/$file"
+done
+# the vaults' page, which takes the board's model and styles from the folder above it
+for file in index.html app.js model.js strategies.css; do
+  install -m 0644 "$src/zkpi/strategies/$file" "$dest/strategies/$file"
+done
+# the portfolio, which takes its figures' words from the vaults' model and its styles too
+for file in index.html app.js model.js; do
+  install -m 0644 "$src/zkpi/portfolio/$file" "$dest/portfolio/$file"
+done
+install -m 0644 "$src/zkpi/perps/index.html" "$dest/perps/index.html"
+# what the terminal's page loads, and what those import
+for file in app.js model.js wallet.js perps.css; do
+  install -m 0644 "$src/perps/$file" "$dest/perps/$file"
+done
+install -m 0644 "$src/assets/style.css" "$dest/assets/style.css"
+for file in archivo.woff2 archivo-italic.woff2 jetbrains-mono.woff2 OFL-Archivo.txt OFL-JetBrainsMono.txt; do
+  install -m 0644 "$src/assets/fonts/$file" "$dest/assets/fonts/$file"
+done
+install -m 0644 "$src/favicon.svg" "$src/robots.txt" "$dest/"
+echo "the zKPI site is in $dest"

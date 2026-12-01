@@ -1,0 +1,78 @@
+{
+  "pending_timeout_secs": 900,
+  "guard_widen": 4,
+  "guard_windows": [
+    {
+      "closes_after_mins": 331,
+      "model": "dwd_icon",
+      "opens_after_mins": 212,
+      "run_hour": 0
+    },
+    {
+      "closes_after_mins": 302,
+      "model": "dwd_icon",
+      "opens_after_mins": 198,
+      "run_hour": 6
+    },
+    {
+      "closes_after_mins": 353,
+      "model": "dwd_icon",
+      "opens_after_mins": 213,
+      "run_hour": 12
+    },
+    {
+      "closes_after_mins": 279,
+      "model": "dwd_icon",
+      "opens_after_mins": 194,
+      "run_hour": 18
+    },
+    {
+      "closes_after_mins": 583,
+      "model": "ecmwf_ifs025",
+      "opens_after_mins": 457,
+      "run_hour": 0
+    },
+    {
+      "closes_after_mins": 507,
+      "model": "ecmwf_ifs025",
+      "opens_after_mins": 418,
+      "run_hour": 6
+    },
+    {
+      "closes_after_mins": 554,
+      "model": "ecmwf_ifs025",
+      "opens_after_mins": 460,
+      "run_hour": 12
+    },
+    {
+      "closes_after_mins": 460,
+      "model": "ecmwf_ifs025",
+      "opens_after_mins": 418,
+      "run_hour": 18
+    },
+    {
+      "closes_after_mins": 421,
+      "model": "ncep_gfs013",
+      "opens_after_mins": 320,
+      "run_hour": 0
+    },
+    {
+      "closes_after_mins": 429,
+      "model": "ncep_gfs013",
+      "opens_after_mins": 319,
+      "run_hour": 6
+    },
+    {
+      "closes_after_mins": 519,
+      "model": "ncep_gfs013",
+      "opens_after_mins": 321,
+      "run_hour": 12
+    },
+    {
+      "closes_after_mins": 414,
+      "model": "ncep_gfs013",
+      "opens_after_mins": 318,
+      "run_hour": 18
+    }
+  ]
+}

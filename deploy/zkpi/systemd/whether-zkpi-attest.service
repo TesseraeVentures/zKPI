@@ -1,0 +1,60 @@
+# The attestor of the zKPI test on Solana devnet (`kpi-attest`): it posts each epoch's
+# observation of the three indices from the file the reader's job writes, makes an agreed one
+# final once its challenge window has passed, counts a contract's epochs and pays its stakes.
+# Where the chain's average is not the file's it posts nothing more for that index and says
+# so. It holds the attestor's devnet key, a file only root can read, handed to this unit alone
+# as a credential. The key holds devnet SOL and nothing else. Devnet runs this one attestor,
+# which is ours. It writes nothing on the host. The program checks the cluster's genesis hash
+# before it sends anything and stops on any other.
+#
+# It does not start until Ben has put the attestor's key and the settings in place.
+[Unit]
+Description=Whether zKPI, devnet test: the attestor of the three indices
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/attestor.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=attestor:/etc/whether-zkpi/attestor.json
+ExecStart=/opt/whether-zkpi/current/bin/kpi-attest --network devnet --program ${WHETHER_ZKPI_KPI_PROGRAM} --keypair %d/attestor --file /var/lib/whether-zkpi/reports/onchain.json --every-secs 60
+Restart=always
+RestartSec=10
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

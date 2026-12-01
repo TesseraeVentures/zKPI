@@ -1,0 +1,11 @@
+[package]
+name = "maker-state"
+description = "The state machine: folds the event log into what the maker knows."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+maker-log.workspace = true
+whether-fill.workspace = true

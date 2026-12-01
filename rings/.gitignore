@@ -1,0 +1,4 @@
+/target/
+/build/
+# the wallet built for a browser (wallet/build-browser.sh)
+/wallet/build/

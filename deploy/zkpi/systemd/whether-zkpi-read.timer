@@ -1,0 +1,14 @@
+# Every three hours. An index needs two readings of the supply at least half an epoch
+# apart inside each epoch, and an epoch is about a day, so eight runs a day leave room for
+# runs that fail. It is about 36 requests a day of Solana's public mainnet RPC.
+[Unit]
+Description=Whether zKPI, devnet test: the reader every three hours
+
+[Timer]
+OnCalendar=*-*-* 00/3:10:00 UTC
+RandomizedDelaySec=5min
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

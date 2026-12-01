@@ -1,0 +1,63 @@
+# The house's quotes on the weekly binary for the zKPI test on Solana devnet (`kpi-rfq`):
+# what a visitor's browser talks to at /api/. It gives a quote the house's quoting key has
+# signed, in a transaction the visitor's own key has still to sign, and sends it once they
+# have. It holds two devnet keys, each a file only root can read, handed to this unit alone
+# as credentials: the quoting key, which signs quotes and moves no money by itself, and a key
+# of its own that pays each entry's fee and rent. It never holds a visitor's key. The pages
+# that ask are answered from one look at the chain for twenty seconds. It listens on the
+# loopback address nginx reaches it on, and writes nothing on the host. Test tokens only: the
+# program checks the cluster's genesis hash before it sends anything and stops on any other.
+#
+# It does not start until Ben has put both keys and the settings in place.
+[Unit]
+Description=Whether zKPI, devnet test: the house's quotes on the weekly binary
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/whether-zkpi/rfq.json
+ConditionPathExists=/etc/whether-zkpi/quoter.json
+ConditionPathExists=/etc/whether-zkpi/zkpi.env
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi
+EnvironmentFile=/etc/whether-zkpi/zkpi.env
+LoadCredential=rfq:/etc/whether-zkpi/rfq.json
+LoadCredential=quoter:/etc/whether-zkpi/quoter.json
+ExecStart=/opt/whether-zkpi/current/bin/kpi-rfq --network devnet --program ${WHETHER_ZKPI_KPI_PROGRAM} --keypair %d/rfq --maker ${WHETHER_ZKPI_MAKER} --quoter %d/quoter --file /var/lib/whether-zkpi/reports/onchain.json --listen 127.0.0.1:3197 --hold-secs 20 --quotes-per-minute 120 --slot-ms ${WHETHER_ZKPI_SLOT_MS}
+Restart=always
+RestartSec=10
+UMask=0027
+MemoryMax=512M
+CPUQuota=50%
+
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

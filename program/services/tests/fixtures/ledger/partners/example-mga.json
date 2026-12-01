@@ -1,0 +1,14 @@
+{
+  "partner": "example-mga",
+  "kind": "mga",
+  "period": {"from": "2026-11-01", "to": "2026-11-30"},
+  "tier": 1,
+  "share_rate": 0.3,
+  "volume": 184000000000,
+  "gross_fees": 36800000,
+  "revenue_share": 11040000,
+  "accounts": [
+    {"account": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi", "volume": 120000000000, "gross_fees": 24000000},
+    {"account": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR", "volume": 64000000000, "gross_fees": 12800000}
+  ]
+}

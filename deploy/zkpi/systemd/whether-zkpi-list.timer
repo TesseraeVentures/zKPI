@@ -1,0 +1,13 @@
+# Every three hours, half an hour after the reader's job, whose file says which contract may
+# be listed.
+[Unit]
+Description=Whether zKPI, devnet test: the week's contract, looked for every three hours
+
+[Timer]
+OnCalendar=*-*-* 00/3:40:00 UTC
+RandomizedDelaySec=5min
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
