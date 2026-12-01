@@ -12,3 +12,4 @@ maker/target/
 rings/target/
 rings/circuits/build/
 rings/circuits/keys/
+formal/.lake/

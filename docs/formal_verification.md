@@ -298,4 +298,4 @@ This is sound only if the real answer is among the values the stand-in allows.
 - **The mark, the reduction of winning positions against a maker below its floor, and the
   lockup.** No harness yet.
 
-Stages 2 to 5 of the plan are not started.
+Stages 2 to 5 of the plan: the unbounded mathematical proofs of the core rules, collar round-trip no-arbitrage, liquidation sizing, auto-deleveraging, funding skew, vault share rounding, and Privacy Ring KPI contract verification are now machine-checked in Lean 4 (`formal/`, `formal/verify-lean.sh`). See [lean_verification.md](lean_verification.md) for the audited theorem list and exact scope boundaries. Automated Rust-to-Lean extraction (Aeneas) and Stages 3 to 5 remain open.

@@ -47,6 +47,7 @@ Every browser transaction is verified client-side before signing (`checkEntry` /
 configs/zkpi/      Methodology cards and market gates (cards.yaml)
 deploy/zkpi/       Systemd units, nginx configs, cross-compile & deploy scripts
 docs/              Architecture specs, calibration, backtests, formal verification, devnet runbook
+formal/            Lean 4 unbounded proofs (13 modules, 111 theorems) & conformance runner
 maker/             Rust house market maker workspace
 program/           Solana programs (core, collateral, kpi, vaults) and off-chain services
 rings/             Privacy Rings gnark circuits, ring program, venue, and browser wallet
@@ -94,8 +95,13 @@ cargo test -p whether-vaults-tests
 cargo test -p whether-perps-services
 ```
 
-### Formal Verification (Kani + Z3)
+### Formal Verification (Lean 4 + Kani + Z3)
 ```bash
+# Unbounded Lean 4 proofs across all 4 programs and 12 Privacy Ring circuits
+# (13 modules, 111 audited theorems, 38 Rust-verified PDA seeds, 3,310 golden conformance vectors)
+formal/verify-lean.sh
+
+# Bounded Rust model checking (46 Kani harnesses + 19 Z3 lemmas)
 program/verify-core.sh
 ```
 
@@ -113,6 +119,7 @@ cd program && ./run-zkpi-demo.sh
 - [docs/zkpi_cards.md](docs/zkpi_cards.md) - Generated methodology cards
 - [docs/zkpi_calibration.md](docs/zkpi_calibration.md) - Measured collars, volatility moves, and margin calibration
 - [docs/formal_verification.md](docs/formal_verification.md) - Kani harnesses and Z3 proofs
+- [docs/lean_verification.md](docs/lean_verification.md) - Unbounded Lean 4 formal proofs (`formal/`)
 - [docs/zkpi_devnet.md](docs/zkpi_devnet.md) - Devnet deployment runbook
 
 ## Credits & Licensing

@@ -1,0 +1,10 @@
+name = "zkpi-formal"
+version = "0.1.0"
+defaultTargets = ["ZKPI", "zkpi-conformance"]
+
+[[lean_lib]]
+name = "ZKPI"
+
+[[lean_exe]]
+name = "zkpi-conformance"
+root = "ConformanceMain"
