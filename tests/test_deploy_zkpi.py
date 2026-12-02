@@ -512,7 +512,7 @@ def test_nginx_serves_the_site_and_routes_the_two_services():
     assert "if ($zkpi_via_cloudflare = 0) { return 444; }" in site
     headers = (NGINX / "whether-zkpi-headers.conf").read_text()
     assert 'add_header X-Robots-Tag "noindex, nofollow" always;' in headers
-    assert "script-src 'self';" in headers and "connect-src 'self';" in headers
+    assert "script-src 'self' 'wasm-unsafe-eval';" in headers and "connect-src 'self';" in headers
     # the port 80 site is the challenge and the redirect, and nothing else
     http = (NGINX / "zkpi.whether.market-http.conf").read_text()
     assert re.findall(r"^    location (.+?) \{", http, re.M) == ["^~ /.well-known/acme-challenge/", "/"]

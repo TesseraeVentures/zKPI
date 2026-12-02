@@ -581,10 +581,20 @@ function openVerifyForMarket(marketId) {
   runVerifyWorkflow(marketId);
 }
 
+function ringBalanceText(wallet) {
+  if (!wallet) return "0.00";
+  if (typeof wallet.funds === "function") {
+    const f = wallet.funds();
+    const total = (Number(f.balance) || 0) + (Number(f.waiting) || 0);
+    return total.toFixed(2);
+  }
+  return typeof wallet.freeBalance === "function" ? String(wallet.freeBalance()) : "0.00";
+}
+
 function updateShieldDisplay() {
   const view = state.shell ? state.shell.getView() : VIEW_OWNER;
   const pubText = state.balance === null ? "0.00 test USDC" : `${shown(state.balance, 2)} test USDC`;
-  const privText = state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC";
+  const privText = `${ringBalanceText(state.ringWallet)} test USDC`;
   $("shield-public").textContent = pubText;
   $("shield-private").replaceChildren(
     createValueNode({ value: privText, privacy: "sealed", width: "md", view }),
@@ -599,7 +609,12 @@ async function initShieldBar() {
     state.ringLive = resp.ok;
     if (state.ringLive) {
       const mod = await import("/ring/wallet/ring-wallet.js");
-      state.ringWallet = await mod.openRingWallet("/ring");
+      state.ringWallet = mod.RingWallet
+        ? await mod.RingWallet.open({ base: "/ring" })
+        : await mod.openRingWallet("/ring");
+      if (typeof state.ringWallet.refresh === "function") {
+        try { await state.ringWallet.refresh(); } catch { /* initial sync */ }
+      }
       $("shield-status").textContent = "Privacy Ring live on devnet. Shield or unshield test USDC directly from your browser key.";
       updateShieldDisplay();
     }
@@ -627,12 +642,24 @@ async function runShieldAction(direction) {
     ? `Generating Groth16 proof to shield ${raw} test USDC…`
     : `Generating Groth16 proof to unshield ${raw} test USDC…`;
   try {
-    if (direction === "shield") await state.ringWallet.deposit(raw);
-    else await state.ringWallet.withdraw(raw);
+    if (direction === "shield") {
+      if (typeof state.ringWallet.funds === "function") {
+        const f = state.ringWallet.funds();
+        if (!(Number(f.waiting) > 0)) {
+          await state.ringWallet.faucet();
+          await state.ringWallet.refresh();
+        }
+      }
+      await state.ringWallet.deposit();
+    } else {
+      const dest = state.wallet?.address || state.ringWallet.address();
+      await state.ringWallet.withdraw(raw, dest);
+    }
+    if (typeof state.ringWallet.refresh === "function") await state.ringWallet.refresh();
     updateShieldDisplay();
     await readPerps();
     status.textContent = direction === "shield"
-      ? `Shielded ${raw} test USDC into your Privacy Ring account note.`
+      ? `Shielded test USDC into your Privacy Ring account note.`
       : `Unshielded ${raw} test USDC to your public devnet wallet.`;
   } catch (err) {
     status.textContent = err?.message || "Shielded balance update was refused.";
@@ -1164,7 +1191,7 @@ async function start() {
     rootPrefix: "",
     showSummaryTiles: true,
     getSummary: () => ({
-      freeShielded: state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC",
+      freeShielded: `${ringBalanceText(state.ringWallet)} test USDC`,
       lockedMargin: "0.00 test USDC",
       unrealisedPnl: "0.00 test USDC",
       publicOi: `${state.day1?.markets?.length ?? 9} collared markets`,
@@ -1172,12 +1199,12 @@ async function start() {
     getAlertState: () => ({
       positions: [],
       contracts: state.live?.contracts ?? [],
-      freeShieldedUsdc: state.ringWallet ? Number(state.ringWallet.freeBalance()) || 0 : 0,
+      freeShieldedUsdc: Number(ringBalanceText(state.ringWallet)) || 0,
     }),
     onStateChange: () => {
       if ($("shield-private")) {
         const view = state.shell ? state.shell.getView() : VIEW_OWNER;
-        const privText = state.ringWallet ? `${state.ringWallet.freeBalance()} test USDC` : "0.00 test USDC";
+        const privText = `${ringBalanceText(state.ringWallet)} test USDC`;
         $("shield-private").replaceChildren(
           createValueNode({ value: privText, privacy: "sealed", width: "md", view }),
         );
