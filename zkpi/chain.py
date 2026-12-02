@@ -316,6 +316,14 @@ def run(cards: Cards, store: Store, past: Path, published: Path, out: Path,
         print(f"zkpi onchain: {published} is not there: run `python -m zkpi index` first")
         return 1
     doc = json.loads(published.read_bytes())
+    # Hold back observations for the current in-progress epoch: intra-epoch supply readings
+    # can still shift `burn` until the next epoch begins, so only completed epochs are attested.
+    live_epochs = [int(r["epoch"]) for r in store.readings() if r.get("kind") in ("clock", "supply")]
+    if live_epochs:
+        in_progress = max(live_epochs)
+        for made_index in doc.get("indices", {}).values():
+            if isinstance(made_index, dict) and isinstance(made_index.get("rows"), list):
+                made_index["rows"] = [r for r in made_index["rows"] if int(r["epoch"]) < in_progress]
     try:
         # each index's own last epoch: an epoch's tips are final later than its burn
         timings: dict[int, Timing] = {}

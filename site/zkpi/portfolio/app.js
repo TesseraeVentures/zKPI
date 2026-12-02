@@ -27,6 +27,9 @@ const state = {
   listed: [],       // the contracts and the options the quote service lists
   vaults: null,     // the vaults' service's answer to `vaults`, or null while it is down
   holdings: [],     // what the address holds in the vaults
+  ring: null,       // live Privacy Ring browser WASM wallet (read-only)
+  ringFunds: null,  // latest ring.funds() snapshot
+  ringPositions: [], // latest ring.positions() snapshot
   network: null,    // the cluster's name, from whichever service said it
   slot: null,
 };
@@ -159,7 +162,41 @@ function drawVaults() {
     : "The vaults' service is not running. Nothing is shown in its place.");
 }
 
+function drawRing() {
+  if (!state.ring) {
+    $("ring-address").textContent = "not connected";
+    $("ring-balance").textContent = "0.00";
+    fill("ring", [], "The Privacy Ring service is not running or this browser has no shielded account note yet.");
+    return;
+  }
+  const f = state.ringFunds ?? { balance: "0", waiting: "0", arriving: "0" };
+  const free = Number(f.balance) || 0;
+  const waiting = Number(f.waiting) || 0;
+  const arriving = Number(f.arriving) || 0;
+  $("ring-address").textContent = short(state.ring.address());
+  $("ring-address").title = state.ring.address();
+  $("ring-balance").textContent = free.toFixed(2);
+  const open = (state.ringPositions ?? []).filter((pos) => pos.state === "open" || pos.can?.claim);
+  const rows = open.map((pos) => {
+    const unit = unitOf(pos.market);
+    const side = pos.side === "sell" ? "short" : "long";
+    return el("tr", {},
+      el("th", { scope: "row", class: "ticker mono", text: pos.market }),
+      el("td", { class: side === "long" ? "is-long" : "is-short", text: `${side} ${pos.lots} lots` }),
+      el("td", { text: unit ? `${Number(pos.entry).toFixed(3)} ${unit}` : Number(pos.entry).toFixed(3) }),
+      el("td", { text: Number(pos.margin).toFixed(2) }),
+      el("td", { class: "words", text: pos.can?.claim ? "ready to claim" : "open (shielded)" }));
+  });
+  const noteText = arriving > 0
+    ? `${arriving.toFixed(2)} shielded test USDC arriving in the devnet pool tree. No open shielded perp position yet.`
+    : waiting > 0
+      ? `${waiting.toFixed(2)} shielded test USDC waiting in the pool tree. Open the Private page to move it into your account.`
+      : "No open shielded perp position in this browser's Privacy Ring account.";
+  fill("ring", rows, noteText);
+}
+
 function draw() {
+  drawRing();
   drawPerps();
   drawStakes();
   drawVaults();
@@ -192,6 +229,24 @@ async function readData() {
     : `History before the reader began is from Trillium: ${state.data.credits.map((credit) => `${credit.name} (${credit.licence})`).join(", ")}.`;
 }
 
+async function readRing() {
+  try {
+    if (!state.ring) {
+      const health = await fetch(new URL("../ring/api/health", document.baseURI), { cache: "no-store" });
+      if (!health.ok) return;
+      const mod = await import("/ring/wallet/ring-wallet.js");
+      state.ring = mod.RingWallet
+        ? await mod.RingWallet.open({ base: "/ring" })
+        : await mod.openRingWallet("/ring");
+    }
+    try { await state.ring.refresh(); } catch { /* keep cached state on transient error */ }
+    state.ringFunds = state.ring.funds();
+    state.ringPositions = state.ring.positions();
+  } catch {
+    state.ring = null;
+  }
+}
+
 // Each service is asked apart, so that one that is down hides its own part and no other.
 async function readAll() {
   const who = state.wallet?.address;
@@ -204,6 +259,7 @@ async function readAll() {
     ask("vaults/api/vaults"),
     ask("vaults/api/holdings", { owner: who }),
   ]);
+  await readRing();
   const of = (settled) => (settled.status === "fulfilled" ? settled.value : null);
   state.account = of(account);
   // only a test instance is ever shown

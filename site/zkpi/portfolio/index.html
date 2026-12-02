@@ -71,6 +71,25 @@
   </section>
 
   <div class="held-list">
+    <section id="ring" class="panel held-part" aria-labelledby="ring-title">
+      <div class="section-head">
+        <h2 id="ring-title">Privacy Ring · private (only you)</h2>
+        <span><a class="mini" href="../perps/">Trade privately</a><a class="mini" href="../private/">Manage shielded balance</a></span>
+      </div>
+      <p class="small">Read locally from this browser's Privacy Ring note on Solana devnet. Shielded identity <span id="ring-address" class="mono">checking</span> · Free shielded balance <span id="ring-balance" class="mono">0.00</span> test USDC.</p>
+      <div class="table-scroll">
+        <table id="ring-table" class="figures" hidden>
+          <caption class="lbl">Shielded perp positions · test USDC</caption>
+          <thead><tr>
+            <th scope="col">Market</th><th scope="col">Holds</th><th scope="col">Entered at</th>
+            <th scope="col">Margin</th><th scope="col">Status</th>
+          </tr></thead>
+          <tbody id="ring-rows"></tbody>
+        </table>
+      </div>
+      <p id="ring-none" class="small held-none">Checking Privacy Ring note in this browser.</p>
+    </section>
+
     <section id="perps" class="panel held-part" aria-labelledby="perps-title">
       <div class="section-head">
         <h2 id="perps-title">Perps · public</h2>

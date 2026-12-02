@@ -219,19 +219,62 @@ async function initWallet(live) {
     if (typeof wallet.refresh === "function") {
       try { await wallet.refresh(); } catch { /* initial tree sync */ }
     }
+    let arrivingTimer = null;
+    const stopArrivingPoll = () => {
+      if (arrivingTimer) {
+        clearInterval(arrivingTimer);
+        arrivingTimer = null;
+      }
+    };
     const syncBalances = () => {
-      const f = typeof wallet.funds === "function" ? wallet.funds() : { balance: wallet.freeBalance?.() ?? "0.00", waiting: "0.00" };
+      const f = typeof wallet.funds === "function" ? wallet.funds() : { balance: wallet.freeBalance?.() ?? "0.00", waiting: "0.00", arriving: "0.00" };
       const freeNum = Number(f.balance) || 0;
       const waitNum = Number(f.waiting) || 0;
-      const openSlots = typeof wallet.positions === "function" ? wallet.positions().length : (wallet.openCount?.() ?? 0);
+      const arrivingNum = Number(f.arriving) || 0;
+      const openList = typeof wallet.positions === "function"
+        ? wallet.positions().filter((p) => p.state === "open" || p.can?.claim)
+        : [];
+      const openSlots = openList.length;
+      let locked = 0;
+      let pnlSum = 0;
+      for (const pos of openList) {
+        locked += Number(pos.margin) || 0;
+        const mkt = ringState.livePerpRows.find((r) => r.market === pos.market && r.tenor === pos.tenor);
+        if (mkt && Number.isFinite(mkt.mark) && Number.isFinite(mkt.point_value)) {
+          const lotsNum = (pos.side === "sell" ? -1 : 1) * (Number(pos.lots) || 0);
+          const markNum = mkt.mark / 1_000_000;
+          const entryNum = Number(pos.entry) || markNum;
+          pnlSum += lotsNum * (markNum - entryNum) * (mkt.point_value / 1_000_000);
+        }
+      }
       shieldedUsdc = freeNum + waitNum;
       ringState.address = wallet.address();
       ringState.shieldedUsdc = shieldedUsdc.toFixed(2);
+      ringState.lockedMargin = locked.toFixed(2);
+      ringState.unrealisedPnl = `${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`;
       ringState.slotsText = `${openSlots} / 16`;
       addrEl.textContent = shortKey(wallet.address());
       addrEl.title = wallet.address();
       renderSealedMetrics();
       if (shellApi) shellApi.refresh();
+      if (arrivingNum > 0 && !arrivingTimer) {
+        feedback.textContent = `${arrivingNum.toFixed(2)} shielded test USDC arriving in the devnet pool tree…`;
+        arrivingTimer = setInterval(async () => {
+          try {
+            await wallet.refresh();
+            const next = wallet.funds();
+            if (!(Number(next.arriving) > 0)) {
+              stopArrivingPoll();
+              syncBalances();
+              if (Number(next.waiting) > 0) {
+                feedback.textContent = `${Number(next.waiting).toFixed(2)} shielded test USDC confirmed in pool tree. Click Open shielded account or Shield balance.`;
+              }
+            }
+          } catch { /* retry next tick */ }
+        }, 4000);
+      } else if (arrivingNum === 0) {
+        stopArrivingPoll();
+      }
     };
     syncBalances();
     feedback.textContent = "Privacy Ring live on Solana devnet. Request test USDC, open your shielded account note, or shield/unshield balances below.";
@@ -368,7 +411,10 @@ const ringState = {
   address: null,
   publicUsdc: "0.00",
   shieldedUsdc: "0.00",
+  lockedMargin: "0.00",
+  unrealisedPnl: "+0.00",
   slotsText: "0 / 16",
+  livePerpRows: [],
   events: [],
 };
 
@@ -461,8 +507,8 @@ async function boot() {
     showSummaryTiles: true,
     getSummary: () => ({
       freeShielded: `${ringState.shieldedUsdc} test USDC`,
-      lockedMargin: "0.00 test USDC",
-      unrealisedPnl: "0.00 test USDC",
+      lockedMargin: `${ringState.lockedMargin} test USDC`,
+      unrealisedPnl: `${ringState.unrealisedPnl} test USDC`,
       publicOi: "9 collared markets",
     }),
     onStateChange: () => renderSealedMetrics(),
@@ -472,13 +518,15 @@ async function boot() {
   renderSealedMetrics();
   renderChainRecord();
   wireDisclosureControls();
-  const [health, info, zkpiData, liveContracts, day1Data] = await Promise.all([
+  const [health, info, zkpiData, liveContracts, day1Data, livePerps] = await Promise.all([
     fetchJson("/ring/api/health"),
     fetchJson("/ring/api/ring/info"),
     fetchJson("/data/zkpi.json"),
     fetchJson("/api/contracts"),
     fetchJson("/data/day1_markets.json"),
+    fetchJson("/perps/api/markets"),
   ]);
+  ringState.livePerpRows = Array.isArray(livePerps?.rows) ? livePerps.rows : [];
   renderStatus(health, info);
   renderMarkets(zkpiData, liveContracts, day1Data);
   if (zkpiData?.credits?.length) {

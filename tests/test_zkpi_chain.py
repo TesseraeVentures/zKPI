@@ -281,3 +281,27 @@ def test_protocol_revenue_indices_and_binaries_flow_to_onchain_when_observed():
     assert by_card["RAY-USDC-7E"]["index"] == 4 and by_card["RAY-USDC-7E"]["listable"]
     assert "JUP-BUYBACK-7E" in by_card and by_card["JUP-BUYBACK-7E"]["approved"]
     assert by_card["JUP-BUYBACK-7E"]["index"] == 5 and by_card["JUP-BUYBACK-7E"]["listable"]
+
+
+def test_onchain_holds_back_in_progress_epoch_when_live_readings_exist(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    pub = copy.deepcopy(PUBLISHED)
+    # Simulate an intra-epoch SOL-REV-PERP reading for in-progress epoch 1099
+    last = dict(pub["indices"]["SOL-REV-PERP"]["rows"][-1])
+    last["epoch"] = 1099
+    pub["indices"]["SOL-REV-PERP"]["rows"].append(last)
+    (reports / "index.json").write_bytes(json.dumps(pub).encode())
+    readings_dir = tmp_path / "data" / "readings"
+    readings_dir.mkdir(parents=True)
+    (readings_dir / "readings.jsonl").write_text(
+        json.dumps({"epoch": 1098, "kind": "clock", "parts": [], "taken": 1,
+                    "values": {"epoch_start_timestamp": 1_795_800_000, "slot": 1, "unix_timestamp": 1}}) + "\n"
+        + json.dumps({"epoch": 1099, "kind": "clock", "parts": [], "taken": 2,
+                      "values": {"epoch_start_timestamp": 1_795_891_500, "slot": 2, "unix_timestamp": 2}}) + "\n"
+    )
+    assert main(["--data", str(tmp_path / "data"), "--reports", str(reports), "onchain"]) == 0
+    written = json.loads((reports / "onchain.json").read_bytes())
+    burn_epochs = [row["epoch"] for row in written["indices"]["SOL-REV-PERP"]["observations"]]
+    assert 1098 in burn_epochs and 1099 not in burn_epochs
+    assert written["epoch"] == 1098

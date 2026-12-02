@@ -15,7 +15,7 @@
 import {
   awayText, axisTicks, buttonState, catalogueOf, closingOrder, describe, digitsFor, firstMarket,
   fundingAtRoll, groupMarkets, instrumentName, kindsOf, ladderSizes, limitFor, linked,
-  crossedNote, liquidationWatch, lots, lotsForAmount, lotsFromText, lotValue, marketFacts, money, moneyFromText, orderSentence,
+  crossedNote, liquidationWatch, lots, lotsForAmount, lotsFromText, lotValue, marketFacts, money, moneyFromText, moveMoney, orderSentence,
   outlook, placesOf, price, pricedIndex, shortAddress, shrunk, shrunkSentence, sideText,
   signedMoney, skewAtRoll, summaryRows, tenorWords, unitLabel, unusual, watched, watchSentence, LOT_ONE, USDC,
 } from "./model.js";
@@ -54,7 +54,100 @@ const state = {
   notices: [],             // what stays said until dismissed: { id, text }
   alerts: "",              // what the strip under the header shows now, to redraw it only on a change
   sheetFrom: null,         // what had the focus before the ticket opened as a sheet
+  ring: null,              // live Privacy Ring browser WASM wallet when /ring/api/health is up
+  ringFunds: null,         // latest ring.funds() snapshot
+  ringPositions: [],       // latest ring.positions() snapshot
 };
+
+// ─── Privacy Ring helpers ────────────────────────────────────────────────────
+
+const ringActive = () => Boolean(state.ring);
+const ringMicros = (text) => {
+  const value = Number(text);
+  return Number.isFinite(value) ? Math.round(value * USDC) : 0;
+};
+const ringLots = (text) => {
+  const value = Number(text);
+  return Number.isFinite(value) ? Math.round(value * LOT_ONE) : 0;
+};
+const toRingLots = (units) => (units / LOT_ONE).toFixed(3);
+const toRingUsdc = (units) => (units / USDC).toFixed(6);
+
+async function initRing() {
+  try {
+    const response = await fetch(new URL("/ring/api/health", location.origin), { cache: "no-store" });
+    if (!response.ok) return;
+    const mod = await import("/ring/wallet/ring-wallet.js");
+    const ring = mod.RingWallet
+      ? await mod.RingWallet.open({ base: "/ring" })
+      : await mod.openRingWallet("/ring");
+    try { await ring.refresh(); } catch { /* initial tree sync */ }
+    state.ring = ring;
+    state.ringFunds = ring.funds();
+    state.ringPositions = ring.positions();
+  } catch {
+    state.ring = null;
+  }
+}
+
+function ringPositionToView(held) {
+  const row = rowOf(held.market, held.tenor);
+  const absLots = ringLots(held.lots);
+  const signedLots = held.side === "sell" ? -absLots : absLots;
+  const entry = ringMicros(held.entry);
+  const margin = ringMicros(held.margin);
+  const mark = row?.mark ?? entry;
+  const pv = row?.point_value ?? 0;
+  const pnl = pv > 0 ? (moveMoney(signedLots, mark - entry, pv) ?? 0) : 0;
+  const initial = row ? Math.round((absLots / LOT_ONE) * row.initial_per_lot) : margin;
+  const maintenance = row ? Math.round((absLots / LOT_ONE) * row.maintenance_per_lot) : Math.round(margin / 4);
+  const equity = margin + pnl;
+  let liquidation = null;
+  if (pv > 0 && absLots > 0) {
+    const cushion = margin - maintenance;
+    const move = Math.round((cushion / ((absLots / LOT_ONE) * pv)) * USDC);
+    const raw = signedLots > 0 ? entry - move : entry + move;
+    const inside = !row || (raw >= row.floor && raw <= row.cap);
+    liquidation = inside ? raw : null;
+  }
+  return {
+    market: held.market,
+    tenor: held.tenor,
+    lots: signedLots,
+    entry,
+    mark,
+    margin,
+    pnl,
+    equity,
+    initial,
+    maintenance,
+    liquidation,
+    liquidatable: equity < maintenance,
+    ringId: held.id,
+    ringCan: held.can ?? {},
+    ringState: held.state,
+    isPrivate: true,
+  };
+}
+
+function downloadPositionProof(position) {
+  if (!state.ring || !position.ringId) return;
+  try {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const challenge = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    const proof = state.ring.showPosition(position.ringId, challenge);
+    const blob = new Blob([JSON.stringify({ challenge, statement: proof }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `zkpi-position-proof-${position.market.toLowerCase()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast(`Selective auditor proof downloaded for ${position.market}.`);
+  } catch (err) {
+    toast(err?.message || "Could not generate position proof.");
+  }
+}
 
 // ─── the relayer ─────────────────────────────────────────────────────────────
 
@@ -209,7 +302,9 @@ function facts(rows) {
 function drawStatus(running, why = "") {
   state.running = running;
   const badge = $("network");
-  badge.textContent = running ? state.info.network.toUpperCase() : "NOT RUNNING";
+  badge.textContent = running
+    ? (ringActive() ? `${state.info.network.toUpperCase()} · RING` : state.info.network.toUpperCase())
+    : "NOT RUNNING";
   badge.className = `venue mono ${running ? "on" : "off"}`;
   const down = $("down");
   down.hidden = running;
@@ -278,7 +373,33 @@ function drawAbout() {
 }
 
 function drawWallet() {
-  const { wallet, account, info } = state;
+  const { wallet, account, info, ring, ringFunds } = state;
+  if (ring) {
+    const addr = ring.address();
+    const free = ringMicros(ringFunds?.balance ?? "0");
+    const waiting = Number(ringFunds?.waiting ?? 0);
+    const arriving = Number(ringFunds?.arriving ?? 0);
+    $("address").textContent = shortAddress(addr);
+    $("address").title = `${addr} (Privacy Ring shielded identity)`;
+    $("address-copy").disabled = false;
+    $("balance").textContent = money(free);
+    $("key-state").textContent = "Privacy Ring (shielded)";
+    const button = $("faucet");
+    button.disabled = state.busy || !state.running || arriving > 0;
+    if (arriving > 0) {
+      button.textContent = "Shielding in pool…";
+      note("faucet-note", `${arriving.toFixed(2)} shielded test USDC arriving in the devnet pool tree…`);
+    } else if (waiting > 0) {
+      button.textContent = `Shield ${waiting.toFixed(0)} into account`;
+      note("faucet-note", `${waiting.toFixed(2)} shielded test USDC waiting in pool tree. Click to move into your private trading account.`);
+    } else {
+      button.textContent = "Get 500 shielded test USDC";
+      note("faucet-note", ringFunds?.has_account
+        ? "Private trading active through the Privacy Ring (BN254 Groth16 proofs on devnet)."
+        : "Click Get 500 shielded test USDC to open your private trading account on devnet.");
+    }
+    return;
+  }
   $("address").textContent = wallet ? shortAddress(wallet.address) : "no address";
   $("address").title = wallet ? wallet.address : "";
   $("address-copy").disabled = !wallet;
@@ -637,7 +758,9 @@ function drawPositions() {
   const rows = [];
   for (const position of positions) {
     const places = digitsFor(state.rows.filter((row) => row.market === position.market));
-    const open = state.margin?.market === position.market && state.margin?.tenor === position.tenor;
+    const open = position.ringId
+      ? state.margin?.ringId === position.ringId
+      : (state.margin?.market === position.market && state.margin?.tenor === position.tenor);
     const watch = liquidationWatch(position, dailyMoveOf(position));
     const away = awayText(watch, state.rows.find((row) => row.market === position.market)?.unit, places);
     rows.push(el(
@@ -645,7 +768,7 @@ function drawPositions() {
       el("th", { scope: "row" }, el(
         "button", { class: "link", type: "button", onclick: () => pick(position.market, position.tenor) },
         instrument(position.market, position.tenor),
-      )),
+      ), position.isPrivate ? el("span", { class: "tag" }, " PRIVATE") : null),
       el("td", { class: "mono" }, sideText(position.lots)),
       el("td", { class: "mono col-full" }, price(position.entry, places)),
       el("td", { class: "mono col-full" }, price(position.mark, places)),
@@ -657,6 +780,8 @@ function drawPositions() {
         el("span", { class: "liq-room" }, roomBar(watch), away ? el("span", { class: "liq-away" }, away) : null)),
       el("td", {}, el(
         "div", { class: "actions" },
+        position.isPrivate ? el("button", { class: "mini col-full", type: "button", disabled: state.busy, onclick: () => downloadPositionProof(position) }, "Proof") : null,
+        position.ringCan?.claim ? el("button", { class: "mini", type: "button", disabled: state.busy || !state.running, onclick: () => send({ kind: "ring_claim", market: position.market, tenor: position.tenor, ringId: position.ringId }) }, "Claim") : null,
         el("button", { class: "mini col-full", type: "button", disabled: state.busy, onclick: () => toggleMargin(position) }, "Margin"),
         el("button", { class: "mini", type: "button", disabled: state.busy || !state.running, onclick: () => close(position) }, "Close"),
       )),
@@ -677,7 +802,10 @@ function marginRow(position) {
   const change = (kind) => () => {
     const amount = moneyFromText(input.value);
     if (amount === null) return toast("The amount is a number of test USDC, more than zero.");
-    return send({ kind, market: position.market, tenor: position.tenor, amount });
+    return send({
+      kind, market: position.market, tenor: position.tenor, amount,
+      ringId: position.ringId ?? null, currentMargin: position.margin,
+    });
   };
   return el(
     "tr", { class: "margin-row" },
@@ -703,7 +831,9 @@ function drawReview() {
   $("review-why").replaceChildren(...review.why.map((reason) => el("li", {}, reason)));
   $("review-why").hidden = review.why.length === 0;
   $("review-facts").replaceChildren(...facts(summaryRows(quote, row, request.side, review.held, places, dailyMoveOf(request))));
-  $("review-limit").textContent = `If the price moves first, it fills only at ${withUnit(request.limit, row, places)} or better. Past that it is refused and nothing is taken.`;
+  $("review-limit").textContent = ringActive()
+    ? `Private via Privacy Ring (BN254 Groth16): fills at ${withUnit(request.limit, row, places)} or better. Your identity, balance, and cross-position links stay hidden on Solana devnet.`
+    : `If the price moves first, it fills only at ${withUnit(request.limit, row, places)} or better. Past that it is refused and nothing is taken.`;
   const count = `${lots(quote.filled)} ${quote.filled === LOT_ONE ? "lot" : "lots"}`;
   $("review-confirm").textContent = `${request.side === "buy" ? "Buy" : "Sell"} ${count}`;
 }
@@ -737,6 +867,21 @@ async function readMarkets() {
 
 let noticed = 0;
 async function readAccount() {
+  if (ringActive()) {
+    try { await state.ring.refresh(); } catch { /* keep cached ring state on transient rpc hiccup */ }
+    state.ringFunds = state.ring.funds();
+    state.ringPositions = state.ring.positions();
+    const active = state.ringPositions
+      .filter((held) => held.state === "open" || held.can?.claim)
+      .map(ringPositionToView);
+    state.seen = active;
+    state.account = {
+      balance: ringMicros(state.ringFunds?.balance ?? "0"),
+      positions: active,
+      private: true,
+    };
+    return;
+  }
   if (!state.wallet) return;
   const account = await ask("account", { query: { trader: state.wallet.address } });
   const before = state.seen;
@@ -847,7 +992,8 @@ async function refresh() {
   const before = ladderKey();
   try {
     if (!state.info) state.info = await ask("info");
-    await Promise.all([readMarkets(), readAccount()]);
+    await readMarkets();
+    await readAccount();
     drawStatus(true);
   } catch (refused) {
     drawStatus(false, refused.message);
@@ -933,14 +1079,16 @@ function setSide(side) {
 }
 
 function toggleMargin(position) {
-  const same = state.margin?.market === position.market && state.margin?.tenor === position.tenor;
-  state.margin = same ? null : { market: position.market, tenor: position.tenor };
+  const same = position.ringId
+    ? state.margin?.ringId === position.ringId
+    : (state.margin?.market === position.market && state.margin?.tenor === position.tenor);
+  state.margin = same ? null : { market: position.market, tenor: position.tenor, ringId: position.ringId ?? null };
   drawPositions();
 }
 
 // From a warning: the position's margin form, in either mode, brought into view.
 function openMargin(position) {
-  state.margin = { market: position.market, tenor: position.tenor };
+  state.margin = { market: position.market, tenor: position.tenor, ringId: position.ringId ?? null };
   drawPositions();
   const input = $("margin-amount");
   if (!input) return;
@@ -1001,6 +1149,64 @@ async function busy(work) {
 function send(request) {
   const touch = () => state.touched.set(`${request.market}|${request.tenor}`, Date.now());
   touch();
+  if (ringActive()) {
+    return busy(async () => {
+      await state.ring.refresh();
+      state.ringFunds = state.ring.funds();
+      if (request.kind === "ring_claim") {
+        await state.ring.claim(request.ringId);
+        await state.ring.refresh();
+        toast("Claimed settled private position into your shielded account.");
+        return;
+      }
+      if (request.kind === "add_margin" || request.kind === "remove_margin") {
+        const after = request.kind === "add_margin"
+          ? request.currentMargin + request.amount
+          : request.currentMargin - request.amount;
+        if (after <= 0) throw new Refused("margin", "Margin after change must remain positive.");
+        toast("Generating Groth16 proof to adjust private margin…");
+        await state.ring.margin(request.ringId, toRingUsdc(after));
+        await state.ring.refresh();
+        state.margin = null;
+        toast("Private margin updated via Privacy Ring.");
+        return;
+      }
+      if (request.ringCloseId) {
+        toast("Generating Groth16 proof to close private position…");
+        const ringQuote = await state.ring.quote({
+          market: request.market, tenor: request.tenor, side: request.side,
+          lots: toRingLots(request.lots), close: true,
+        });
+        await state.ring.close(request.ringCloseId, ringQuote);
+        await state.ring.refresh();
+        const here = named(request.market);
+        toast(`Closed private ${lots(request.lots)} lots of ${here.place} ${here.measure.toLowerCase()}, ${tenorWords(request.tenor)} via Privacy Ring.`);
+        state.margin = null;
+        return;
+      }
+      if (!state.ringFunds?.has_account) {
+        if (Number(state.ringFunds?.waiting ?? 0) > 0) {
+          toast("Opening shielded account note with waiting test USDC…");
+          await state.ring.deposit();
+          await state.ring.refresh();
+        } else {
+          throw new Refused("account", "Click Get 500 shielded test USDC first to open your private account.");
+        }
+      }
+      toast("Generating Groth16 proof for private trade…");
+      const ringQuote = await state.ring.quote({
+        market: request.market, tenor: request.tenor, side: request.side,
+        lots: toRingLots(request.lots),
+      });
+      await state.ring.trade(ringQuote);
+      await state.ring.refresh();
+      const here = named(request.market);
+      toast(`Private ${request.side === "buy" ? "Buy" : "Sell"} ${lots(request.lots)} lots of ${here.place} ${here.measure.toLowerCase()}, ${tenorWords(request.tenor)} settled via Privacy Ring.`);
+      if (request.market === state.market && request.tenor === state.tenor) $("size").value = "";
+      closeTicket();
+      state.margin = null;
+    });
+  }
   return busy(async () => {
     const asked = { ...request, trader: state.wallet.address };
     const prepared = await ask("prepare", { body: asked });
@@ -1033,10 +1239,10 @@ function send(request) {
 
 // An order goes through the review unless the visitor, in full mode, has chosen otherwise
 // and nothing about it is out of the ordinary.
-function propose({ row, side, quote, held }) {
+function propose({ row, side, quote, held, ringCloseId = null }) {
   const request = {
     kind: "trade", market: row.market, tenor: row.tenor, side,
-    lots: quote.lots, limit: limitFor(side, quote.price, row),
+    lots: quote.lots, limit: limitFor(side, quote.price, row), ringCloseId,
   };
   const why = unusual(quote, row, side, state.account?.balance);
   if (state.mode === "full" && state.skipReview && why.length === 0) return send(request);
@@ -1059,7 +1265,10 @@ async function close(position) {
   if (!row) return toast("This market is not quoted now, so the position cannot be closed here.");
   try {
     const quote = await quoteFor(row, order.side, order.lots);
-    return propose({ row, side: order.side, quote: { ...quote, lots: order.lots }, held: position });
+    return propose({
+      row, side: order.side, quote: { ...quote, lots: order.lots }, held: position,
+      ringCloseId: position.isPrivate ? position.ringId : null,
+    });
   } catch (refused) {
     return toast(refused.message);
   }
@@ -1073,6 +1282,30 @@ function confirmReview() {
 }
 
 function faucet() {
+  if (ringActive()) {
+    return busy(async () => {
+      await state.ring.refresh();
+      let funds = state.ring.funds();
+      if (!(Number(funds.waiting) > 0)) {
+        toast("Requesting 500 shielded test USDC from Privacy Ring faucet…");
+        await state.ring.faucet();
+        for (let attempt = 0; attempt < 15; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 2500));
+          await state.ring.refresh();
+          funds = state.ring.funds();
+          if (Number(funds.waiting) > 0) break;
+        }
+      }
+      if (Number(funds.waiting) > 0) {
+        toast("Proving and shielding test USDC into your private account…");
+        await state.ring.deposit();
+        await state.ring.refresh();
+        toast("500.00 shielded test USDC ready in your private trading account.");
+      } else {
+        toast("500.00 shielded test USDC requested. Waiting for pool tree confirmation; click Shield once ready.");
+      }
+    });
+  }
   return busy(async () => {
     const gift = await ask("faucet", { body: { trader: state.wallet.address } });
     const result = await landed(gift.signature);
@@ -1132,12 +1365,13 @@ async function start() {
     drawTicket();
   });
   $("address-copy").addEventListener("click", async () => {
-    if (!state.wallet) return;
+    const addr = ringActive() ? state.ring.address() : state.wallet?.address;
+    if (!addr) return;
     try {
-      await navigator.clipboard.writeText(state.wallet.address);
-      toast(`Copied ${shortAddress(state.wallet.address)}.`);
+      await navigator.clipboard.writeText(addr);
+      toast(`Copied ${shortAddress(addr)}.`);
     } catch {
-      toast(state.wallet.address);
+      toast(addr);
     }
   });
   drawMode();
@@ -1147,6 +1381,7 @@ async function start() {
   } catch {
     note("faucet-note", "This browser cannot make or keep the key this test needs. Try a current browser, not in a private window.", true);
   }
+  await initRing();
   await refresh();
   readQuote();
   readPublished();
