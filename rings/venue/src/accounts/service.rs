@@ -1382,6 +1382,202 @@ impl Worker<'_> {
             "keeper_late": keeper_late,
         }))
     }
+
+    /// Reads the `program/kpi` program id registered on the ring's `["kpi_config"]` PDA.
+    fn linked_kpi_program(&self) -> Result<Option<Pubkey>, Refusal> {
+        let data = self
+            .chain
+            .account(&sdk::kpi_config_pda())
+            .map_err(chain_trouble)?;
+        Ok(data.as_deref().and_then(parse_ring_kpi_config))
+    }
+
+    /// `GET api/kpi/info`: live on-chain verification of the bidirectional CPI link between
+    /// `rings/program` and `program/kpi`, plus contract circuit descriptors.
+    pub fn kpi_info(&self) -> Result<Value, Refusal> {
+        let ring_authority = sdk::authority_pda();
+        let kpi_config_pda = sdk::kpi_config_pda();
+        let till = self.shared.till();
+        let kpi_program = self.linked_kpi_program()?;
+        let (kpi_program_config_pda, kpi_ring_pda, authorized_ring) = match kpi_program {
+            Some(kpi) => {
+                let config_pda = Pubkey::find_program_address(&[b"config"], &kpi).0;
+                let ring_pda = Pubkey::find_program_address(&[b"ring"], &kpi).0;
+                let data = self.chain.account(&ring_pda).map_err(chain_trouble)?;
+                let auth = data.as_deref().and_then(parse_kpi_ring_authority);
+                (Some(config_pda), Some(ring_pda), auth)
+            }
+            None => (None, None, None),
+        };
+        let linked = authorized_ring == Some(ring_authority);
+        Ok(json!({
+            "network": self.shared.listing.network,
+            "test_tokens": true,
+            "ring_program": self.shared.addresses.ring_program,
+            "ring_authority_pda": ring_authority.to_string(),
+            "ring_till": till.to_string(),
+            "kpi_config_pda": kpi_config_pda.to_string(),
+            "kpi_program": kpi_program.map(|p| p.to_string()),
+            "kpi_program_config_pda": kpi_program_config_pda.map(|p| p.to_string()),
+            "kpi_ring_pda": kpi_ring_pda.map(|p| p.to_string()),
+            "kpi_authorized_ring": authorized_ring.map(|p| p.to_string()),
+            "linked": linked,
+            "circuits": {
+                "enter_contract": {
+                    "tag": 16,
+                    "witness": "EnterContractWitness",
+                    "cpi": "EnterViaRing",
+                },
+                "claim_contract": {
+                    "tag": 17,
+                    "witness": "ClaimContractWitness",
+                    "cpi": "ClaimViaRing",
+                    "refund": false,
+                },
+                "refund_contract": {
+                    "tag": 17,
+                    "witness": "ClaimContractWitness",
+                    "cpi": "RefundViaRing",
+                    "refund": true,
+                },
+            },
+            "prover_circuits": [
+                "open", "fund", "withdraw", "trade", "margin", "close", "claim",
+                "enter_contract", "claim_contract"
+            ],
+        }))
+    }
+
+    /// `GET api/kpi/accounts?contract=<pubkey>[&maker=<pubkey>[&quote_id=<u64>]]`:
+    /// resolves the complete `KpiAccounts` PDA set required by `rings/sdk::enter_contract_ix`
+    /// and `claim_contract_ix`, plus the live on-chain state of `contract` if deployed.
+    pub fn kpi_accounts(&self, query: &[(String, String)]) -> Result<Value, Refusal> {
+        let param = |name: &str| query.iter().find(|(k, _)| k == name).map(|(_, v)| v.as_str());
+        let contract_str = param("contract").ok_or_else(|| Refusal::bad("`contract` is missing."))?;
+        let contract: Pubkey = contract_str
+            .parse()
+            .map_err(|_| Refusal::bad("`contract` is not a valid Solana public key."))?;
+        let maker: Option<Pubkey> = match param("maker") {
+            Some(text) => Some(
+                text.parse()
+                    .map_err(|_| Refusal::bad("`maker` is not a valid Solana public key."))?,
+            ),
+            None => None,
+        };
+        let quote_id: Option<u64> = match param("quote_id") {
+            Some(text) => Some(
+                text.parse::<u64>()
+                    .map_err(|_| Refusal::bad("`quote_id` must be an unsigned integer."))?,
+            ),
+            None => None,
+        };
+        let kpi_program = self.linked_kpi_program()?.ok_or_else(|| {
+            Refusal::new(
+                409,
+                "not_linked",
+                "No `program/kpi` instance is linked on this Privacy Ring.",
+            )
+        })?;
+        let config = Pubkey::find_program_address(&[b"config"], &kpi_program).0;
+        let ring_pda = Pubkey::find_program_address(&[b"ring"], &kpi_program).0;
+        let escrow = Pubkey::find_program_address(&[b"escrow", contract.as_ref()], &kpi_program).0;
+        let treasury = Pubkey::find_program_address(&[b"treasury"], &kpi_program).0;
+        let maker_pda = maker.map(|m| Pubkey::find_program_address(&[b"maker", m.as_ref()], &kpi_program).0);
+        let pool = maker.map(|m| Pubkey::find_program_address(&[b"pool", m.as_ref()], &kpi_program).0);
+        let used = match (maker, quote_id) {
+            (Some(m), Some(qid)) => Some(
+                Pubkey::find_program_address(&[b"used", m.as_ref(), &qid.to_le_bytes()], &kpi_program).0,
+            ),
+            _ => None,
+        };
+        let contract_state = self
+            .chain
+            .account(&contract)
+            .map_err(chain_trouble)?
+            .as_deref()
+            .and_then(parse_kpi_contract);
+        Ok(json!({
+            "network": self.shared.listing.network,
+            "kpi_program": kpi_program.to_string(),
+            "accounts": {
+                "ring_config": sdk::config_pda().to_string(),
+                "ring_kpi_config": sdk::kpi_config_pda().to_string(),
+                "ring_authority": sdk::authority_pda().to_string(),
+                "config": config.to_string(),
+                "ring_pda": ring_pda.to_string(),
+                "contract": contract.to_string(),
+                "escrow": escrow.to_string(),
+                "treasury": treasury.to_string(),
+                "till": self.shared.till().to_string(),
+                "maker": maker_pda.map(|p| p.to_string()),
+                "pool": pool.map(|p| p.to_string()),
+                "used": used.map(|p| p.to_string()),
+                "instructions_sysvar": "Sysvar1nstructions1111111111111111111111111",
+                "token_program": TOKEN_PROGRAM.to_string(),
+            },
+            "contract_state": contract_state,
+        }))
+    }
+}
+
+/// Parses `rings/program` `["kpi_config"]` PDA (kind 4, version 1, 40 bytes).
+fn parse_ring_kpi_config(d: &[u8]) -> Option<Pubkey> {
+    if d.len() != 40 || d[0] != 4 || d[1] != 1 {
+        return None;
+    }
+    let key: [u8; 32] = d[8..40].try_into().ok()?;
+    Some(Pubkey::new_from_array(key))
+}
+
+/// Parses `program/kpi` `["ring"]` PDA (kind 7, version 1, 40 bytes).
+fn parse_kpi_ring_authority(d: &[u8]) -> Option<Pubkey> {
+    if d.len() != 40 || d[0] != 7 || d[1] != 1 || d[3] != 1 {
+        return None;
+    }
+    let key: [u8; 32] = d[8..40].try_into().ok()?;
+    Some(Pubkey::new_from_array(key))
+}
+
+/// Parses `program/kpi` `ContractAccount` (kind 3, version 1, >= 72 bytes).
+fn parse_kpi_contract(d: &[u8]) -> Option<Value> {
+    if d.len() < 72 || d[0] != 3 || d[1] != 1 {
+        return None;
+    }
+    let index = u16::from_le_bytes(d[4..6].try_into().ok()?);
+    let epochs = d[6];
+    let level_count = d[7] as usize;
+    let counted = d[8];
+    let settled = d[9] == 1;
+    let outcome = d[10];
+    let kind = match d[11] {
+        0 => "levels",
+        1 => "slope",
+        _ => "unknown",
+    };
+    let number = d[12];
+    let first_epoch = u64::from_le_bytes(d[16..24].try_into().ok()?);
+    let mut levels = Vec::with_capacity(level_count.min(2));
+    for at in 0..level_count.min(2) {
+        let start = 24 + 8 * at;
+        levels.push(i64::from_le_bytes(d[start..start + 8].try_into().ok()?));
+    }
+    let close_slot = u64::from_le_bytes(d[40..48].try_into().ok()?);
+    let timeout_slot = u64::from_le_bytes(d[48..56].try_into().ok()?);
+    let open_units = i64::from_le_bytes(d[64..72].try_into().ok()?);
+    Some(json!({
+        "index": index,
+        "kind": kind,
+        "number": number,
+        "epochs": epochs,
+        "first_epoch": first_epoch,
+        "levels": levels,
+        "counted": counted,
+        "settled": settled,
+        "outcome": outcome,
+        "close_slot": close_slot,
+        "timeout_slot": timeout_slot,
+        "open_units": open_units,
+    }))
 }
 
 #[cfg(test)]
@@ -1494,5 +1690,51 @@ mod tests {
         let long = position_of(&sdk::Held { sell: false, ..held }, 24_000_000).unwrap();
         assert_eq!(long.lots, 3_000);
         assert!(position_of(&held, u64::MAX).is_err());
+    }
+
+    #[test]
+    fn kpi_link_and_contract_parsers_match_onchain_layouts() {
+        let kpi_key = Pubkey::new_from_array([11u8; 32]);
+        let mut kc = [0u8; 40];
+        kc[0] = 4;
+        kc[1] = 1;
+        kc[8..40].copy_from_slice(kpi_key.as_ref());
+        assert_eq!(parse_ring_kpi_config(&kc), Some(kpi_key));
+        kc[0] = 9;
+        assert_eq!(parse_ring_kpi_config(&kc), None);
+
+        let auth = Pubkey::new_from_array([22u8; 32]);
+        let mut r = [0u8; 40];
+        r[0] = 7;
+        r[1] = 1;
+        r[3] = 1;
+        r[8..40].copy_from_slice(auth.as_ref());
+        assert_eq!(parse_kpi_ring_authority(&r), Some(auth));
+        r[3] = 0;
+        assert_eq!(parse_kpi_ring_authority(&r), None);
+
+        let mut c = [0u8; 72];
+        c[0] = 3;
+        c[1] = 1;
+        c[4..6].copy_from_slice(&3u16.to_le_bytes());
+        c[6] = 7;
+        c[7] = 1;
+        c[8] = 2;
+        c[9] = 0;
+        c[10] = 0;
+        c[11] = 0;
+        c[12] = 0;
+        c[16..24].copy_from_slice(&1100u64.to_le_bytes());
+        c[24..32].copy_from_slice(&2_900_000_000i64.to_le_bytes());
+        c[40..48].copy_from_slice(&500u64.to_le_bytes());
+        c[48..56].copy_from_slice(&900u64.to_le_bytes());
+        c[64..72].copy_from_slice(&190i64.to_le_bytes());
+        let parsed = parse_kpi_contract(&c).unwrap();
+        assert_eq!(parsed["index"], 3);
+        assert_eq!(parsed["kind"], "levels");
+        assert_eq!(parsed["first_epoch"], 1100);
+        assert_eq!(parsed["levels"], json!([2_900_000_000i64]));
+        assert_eq!(parsed["open_units"], 190);
+        assert_eq!(parsed["settled"], false);
     }
 }

@@ -156,4 +156,84 @@ fn a_desk_asks_to_quote_and_sees_its_own_desk_once_admitted() {
         again.maker(&mut svm, 2_000, &desk).unwrap()["application"]["name"],
         "Northwind Weather"
     );
+
+    // ── indicative maker quotes & public solvency telemetry (Phase 2)
+    let third = Keypair::new();
+    svm.send(
+        &[p.admit_maker(
+            &stage.platform.pubkey(),
+            &third.pubkey(),
+            true,
+            &stage.mint,
+            &TOKEN_PROGRAM_ID,
+        )],
+        &stage.platform,
+        &[],
+    )
+    .unwrap()
+    .ok()
+    .unwrap();
+    let sign_ind = |kp: &Keypair, bid: i64, ask: i64, expiry: u64| {
+        let maker = kp.pubkey().to_string();
+        let text = whether_perps_services::relayer::indicative_quote_message(
+            &maker,
+            "dallas_tavg",
+            "1W",
+            bid,
+            ask,
+            10_000,
+            expiry,
+        );
+        json!({
+            "maker": maker,
+            "market": "dallas_tavg",
+            "tenor": "1W",
+            "bid": bid,
+            "ask": ask,
+            "max_lots": 10_000,
+            "expiry": expiry,
+            "signature": kp.sign_message(text.as_bytes()).to_string(),
+        })
+    };
+    let now = 2_000u64;
+    let find_dallas = |t: &Value| {
+        t["markets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|m| m["market"] == "dallas_tavg" && m["tenor"] == "1W")
+            .unwrap()
+            .clone()
+    };
+    // Before 3 makers quote, telemetry falls back to index and funding_active is false
+    let t0 = relayer.telemetry(&mut svm, now).unwrap();
+    assert_eq!(t0["admitted_makers"], 3);
+    let m0 = find_dallas(&t0);
+    assert_eq!(m0["mark_source"], "index_fallback");
+    assert_eq!(m0["funding_active"], false);
+    assert!(m0.get("traders").is_none());
+
+    // Submit 3 signed indicative quotes from 3 admitted makers -> median_quotes activates
+    let index = m0["index"].as_i64().unwrap();
+    let q1 = sign_ind(&stage.house, index + 10_000, index + 30_000, now + 30);
+    let q2 = sign_ind(&desk_key, index + 20_000, index + 40_000, now + 30);
+    let q3 = sign_ind(&third, index + 30_000, index + 50_000, now + 30);
+    let r1 = relayer.submit_indicative_quote(&mut svm, now, &q1).unwrap();
+    assert_eq!(r1["median_mark"]["source"], "index_fallback");
+    let r2 = relayer.submit_indicative_quote(&mut svm, now, &q2).unwrap();
+    assert_eq!(r2["median_mark"]["fresh_makers"], 2);
+    let r3 = relayer.submit_indicative_quote(&mut svm, now, &q3).unwrap();
+    assert_eq!(r3["median_mark"]["source"], "median_quotes");
+    assert_eq!(r3["median_mark"]["funding_active"], true);
+    assert_eq!(r3["median_mark"]["mark"], index + 30_000);
+
+    let quotes_view = relayer
+        .indicative_quotes(&mut svm, now + 5, Some("dallas_tavg"), Some("1W"))
+        .unwrap();
+    assert_eq!(quotes_view["quotes"].as_array().unwrap().len(), 3);
+    assert_eq!(quotes_view["marks"][0]["mark"], index + 30_000);
+    let t1 = relayer.telemetry(&mut svm, now + 5).unwrap();
+    let m1 = find_dallas(&t1);
+    assert_eq!(m1["mark_source"], "median_quotes");
+    assert_eq!(m1["funding_active"], true);
 }

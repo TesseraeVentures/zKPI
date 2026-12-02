@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import {
   ZKpiClient,
+  indicativeQuoteMessage,
   makerApplicationMessage,
   verifyDay1Replay,
 } from "../../sdk/ts/zkpi-client.mjs";
@@ -29,6 +30,19 @@ test("JS/TS SDK builds canonical maker application signing message", () => {
   assert.equal(
     msg,
     "whether.market devnet maker application\nmaker: Maker111\nname: Quant Desk\nquoter: Quoter222\nat: 1796220000",
+  );
+  const ind = indicativeQuoteMessage({
+    maker: "Maker111",
+    market: "SOL-REV-PERP",
+    tenor: "7E",
+    bid: 420000000,
+    ask: 424000000,
+    maxLots: 10000,
+    expiry: 1796220030,
+  });
+  assert.equal(
+    ind,
+    "whether.market devnet indicative quote\nmaker: Maker111\nmarket: SOL-REV-PERP\ntenor: 7E\nbid: 420000000\nask: 424000000\nmax_lots: 10000\nexpiry: 1796220030",
   );
 });
 

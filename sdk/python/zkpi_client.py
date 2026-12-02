@@ -47,6 +47,28 @@ def maker_application_message(maker: str, name: str, quoter: str | None, at: int
     )
 
 
+def indicative_quote_message(
+    maker: str,
+    market: str,
+    tenor: str,
+    bid: int,
+    ask: int,
+    max_lots: int,
+    expiry: int,
+) -> str:
+    """Canonical 8-line UTF-8 message signed by a maker or registered quoter for POST /perps/api/maker/quotes."""
+    return (
+        "whether.market devnet indicative quote\n"
+        f"maker: {maker}\n"
+        f"market: {market}\n"
+        f"tenor: {tenor}\n"
+        f"bid: {int(bid)}\n"
+        f"ask: {int(ask)}\n"
+        f"max_lots: {int(max_lots)}\n"
+        f"expiry: {int(expiry)}"
+    )
+
+
 def to_micros(value: str | int) -> int:
     """Parse an exact decimal string (up to 6 decimal places) or integer into millionths."""
     if isinstance(value, int):
@@ -180,6 +202,18 @@ class ZKpiClient:
     def ring_info(self) -> dict[str, Any]:
         return self._request("GET", "/ring/api/ring/info")
 
+    def ring_kpi_info(self) -> dict[str, Any]:
+        return self._request("GET", "/ring/api/kpi/info")
+
+    def ring_kpi_accounts(
+        self, contract: str, *, maker: str | None = None, quote_id: int | None = None
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/ring/api/kpi/accounts",
+            params={"contract": contract, "maker": maker, "quote_id": quote_id},
+        )
+
     def ring_quote(
         self, market: str, tenor: str, side: str, lots: str, *, close: bool = False
     ) -> dict[str, Any]:
@@ -235,6 +269,45 @@ class ZKpiClient:
             "/perps/api/makers/apply",
             body={"maker": maker, "name": name, "quoter": quoter, "at": int(at), "signature": signature},
         )
+
+    def indicative_quotes(
+        self, *, market: str | None = None, tenor: str | None = None
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/perps/api/maker/quotes",
+            params={"market": market, "tenor": tenor},
+        )
+
+    def submit_indicative_quote(
+        self,
+        *,
+        maker: str,
+        market: str,
+        tenor: str,
+        bid: int,
+        ask: int,
+        max_lots: int,
+        expiry: int,
+        signature: str,
+    ) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/perps/api/maker/quotes",
+            body={
+                "maker": maker,
+                "market": market,
+                "tenor": tenor,
+                "bid": int(bid),
+                "ask": int(ask),
+                "max_lots": int(max_lots),
+                "expiry": int(expiry),
+                "signature": signature,
+            },
+        )
+
+    def perps_telemetry(self) -> dict[str, Any]:
+        return self._request("GET", "/perps/api/telemetry")
 
     def perps_account(self, trader: str) -> dict[str, Any]:
         return self._request("GET", "/perps/api/account", params={"trader": trader})
@@ -343,16 +416,19 @@ class ZKpiClient:
 def _demo() -> None:
     client = ZKpiClient()
     ring_info = client.ring_info()
+    ring_kpi = client.ring_kpi_info()
     quote = client.ring_quote("SOL-REV-PERP", "7E", "buy", "1.000")
     markets = client.perps_markets()
+    telemetry = client.perps_telemetry()
     contracts = client.kpi_contracts()
     vaults = client.vaults()
     day1 = client.day1_markets()
     replay = verify_day1_replay(day1)
 
-    print(f"Privacy Ring program: {ring_info['ring_program']} ({ring_info['network']})")
+    print(f"Privacy Ring program: {ring_info['ring_program']} ({ring_info['network']}, kpi_linked={ring_kpi.get('linked')})")
     print(f"Ring firm quote SOL-REV-PERP 1.000 buy: price={quote['price']} limit={quote['ring']['limit']} margin={quote['ring']['margin']}")
-    print(f"Perps relayer markets: {len(markets.get('rows', []))} | KPI contracts: {len(contracts.get('contracts', []))} | Vaults: {len(vaults.get('vaults', []))}")
+    print(f"Perps relayer markets: {len(markets.get('rows', []))} | Telemetry admitted_makers={telemetry.get('admitted_makers')} gross_oi={telemetry.get('total_gross_open_lots')}")
+    print(f"KPI contracts: {len(contracts.get('contracts', []))} | Vaults: {len(vaults.get('vaults', []))}")
     print(f"Deterministic EMA replay: ok={replay['ok']} ({replay['markets']} markets, {replay['steps']} steps, {len(replay['mismatches'])} diffs)")
 
 

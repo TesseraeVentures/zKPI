@@ -16,6 +16,16 @@ export interface MakerApplicationParams {
   at: number;
 }
 
+export interface IndicativeQuoteParams {
+  maker: string;
+  market: string;
+  tenor: string;
+  bid: number;
+  ask: number;
+  maxLots: number;
+  expiry: number;
+}
+
 export interface ReplaySummary {
   ok: boolean;
   markets: number;
@@ -24,6 +34,7 @@ export interface ReplaySummary {
 }
 
 export function makerApplicationMessage(params: MakerApplicationParams): string;
+export function indicativeQuoteMessage(params: IndicativeQuoteParams): string;
 export function replayEmaSeries(
   observations: Array<number | bigint | string>,
   bounds?: { floor?: number | bigint | null; cap?: number | bigint | null },
@@ -43,6 +54,8 @@ export class ZKpiClient {
 
   ringHealth(): Promise<Record<string, unknown>>;
   ringInfo(): Promise<Record<string, unknown>>;
+  ringKpiInfo(): Promise<Record<string, unknown>>;
+  ringKpiAccounts(params: { contract: string; maker?: string | null; quoteId?: number | null }): Promise<Record<string, unknown>>;
   ringQuote(params: { market: string; tenor: string; side: "buy" | "sell"; lots: string; close?: boolean }): Promise<Record<string, unknown>>;
   ringFaucet(address: string): Promise<Record<string, unknown>>;
   ringLeaves(hashes: string[]): Promise<Record<string, unknown>>;
@@ -58,6 +71,9 @@ export class ZKpiClient {
   perpsMakers(): Promise<Record<string, unknown>>;
   perpsMaker(address: string): Promise<Record<string, unknown>>;
   applyAsMaker(params: MakerApplicationParams & { signature: string }): Promise<Record<string, unknown>>;
+  indicativeQuotes(params?: { market?: string | null; tenor?: string | null }): Promise<Record<string, unknown>>;
+  submitIndicativeQuote(params: IndicativeQuoteParams & { signature: string }): Promise<Record<string, unknown>>;
+  perpsTelemetry(): Promise<Record<string, unknown>>;
   perpsAccount(trader: string): Promise<Record<string, unknown>>;
   perpsQuote(params: { trader: string; market: string; tenor: string; side: "buy" | "sell"; lots: number; maker?: string | null }): Promise<Record<string, unknown>>;
   perpsPrepare(payload: Record<string, unknown>): Promise<Record<string, unknown>>;

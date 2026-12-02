@@ -28,6 +28,7 @@
 mod applications;
 mod bulk;
 mod events;
+pub mod indicative;
 mod keyed;
 mod makers;
 mod quotes;
@@ -71,6 +72,7 @@ use crate::Res;
 
 mod vault;
 pub use applications::{message as application_message, Applications};
+pub use indicative::{message as indicative_quote_message, IndicativeBook};
 pub use makers::{names_in as maker_names_in, Record as MakersRecord};
 pub use quotes::{day_of, QuoteLog, QUOTE_LOG_VERSION};
 pub use toxic::{only_reduces, tagged_in, ToxicList};
@@ -757,6 +759,7 @@ pub struct Relayer<'a> {
     applications: Applications,
     quote_log: QuoteLog,
     toxic: ToxicList,
+    indicative: IndicativeBook,
 }
 
 fn side_of(text: &str) -> Result<Side, Refusal> {
@@ -857,6 +860,7 @@ impl<'a> Relayer<'a> {
             applications: Applications::default(),
             quote_log: QuoteLog::default(),
             toxic: ToxicList::default(),
+            indicative: IndicativeBook::default(),
         }
     }
 
@@ -1040,6 +1044,289 @@ impl<'a> Relayer<'a> {
     /// (`perps-desk`).
     pub fn registry(&mut self, chain: &mut dyn Chain, now: u64) -> Answer {
         Ok(self.view(chain, now)?.registry.to_json())
+    }
+
+    /// Accepts a signed two-sided indicative quote from an admitted market maker (or its
+    /// registered `quoter` key) and returns the updated multi-maker median mark for that
+    /// `(market, tenor)` (Spec v1.1, Sections 7 & 10.2).
+    pub fn submit_indicative_quote(
+        &mut self,
+        chain: &mut dyn Chain,
+        now: u64,
+        body: &Value,
+    ) -> Answer {
+        let market = text(body, "market")?.to_string();
+        let tenor = text(body, "tenor")?.to_string();
+        let (admitted, floor, cap, index) = {
+            let view = self.view(chain, now)?;
+            let id = view
+                .registry
+                .id(&Key::new(&market, &tenor))
+                .ok_or_else(|| refuse(404, "unknown_market", "That market or tenor is not listed."))?;
+            let terms = view
+                .all
+                .terms_of(id)
+                .ok_or_else(|| refuse(409, "not_open", "No maker has opened this market yet."))?;
+            let mut admitted: BTreeMap<Address, Option<Address>> = BTreeMap::new();
+            for maker in view.all.makers.iter().filter(|m| m.admitted && !m.barred) {
+                let quoter = view
+                    .all
+                    .quoters
+                    .iter()
+                    .find(|entry| entry.maker == maker.key && entry.quoter != [0u8; 32])
+                    .map(|entry| Address::new_from_array(entry.quoter));
+                admitted.insert(Address::new_from_array(maker.key), quoter);
+            }
+            let index = terms.mark.unwrap_or(terms.published.reference_fair);
+            (admitted, terms.floor, terms.cap, index)
+        };
+        let quote = self
+            .indicative
+            .submit(now, body, &admitted, floor, cap, &market, &tenor)?;
+        let median = self
+            .indicative
+            .median_for(now, &market, &tenor, index, floor, cap);
+        Ok(json!({
+            "accepted": true,
+            "quote": quote.to_json(now),
+            "median_mark": {
+                "market": market,
+                "tenor": tenor,
+                "index": index,
+                "mark": median.mark,
+                "raw_median": median.raw_median,
+                "source": median.source,
+                "fresh_makers": median.fresh_makers,
+                "funding_active": median.funding_active,
+                "min_makers_for_median": indicative::MIN_MAKERS_FOR_MEDIAN,
+                "clamp_bps": indicative::CLAMP_BPS,
+            },
+        }))
+    }
+
+    /// Returns fresh admitted-maker indicative quotes and the computed multi-maker median mark
+    /// for every matching `(market, tenor)`.
+    pub fn indicative_quotes(
+        &mut self,
+        chain: &mut dyn Chain,
+        now: u64,
+        market: Option<&str>,
+        tenor: Option<&str>,
+    ) -> Answer {
+        let network = self.settings.network.clone();
+        let (slot, entries) = {
+            let view = self.view(chain, now)?;
+            let mut entries: Vec<(Key, u16, i64, Option<i64>, Option<i64>)> = Vec::new();
+            for terms in &view.all.terms {
+                let id = (terms.market, terms.days);
+                let Some(key) = view.registry.key(id) else {
+                    continue;
+                };
+                if market.is_some_and(|m| m != key.market) {
+                    continue;
+                }
+                if tenor.is_some_and(|t| t != key.tenor) {
+                    continue;
+                }
+                let index = terms.mark.unwrap_or(terms.published.reference_fair);
+                entries.push((key, terms.days, index, terms.floor, terms.cap));
+            }
+            entries.sort_by(|a, b| (&a.0.market, a.1).cmp(&(&b.0.market, b.1)));
+            (view.slot, entries)
+        };
+        let filter = market.map(|m| (m, tenor));
+        let quotes: Vec<Value> = self
+            .indicative
+            .fresh(now, filter)
+            .into_iter()
+            .filter(|q| tenor.is_none_or(|t| q.tenor == t))
+            .map(|q| q.to_json(now))
+            .collect();
+        let marks: Vec<Value> = entries
+            .into_iter()
+            .map(|(key, _, index, floor, cap)| {
+                let median = self
+                    .indicative
+                    .median_for(now, &key.market, &key.tenor, index, floor, cap);
+                json!({
+                    "market": key.market,
+                    "tenor": key.tenor,
+                    "index": index,
+                    "floor": floor,
+                    "cap": cap,
+                    "mark": median.mark,
+                    "raw_median": median.raw_median,
+                    "source": median.source,
+                    "fresh_makers": median.fresh_makers,
+                    "funding_active": median.funding_active,
+                })
+            })
+            .collect();
+        Ok(json!({
+            "network": network,
+            "slot": slot,
+            "time": now,
+            "min_makers_for_median": indicative::MIN_MAKERS_FOR_MEDIAN,
+            "clamp_bps": indicative::CLAMP_BPS,
+            "max_ttl_secs": indicative::MAX_TTL_SECS,
+            "quotes": quotes,
+            "marks": marks,
+        }))
+    }
+
+    /// Aggregated public solvency, open-interest, and mark-source telemetry (Spec v1.1,
+    /// Sections 7 & 11.3). Never exposes individual trader addresses or position sizes.
+    pub fn telemetry(&mut self, chain: &mut dyn Chain, now: u64) -> Answer {
+        let network = self.settings.network.clone();
+        let program = self.program.id.to_string();
+        let house = self.settings.maker;
+        let (
+            slot,
+            insurance_fund,
+            insurance_fund_target,
+            ring_configured,
+            admitted_makers,
+            total_maker_pool,
+            total_open_positions,
+            total_gross_open_lots,
+            total_net_open_lots,
+            market_inputs,
+        ) = {
+            let view = self.view(chain, now)?;
+            let mut admitted_makers = 0usize;
+            let mut total_maker_pool = 0i64;
+            for maker in view.all.makers.iter().filter(|m| m.admitted && !m.barred) {
+                admitted_makers += 1;
+                total_maker_pool = total_maker_pool
+                    .saturating_add(view.pool_of(&Address::new_from_array(maker.key)));
+            }
+            let mut per_market_gross: BTreeMap<Id, (usize, i64)> = BTreeMap::new();
+            let mut total_open_positions = 0usize;
+            let mut total_gross_open_lots = 0i64;
+            for pos in &view.all.positions {
+                if let Some(held) = pos.held() {
+                    let abs_lots = held.lots.abs();
+                    total_open_positions += 1;
+                    total_gross_open_lots = total_gross_open_lots.saturating_add(abs_lots);
+                    let entry = per_market_gross
+                        .entry((pos.market, pos.days))
+                        .or_insert((0, 0));
+                    entry.0 += 1;
+                    entry.1 = entry.1.saturating_add(abs_lots);
+                }
+            }
+            let mut total_net_open_lots = 0i64;
+            let mut inputs = Vec::new();
+            for terms in &view.all.terms {
+                let id = (terms.market, terms.days);
+                let Some(key) = view.registry.key(id) else {
+                    continue;
+                };
+                let makers_quoting = view.makers_in(&house, id);
+                if makers_quoting.is_empty() {
+                    continue;
+                }
+                let paused = makers_quoting.iter().all(|m| {
+                    view.market(m, id)
+                        .is_none_or(|market| market.state.paused)
+                });
+                let (open_positions, gross_open) =
+                    per_market_gross.get(&id).copied().unwrap_or((0, 0));
+                total_net_open_lots = total_net_open_lots.saturating_add(terms.net_open);
+                let index = terms.mark.unwrap_or(terms.published.reference_fair);
+                let skew = skew_per_day(
+                    terms.net_open,
+                    terms.published.skew_scale,
+                    terms.published.skew_cap,
+                );
+                inputs.push((
+                    key,
+                    terms.days,
+                    index,
+                    terms.floor,
+                    terms.cap,
+                    terms.net_open,
+                    gross_open,
+                    open_positions,
+                    skew,
+                    paused,
+                    makers_quoting.len(),
+                ));
+            }
+            inputs.sort_by(|a, b| (&a.0.market, a.1).cmp(&(&b.0.market, b.1)));
+            (
+                view.slot,
+                view.fund,
+                view.config.fund_target,
+                view.config.ring.is_some(),
+                admitted_makers,
+                total_maker_pool,
+                total_open_positions,
+                total_gross_open_lots,
+                total_net_open_lots,
+                inputs,
+            )
+        };
+        let markets: Vec<Value> = market_inputs
+            .into_iter()
+            .map(
+                |(
+                    key,
+                    days,
+                    index,
+                    floor,
+                    cap,
+                    net_open,
+                    gross_open,
+                    open_positions,
+                    skew,
+                    paused,
+                    makers_quoting,
+                )| {
+                    let median = self
+                        .indicative
+                        .median_for(now, &key.market, &key.tenor, index, floor, cap);
+                    json!({
+                        "market": key.market,
+                        "tenor": key.tenor,
+                        "days": days,
+                        "index": index,
+                        "indicative_mark": median.mark,
+                        "raw_median": median.raw_median,
+                        "mark_source": median.source,
+                        "fresh_quote_makers": median.fresh_makers,
+                        "funding_active": median.funding_active,
+                        "floor": floor,
+                        "cap": cap,
+                        "net_open": net_open,
+                        "gross_open": gross_open,
+                        "open_positions": open_positions,
+                        "skew_per_day": skew,
+                        "paused": paused,
+                        "makers_quoting": makers_quoting,
+                    })
+                },
+            )
+            .collect();
+        Ok(json!({
+            "network": network,
+            "program": program,
+            "slot": slot,
+            "time": now,
+            "decimals": 6,
+            "lot_scale": whether_program_core::LOT_ONE,
+            "ring_configured": ring_configured,
+            "insurance_fund": insurance_fund,
+            "insurance_fund_target": insurance_fund_target,
+            "admitted_makers": admitted_makers,
+            "total_maker_pool": total_maker_pool,
+            "total_open_positions": total_open_positions,
+            "total_gross_open_lots": total_gross_open_lots,
+            "total_net_open_lots": total_net_open_lots,
+            "min_makers_for_median": indicative::MIN_MAKERS_FOR_MEDIAN,
+            "clamp_bps": indicative::CLAMP_BPS,
+            "markets": markets,
+        }))
     }
 
     /// The rows of [`Relayer::markets`] from the reading in use, each with its market and
@@ -1850,6 +2137,16 @@ impl<'a> Relayer<'a> {
                 let body = Self::body(request)?;
                 self.apply(now, &body)
             }
+            ("GET", "maker/quotes") => {
+                let market = request.query.get("market").map(String::as_str);
+                let tenor = request.query.get("tenor").map(String::as_str);
+                self.indicative_quotes(chain, now, market, tenor)
+            }
+            ("POST", "maker/quotes") => {
+                let body = Self::body(request)?;
+                self.submit_indicative_quote(chain, now, &body)
+            }
+            ("GET", "telemetry") => self.telemetry(chain, now),
             ("GET", "account") => {
                 let trader = trader_of(request.query.get("trader").map(String::as_str))?;
                 self.account(chain, now, &trader)
@@ -1900,8 +2197,9 @@ impl<'a> Relayer<'a> {
             }
             (
                 _,
-                "health" | "info" | "markets" | "registry" | "makers" | "account" | "quote"
-                | "landed" | "faucet" | "prepare" | "submit" | "stream",
+                "health" | "info" | "markets" | "registry" | "makers" | "maker/quotes"
+                | "telemetry" | "account" | "quote" | "landed" | "faucet" | "prepare"
+                | "submit" | "stream",
             ) => Err(refuse(
                 405,
                 "method",

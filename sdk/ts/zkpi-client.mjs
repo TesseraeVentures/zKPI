@@ -29,6 +29,23 @@ export function makerApplicationMessage({ maker, name, quoter = null, at }) {
   ].join("\n");
 }
 
+/**
+ * Canonical 8-line UTF-8 message signed by an admitted maker (or registered quoter)
+ * for `POST /perps/api/maker/quotes`.
+ */
+export function indicativeQuoteMessage({ maker, market, tenor, bid, ask, maxLots, expiry }) {
+  return [
+    "whether.market devnet indicative quote",
+    `maker: ${maker}`,
+    `market: ${market}`,
+    `tenor: ${tenor}`,
+    `bid: ${Math.trunc(Number(bid))}`,
+    `ask: ${Math.trunc(Number(ask))}`,
+    `max_lots: ${Math.trunc(Number(maxLots))}`,
+    `expiry: ${Math.trunc(Number(expiry))}`,
+  ].join("\n");
+}
+
 function floorDivBigInt(a, b) {
   const q = a / b;
   const r = a % b;
@@ -147,6 +164,12 @@ export class ZKpiClient {
   // Privacy Ring (/ring/api/*)
   ringHealth() { return this.#request("GET", "/ring/api/health"); }
   ringInfo() { return this.#request("GET", "/ring/api/ring/info"); }
+  ringKpiInfo() { return this.#request("GET", "/ring/api/kpi/info"); }
+  ringKpiAccounts({ contract, maker = null, quoteId = null }) {
+    return this.#request("GET", "/ring/api/kpi/accounts", {
+      params: { contract, maker, quote_id: quoteId },
+    });
+  }
   ringQuote({ market, tenor, side, lots, close = false }) {
     return this.#request("GET", "/ring/api/quote", {
       params: { market, tenor, side, lots, close: close ? "1" : null },
@@ -171,6 +194,26 @@ export class ZKpiClient {
       body: { maker, name, quoter, at: Math.trunc(Number(at)), signature },
     });
   }
+  indicativeQuotes({ market = null, tenor = null } = {}) {
+    return this.#request("GET", "/perps/api/maker/quotes", {
+      params: { market, tenor },
+    });
+  }
+  submitIndicativeQuote({ maker, market, tenor, bid, ask, maxLots, expiry, signature }) {
+    return this.#request("POST", "/perps/api/maker/quotes", {
+      body: {
+        maker,
+        market,
+        tenor,
+        bid: Math.trunc(Number(bid)),
+        ask: Math.trunc(Number(ask)),
+        max_lots: Math.trunc(Number(maxLots)),
+        expiry: Math.trunc(Number(expiry)),
+        signature,
+      },
+    });
+  }
+  perpsTelemetry() { return this.#request("GET", "/perps/api/telemetry"); }
   perpsAccount(trader) { return this.#request("GET", "/perps/api/account", { params: { trader } }); }
   perpsQuote({ trader, market, tenor, side, lots, maker = null }) {
     return this.#request("GET", "/perps/api/quote", {

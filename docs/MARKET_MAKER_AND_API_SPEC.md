@@ -98,6 +98,27 @@ Perps do not use a shared central limit order book (avoiding Solana's 12M CU sin
 - **Inventory & Loss Controls:** Each maker configures max lots per quote, net position cap, daily loss stop (`error 592` automatically switches your book to reduce-only until 00:00 UTC), and staleness window (`error 526` halts fills if your curve is stale).
 - **Reference Implementation:** Run the open-source Rust maker engine in [`maker/`](../maker/) (`maker run --network solana-devnet`) or the standalone Python reference bot in [`examples/maker_bot.py`](../examples/maker_bot.py).
 
+### 3.3b Signed Indicative Quotes, Multi-Maker Median Mark & Public Telemetry
+Admitted market makers (or their on-chain registered `quoter` keys) stream signed two-sided indicative quotes to `POST /perps/api/maker/quotes` (readable via `GET /perps/api/maker/quotes`):
+- **Canonical 8-line Ed25519 signing message (TTL `1..=60s`, recommended `30s`):**
+  ```text
+  whether.market devnet indicative quote
+  maker: <MAKER_PUBKEY_BASE58>
+  market: <MARKET_ID>
+  tenor: <TENOR>
+  bid: <BID_MICROS>
+  ask: <ASK_MICROS>
+  max_lots: <MAX_LOTS_THOUSANDTHS>
+  expiry: <UNIX_SECONDS>
+  ```
+- **Multi-Maker Median Mark Rule (Spec Sec. 10.2):**
+  - Fewer than `3` fresh admitted makers -> `source: "index_fallback"`, `mark = index`, `funding_active: false`.
+  - `3+` fresh admitted makers -> `source: "median_quotes"`, exact integer median of fresh midpoints clamped to `±5%` (`500 bps`) of the public index and inside `[floor, cap]`, `funding_active: true`.
+- **Public Solvency Telemetry (`GET /perps/api/telemetry`, Spec Sec. 11.3):**
+  - Exposes aggregate open interest (`gross_open`, `net_open`, `open_positions`), reserve balance (`insurance_fund`), combined admitted-maker pool collateral (`total_maker_pool`), and per-market mark source with zero individual trader addresses or position sizes.
+- **Privacy Ring KPI Contract CPI Discovery (`GET /ring/api/kpi/info` & `GET /ring/api/kpi/accounts`):**
+  - Verifies the live bidirectional `rings/program` <-> `program/kpi` link (`SetKpi` + `SetRing`) and resolves the full `KpiAccounts` PDA bundle for `EnterContract` (tag `16`) and `ClaimContract` / `RefundContract` (tag `17`).
+
 ### 3.4 Binary, Range & European Option RFQ Quoting (`program/kpi`)
 - **Fully Collateralized Escrow:** Every matched binary or range unit locks `1.000000 test USDC` (`taker_price + maker_contribution = 1_000_000`). European slope options lock the exact worst-case payout across `[low, high]`.
 - **Firm Quotes & TTL:** Quotes are Ed25519-signed by the maker's `quoter` key, name one `taker`, carry a unique `quote_id` (replay-protected by on-chain `Used` PDA), and expire after `quote_slots` (`~30–36s` on devnet) with **no last look** once signed.

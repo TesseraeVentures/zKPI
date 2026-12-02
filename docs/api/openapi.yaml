@@ -306,6 +306,74 @@ components:
         signature:
           type: string
           description: Base58 or base64 Ed25519 signature by `maker` over canonical 5-line message.
+    IndicativeQuoteRequest:
+      type: object
+      required: [maker, market, tenor, bid, ask, max_lots, expiry, signature]
+      properties:
+        maker:
+          type: string
+          description: Base58 Solana pubkey of the admitted market maker.
+        market:
+          type: string
+          example: SOL-REV-PERP
+        tenor:
+          type: string
+          example: 7E
+        bid:
+          type: integer
+          description: Indicative bid price in millionths (must be >= market collar floor).
+        ask:
+          type: integer
+          description: Indicative ask price in millionths (must be >= bid and <= market collar cap).
+        max_lots:
+          type: integer
+          description: Indicative size depth in thousandths of a lot (> 0).
+        expiry:
+          type: integer
+          description: Unix timestamp in seconds (TTL must be 1..=60s; recommended 30s).
+        signature:
+          type: string
+          description: Base58 64-byte Ed25519 signature by `maker` or its on-chain registered `quoter` over the canonical 8-line indicative quote message.
+    TelemetryResponse:
+      type: object
+      description: Aggregated public solvency, open interest, and multi-maker median mark telemetry (never exposes individual trader addresses or position sizes).
+      properties:
+        network:
+          type: string
+        program:
+          type: string
+        slot:
+          type: integer
+        time:
+          type: integer
+        decimals:
+          type: integer
+        lot_scale:
+          type: integer
+        ring_configured:
+          type: boolean
+        insurance_fund:
+          type: integer
+        insurance_fund_target:
+          type: integer
+        admitted_makers:
+          type: integer
+        total_maker_pool:
+          type: integer
+        total_open_positions:
+          type: integer
+        total_gross_open_lots:
+          type: integer
+        total_net_open_lots:
+          type: integer
+        min_makers_for_median:
+          type: integer
+        clamp_bps:
+          type: integer
+        markets:
+          type: array
+          items:
+            type: object
     PreparePerpRequest:
       type: object
       required: [kind, trader, market, tenor]
@@ -558,6 +626,48 @@ paths:
             application/json:
               schema:
                 type: object
+  /ring/api/kpi/info:
+    get:
+      tags: [Privacy Ring]
+      summary: Verify live bidirectional Privacy Ring <-> KPI Contracts CPI link and circuit metadata
+      description: |
+        Reads `rings/program`'s `["kpi_config"]` PDA and `program/kpi`'s `["ring"]` PDA on Solana devnet,
+        returning `linked: true` when both point to one another plus the `EnterContract` (tag 16) and
+        `ClaimContract` / `RefundContract` (tag 17) circuit descriptors.
+      responses:
+        "200":
+          description: Live Privacy Ring KPI link status
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/kpi/accounts:
+    get:
+      tags: [Privacy Ring]
+      summary: Resolve all `KpiAccounts` PDAs and on-chain state for a KPI contract
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: maker
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: quote_id
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Resolved `KpiAccounts` PDAs and parsed contract state
+          content:
+            application/json:
+              schema:
+                type: object
   /perps/api/health:
     get:
       tags: [Perps Relayer]
@@ -654,6 +764,70 @@ paths:
             application/json:
               schema:
                 type: object
+  /perps/api/maker/quotes:
+    get:
+      tags: [Perps Relayer]
+      summary: Read fresh admitted-maker indicative quotes and multi-maker median marks
+      description: |
+        Returns all non-expired indicative quotes and the computed multi-maker median mark per `(market, tenor)`.
+        When fewer than 3 admitted makers have fresh quotes, `source` is `index_fallback` and `funding_active` is `false`.
+        At 3+ fresh admitted makers, `mark` is the exact integer median clamped within `+-5%` (`500` bps) of the public index
+        and inside `[floor, cap]`.
+      parameters:
+        - name: market
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: tenor
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Fresh indicative quotes and computed median marks
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      tags: [Perps Relayer]
+      summary: Submit an Ed25519-signed two-sided indicative quote (admitted makers or registered quoters only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IndicativeQuoteRequest"
+      responses:
+        "200":
+          description: Quote accepted and updated median mark returned
+          content:
+            application/json:
+              schema:
+                type: object
+        "403":
+          description: Maker not admitted or invalid Ed25519 signature
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /perps/api/telemetry:
+    get:
+      tags: [Perps Relayer]
+      summary: Aggregated public solvency, open-interest, and mark-source telemetry
+      description: |
+        Public solvency and risk telemetry (Spec v1.1, Sections 7 & 11.3): insurance reserve balance,
+        combined admitted-maker pool collateral, gross and net open interest, and per-market indicative
+        median mark state. Never exposes individual trader addresses or individual position sizes.
+      responses:
+        "200":
+          description: Public solvency & OI telemetry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelemetryResponse"
   /perps/api/account:
     get:
       tags: [Perps Relayer]

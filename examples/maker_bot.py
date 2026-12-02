@@ -35,6 +35,7 @@ from zkpi_client import (  # noqa: E402
     DEFAULT_BASE_URL,
     USDC_SCALE,
     ZKpiClient,
+    indicative_quote_message,
     maker_application_message,
     to_micros,
     verify_day1_replay,
@@ -149,10 +150,24 @@ def main() -> int:
     parser.add_argument("--once", action="store_true", help="Run one pricing cycle and exit")
     parser.add_argument("--interval", type=int, default=15, help="Polling interval in seconds")
     parser.add_argument("--show-apply-template", action="store_true", help="Print canonical maker application text")
+    parser.add_argument("--show-quote-sign-template", action="store_true", help="Print canonical indicative quote signing text")
     args = parser.parse_args()
 
     if args.show_apply_template:
         print(maker_application_message("<YOUR_MAKER_PUBKEY>", "Example Quant Desk", "<YOUR_QUOTER_PUBKEY>", int(time.time())))
+        return 0
+    if args.show_quote_sign_template:
+        print(
+            indicative_quote_message(
+                "<YOUR_MAKER_PUBKEY>",
+                "SOL-REV-PERP",
+                "7E",
+                420_000_000,
+                424_000_000,
+                10_000,
+                int(time.time()) + 30,
+            )
+        )
         return 0
 
     client = ZKpiClient(base_url=args.url)

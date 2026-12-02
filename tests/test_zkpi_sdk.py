@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "sdk" / "python"))
 sys.path.insert(0, str(ROOT / "examples"))
 
 import maker_bot  # noqa: E402
-from zkpi_client import maker_application_message, verify_day1_replay  # noqa: E402
+from zkpi_client import indicative_quote_message, maker_application_message, verify_day1_replay  # noqa: E402
 
 
 def test_openapi_spec_is_valid_and_covers_all_live_surfaces():
@@ -29,10 +29,14 @@ def test_openapi_spec_is_valid_and_covers_all_live_surfaces():
         "/ring/api/ring/request",
         "/ring/api/ring/positions",
         "/ring/api/ring/audit",
+        "/ring/api/kpi/info",
+        "/ring/api/kpi/accounts",
         "/perps/api/health",
         "/perps/api/info",
         "/perps/api/markets",
         "/perps/api/makers/apply",
+        "/perps/api/maker/quotes",
+        "/perps/api/telemetry",
         "/perps/api/stream",
         "/perps/api/partner/me",
         "/perps/api/partner/bulk/prepare",
@@ -59,6 +63,22 @@ def test_maker_application_message_matches_rust_relayer_canonical_format():
     assert "quoter: none\n" in none_msg
     rust_src = (ROOT / "program" / "services" / "src" / "relayer" / "applications.rs").read_text()
     assert '"whether.market devnet maker application\\nmaker: {maker}\\nname: {name}\\nquoter: {}\\nat: {at}"' in rust_src
+
+
+def test_indicative_quote_message_matches_rust_relayer_canonical_format():
+    msg = indicative_quote_message("Maker111", "SOL-REV-PERP", "7E", 420_000_000, 424_000_000, 10_000, 1796220030)
+    assert msg == (
+        "whether.market devnet indicative quote\n"
+        "maker: Maker111\n"
+        "market: SOL-REV-PERP\n"
+        "tenor: 7E\n"
+        "bid: 420000000\n"
+        "ask: 424000000\n"
+        "max_lots: 10000\n"
+        "expiry: 1796220030"
+    )
+    rust_src = (ROOT / "program" / "services" / "src" / "relayer" / "indicative.rs").read_text()
+    assert "whether.market devnet indicative quote\\n\\" in rust_src
 
 
 def test_python_sdk_replays_all_9_day1_markets_with_zero_diff():

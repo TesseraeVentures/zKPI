@@ -98,9 +98,13 @@
           <tr><td class="mono small">POST /ring/api/ring/faucet</td><td>Privacy Ring</td><td>Request 500 shielded test USDC into a shielded pool address</td></tr>
           <tr><td class="mono small">POST /ring/api/ring/request</td><td>Privacy Ring</td><td>Submit signed shielded deposit, trade, close, margin, withdraw, or claim request</td></tr>
           <tr><td class="mono small">POST /ring/api/ring/audit</td><td>Privacy Ring</td><td>Generate selective-disclosure Groth16 account proof for `whether-ring-audit`</td></tr>
+          <tr><td class="mono small">GET /ring/api/kpi/info</td><td>Privacy Ring</td><td>Live bidirectional CPI link status for shielded KPI contract entry and claim</td></tr>
+          <tr><td class="mono small">GET /ring/api/kpi/accounts</td><td>Privacy Ring</td><td>Resolve `KpiAccounts` PDAs and on-chain state for any KPI contract</td></tr>
           <tr><td class="mono small">GET /perps/api/stream</td><td>Perps WebSocket</td><td>Upgrade to WebSocket: `subscribe`, `auth` (`wk_...`), `ping`</td></tr>
-          <tr><td class="mono small">GET /perps/api/markets</td><td>Perps Relayer</td><td>Live touch prices, marks, collars, margin terms, and funding skew</td></tr>
+          <tr><td class="mono small">GET /perps/api/markets</td><td>Perps Relayer</td><td>Live touch prices, marks, collars, margin terms, and skew charges</td></tr>
           <tr><td class="mono small">POST /perps/api/makers/apply</td><td>Perps Relayer</td><td>Submit Ed25519-signed market maker desk onboarding application</td></tr>
+          <tr><td class="mono small">GET &amp; POST /perps/api/maker/quotes</td><td>Perps Relayer</td><td>Stream signed 2-sided indicative quotes and read 3-maker median marks</td></tr>
+          <tr><td class="mono small">GET /perps/api/telemetry</td><td>Perps Relayer</td><td>Aggregated solvency, reserve balance, open interest, and mark source</td></tr>
           <tr><td class="mono small">POST /perps/api/partner/bulk/prepare</td><td>Partner API</td><td>Prepare up to 20 sub-account orders (`Authorization: Bearer wk_...`)</td></tr>
           <tr><td class="mono small">GET /api/contracts &amp; /api/options</td><td>KPI RFQ</td><td>Active binaries, 3-bucket ranges, and European slope option chains</td></tr>
           <tr><td class="mono small">POST /api/quote &amp; /api/enter</td><td>KPI RFQ</td><td>Request maker-signed single or 2-leg combo RFQ quote and execute</td></tr>

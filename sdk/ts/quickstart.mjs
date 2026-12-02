@@ -7,19 +7,21 @@ import { ZKpiClient, verifyDay1Replay } from "./zkpi-client.mjs";
 
 const client = new ZKpiClient({ baseUrl: process.env.ZKPI_URL ?? "https://zkpi.whether.market" });
 
-const [ringInfo, ringQuote, markets, contracts, vaults, day1] = await Promise.all([
+const [ringInfo, ringKpi, ringQuote, markets, telemetry, contracts, vaults, day1] = await Promise.all([
   client.ringInfo(),
+  client.ringKpiInfo(),
   client.ringQuote({ market: "SOL-REV-PERP", tenor: "7E", side: "buy", lots: "1.000" }),
   client.perpsMarkets(),
+  client.perpsTelemetry(),
   client.kpiContracts(),
   client.vaults(),
   client.day1Markets(),
 ]);
 
 const replay = verifyDay1Replay(day1);
-console.log(`Privacy Ring: ${ringInfo.ring_program} (${ringInfo.network})`);
+console.log(`Privacy Ring: ${ringInfo.ring_program} (${ringInfo.network}, kpi_linked=${ringKpi.linked})`);
 console.log(`Firm Ring Quote SOL-REV-PERP 1.000 buy: price=${ringQuote.price} limit=${ringQuote.ring.limit} margin=${ringQuote.ring.margin}`);
-console.log(`Perps: ${markets.rows?.length ?? 0} markets | Contracts: ${contracts.contracts?.length ?? 0} | Vaults: ${vaults.vaults?.length ?? 0}`);
+console.log(`Perps: ${markets.rows?.length ?? 0} markets (admitted_makers=${telemetry.admitted_makers}, gross_oi=${telemetry.total_gross_open_lots}) | Contracts: ${contracts.contracts?.length ?? 0} | Vaults: ${vaults.vaults?.length ?? 0}`);
 console.log(`Replay check: ok=${replay.ok} (${replay.markets} markets, ${replay.steps} EMA steps, ${replay.mismatches.length} diffs)`);
 
 if (process.argv.includes("--ws")) {
