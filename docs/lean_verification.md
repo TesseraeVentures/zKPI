@@ -217,9 +217,20 @@ The script automatically locates `lake` on `PATH`, `$WHETHER_LEAN_SVM_CACHE/elan
 | `ZKPI.CurveExec.finishQuote_sound` | Clamping to the collar and checking the trader's optional limit price conserves `lots + refused = orderLots` and enforces floor, cap, and limit bounds. |
 | `ZKPI.CurveExec.quoteFill_sound` | Every accepted fill from the executable `quoteFill` (tested directly on all 2,180 collared and uncollared fill vectors) conserves order size and respects floor, cap, and limit price. |
 
+### 3.14 Fee Index Basket, Multi-Maker Funding, Depletion Guard, and Cross-Margin Offsets (`ZKPI/FeeIndexAndRisk.lean`)
+
+| Theorem | What Lean 4 Proves |
+| --- | --- |
+| `ZKPI.FeeIndexAndRisk.basket_within_collar` | Whenever every `FUND-IDX` component lies inside its collar `[f_i, c_i]`, the equal-weight basket `(x1 + x2 + x3) / 3` stays strictly inside `[basket3 f1 f2 f3, basket3 c1 c2 c3]`. |
+| `ZKPI.FeeIndexAndRisk.component_puts_dominate_index_put` | Weighted component European puts at strikes `(k1, k2, k3)` always pay at least as much as the index put struck at `k1 + k2 + k3` (hedge over-coverage). |
+| `ZKPI.FeeIndexAndRisk.component_calls_dominate_index_call` | Weighted component European calls at strikes `(k1, k2, k3)` always pay at least as much as the index call struck at `k1 + k2 + k3`. |
+| `ZKPI.FeeIndexAndRisk.hourly_funding_bounded` | Clamped hourly funding is strictly within `[-75, +75]` bps/hr and falls back to `0` whenever fewer than 3 admitted makers have fresh indicative quotes. |
+| `ZKPI.FeeIndexAndRisk.depletion_pause_sound` | The insurance reserve depletion pause activates iff `hwm > 0` and `2 * currentFund < hwm`, and clears once rebuilt to at least half of high-water mark. |
+| `ZKPI.FeeIndexAndRisk.cross_margin_offset_covers_all_scenarios` | Scenario cross-margin requirement never exceeds standalone margin and covers every evaluated collar scenario loss when `worstLoss <= standalone`. |
+
 ## 4. What Remains Outside These Proofs
 
-- **Automated Rust-to-Lean extraction equivalence.** These 13 Lean 4 modules formalize the exact integer rules, authority checks, 38 PDA seed domains, and state machines of all four programs by hand rather than via automated Aeneas extraction. Numeric parity between the Lean 4 model, Rust (`program/core`), and Python (`zkpi/`) is differentially verified on all 3,310 golden cross-language vectors by `formal/conformance-check.py`, alongside `pytest`, `cargo test`, LiteSVM integration tests, and `program/verify-core.sh`.
+- **Automated Rust-to-Lean extraction equivalence.** These 14 Lean 4 modules formalize the exact integer rules, authority checks, 38 PDA seed domains, and state machines of all four programs by hand rather than via automated Aeneas extraction. Numeric parity between the Lean 4 model, Rust (`program/core`), and Python (`zkpi/`) is differentially verified on all 3,310 golden cross-language vectors by `formal/conformance-check.py`, alongside `pytest`, `cargo test`, LiteSVM integration tests, and `program/verify-core.sh`.
 - **Solana runtime, Pinocchio deserialization, and sBPF bytecode.** Raw byte-slice decoding in Pinocchio, SPL Token CPI execution, and the Rust/LLVM sBPF compiler are trusted components outside the Lean kernel.
 - **Cryptographic hardness assumptions.** BN254 pairing soundness, Groth16 knowledge soundness, Ed25519 unforgeability, and Poseidon collision resistance are modeled via abstract oracle predicates (`PairingAnsweredOne`), matching `TesseraeVentures/lean-svm`.
 - **Off-chain services and operations.** Index readers, attestors, RFQ signers, relayers, keys, and devnet deployments are tested and operational rather than proved in Lean.

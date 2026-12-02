@@ -31,6 +31,7 @@ EXPECTED_MODULES = [
     "Collateral.lean",
     "Curve.lean",
     "CurveExec.lean",
+    "FeeIndexAndRisk.lean",
     "IndexReplay.lean",
     "Kpi.lean",
     "MarkAndFunding.lean",
@@ -105,7 +106,7 @@ def test_every_documented_theorem_exists_and_is_audited():
     doc_theorems = re.findall(
         r"^\| `(ZKPI\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+)` \|", doc_text, flags=re.MULTILINE
     )
-    assert len(doc_theorems) == 111
+    assert len(doc_theorems) == 117
     assert len(doc_theorems) == len(set(doc_theorems))
 
     # Every documented theorem must exist as a real Lean `theorem` in its module
@@ -194,5 +195,5 @@ def test_lean_build_axiom_audit_and_conformance_pass():
     assert res.returncode == 0, f"verify-lean.sh failed:\n{res.stdout}\n{res.stderr}"
     assert "sorryAx" not in res.stdout
     assert "sorryAx" not in res.stderr
-    assert "OK: 111 audited theorems checked cleanly" in res.stdout
+    assert "OK: 117 audited theorems checked cleanly" in res.stdout
     assert "PASS: Lean 4 executable model matched all 3310 golden cross-language cases." in res.stdout
