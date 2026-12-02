@@ -230,7 +230,7 @@ async function initWallet(live) {
       ringState.slotsText = `${openSlots} / 16`;
       addrEl.textContent = shortKey(wallet.address());
       addrEl.title = wallet.address();
-      renderAccountMetrics();
+      renderSealedMetrics();
       if (shellApi) shellApi.refresh();
     };
     syncBalances();
