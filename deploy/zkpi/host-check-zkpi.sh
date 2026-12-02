@@ -162,6 +162,7 @@ echo "== the site"
 for path in / /app.js /model.js /zkpi.css /assets/style.css /start/ /start/app.js /start/model.js /start/start.css \
   /protocols/ /protocols/app.js /protocols/model.js /protocols/protocols.css \
   /private/ /private/app.js /private/model.js /private/private.css \
+  /docs/ /docs/openapi.yaml /docs/spec.md \
   /perps/ /perps/app.js /perps/wallet.js \
   /options/ /options/app.js /options/model.js /options/options.css \
   /strategies/ /strategies/app.js /strategies/model.js /strategies/strategies.css \

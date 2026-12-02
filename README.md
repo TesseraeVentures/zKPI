@@ -85,7 +85,18 @@ Plain HTML, CSS, and ES modules with zero bundler or npm dependencies:
 - `/start/` — Guided 4-step checklist + interactive 5-goal sizer with 3-scenario outcome tables.
 - `/private/` — Privacy Ring hub: Shield/Unshield controls, 9 private perps & contracts, **Chain record**, **Local disclosure report**, and 12 Groth16 circuit specs.
 - `/makers/` — Confidential eRFQ Maker Desk with redacted taker identities, preserved draft quotes, inventory hedging, and live devnet stream auto-detection.
-- `/perps/`, `/options/`, `/strategies/`, `/portfolio/`, `/protocols/` — Scalar perp terminal, option chains & combos, permissionless vaults, unified portfolio, and top-30 Solana protocol revenue explorer.
+- `/perps/`, `/options/`, `/strategies/`, `/portfolio/`, `/protocols/` — Scalar perp terminal (private-by-default via Privacy Ring), option chains & combos, permissionless vaults, unified portfolio (including live shielded positions), and top-30 Solana protocol revenue explorer.
+- `/docs/` — Live Market Maker & API Trader reference (`https://zkpi.whether.market/docs/` and `/docs/openapi.yaml`).
+
+### 6. Market Maker & API Trader SDKs (`docs/`, `sdk/`, `examples/`)
+- **Technical Specification & OpenAPI 3.1:** [`docs/MARKET_MAKER_AND_API_SPEC.md`](docs/MARKET_MAKER_AND_API_SPEC.md) & [`docs/api/openapi.yaml`](docs/api/openapi.yaml)
+- **Live WebSocket Stream:** `wss://zkpi.whether.market/perps/api/stream` (`subscribe`, `auth` with `wk_...` desk keys, real-time `mark` & `fill` frames)
+- **Zero-Dependency SDKs & Reference Maker Bot:**
+  ```bash
+  python3 sdk/python/zkpi_client.py      # Live Ring quote + 0-diff 9-market EMA replay
+  node sdk/ts/quickstart.mjs --ws        # Live REST + WebSocket stream quickstart
+  python3 examples/maker_bot.py --once   # Reference external Market Maker quoting bot
+  ```
 
 ---
 

@@ -1,0 +1,1135 @@
+openapi: 3.1.0
+info:
+  title: Whether zKPI Markets API (Solana Devnet Test)
+  version: 1.1.0
+  description: |
+    Machine-readable HTTP and WebSocket API specification for Whether zKPI Markets on Solana devnet.
+    Covers the Privacy Ring venue (`/ring/api/*`), Perps relayer and partner/desk endpoints
+    (`/perps/api/*`, WebSocket `/perps/api/stream`), KPI binaries/ranges/options RFQ (`/api/*`),
+    Strategy Vaults (`/vaults/api/*`), and deterministic mainnet index telemetry (`/data/*`).
+
+    All on-chain transactions run on Solana devnet with test tokens worth nothing.
+    Private positions are settled through BN254 Groth16 proofs in the Privacy Ring.
+  license:
+    name: Proprietary (Devnet Test)
+servers:
+  - url: https://zkpi.whether.market
+    description: Live zKPI Solana devnet deployment (mainnet index reads, devnet settlement)
+tags:
+  - name: Privacy Ring
+    description: Shielded BN254 Groth16 perp trading, faucet, Merkle tree leaves, and selective auditor proofs
+  - name: Perps Relayer
+    description: Market curves, quotes, prepare/submit relay, maker desk applications, and WebSocket stream
+  - name: Partner & Desk API
+    description: "Authenticated multi-account and bulk order endpoints (`Authorization: Bearer wk_...`)"
+  - name: KPI Contracts & Options RFQ
+    description: Weekly binaries, 3-bucket ranges, European slope options, and 2-leg combo quotes
+  - name: Strategy Vaults
+    description: Rule-based strategy vaults (deposit, withdraw, holdings, settlement share prices)
+  - name: Telemetry & Replay
+    description: Public mainnet index observations, methodology cards, and replay manifests
+components:
+  securitySchemes:
+    PartnerBearer:
+      type: http
+      scheme: bearer
+      description: Partner or trading desk API key (`wk_...`), never sent in URL query parameters.
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          examples: [query, not_found, busy, refused, offline, upgrade]
+        message:
+          type: string
+    HealthResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+        network:
+          type: string
+          examples: [devnet, solana-devnet]
+        slot:
+          type: integer
+        clock:
+          type: integer
+          description: Cluster unix timestamp in seconds (returned by `/ring/api/health`).
+    RingInfoResponse:
+      type: object
+      required: [network, test_tokens, perps_program, ring_program, pool_program, maker, usdc_mint, usdc_decimals, markets, wallet]
+      properties:
+        network:
+          type: string
+          example: solana-devnet
+        test_tokens:
+          type: boolean
+        perps_program:
+          type: string
+          example: AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw
+        ring_program:
+          type: string
+          example: 2CNW65Juw3subxBgtZHa888sWEzWaPG4hJHwjxggkFFn
+        pool_program:
+          type: string
+          example: ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW
+        maker:
+          type: string
+          example: Eu1U5iJQv3ew4ieUS9h6Yb2fvekjWFWa6CFyUypC37gr
+        usdc_mint:
+          type: string
+          example: 91Y9o1kV5oG8mFLCxKG1XHrJ95NDv5KdXWjp1cP6MdAH
+        usdc_decimals:
+          type: integer
+          example: 6
+        allowance:
+          type: string
+          example: "0.010000"
+        max_order_lots:
+          type: string
+          example: "25.000"
+        quote_seconds:
+          type: integer
+          example: 90
+        faucet:
+          type: object
+          properties:
+            amount:
+              type: string
+              example: "500.000000"
+            per_address_hours:
+              type: integer
+              example: 24
+        markets:
+          type: object
+          additionalProperties:
+            type: object
+        wallet:
+          type: object
+          properties:
+            ring_program:
+              type: string
+            usdc_mint:
+              type: string
+            usdc_asset_id:
+              type: integer
+              example: 784
+            tree:
+              type: string
+              example: 777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor
+            tree_id:
+              type: integer
+              example: 0
+            relayer:
+              type: string
+              example: 8umj83dyxGZHXY79Jvh6nJGMZUvxxRLNcqS5qnXBpyEb
+            venue_viewing_key:
+              type: string
+            till:
+              type: string
+              example: B7NHtsU2Rko7uozpCmAhFXSuTvsepvbTKkW2jc8xRTcE
+        notices:
+          type: object
+          additionalProperties:
+            type: string
+    RingQuoteResponse:
+      type: object
+      required: [network, test_tokens, market, tenor, side, filled, refused, price, sequence, ring]
+      properties:
+        network:
+          type: string
+        test_tokens:
+          type: boolean
+        market:
+          type: string
+          example: SOL-REV-PERP
+        tenor:
+          type: string
+          example: 7E
+        side:
+          type: string
+          enum: [buy, sell]
+        filled:
+          type: string
+          example: "1.000"
+        refused:
+          type: string
+          example: "0.000"
+        price:
+          type: string
+          example: "428.800000"
+        sequence:
+          type: integer
+        widening:
+          type: string
+        ring:
+          type: object
+          description: Signed terms consumed by `RingWallet.trade(quote)` or `RingWallet.close(id, quote)`.
+          properties:
+            number:
+              type: integer
+            days:
+              type: integer
+            maker:
+              type: string
+            lots:
+              type: string
+            limit:
+              type: string
+            sequence:
+              type: integer
+            deadline:
+              type: integer
+            point_value:
+              type: string
+            initial_per_lot:
+              type: string
+            maintenance_per_lot:
+              type: string
+            penalty_per_lot:
+              type: string
+            fee_per_lot:
+              type: string
+            funding_index:
+              type: string
+            token:
+              type: string
+            kind:
+              type: string
+              enum: [open, close]
+            fee:
+              type: string
+            margin:
+              type: string
+    PerpsInfoResponse:
+      type: object
+      properties:
+        network:
+          type: string
+          example: devnet
+        program:
+          type: string
+          example: AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw
+        mint:
+          type: string
+        maker:
+          type: string
+        relayer:
+          type: string
+        max_lots:
+          type: integer
+          description: Thousandths of a lot (100000 = 100.000 lots).
+        max_positions:
+          type: integer
+        prepared_secs:
+          type: integer
+        faucet_tokens:
+          type: integer
+          description: Micro-USDC (1000000 = 1.00 test USDC).
+        faucet_every_secs:
+          type: integer
+        slot:
+          type: integer
+    PerpMarketRow:
+      type: object
+      properties:
+        market:
+          type: string
+          example: SOL-REV-PERP
+        tenor:
+          type: string
+          example: 7E
+        days:
+          type: integer
+          example: 7
+        unit:
+          type: string
+          example: SOL an epoch
+        mark:
+          type: integer
+          description: Index mark in millionths.
+        buy:
+          type: integer
+          description: Best buy touch in millionths.
+        sell:
+          type: integer
+          description: Best sell touch in millionths.
+        floor:
+          type: integer
+        cap:
+          type: integer
+        point_value:
+          type: integer
+        initial_per_lot:
+          type: integer
+        maintenance_per_lot:
+          type: integer
+        fee_per_lot:
+          type: integer
+        sequence:
+          type: integer
+        paused:
+          type: boolean
+        net_open:
+          type: integer
+        skew_per_day:
+          type: integer
+    MakerApplicationRequest:
+      type: object
+      required: [maker, name, at, signature]
+      properties:
+        maker:
+          type: string
+          description: Base58 Solana public key of the desk's maker account.
+        name:
+          type: string
+          maxLength: 48
+          description: Public desk display name (alphanumeric, spaces, and `-.&'()`).
+        quoter:
+          type: [string, "null"]
+          description: Optional separate Ed25519 quoting pubkey (must differ from `maker`).
+        at:
+          type: integer
+          description: Unix timestamp in seconds when signed (valid within 600 seconds).
+        signature:
+          type: string
+          description: Base58 or base64 Ed25519 signature by `maker` over canonical 5-line message.
+    PreparePerpRequest:
+      type: object
+      required: [kind, trader, market, tenor]
+      properties:
+        kind:
+          type: string
+          enum: [trade, add_margin, remove_margin]
+        trader:
+          type: string
+        market:
+          type: string
+        tenor:
+          type: string
+        side:
+          type: string
+          enum: [buy, sell]
+        lots:
+          type: integer
+          description: Thousandths of a lot (`1000` = 1.000 lot).
+        limit:
+          type: integer
+          description: Worst acceptable fill price in millionths.
+        amount:
+          type: integer
+          description: Micro-USDC amount for `add_margin` / `remove_margin`.
+        maker:
+          type: string
+          description: Optional specific maker pubkey when multiple makers quote the market.
+    KpiQuoteRequest:
+      oneOf:
+        - type: object
+          required: [taker, contract, side, units]
+          properties:
+            taker:
+              type: string
+            contract:
+              type: string
+            side:
+              type: string
+              description: "`yes`/`no`, `low`/`mid`/`high`, or side index."
+            units:
+              type: integer
+              minimum: 1
+              maximum: 500
+        - type: object
+          required: [taker, legs]
+          description: Two-leg atomic combo RFQ quote (e.g. option spread or collar).
+          properties:
+            taker:
+              type: string
+            legs:
+              type: array
+              minItems: 2
+              maxItems: 2
+              items:
+                type: object
+                required: [contract, side, units]
+                properties:
+                  contract:
+                    type: string
+                  side:
+                    type: string
+                  units:
+                    type: integer
+paths:
+  /ring/api/health:
+    get:
+      tags: [Privacy Ring]
+      summary: Privacy Ring venue health and cluster clock
+      responses:
+        "200":
+          description: Venue healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /ring/api/ring/info:
+    get:
+      tags: [Privacy Ring]
+      summary: Fixed Privacy Ring instance configuration, markets, and wallet parameters
+      responses:
+        "200":
+          description: Ring configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RingInfoResponse"
+  /ring/api/quote:
+    get:
+      tags: [Privacy Ring]
+      summary: Request a firm private perp open or close quote
+      parameters:
+        - name: market
+          in: query
+          required: true
+          schema:
+            type: string
+            example: SOL-REV-PERP
+        - name: tenor
+          in: query
+          required: true
+          schema:
+            type: string
+            example: 7E
+        - name: side
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [buy, sell]
+        - name: lots
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "1.000"
+        - name: close
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["1"]
+      responses:
+        "200":
+          description: Signed ring quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RingQuoteResponse"
+        "400":
+          description: Invalid quote parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ring/api/ring/faucet:
+    post:
+      tags: [Privacy Ring]
+      summary: Request shielded devnet test USDC into a pool address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [address]
+              properties:
+                address:
+                  type: string
+                  description: Shielded pool address from `RingWallet.address()`.
+      responses:
+        "200":
+          description: Shielded faucet deposit submitted
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/ring/leaves:
+    post:
+      tags: [Privacy Ring]
+      summary: Look up Merkle tree leaf positions for up to 64 note commitments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hashes]
+              properties:
+                hashes:
+                  type: array
+                  maxItems: 64
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Leaf locations in the Helius SPP Merkle tree
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/ring/request:
+    get:
+      tags: [Privacy Ring]
+      summary: Poll status of an in-flight private ring request
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Settled request answer
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      tags: [Privacy Ring]
+      summary: Submit a client-signed shielded request (deposit, trade, close, margin, withdraw, claim)
+      description: |
+        Accepts a signed JSON envelope produced by `RingWallet` (WASM or Rust wallet core).
+        The venue generates the BN254 Groth16 proof, submits the versioned transaction to Solana devnet,
+        and returns the settled commitment and transaction signature.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Proof verified and transaction settled on devnet
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/ring/positions:
+    post:
+      tags: [Privacy Ring]
+      summary: Query keeper status updates for a wallet's watched position commitments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Position status updates
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/ring/audit:
+    post:
+      tags: [Privacy Ring]
+      summary: Generate a selective-disclosure Groth16 account proof for `whether-ring-audit`
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Verified selective-disclosure proof statement
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/health:
+    get:
+      tags: [Perps Relayer]
+      summary: Perps relayer health
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /perps/api/info:
+    get:
+      tags: [Perps Relayer]
+      summary: Perps program ID, mint, relayer limits, and cluster slot
+      responses:
+        "200":
+          description: Relayer info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PerpsInfoResponse"
+  /perps/api/markets:
+    get:
+      tags: [Perps Relayer]
+      summary: All live quoted perp markets with touch prices, collars, and funding skew
+      responses:
+        "200":
+          description: Market list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slot:
+                    type: integer
+                  rows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PerpMarketRow"
+  /perps/api/registry:
+    get:
+      tags: [Perps Relayer]
+      summary: Platform market registry mapping ticker names to on-chain market numbers and tenors
+      responses:
+        "200":
+          description: Registry JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/makers:
+    get:
+      tags: [Perps Relayer]
+      summary: List admitted market makers, pool balances, and net exposure
+      responses:
+        "200":
+          description: Admitted makers
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/maker:
+    get:
+      tags: [Perps Relayer]
+      summary: Detailed curve and pool status for a single maker address
+      parameters:
+        - name: address
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Maker detail
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/makers/apply:
+    post:
+      tags: [Perps Relayer]
+      summary: Submit a signed market maker onboarding application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MakerApplicationRequest"
+      responses:
+        "200":
+          description: Application recorded for platform admission review
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/account:
+    get:
+      tags: [Perps Relayer]
+      summary: Public test USDC balance and open public perp positions for a Solana address
+      parameters:
+        - name: trader
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Trader account state
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/quote:
+    get:
+      tags: [Perps Relayer]
+      summary: Indicative price, margin, fee, and liquidation preview for a perp size
+      parameters:
+        - name: trader
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: market
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: tenor
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: side
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [buy, sell]
+        - name: lots
+          in: query
+          required: true
+          schema:
+            type: integer
+            description: Thousandths of a lot (`1000` = 1.000 lot).
+        - name: maker
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Perp quote preview
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/prepare:
+    post:
+      tags: [Perps Relayer]
+      summary: Build an unsigned Solana transaction for a public perp trade or margin change
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreparePerpRequest"
+      responses:
+        "200":
+          description: Prepared transaction message bytes awaiting client Ed25519 signature
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/submit:
+    post:
+      tags: [Perps Relayer]
+      summary: Submit the client's Ed25519 signature for a prepared perp transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, signature]
+              properties:
+                id:
+                  type: string
+                signature:
+                  type: string
+      responses:
+        "200":
+          description: Transaction broadcast to devnet
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/landed:
+    get:
+      tags: [Perps Relayer]
+      summary: Poll confirmation and fill details for a submitted devnet signature
+      parameters:
+        - name: signature
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Confirmation status and decoded fill
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/faucet:
+    post:
+      tags: [Perps Relayer]
+      summary: Request public devnet test USDC for a Solana address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trader]
+              properties:
+                trader:
+                  type: string
+      responses:
+        "200":
+          description: Faucet transfer signature
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/stream:
+    get:
+      tags: [Perps Relayer]
+      summary: WebSocket endpoint for real-time market marks and authenticated desk/partner fills
+      description: |
+        Connect with WebSocket upgrade (`wss://zkpi.whether.market/perps/api/stream`).
+        Plain HTTP GET returns `426 Upgrade Required`.
+
+        Client JSON frames:
+        - `{"op": "subscribe", "markets": "all"}` or `{"op": "subscribe", "markets": [{"market": "SOL-REV-PERP", "tenor": "7E"}]}`
+        - `{"op": "unsubscribe", "markets": "all"}`
+        - `{"op": "auth", "key": "wk_..."}`
+        - `{"op": "ping"}`
+
+        Server JSON frames (`type` field): `hello`, `subscribed`, `mark`, `authenticated`, `position`,
+        `fill`, `margin`, `liquidation`, `reduction`, `order`, `status`, `pong`, `error`.
+      responses:
+        "101":
+          description: Switching Protocols (WebSocket established)
+        "426":
+          description: Upgrade Required when requested over plain HTTP
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /perps/api/partner/me:
+    get:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Caller identity, whitelisted sub-accounts, and key rate limits
+      responses:
+        "200":
+          description: Partner or desk profile
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/partner/accounts:
+    get:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Balances and aggregated positions across all sub-accounts bound to this API key
+      responses:
+        "200":
+          description: Sub-account balances and aggregate exposure
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/partner/statement:
+    get:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Fee share and rebate statement for this partner key
+      responses:
+        "200":
+          description: Partner ledger statement
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/partner/bulk/prepare:
+    post:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Prepare a batch of up to 20 sub-account orders in one request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Batch ID and unsigned transaction messages
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/partner/bulk/submit:
+    post:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Submit signed transactions for a prepared bulk batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Batch queued for sequential broadcast
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/partner/bulk:
+    get:
+      tags: [Partner & Desk API]
+      security:
+        - PartnerBearer: []
+      summary: Poll status of a submitted bulk batch
+      parameters:
+        - name: batch
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Per-order batch execution status
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/contracts:
+    get:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Active weekly binary and 3-bucket range contracts with live house asks
+      responses:
+        "200":
+          description: Contracts and KPI program parameters
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/options:
+    get:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Active European slope option chains (calls and puts) with live asks
+      responses:
+        "200":
+          description: Listed option chains
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/stakes:
+    get:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Public binary, range, and option stakes held by a taker address
+      parameters:
+        - name: taker
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Open and settled stakes
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/quote:
+    post:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Request a maker-signed firm RFQ quote (single contract or 2-leg combo)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KpiQuoteRequest"
+      responses:
+        "200":
+          description: Prepared entry transaction(s) carrying the maker's Ed25519 quote signature
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/enter:
+    post:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Submit taker Ed25519 signature(s) to execute a quoted contract or 2-leg combo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id:
+                  type: string
+                signature:
+                  type: string
+                signatures:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Settled contract entry signature(s)
+          content:
+            application/json:
+              schema:
+                type: object
+  /vaults/api/health:
+    get:
+      tags: [Strategy Vaults]
+      summary: Strategy vaults service health
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /vaults/api/vaults:
+    get:
+      tags: [Strategy Vaults]
+      summary: Listed strategy vaults, caps, share prices, and target perp legs
+      responses:
+        "200":
+          description: Active vaults
+          content:
+            application/json:
+              schema:
+                type: object
+  /vaults/api/holdings:
+    get:
+      tags: [Strategy Vaults]
+      summary: Vault share holdings and pending deposits/withdrawals for an owner address
+      parameters:
+        - name: owner
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Owner holdings
+          content:
+            application/json:
+              schema:
+                type: object
+  /vaults/api/holders:
+    get:
+      tags: [Strategy Vaults]
+      summary: Public holder list for a strategy vault
+      parameters:
+        - name: vault
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vault holders
+          content:
+            application/json:
+              schema:
+                type: object
+  /vaults/api/prepare:
+    post:
+      tags: [Strategy Vaults]
+      summary: Prepare an unsigned vault deposit, cancel, or withdraw transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Prepared transaction message
+          content:
+            application/json:
+              schema:
+                type: object
+  /vaults/api/submit:
+    post:
+      tags: [Strategy Vaults]
+      summary: Submit signed vault deposit, cancel, or withdraw transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Transaction confirmed on devnet
+          content:
+            application/json:
+              schema:
+                type: object
+  /data/zkpi.json:
+    get:
+      tags: [Telemetry & Replay]
+      summary: Mainnet KPI indices, historical series, methodology cards, and credits
+      responses:
+        "200":
+          description: Published index dataset
+          content:
+            application/json:
+              schema:
+                type: object
+  /data/day1_markets.json:
+    get:
+      tags: [Telemetry & Replay]
+      summary: All 9 Day-1 markets with full 24-epoch replay inputs and SHA-256 verification manifest
+      responses:
+        "200":
+          description: Day-1 replay dataset
+          content:
+            application/json:
+              schema:
+                type: object
+  /data/market_feed.json:
+    get:
+      tags: [Telemetry & Replay]
+      summary: Compact machine-readable snapshot of all 9 markets, marks, collars, and epoch timestamps
+      responses:
+        "200":
+          description: Market feed snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+  /data/options.json:
+    get:
+      tags: [Telemetry & Replay]
+      summary: Published option chains and historical payoff calibration
+      responses:
+        "200":
+          description: Options dataset
+          content:
+            application/json:
+              schema:
+                type: object
+  /data/protocols.json:
+    get:
+      tags: [Telemetry & Replay]
+      summary: Measured Solana protocol revenue and fee dataset (25 protocols)
+      responses:
+        "200":
+          description: Protocol metrics dataset
+          content:
+            application/json:
+              schema:
+                type: object

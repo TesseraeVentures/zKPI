@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import {
+  ZKpiClient,
+  makerApplicationMessage,
+  verifyDay1Replay,
+} from "../../sdk/ts/zkpi-client.mjs";
+
+const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
+
+test("JS/TS SDK deterministically replays all 9 Day-1 markets with zero diff", () => {
+  const day1 = JSON.parse(read("test/fixtures/day1_markets.json"));
+  const replay = verifyDay1Replay(day1);
+  assert.equal(replay.ok, true);
+  assert.equal(replay.markets, 9);
+  assert.equal(replay.steps, 216);
+  assert.deepEqual(replay.mismatches, []);
+});
+
+test("JS/TS SDK builds canonical maker application signing message", () => {
+  const msg = makerApplicationMessage({
+    maker: "Maker111",
+    name: "Quant Desk",
+    quoter: "Quoter222",
+    at: 1796220000,
+  });
+  assert.equal(
+    msg,
+    "whether.market devnet maker application\nmaker: Maker111\nname: Quant Desk\nquoter: Quoter222\nat: 1796220000",
+  );
+});
+
+test("JS/TS SDK attaches Bearer token for partner endpoints and parses errors", async () => {
+  const seen = [];
+  const client = new ZKpiClient({
+    baseUrl: "https://zkpi.whether.market",
+    apiKey: "wk_test_123",
+    fetchImpl: async (url, opts) => {
+      seen.push({ url: String(url), headers: opts.headers });
+      return { ok: true, status: 200, json: async () => ({ id: "desk-1" }) };
+    },
+  });
+  const me = await client.partnerMe();
+  assert.equal(me.id, "desk-1");
+  assert.equal(seen[0].url, "https://zkpi.whether.market/perps/api/partner/me");
+  assert.equal(seen[0].headers.Authorization, "Bearer wk_test_123");
+});
+
+test("developer docs page follows design system and banned-word rules", () => {
+  const html = read("zkpi/docs/index.html");
+  assert.equal((html.match(/class="eclipse"/g) ?? []).length, 1);
+  assert.equal((html.match(/class="iris"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /\bstyle=/i);
+  assert.doesNotMatch(html, /[—–]/);
+  assert.ok(html.includes("/docs/openapi.yaml"));
+  assert.ok(html.includes("wss://zkpi.whether.market/perps/api/stream"));
+  for (const banned of [
+    /weather/i, /open-meteo/i, /forecast/i, /\bfund\b/i, /\byield\b/i, /\blaunch\b/i,
+    /mainnet-beta/i, /formally verified/i, /\$\d/, /\banonymous\b/i, /\buntraceable\b/i,
+    /zero leakage/i, /\bguaranteed\b/i, /\btrustless\b/i, /oracle-free/i, /risk-free/i,
+    /\binsur/i, /\binvest/i,
+  ]) {
+    assert.doesNotMatch(html, banned, `banned pattern ${banned}`);
+  }
+});

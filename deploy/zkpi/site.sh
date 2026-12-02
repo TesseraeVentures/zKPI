@@ -22,7 +22,7 @@ if [ -e "$dest" ] && [ -n "$(ls -A "$dest")" ]; then
   echo "$dest is not empty: name a new folder"
   exit 1
 fi
-install -d -m 0755 "$dest" "$dest/start" "$dest/protocols" "$dest/private" "$dest/makers" "$dest/options" "$dest/strategies" "$dest/portfolio" "$dest/perps" "$dest/assets/fonts"
+install -d -m 0755 "$dest" "$dest/start" "$dest/protocols" "$dest/private" "$dest/makers" "$dest/docs" "$dest/options" "$dest/strategies" "$dest/portfolio" "$dest/perps" "$dest/assets/fonts"
 for file in index.html app.js model.js day1-model.js shell.js wallet-connect.js verify-model.js zkpi.css; do
   install -m 0644 "$src/zkpi/$file" "$dest/$file"
 done
@@ -42,6 +42,10 @@ done
 for file in index.html app.js model.js makers.css; do
   install -m 0644 "$src/zkpi/makers/$file" "$dest/makers/$file"
 done
+# the Developer & Market Maker API reference (/docs/) and OpenAPI 3.1 spec
+install -m 0644 "$src/zkpi/docs/index.html" "$dest/docs/index.html"
+install -m 0644 "$src/../docs/api/openapi.yaml" "$dest/docs/openapi.yaml"
+install -m 0644 "$src/../docs/MARKET_MAKER_AND_API_SPEC.md" "$dest/docs/spec.md"
 # the options page, which takes the board's model and styles from the folder above it
 for file in index.html app.js model.js options.css; do
   install -m 0644 "$src/zkpi/options/$file" "$dest/options/$file"

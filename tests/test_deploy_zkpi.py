@@ -458,22 +458,23 @@ def test_nginx_serves_the_site_and_routes_the_two_services():
     assert site.count("server_name zkpi.whether.market;") == 1
     assert f"root {CURRENT}/site;" in site
     locations = re.findall(r"^    location (.+?) \{", site, re.M)
-    assert locations == ["~ /\\.", "~ \\.part$", "/api/", "= /perps", "/perps/api/", "/vaults/api/",
+    assert locations == ["~ /\\.", "~ \\.part$", "/api/", "= /perps", "= /perps/api/stream", "/perps/api/", "/vaults/api/",
                          "/ring/", "@zkpi_service_down", "/data/", "/assets/fonts/", "= /",
                          "= /perps/", "= /options", "= /options/", "= /strategies", "= /strategies/",
                          "= /portfolio", "= /portfolio/", "= /start", "= /start/",
                          "= /protocols", "= /protocols/", "= /private", "= /private/",
-                         "= /makers", "= /makers/", "/"]
+                         "= /makers", "= /makers/", "= /docs", "= /docs/", "/"]
 
     def location(name: str) -> str:
         start = site.index(f"    location {name} {{")
         return site[start:site.index("\n    }\n", start)]
 
-    api, perps, vaults, ring = (
-        location("/api/"), location("/perps/api/"), location("/vaults/api/"), location("/ring/"))
+    api, stream, perps, vaults, ring = (
+        location("/api/"), location("= /perps/api/stream"), location("/perps/api/"), location("/vaults/api/"), location("/ring/"))
     assert "proxy_pass http://127.0.0.1:3197;" in api and "proxy_pass http://127.0.0.1:3196;" in perps
+    assert "proxy_pass http://127.0.0.1:3196;" in stream and 'proxy_set_header Upgrade $http_upgrade;' in stream
     assert "proxy_pass http://127.0.0.1:3199;" in vaults and "proxy_pass http://127.0.0.1:3198;" in ring
-    assert site.count("proxy_pass ") == 4
+    assert site.count("proxy_pass ") == 5
     for routed in (api, perps, vaults):
         assert "limit_req zone=zkpi_trade" in routed
         assert "limit_except GET POST { deny all; }" in routed

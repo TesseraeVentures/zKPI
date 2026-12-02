@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Whether zKPI Developer, Market Maker, and API Trader Technical Specification on Solana devnet.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090C">
+<title>Whether zKPI · API &amp; Market Maker Docs · devnet test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="../zkpi.css">
+</head>
+<body class="zkpi">
+<a class="skip" href="#view">Skip to API reference</a>
+<div class="pinned">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Whether zKPI, a devnet test">
+      <span class="wordmark">WHETHER</span>
+      <span class="rule" aria-hidden="true"></span>
+      <svg class="eclipse" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="eclipse-mask"><rect width="48" height="48" fill="#fff"/><circle cx="20" cy="20" r="20" fill="#000"/></mask></defs><circle class="eclipse-crescent" cx="24" cy="24" r="21" mask="url(#eclipse-mask)"/><circle class="eclipse-ring" cx="24" cy="24" r="21"/></svg>
+      <span class="zkpi-name">zKPI</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../start/">Start</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn">Markets</summary>
+        <div class="nav-menu">
+          <a href="../">All markets</a>
+          <a href="../#friday">Earnings Friday</a>
+          <a href="../options/">Options</a>
+          <a href="../perps/">Perps</a>
+          <a href="../strategies/">Strategies</a>
+          <a href="../protocols/">Protocols</a>
+          <a href="../#indices">Indices</a>
+          <a href="../#methodology">Methodology</a>
+        </div>
+      </details>
+      <a href="../private/">Private</a>
+      <a href="../portfolio/">Portfolio</a>
+      <a class="on" href="../makers/">Makers</a>
+    </nav>
+    <div class="status">
+      <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
+      <span class="venue mono on">API v1.1</span>
+    </div>
+  </header>
+  <div class="iris" aria-hidden="true"></div>
+</div>
+
+<main id="view" tabindex="-1">
+  <section class="intro">
+    <h1>Market Maker &amp; API Trader Specification</h1>
+    <p class="lede">Programmatic access to Whether zKPI Markets on Solana devnet: BN254 Groth16 Privacy Ring trading, live WebSocket mark and fill streaming, curve quoting, RFQ binaries and European slope options, and deterministic mainnet index replay.</p>
+    <div class="panel">
+      <p class="small">Download machine-readable specifications:</p>
+      <p class="mono small">
+        <a class="mini" href="/docs/openapi.yaml">OpenAPI 3.1 (openapi.yaml)</a>
+        <a class="mini" href="/docs/spec.md">Full Technical Spec (spec.md)</a>
+        <a class="mini" href="/makers/">Open Maker Desk</a>
+        <a class="mini" href="/private/">Open Privacy Ring</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="programs-head">
+    <h2 id="programs-head">Live Solana Devnet Programs &amp; Endpoints</h2>
+    <div class="table-wrap">
+      <table class="tenor-table">
+        <thead>
+          <tr><th scope="col" class="text">Component</th><th scope="col" class="text">Address / URL</th><th scope="col" class="text">Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Privacy Ring Program</th><td class="mono small">2CNW65Juw3subxBgtZHa888sWEzWaPG4hJHwjxggkFFn</td><td>12 BN254 Groth16 circuits, shielded CPI to perps &amp; KPI contracts</td></tr>
+          <tr><th scope="row">Perps Collateral Program</th><td class="mono small">AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw</td><td>Collared scalar perpetuals, maker curves, margin, liquidations</td></tr>
+          <tr><th scope="row">KPI Index &amp; Contracts Program</th><td class="mono small">EbDR1mZtvp3j3JBgmsqZYzQ1SvkuMbjMdZVdnR9XftGv</td><td>Attested KPI indices, weekly binaries, ranges, slope options</td></tr>
+          <tr><th scope="row">Strategy Vaults Program</th><td class="mono small">38FRBX3uTuXMCd5QiDcVDRnYBj9Fe3hmXoutPLR6fFJB</td><td>Rule-based vaults settled at weekly index value per share</td></tr>
+          <tr><th scope="row">Test USDC Mint (6 dec)</th><td class="mono small">91Y9o1kV5oG8mFLCxKG1XHrJ95NDv5KdXWjp1cP6MdAH</td><td>Shared devnet test collateral across all programs</td></tr>
+          <tr><th scope="row">WebSocket Stream</th><td class="mono small">wss://zkpi.whether.market/perps/api/stream</td><td>Real-time mark, buy/sell touch, funding skew, and keyed desk fills</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="endpoints-head">
+    <h2 id="endpoints-head">Core API Endpoints</h2>
+    <div class="table-wrap">
+      <table class="tenor-table">
+        <thead>
+          <tr><th scope="col" class="text">Method &amp; Path</th><th scope="col" class="text">Service</th><th scope="col" class="text">Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono small">GET /ring/api/ring/info</td><td>Privacy Ring</td><td>Program IDs, SPP Merkle tree, asset ID, listed markets, wallet config</td></tr>
+          <tr><td class="mono small">GET /ring/api/quote</td><td>Privacy Ring</td><td>Firm private perp open or close quote (`market`, `tenor`, `side`, `lots`, optional `close=1`)</td></tr>
+          <tr><td class="mono small">POST /ring/api/ring/faucet</td><td>Privacy Ring</td><td>Request 500 shielded test USDC into a shielded pool address</td></tr>
+          <tr><td class="mono small">POST /ring/api/ring/request</td><td>Privacy Ring</td><td>Submit signed shielded deposit, trade, close, margin, withdraw, or claim request</td></tr>
+          <tr><td class="mono small">POST /ring/api/ring/audit</td><td>Privacy Ring</td><td>Generate selective-disclosure Groth16 account proof for `whether-ring-audit`</td></tr>
+          <tr><td class="mono small">GET /perps/api/stream</td><td>Perps WebSocket</td><td>Upgrade to WebSocket: `subscribe`, `auth` (`wk_...`), `ping`</td></tr>
+          <tr><td class="mono small">GET /perps/api/markets</td><td>Perps Relayer</td><td>Live touch prices, marks, collars, margin terms, and funding skew</td></tr>
+          <tr><td class="mono small">POST /perps/api/makers/apply</td><td>Perps Relayer</td><td>Submit Ed25519-signed market maker desk onboarding application</td></tr>
+          <tr><td class="mono small">POST /perps/api/partner/bulk/prepare</td><td>Partner API</td><td>Prepare up to 20 sub-account orders (`Authorization: Bearer wk_...`)</td></tr>
+          <tr><td class="mono small">GET /api/contracts &amp; /api/options</td><td>KPI RFQ</td><td>Active binaries, 3-bucket ranges, and European slope option chains</td></tr>
+          <tr><td class="mono small">POST /api/quote &amp; /api/enter</td><td>KPI RFQ</td><td>Request maker-signed single or 2-leg combo RFQ quote and execute</td></tr>
+          <tr><td class="mono small">GET /vaults/api/vaults</td><td>Vaults API</td><td>Active strategy vaults, caps, share values, and target perp legs</td></tr>
+          <tr><td class="mono small">GET /data/day1_markets.json</td><td>Telemetry</td><td>All 9 Day-1 markets with 24-epoch replay inputs and SHA-256 manifest</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="quickstart-head">
+    <h2 id="quickstart-head">Quickstart Snippets</h2>
+    <p class="small">1. Fetch a firm private perp quote from the live devnet Privacy Ring:</p>
+    <pre class="mono small">curl -s "https://zkpi.whether.market/ring/api/quote?market=SOL-REV-PERP&amp;tenor=7E&amp;side=buy&amp;lots=1.000"</pre>
+    <p class="small">2. Stream live marks over WebSocket (`subscribe` frame):</p>
+    <pre class="mono small">websocat wss://zkpi.whether.market/perps/api/stream
+{"op":"subscribe","markets":"all"}</pre>
+    <p class="small">3. Run the Python or TypeScript SDK from the repository (`sdk/python/zkpi_client.py`, `sdk/ts/zkpi-client.ts`, `examples/maker_bot.py`):</p>
+    <pre class="mono small">python3 sdk/python/zkpi_client.py
+node sdk/ts/quickstart.mjs
+python3 examples/maker_bot.py --once</pre>
+  </section>
+</main>
+
+<div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
+<footer class="foot">
+  <p><strong>A test.</strong> This documentation describes the Solana devnet deployment of Whether zKPI Markets. The tokens are worth nothing, there is no money, and nothing here is an offer of any product.</p>
+</footer>
+</body>
+</html>
