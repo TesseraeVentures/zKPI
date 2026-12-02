@@ -257,10 +257,9 @@ components:
         sell:
           type: integer
           description: Best sell touch in millionths.
-        floor:
+        reference:
           type: integer
-        cap:
-          type: integer
+          description: Published index reference in millionths.
         point_value:
           type: integer
         initial_per_lot:
@@ -273,10 +272,20 @@ components:
           type: integer
         paused:
           type: boolean
+        house_net:
+          type: integer
         net_open:
+          type: integer
+        roll_per_day:
           type: integer
         skew_per_day:
           type: integer
+        issue_day:
+          type: integer
+        makers:
+          type: array
+          items:
+            type: object
     MakerApplicationRequest:
       type: object
       required: [maker, name, at, signature]

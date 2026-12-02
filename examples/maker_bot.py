@@ -36,6 +36,7 @@ from zkpi_client import (  # noqa: E402
     USDC_SCALE,
     ZKpiClient,
     maker_application_message,
+    to_micros,
     verify_day1_replay,
 )
 
@@ -67,14 +68,18 @@ def build_perp_curve(
     *,
     inventory_lots: float = 0.0,
     now_secs: int | None = None,
+    collar_bounds: tuple[int, int] | None = None,
 ) -> CurveQuote:
     """Computes a collar-bounded, inventory-skewed 2-sided perp curve for one market."""
     now = int(time.time()) if now_secs is None else int(now_secs)
     market = str(row["market"])
     tenor = str(row["tenor"])
     fair = int(row["mark"])
-    floor = int(row["floor"])
-    cap = int(row["cap"])
+    if collar_bounds is not None:
+        floor, cap = collar_bounds
+    else:
+        floor = int(row.get("floor", 0))
+        cap = int(row.get("cap", max(fair * 4, fair + 1)))
 
     # Base half-spread in bps: 35 bps for network-wide, 80 bps for single-protocol indices.
     base_half_bps = 35 if market in NETWORK_WIDE else 80
@@ -119,13 +124,22 @@ def run_cycle(client: ZKpiClient, *, inventory: dict[str, float]) -> list[CurveQ
     if not replay["ok"]:
         raise RuntimeError(f"Refusing to quote: deterministic EMA replay failed ({replay['mismatches']})")
 
+    zkpi = client.zkpi_indices()
+    collars: dict[str, tuple[int, int]] = {}
+    for entry in zkpi.get("markets", []):
+        card = entry.get("card") or {}
+        cid = card.get("id")
+        collar = entry.get("collar") or card
+        if cid and "floor" in collar and "cap" in collar:
+            collars[str(cid)] = (to_micros(str(collar["floor"])), to_micros(str(collar["cap"])))
+
     markets = client.perps_markets()
     quotes: list[CurveQuote] = []
     for row in markets.get("rows", []):
         if row.get("paused"):
             continue
         inv = inventory.get(row["market"], 0.0)
-        quotes.append(build_perp_curve(row, inventory_lots=inv))
+        quotes.append(build_perp_curve(row, inventory_lots=inv, collar_bounds=collars.get(row["market"])))
     return quotes
 
 
