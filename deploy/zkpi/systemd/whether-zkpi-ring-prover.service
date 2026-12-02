@@ -1,0 +1,35 @@
+# The shielded pool prover for the zKPI test on Solana devnet (`whether-zkpi-ring-prover`):
+# generates BN254 Groth16 proofs for the Privacy Ring's shielded pool transactions on loopback
+# port 3193 (metrics on 3194). It holds no key and serves only the local ring venue service.
+# Test tokens only: never runs on mainnet.
+#
+# It does not start until the prover binary has been installed under /opt/whether-zkpi/ring/tools.
+[Unit]
+Description=Whether zKPI, devnet test: shielded pool prover for the Privacy Ring
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/whether-zkpi/ring/tools/prover
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi/ring/prover
+ExecStart=/opt/whether-zkpi/ring/tools/prover start --prover-address 127.0.0.1:3193 --metrics-address 127.0.0.1:3194 --keys-dir /var/lib/whether-zkpi/ring/prover/proving-keys --auto-download
+Restart=always
+RestartSec=10
+ReadWritePaths=/var/lib/whether-zkpi/ring/prover
+UMask=0027
+MemoryMax=6G
+CPUQuota=200%
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

@@ -42,6 +42,9 @@ kpi-setup withdraw-pool --to TOKEN_ACCOUNT --amount UNITS
 kpi-setup set-quoter --quoter ADDRESS
       Signed by the maker. Names the key its quotes are signed with.
 kpi-setup set-attestors --attestors ADDRESS[,ADDRESS,ADDRESS] --needed N
+kpi-setup set-ring --ring ADDRESS|none
+      Signed by the platform. Registers the privacy ring authority PDA allowed to call
+      EnterRing, ClaimRing and RefundRing, or clears it with `none`.
 kpi-setup pause | resume
 kpi-setup withdraw-treasury --to TOKEN_ACCOUNT --amount UNITS
       Signed by the platform.
@@ -191,6 +194,7 @@ fn main() -> std::process::ExitCode {
             "to",
             "amount",
             "quoter",
+            "ring",
         ]);
         let args = Args::parse(rest, &options, &["remove"])?;
         if command == "show" {
@@ -270,6 +274,15 @@ fn main() -> std::process::ExitCode {
             "set-attestors" => {
                 let (named, needed) = attestors(&args)?;
                 kpi.set_attestors(&who, &named, needed)
+            }
+            "set-ring" => {
+                let raw = args.need("ring")?;
+                let ring = if raw.eq_ignore_ascii_case("none") {
+                    None
+                } else {
+                    Some(address(raw)?)
+                };
+                kpi.set_ring(&who, ring.as_ref())
             }
             "pause" => kpi.set_paused(&who, true),
             "resume" => kpi.set_paused(&who, false),

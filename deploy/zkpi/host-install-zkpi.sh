@@ -34,6 +34,8 @@ CHAIN_UNITS="whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whethe
 # the vaults' crank and the vaults' service: each is passed over until the settings name the
 # vault program
 VAULT_UNITS="whether-zkpi-vaults-keeper whether-zkpi-vaults-api"
+# the Privacy Ring prover and venue: each is passed over until the ring binary and settings exist
+RING_UNITS="whether-zkpi-ring-prover whether-zkpi-ring-venue"
 BINARIES="maker perps-publisher perps-link perps-keeper perps-relayer perps-setup kpi-attest kpi-rfq kpi-setup vaults-keeper vaults-api vaults-setup"
 KEYS="platform.json house.json keeper.json relayer.json attestor.json quoter.json rfq.json"
 SITE=zkpi.whether.market
@@ -49,7 +51,7 @@ esac
 for binary in $BINARIES; do
   [ -x "$RELEASE/bin/$binary" ] || { echo "$RELEASE/bin/$binary is missing: deploy/zkpi/deploy-zkpi.sh builds and copies it"; exit 1; }
 done
-for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
+for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS $RING_UNITS; do
   [ -f "$RELEASE/deploy/zkpi/systemd/$unit.service" ] || { echo "$RELEASE is not a complete release: $unit.service is missing"; exit 1; }
 done
 for file in deploy/zkpi/systemd/$READ_UNIT.timer deploy/zkpi/systemd/$COLLECT_UNIT.timer deploy/zkpi/systemd/$LIST_UNIT.timer deploy/zkpi/read-job.sh deploy/zkpi/collect-job.sh deploy/zkpi/log_prices.py \
@@ -93,7 +95,7 @@ install -d -m 0755 -o "$JOB_USER" -g "$JOB_USER" "$STATE/public"
 # both write the folder. The maker's unit is given the chain user's group for this and for
 # reading the link's log, and the chain user is given nothing of the maker's.
 install -d -m 2770 -o "$JOB_USER" -g "$CHAIN_USER" "$STATE/outbox"
-install -d -m 0750 -o "$CHAIN_USER" -g "$CHAIN_USER" "$STATE/chain" "$STATE/platform"
+install -d -m 0750 -o "$CHAIN_USER" -g "$CHAIN_USER" "$STATE/chain" "$STATE/platform" "$STATE/ring" "$STATE/ring/prover" "$STATE/ring/venue"
 install -d -m 0700 -o "$CHAIN_USER" -g "$CHAIN_USER" "$STATE/link"
 install -d -m 0700 -o root -g root "$SECRETS"
 # the lock the reader's job and a data copy share, the job's user's so it can always open it
@@ -141,6 +143,18 @@ if [ -s "$SECRETS/zkpi.env" ] && grep -Eq "^WHETHER_ZKPI_VAULTS_PROGRAM=.+" "$SE
 else
   echo "  $SECRETS/zkpi.env does not set WHETHER_ZKPI_VAULTS_PROGRAM: the vaults' two services wait for it"
 fi
+ring_set=0
+if [ -x "$BASE/ring/bin/whether-ring-venue" ] && [ -s "$SECRETS/ring.env" ]; then
+  ring_set=1
+  for file in ring.env ring-relayer.json ring-venue.seed; do
+    if [ -s "$SECRETS/$file" ]; then
+      chown root:root "$SECRETS/$file"
+      chmod 0600 "$SECRETS/$file"
+    fi
+  done
+else
+  echo "  $BASE/ring/bin/whether-ring-venue or $SECRETS/ring.env is missing: the Privacy Ring services wait for it"
+fi
 [ -s "$STATE/reports/calibration.json" ] \
   || echo "  $STATE/reports/calibration.json is missing: the reader's job waits for it (deploy/zkpi/push-data.sh on the Mac)"
 
@@ -150,7 +164,7 @@ mv -T "$BASE/current.next" "$BASE/current"
 echo "current -> $(readlink "$BASE/current")"
 
 echo "== the units"
-for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
+for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS $RING_UNITS; do
   install -m 0644 "$RELEASE/deploy/zkpi/systemd/$unit.service" "/etc/systemd/system/$unit.service"
 done
 for unit in $READ_UNIT $COLLECT_UNIT $LIST_UNIT; do
@@ -160,7 +174,7 @@ systemctl daemon-reload
 # The reader's job runs from now on. The collector and listing timers run too, and each run
 # is passed over until the platform's key, the settings and the reader's file are there.
 systemctl enable --now "$READ_UNIT.timer" "$COLLECT_UNIT.timer" "$LIST_UNIT.timer"
-for unit in $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS; do
+for unit in $MAKER_UNIT $CHAIN_UNITS $VAULT_UNITS $RING_UNITS; do
   systemctl enable "$unit.service"
 done
 # the maker holds no key and needs none of Ben's files: it replays its log and carries on
@@ -175,6 +189,11 @@ done
 # over if anything else does, at a boot for one.
 for unit in $VAULT_UNITS; do
   [ "$vaults_set" = 1 ] || continue
+  systemctl restart "$unit.service" || echo "  $unit did not start: journalctl -u $unit"
+done
+# The Privacy Ring prover and venue start only once the ring binary and settings exist.
+for unit in $RING_UNITS; do
+  [ "$ring_set" = 1 ] || continue
   systemctl restart "$unit.service" || echo "  $unit did not start: journalctl -u $unit"
 done
 

@@ -1,0 +1,45 @@
+# The Privacy Ring venue service and keeper for the zKPI test on Solana devnet
+# (`whether-ring-venue`): serves /ring/ (API, faucet, shielded pool relay, and browser WASM
+# wallet bundle) on loopback port 3198 behind nginx. It is handed the ring relayer's devnet
+# key and venue seed as root-only systemd credentials. Test tokens only: the service checks
+# the devnet genesis hash before sending any transaction.
+#
+# It does not start until the ring binary, credentials, settings, and registry are in place.
+[Unit]
+Description=Whether zKPI, devnet test: Privacy Ring venue service and keeper
+Documentation=file:///opt/whether-zkpi/current/docs/zkpi_devnet.md
+After=network-online.target whether-zkpi-ring-prover.service
+Wants=network-online.target whether-zkpi-ring-prover.service
+ConditionPathExists=/opt/whether-zkpi/ring/bin/whether-ring-venue
+ConditionPathExists=/etc/whether-zkpi/ring-relayer.json
+ConditionPathExists=/etc/whether-zkpi/ring-venue.seed
+ConditionPathExists=/etc/whether-zkpi/ring.env
+ConditionPathExists=/var/lib/whether-zkpi/platform/registry.json
+
+[Service]
+Type=simple
+User=whether-zkpi-chain
+Group=whether-zkpi-chain
+WorkingDirectory=/var/lib/whether-zkpi/ring/venue
+EnvironmentFile=/etc/whether-zkpi/ring.env
+Environment=WHETHER_PROVER_URL=http://127.0.0.1:3193
+Environment=WHETHER_RING_KEYS=/opt/whether-zkpi/ring/deployments/devnet/keys
+LoadCredential=relayer:/etc/whether-zkpi/ring-relayer.json
+LoadCredential=venue-seed:/etc/whether-zkpi/ring-venue.seed
+ExecStart=/opt/whether-zkpi/ring/bin/whether-ring-venue --listing /opt/whether-zkpi/ring/deployments/devnet/listing.json --instance /opt/whether-zkpi/ring/deployments/devnet/instance.json --relayer %d/relayer --venue-seed %d/venue-seed --data /var/lib/whether-zkpi/ring/venue --listen 127.0.0.1:3198 --prefix /ring --wallet-dir /opt/whether-zkpi/ring/wallet --registry /var/lib/whether-zkpi/platform/registry.json --keeper-seconds 10 --keeper-quiet-seconds 60
+Restart=always
+RestartSec=10
+ReadWritePaths=/var/lib/whether-zkpi/ring/venue
+UMask=0077
+MemoryMax=2G
+CPUQuota=200%
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/etc/whether-market -/etc/whether -/etc/whether-weather -/etc/whether-zkpi -/etc/credstore -/etc/credstore.encrypted -/etc/letsencrypt -/opt/whether-market -/opt/whether-market-zk -/opt/whether-market-mainnet -/opt/whether -/opt/whether-weather -/var/lib/whether-market -/var/lib/whether-weather -/var/backups -/root -/var/lib/whether-zkpi/data -/var/lib/whether-zkpi/maker -/var/lib/whether-zkpi/events
+
+[Install]
+WantedBy=multi-user.target

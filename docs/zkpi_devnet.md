@@ -445,7 +445,7 @@ board's weekly binary takes them.
 To stop the instance, which leaves the weather site and its services as they are:
 
 ```
-cd ~ && ssh root@37.27.223.56 systemctl disable --now whether-zkpi-read.timer whether-zkpi-collect.timer whether-zkpi-list.timer whether-zkpi-maker whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whether-zkpi-relayer whether-zkpi-attest whether-zkpi-rfq whether-zkpi-vaults-keeper whether-zkpi-vaults-api
+cd ~ && ssh root@37.27.223.56 systemctl disable --now whether-zkpi-read.timer whether-zkpi-collect.timer whether-zkpi-list.timer whether-zkpi-maker whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whether-zkpi-relayer whether-zkpi-attest whether-zkpi-rfq whether-zkpi-vaults-keeper whether-zkpi-vaults-api whether-zkpi-ring-prover whether-zkpi-ring-venue
 ```
 
 To stop new entries into the binary alone, the platform pauses the program. An observation,

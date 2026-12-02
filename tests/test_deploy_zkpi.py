@@ -118,7 +118,7 @@ def blocks(text: str) -> list[str]:
 def test_the_units_are_these_and_the_install_and_the_check_know_each():
     names = sorted(path.name for path in UNITS.iterdir())
     services = ["attest", "collect", "keeper", "link", "list", "maker", "publisher", "read",
-                "relayer", "rfq", "vaults-api", "vaults-keeper"]
+                "relayer", "rfq", "ring-prover", "ring-venue", "vaults-api", "vaults-keeper"]
     assert names == sorted([f"whether-zkpi-{name}.service" for name in services]
                            + ["whether-zkpi-collect.timer", "whether-zkpi-read.timer",
                               "whether-zkpi-list.timer"])
@@ -131,7 +131,7 @@ def test_the_units_are_these_and_the_install_and_the_check_know_each():
         assert "devnet" in text.split("[Unit]")[0]            # the header says what it is
         assert "Description=Whether zKPI, devnet test:" in text
         assert f"Documentation=file://{CURRENT}/docs/zkpi_devnet.md" in text
-    for name in ("maker", *CHAIN):
+    for name in ("maker", *CHAIN, "ring-prover", "ring-venue"):
         assert "WantedBy=multi-user.target" in unit(name) and "Restart=always" in unit(name)
     # the timer jobs run once on their timers and are not started with the host themselves
     for name in ("collect", "read", "list"):
@@ -242,7 +242,7 @@ def test_the_vaults_two_services_wait_for_the_vault_programs_address():
     # it starts neither while the address is not there
     starts = install[install.index("for unit in $VAULT_UNITS; do\n  [ \"$vaults_set\" = 1 ] || continue"):]
     assert starts.index('[ "$vaults_set" = 1 ] || continue') < starts.index('systemctl restart "$unit.service"')
-    assert install.count('systemctl restart "$unit.service"') == 2
+    assert install.count('systemctl restart "$unit.service"') == 3
     # and the check does not fail for it: it says the vaults are not set up
     check = (ZKPI / "host-check-zkpi.sh").read_text()
     assert 'VAULT_UNITS="whether-zkpi-vaults-keeper whether-zkpi-vaults-api"' in check
@@ -584,7 +584,7 @@ def test_nothing_here_touches_the_weather_site_or_its_services():
     assert "SITE=zkpi.whether.market" in install and "HEADERS=whether-zkpi-headers.conf" in install
     # every unit it installs, starts or stops is one of this folder's
     for name in re.findall(r"whether-[a-z-]+(?=[\s\"@.]|$)", install, re.M):
-        assert name.startswith("whether-zkpi"), name
+        assert name.startswith("whether-zkpi") or name == "whether-ring-venue", name
     for line in install.splitlines():
         if "systemctl" in line and "nginx" not in line and "daemon-reload" not in line:
             assert re.search(r"\$\{?(READ_UNIT|LIST_UNIT|MAKER_UNIT|unit)\b", line), line
@@ -664,7 +664,7 @@ def test_the_scripts_parse_and_the_deploy_ships_what_the_install_needs():
     for binary in services:
         assert (SERVICES / "src" / "bin" / f"{binary}.rs").is_file(), binary
     named = {exec_start(path.read_text())[0] for path in UNITS.glob("*.service")}
-    assert {name.removeprefix(f"{CURRENT}/bin/") for name in named if "/bin/" in name} <= set(BINARIES)
+    assert {name.removeprefix(f"{CURRENT}/bin/") for name in named if name.startswith(f"{CURRENT}/bin/")} <= set(BINARIES)
     assert install.index("does not run on this host") < install.index('mv -T "$BASE/current.next"')
     # the reader's code and its one package are tried on the host before the switch as well
     assert install.index("-m zkpi cards --check") < install.index('mv -T "$BASE/current.next"')

@@ -14,6 +14,8 @@ SITE=zkpi.whether.market
 UNITS="whether-zkpi-maker whether-zkpi-publisher whether-zkpi-link whether-zkpi-keeper whether-zkpi-relayer whether-zkpi-attest whether-zkpi-rfq"
 # the vaults' crank and the vaults' service, which run once the settings name the vault program
 VAULT_UNITS="whether-zkpi-vaults-keeper whether-zkpi-vaults-api"
+# the Privacy Ring prover and venue, which run once the ring binary and settings exist
+RING_UNITS="whether-zkpi-ring-prover whether-zkpi-ring-venue"
 KEYS="platform.json house.json keeper.json relayer.json attestor.json quoter.json rfq.json"
 fail=0
 
@@ -128,6 +130,27 @@ else
   done
 fi
 
+echo "== the privacy ring"
+if [ ! -x "$BASE/ring/bin/whether-ring-venue" ] || [ ! -s "$SECRETS/ring.env" ]; then
+  echo "not set up: $BASE/ring/bin/whether-ring-venue or $SECRETS/ring.env missing"
+  for unit in $RING_UNITS; do
+    echo "$(systemctl is-active "$unit.service" || true)  $unit, which waits for it"
+  done
+else
+  for unit in $RING_UNITS; do
+    state="$(systemctl is-active "$unit.service" || true)"
+    echo "$state  $unit"
+    [ "$state" = active ] || fail=1
+  done
+  curl -s --max-time 5 http://127.0.0.1:3198/ring/api/health || fail=1
+  echo
+  for path in /ring/api/health /ring/api/ring/info /ring/wallet/ring-wallet.js; do
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://$SITE$path")"
+    echo "$code $path"
+    [ "$code" = 200 ] || fail=1
+  done
+fi
+
 echo "== the two services a browser talks to"
 curl -s --max-time 5 http://127.0.0.1:3196/perps/api/health || fail=1
 echo
@@ -160,7 +183,7 @@ echo "$waiting file(s)"
 [ "$waiting" -le 3 ] || { echo "the link is behind: journalctl -u whether-zkpi-link"; fail=1; }
 
 echo "== the last lines of each journal"
-for unit in whether-zkpi-read whether-zkpi-collect whether-zkpi-list $UNITS $VAULT_UNITS; do
+for unit in whether-zkpi-read whether-zkpi-collect whether-zkpi-list $UNITS $VAULT_UNITS $RING_UNITS; do
   echo "-- $unit"
   journalctl -u "$unit" --no-pager -o cat -n 6
 done

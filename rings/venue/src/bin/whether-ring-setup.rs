@@ -70,6 +70,11 @@ before anything is sent.
       listed market's terms and the maker's curve in it, the till and the relayer. With
       --registry, the platform's list of market numbers as its publisher writes it, the
       listing is held to it first. Reads only.
+
+  whether-ring-setup set-kpi --kpi-program ADDRESS --deployer KEYFILE [--network solana-devnet]
+      Registers `program/kpi` on the privacy ring (`SetKpi`, tag 15) so shielded accounts can
+      enter, claim and refund KPI contracts through CPI. Signed by the ring program's upgrade
+      authority.
 ";
 
 fn address(text: &str, what: &str) -> Result<Pubkey> {
@@ -326,6 +331,33 @@ fn status(raw: &[String]) -> Result<()> {
     Ok(())
 }
 
+fn set_kpi(raw: &[String]) -> Result<()> {
+    let args = Args::parse(raw, &["kpi-program", "deployer", "network"], &[])?;
+    let network = args.get("network").unwrap_or(DEVNET);
+    let kpi_program = address(args.need("kpi-program")?, "--kpi-program")?;
+    let deployer = keys::signing_key(&args.path("deployer")?)?;
+    let chain = Chain::from_environment(network)?;
+    let cfg_pda = sdk::kpi_config_pda();
+    if let Some(data) = chain.account(&cfg_pda)? {
+        if data.len() == 40 && data[0] == 4 && data[1] == 1 {
+            let mut raw_key = [0u8; 32];
+            raw_key.copy_from_slice(&data[8..40]);
+            let current = Pubkey::new_from_array(raw_key);
+            if current == kpi_program {
+                println!("kpi_config {cfg_pda} already points to {kpi_program}");
+                return Ok(());
+            }
+        }
+    }
+    let ix = sdk::set_kpi_ix(deployer.pubkey(), kpi_program);
+    let sig = chain.send(&[ix], &deployer, &[&deployer])?;
+    println!("set-kpi landed in {sig}");
+    println!("  ring program:  {}", sdk::program_id());
+    println!("  kpi_config:    {cfg_pda}");
+    println!("  kpi_program:   {kpi_program}");
+    Ok(())
+}
+
 fn run() -> Result<()> {
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let Some((command, rest)) = raw.split_first() else {
@@ -337,6 +369,7 @@ fn run() -> Result<()> {
         "listing" => listing(rest),
         "setup" => set_up(rest),
         "status" => status(rest),
+        "set-kpi" => set_kpi(rest),
         "help" | "--help" | "-h" => {
             print!("{HELP}");
             Ok(())
