@@ -9,6 +9,8 @@
 //! | `GET api/ring/info` | everything fixed about the instance |
 //! | `GET api/kpi/info` | the live bidirectional link between the ring and `program/kpi`, plus contract circuits |
 //! | `GET api/kpi/accounts` | derived `KpiAccounts` PDAs and on-chain state for a KPI contract |
+//! | `GET api/kpi/quote` | live `EnterContract` privacy-ring quote preview, escrow split, and PDA bundle |
+//! | `GET api/escape-hatch` | direct-to-Solana self-close & withdrawal parameters when operator is offline |
 //! | `GET api/ring/request` | the venue's answer to a request, again, or that it is pending, or was never sent |
 //! | `POST api/ring/faucet` | test USDC for a wallet |
 //! | `POST api/ring/leaves` | where notes sit in the pool's tree |
@@ -40,6 +42,8 @@ pub fn route(worker: &Worker, wallet_dir: Option<&Path>, method: &str, target: &
         ("GET", "/api/ring/info") => reply(Ok(worker.shared.info())),
         ("GET", "/api/kpi/info") => reply(worker.kpi_info()),
         ("GET", "/api/kpi/accounts") => reply(worker.kpi_accounts(&target.query)),
+        ("GET", "/api/kpi/quote") => reply(worker.kpi_quote(&target.query)),
+        ("GET", "/api/escape-hatch") => reply(worker.escape_hatch()),
         ("GET", "/api/ring/request") => reply(worker.answer(&target.query)),
         ("POST", "/api/ring/leaves") => reply(json_body(body).and_then(|body| worker.leaves(&body))),
         ("POST", "/api/ring/positions") => reply(json_body(body).and_then(|body| worker.positions(&body))),

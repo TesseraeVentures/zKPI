@@ -11,3 +11,4 @@ import ZKPI.VaultProgram
 import ZKPI.PrivacyRingFull
 import ZKPI.IndexReplay
 import ZKPI.ProtocolSystem
+import ZKPI.FeeIndexAndRisk

@@ -142,3 +142,11 @@ import ZKPI
 #print axioms ZKPI.CurveExec.held_zero_split_between
 #print axioms ZKPI.CurveExec.finishQuote_sound
 #print axioms ZKPI.CurveExec.quoteFill_sound
+
+-- 14. Fee Index Basket, Multi-Maker Funding, Depletion Guard & Cross-Margin Offsets (6)
+#print axioms ZKPI.FeeIndexAndRisk.basket_within_collar
+#print axioms ZKPI.FeeIndexAndRisk.component_puts_dominate_index_put
+#print axioms ZKPI.FeeIndexAndRisk.component_calls_dominate_index_call
+#print axioms ZKPI.FeeIndexAndRisk.hourly_funding_bounded
+#print axioms ZKPI.FeeIndexAndRisk.depletion_pause_sound
+#print axioms ZKPI.FeeIndexAndRisk.cross_margin_offset_covers_all_scenarios

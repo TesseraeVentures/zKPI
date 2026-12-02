@@ -1629,6 +1629,47 @@ struct View {
     looked_at: u64,
 }
 
+/// Maximum TTL in seconds for an external market maker's indicative KPI contract quote (Spec Sec. 7).
+pub const MAKER_QUOTE_MAX_TTL_SECS: u64 = 30;
+/// Spec Sec. 11.4: challenger bond in micro-USDC (500 USDC).
+pub const CHALLENGE_BOND_USDC: i64 = 500_000_000;
+/// Spec Sec. 10.5 & 11.1: registry timelock for methodology card / fee-vault updates (48 hours).
+pub const REGISTRY_TIMELOCK_SECS: u64 = 48 * 3_600;
+
+/// Canonical 7-line UTF-8 message signed by an admitted KPI maker (or its registered `quoter` key)
+/// for `POST /api/maker/quotes`.
+pub fn kpi_quote_message(
+    maker: &str,
+    contract: &str,
+    side: u8,
+    ask: i64,
+    max_units: i64,
+    expiry: u64,
+) -> String {
+    format!(
+        "whether.market devnet kpi quote\n\
+         maker: {maker}\n\
+         contract: {contract}\n\
+         side: {side}\n\
+         ask: {ask}\n\
+         max_units: {max_units}\n\
+         expiry: {expiry}"
+    )
+}
+
+/// One external maker's signed indicative quote on a KPI contract side (taker identity never exposed).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MakerKpiQuote {
+    pub maker: String,
+    pub contract: String,
+    pub side: u8,
+    pub ask: i64,
+    pub max_units: i64,
+    pub expiry: u64,
+    pub received: u64,
+    pub signer: String,
+}
+
 /// The house's quotes: the maker whose pool backs them, the key that signs them, and the key
 /// that pays a taker's fee and rent.
 pub struct Rfq {
@@ -1643,6 +1684,8 @@ pub struct Rfq {
     next_id: u64,
     given: Vec<u64>,
     view: Option<View>,
+    /// Fresh external admitted-maker indicative quotes keyed by `(contract, side, maker)`.
+    maker_quotes: BTreeMap<(String, u8, String), MakerKpiQuote>,
 }
 
 type Answer = Result<Value, Refusal>;
@@ -1684,6 +1727,7 @@ impl Rfq {
             next_id: now_ms << 12,
             given: Vec::new(),
             view: None,
+            maker_quotes: BTreeMap::new(),
         }
     }
 
@@ -1703,6 +1747,12 @@ impl Rfq {
             ("GET", "contracts") => self.contracts(chain, file, now),
             ("GET", "options") => self.options(chain, file, now),
             ("GET", "stakes") => self.stakes(chain, now, request),
+            ("GET", "governance") => self.governance(chain, now),
+            ("GET", "maker/quotes") => {
+                let contract = request.query.get("contract").map(String::as_str);
+                self.list_maker_quotes(chain, now, contract)
+            }
+            ("POST", "maker/quotes") => self.submit_maker_quote(chain, now, &request.body),
             ("POST", "quote") => self.quote(chain, file, now, &request.body),
             ("POST", "enter") => self.enter(chain, now, &request.body),
             _ => Err(refuse(
@@ -2441,4 +2491,313 @@ impl Rfq {
             _ => Err(down("an entry was sent and nothing is known of it".into())),
         }
     }
+
+    /// `GET /api/governance`: live on-chain index governance state (attestors, quorum,
+    /// challenge window, challenge bond, 48-hour registry timelock, ring CPI authorization,
+    /// and every on-chain index card hash & replay state; Spec v1.1 Sec. 10.5 & 11.4).
+    fn governance(&mut self, chain: &mut dyn Chain, now: u64) -> Answer {
+        let network = self.settings.network.clone();
+        let program = self.kpi.id.to_string();
+        let ring_pda = self.kpi.ring();
+        let ring_auth = chain
+            .account(&ring_pda)
+            .map_err(down)?
+            .and_then(|acc| {
+                let d = &acc.data;
+                if d.len() == whether_kpi::state::Ring::LEN
+                    && d[0] == whether_kpi::state::KIND_RING
+                    && d[1] == whether_kpi::state::LAYOUT_VERSION
+                {
+                    whether_kpi::state::Ring::load(d)
+                        .authority
+                        .map(|k| Address::new_from_array(k).to_string())
+                } else {
+                    None
+                }
+            });
+        let view = self.look(chain, now)?;
+        let config = view
+            .held
+            .config
+            .ok_or_else(|| refuse(503, "uninitialized", "The KPI program is not initialized."))?;
+        let attestors: Vec<String> = config.attestors[..usize::from(config.attestor_count).min(3)]
+            .iter()
+            .map(|k| Address::new_from_array(*k).to_string())
+            .collect();
+        let indices: Vec<Value> = view
+            .held
+            .indices
+            .iter()
+            .map(|idx| {
+                let pending_challenge = idx.state.agreed.as_ref().map(|a| {
+                    let finalizes_at_slot = a.slot.saturating_add(config.window);
+                    json!({
+                        "epoch": a.epoch,
+                        "value": a.value,
+                        "agreed_slot": a.slot,
+                        "finalizes_at_slot": finalizes_at_slot,
+                        "slots_remaining": finalizes_at_slot.saturating_sub(view.slot),
+                        "inputs_sha256": hex32(&a.inputs),
+                    })
+                });
+                json!({
+                    "id": idx.id,
+                    "card_sha256": hex32(&idx.card),
+                    "epoch": idx.state.epoch,
+                    "index": idx.state.index,
+                    "average": idx.state.average,
+                    "steps": idx.state.steps,
+                    "floor": idx.state.floor,
+                    "cap": idx.state.cap,
+                    "kept_count": idx.kept.count,
+                    "pending_challenge": pending_challenge,
+                })
+            })
+            .collect();
+        let admitted_makers: Vec<Value> = view
+            .held
+            .makers
+            .iter()
+            .filter(|m| m.admitted)
+            .map(|m| {
+                json!({
+                    "maker": Address::new_from_array(m.key).to_string(),
+                    "quoter": Address::new_from_array(m.quoter).to_string(),
+                })
+            })
+            .collect();
+        Ok(json!({
+            "network": network,
+            "program": program,
+            "slot": view.slot,
+            "time": now,
+            "paused": config.paused,
+            "fee_bps": config.fee_bps,
+            "maker_rebate_bps": 2,
+            "attestor_count": config.attestor_count,
+            "attestor_quorum": config.needed,
+            "attestors": attestors,
+            "challenge_window_slots": config.window,
+            "challenge_bond_usdc": CHALLENGE_BOND_USDC,
+            "registry_timelock_secs": REGISTRY_TIMELOCK_SECS,
+            "ring_pda": ring_pda.to_string(),
+            "ring_authorized": ring_auth,
+            "admitted_makers": admitted_makers,
+            "indices": indices,
+        }))
+    }
+
+    /// `POST /api/maker/quotes`: accepts an Ed25519-signed indicative quote from an admitted
+    /// `program/kpi` market maker (or its registered `quoter` key) with max 30s TTL (Spec Sec. 7
+    /// & 10.6 — taker identities are never shared with makers).
+    fn submit_maker_quote(&mut self, chain: &mut dyn Chain, now: u64, raw: &[u8]) -> Answer {
+        let body: Value = serde_json::from_slice(raw)
+            .map_err(|_| refuse(400, "body", "The request is not JSON."))?;
+        let maker = address_of(&body, "maker")?;
+        let contract = address_of(&body, "contract")?;
+        let side = field(&body, "side")?
+            .as_u64()
+            .and_then(|v| u8::try_from(v).ok())
+            .ok_or_else(|| refuse(400, "side", "`side` must be an integer side index (0..=2)."))?;
+        let ask = field(&body, "ask")?
+            .as_i64()
+            .filter(|&a| a > 0 && a < PAYOUT)
+            .ok_or_else(|| {
+                refuse(
+                    400,
+                    "ask",
+                    "`ask` must be strictly between 0 and 1,000,000 micro-USDC.",
+                )
+            })?;
+        let max_units = field(&body, "max_units")?
+            .as_i64()
+            .filter(|&u| u > 0)
+            .ok_or_else(|| refuse(400, "max_units", "`max_units` must be positive."))?;
+        let expiry = field(&body, "expiry")?
+            .as_u64()
+            .ok_or_else(|| refuse(400, "expiry", "`expiry` must be a unix timestamp in seconds."))?;
+        if expiry <= now {
+            return Err(refuse(400, "expired", "Quote `expiry` is already in the past."));
+        }
+        if expiry > now.saturating_add(MAKER_QUOTE_MAX_TTL_SECS) {
+            return Err(refuse(
+                400,
+                "ttl",
+                &format!("Quote TTL exceeds the {MAKER_QUOTE_MAX_TTL_SECS}-second maximum."),
+            ));
+        }
+        let sig_bytes: [u8; 64] = field(&body, "signature")?
+            .as_str()
+            .and_then(|t| bs58::decode(t).into_vec().ok())
+            .and_then(|b| b.try_into().ok())
+            .ok_or_else(|| {
+                refuse(
+                    400,
+                    "signature",
+                    "`signature` must be a 64-byte base58 Ed25519 signature.",
+                )
+            })?;
+        let (quoter_key, side_count) = {
+            let view = self.look(chain, now)?;
+            let found_maker = view
+                .held
+                .makers
+                .iter()
+                .find(|m| m.admitted && m.key == maker.to_bytes())
+                .ok_or_else(|| {
+                    refuse(
+                        403,
+                        "not_admitted",
+                        "Only admitted KPI market makers may submit quotes.",
+                    )
+                })?;
+            let found_contract = view.held.contract(&contract).ok_or_else(|| {
+                refuse(404, "unknown_contract", "That contract is not on chain.")
+            })?;
+            if found_contract.state.settled {
+                return Err(refuse(409, "settled", "That contract is already settled."));
+            }
+            let side_count = match found_contract.state.kind {
+                Kind::Slope => 2u8,
+                Kind::Levels => found_contract.state.level_count + 1,
+            };
+            (Address::new_from_array(found_maker.quoter), side_count)
+        };
+        if side >= side_count {
+            return Err(refuse(400, "side", "Side index out of range for this contract."));
+        }
+        let maker_str = maker.to_string();
+        let contract_str = contract.to_string();
+        let canonical = kpi_quote_message(&maker_str, &contract_str, side, ask, max_units, expiry);
+        let sig = Signature::from(sig_bytes);
+        let signer = if sig.verify(maker.as_ref(), canonical.as_bytes()) {
+            maker_str.clone()
+        } else if quoter_key.to_bytes() != [0u8; 32]
+            && sig.verify(quoter_key.as_ref(), canonical.as_bytes())
+        {
+            quoter_key.to_string()
+        } else {
+            return Err(refuse(
+                403,
+                "signature",
+                "Signature does not match the maker key or its registered quoter key.",
+            ));
+        };
+        self.maker_quotes.retain(|_, q| q.expiry > now);
+        let quote = MakerKpiQuote {
+            maker: maker_str.clone(),
+            contract: contract_str.clone(),
+            side,
+            ask,
+            max_units,
+            expiry,
+            received: now,
+            signer: signer.clone(),
+        };
+        self.maker_quotes
+            .insert((contract_str.clone(), side, maker_str.clone()), quote);
+        Ok(json!({
+            "accepted": true,
+            "maker": maker_str,
+            "contract": contract_str,
+            "side": side,
+            "ask": ask,
+            "ask_text": price_text(ask),
+            "max_units": max_units,
+            "expiry": expiry,
+            "ttl_secs": expiry.saturating_sub(now),
+            "signer": signer,
+        }))
+    }
+
+    /// `GET /api/maker/quotes`: returns fresh external maker indicative quotes and implied
+    /// binary/range probabilities per contract (Spec Sec. 7).
+    fn list_maker_quotes(
+        &mut self,
+        chain: &mut dyn Chain,
+        now: u64,
+        filter_contract: Option<&str>,
+    ) -> Answer {
+        let network = self.settings.network.clone();
+        let slot = self.look(chain, now)?.slot;
+        self.maker_quotes.retain(|_, q| q.expiry > now);
+        let quotes: Vec<Value> = self
+            .maker_quotes
+            .values()
+            .filter(|q| filter_contract.is_none_or(|c| q.contract == c))
+            .map(|q| {
+                json!({
+                    "maker": q.maker,
+                    "contract": q.contract,
+                    "side": q.side,
+                    "ask": q.ask,
+                    "ask_text": price_text(q.ask),
+                    "max_units": q.max_units,
+                    "expiry": q.expiry,
+                    "ttl_secs": q.expiry.saturating_sub(now),
+                    "received": q.received,
+                    "signer": q.signer,
+                })
+            })
+            .collect();
+        // Compute best ask per (contract, side) and implied binary probabilities
+        let mut by_contract: BTreeMap<String, BTreeMap<u8, (i64, usize)>> = BTreeMap::new();
+        for q in self
+            .maker_quotes
+            .values()
+            .filter(|q| filter_contract.is_none_or(|c| q.contract == c))
+        {
+            let side_map = by_contract.entry(q.contract.clone()).or_default();
+            side_map
+                .entry(q.side)
+                .and_modify(|(best, count)| {
+                    if q.ask < *best {
+                        *best = q.ask;
+                    }
+                    *count += 1;
+                })
+                .or_insert((q.ask, 1));
+        }
+        let implied: Vec<Value> = by_contract
+            .into_iter()
+            .map(|(contract, sides)| {
+                let best_no = sides.get(&0).map(|(a, _)| *a);
+                let best_yes = sides.get(&1).map(|(a, _)| *a);
+                let implied_yes_bps = match (best_yes, best_no) {
+                    (Some(y), Some(n)) => {
+                        let mid = (i128::from(y) + i128::from(PAYOUT - n)) / 2;
+                        Some(((mid * 10_000) / i128::from(PAYOUT)) as i64)
+                    }
+                    (Some(y), None) => Some(((i128::from(y) * 10_000) / i128::from(PAYOUT)) as i64),
+                    (None, Some(n)) => {
+                        Some(((i128::from(PAYOUT - n) * 10_000) / i128::from(PAYOUT)) as i64)
+                    }
+                    (None, None) => None,
+                };
+                json!({
+                    "contract": contract,
+                    "best_asks": sides.iter().map(|(s, (ask, n))| json!({"side": s, "best_ask": ask, "makers": n})).collect::<Vec<_>>(),
+                    "implied_yes_bps": implied_yes_bps,
+                })
+            })
+            .collect();
+        Ok(json!({
+            "network": network,
+            "slot": slot,
+            "time": now,
+            "max_ttl_secs": MAKER_QUOTE_MAX_TTL_SECS,
+            "maker_rebate_bps": 2,
+            "quotes": quotes,
+            "implied": implied,
+        }))
+    }
+}
+
+fn hex32(bytes: &[u8; 32]) -> String {
+    let mut out = String::with_capacity(64);
+    for b in bytes {
+        use std::fmt::Write;
+        let _ = write!(&mut out, "{b:02x}");
+    }
+    out
 }

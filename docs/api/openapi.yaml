@@ -668,6 +668,58 @@ paths:
             application/json:
               schema:
                 type: object
+  /ring/api/kpi/quote:
+    get:
+      tags: [Privacy Ring]
+      summary: Live shielded `EnterContract` quote preview, fee/escrow split, and `KpiAccounts` PDA bundle
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: side
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: units
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: price
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: maker
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Shielded KPI contract entry quote and PDA set
+          content:
+            application/json:
+              schema:
+                type: object
+  /ring/api/escape-hatch:
+    get:
+      tags: [Privacy Ring]
+      summary: Direct-to-Solana self-close and shielded withdrawal parameters when operator is offline
+      description: |
+        Returns all program IDs, PDAs, SPP tree parameters, and live public index marks so any
+        member can self-close positions or withdraw shielded collateral directly to Solana RPC
+        without depending on the matching engine (Spec v1.1 Sec. 10.4 & 11.1).
+      responses:
+        "200":
+          description: Direct exit specification
+          content:
+            application/json:
+              schema:
+                type: object
   /perps/api/health:
     get:
       tags: [Perps Relayer]
@@ -828,6 +880,54 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TelemetryResponse"
+  /perps/api/risk:
+    get:
+      tags: [Perps Relayer]
+      summary: Dynamic OI caps, insurance reserve depletion guard, and 5-scenario solvency stress tests
+      description: |
+        Live Spec v1.1 Sec. 10.8, 11.2, and 11.3 risk report: 20x/10x market OI cap multiples,
+        10% account cap, 20% vault cap, 2% single-RFQ cap, 50% high-water-mark depletion guard,
+        and 5 live solvency stress tests (`index_to_floor`, `index_to_cap`, `outage_24h`,
+        `largest_account_default`, `single_maker_remaining`).
+      responses:
+        "200":
+          description: Dynamic risk caps and stress test results
+          content:
+            application/json:
+              schema:
+                type: object
+  /perps/api/margin-offset:
+    post:
+      tags: [Perps Relayer]
+      summary: Exact worst-case collar scenario cross-margin offset calculator
+      description: |
+        Evaluates exact integer portfolio PnL across all collar boundaries and strikes `[floor, cap]`
+        for combined perp, binary, call, and put legs on the same KPI index (Spec v1.1 Sec. 4.2 & 11.3).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [floor, cap, legs]
+              properties:
+                floor:
+                  type: integer
+                cap:
+                  type: integer
+                index:
+                  type: integer
+                legs:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        "200":
+          description: Standalone margin, worst-case collar loss, offset requirement, and savings in bps
+          content:
+            application/json:
+              schema:
+                type: object
   /perps/api/account:
     get:
       tags: [Perps Relayer]
@@ -1123,6 +1223,66 @@ paths:
       responses:
         "200":
           description: Open and settled stakes
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/governance:
+    get:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Live index governance state, attestors, quorum, challenge window, and 48h timelock metadata
+      responses:
+        "200":
+          description: Index governance & replay state
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/maker/quotes:
+    get:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Fresh external admitted-maker indicative quotes and implied binary probabilities
+      parameters:
+        - name: contract
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Fresh maker quotes and implied probabilities
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      tags: [KPI Contracts & Options RFQ]
+      summary: Submit an Ed25519-signed indicative quote on a KPI binary, range, or option (30s max TTL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [maker, contract, side, ask, max_units, expiry, signature]
+              properties:
+                maker:
+                  type: string
+                contract:
+                  type: string
+                side:
+                  type: integer
+                ask:
+                  type: integer
+                max_units:
+                  type: integer
+                expiry:
+                  type: integer
+                signature:
+                  type: string
+      responses:
+        "200":
+          description: Maker quote accepted
           content:
             application/json:
               schema:

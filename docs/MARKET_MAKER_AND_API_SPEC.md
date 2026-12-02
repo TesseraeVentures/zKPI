@@ -31,7 +31,7 @@ All on-chain arithmetic and integer API fields use exact integer math (never flo
 - **Index Value & Price:** `1_000_000` (`1e6`) = `1.000000` index unit (rounded down to 6 decimals)
 - **Perp Size (Lots):** `1_000` (`1e3`) = `1.000 lot` (minimum step `0.001 lot` = `1`)
 - **7-Epoch EMA Formula:** `ema_t = (obs_t * 2 + ema_{t-1} * 6) // 8` (exact `BigInt` / `u128` integer division, clamped to `[floor, cap]`)
-- **Formal Verification:** Core clearing, collar, funding, binary escrow conservation, liquidation safety, option payoff, and vault non-dilution invariants are machine-checked in Lean 4 (`formal/`, 13 modules, 111 audited theorems, `0 sorry`, 3,310 golden vectors).
+- **Formal Verification:** Core clearing, collar, funding, binary escrow conservation, liquidation safety, option payoff, vault non-dilution, fee-index basket collar & put-hedge dominance, depletion pause, and scenario cross-margin invariants are machine-checked in Lean 4 (`formal/`, 14 modules, 117 audited theorems, `0 sorry`, 3,310 golden vectors).
 
 ---
 
@@ -116,8 +116,12 @@ Admitted market makers (or their on-chain registered `quoter` keys) stream signe
   - `3+` fresh admitted makers -> `source: "median_quotes"`, exact integer median of fresh midpoints clamped to `±5%` (`500 bps`) of the public index and inside `[floor, cap]`, `funding_active: true`.
 - **Public Solvency Telemetry (`GET /perps/api/telemetry`, Spec Sec. 11.3):**
   - Exposes aggregate open interest (`gross_open`, `net_open`, `open_positions`), reserve balance (`insurance_fund`), combined admitted-maker pool collateral (`total_maker_pool`), and per-market mark source with zero individual trader addresses or position sizes.
-- **Privacy Ring KPI Contract CPI Discovery (`GET /ring/api/kpi/info` & `GET /ring/api/kpi/accounts`):**
-  - Verifies the live bidirectional `rings/program` <-> `program/kpi` link (`SetKpi` + `SetRing`) and resolves the full `KpiAccounts` PDA bundle for `EnterContract` (tag `16`) and `ClaimContract` / `RefundContract` (tag `17`).
+- **Privacy Ring KPI Contract CPI Discovery (`GET /ring/api/kpi/info`, `GET /ring/api/kpi/accounts`, `GET /ring/api/kpi/quote`, `GET /ring/api/escape-hatch`):**
+  - Verifies the live bidirectional `rings/program` <-> `program/kpi` link (`SetKpi` + `SetRing`), resolves the full `KpiAccounts` PDA bundle and exact shielded escrow/fee debit for `EnterContract` (tag `16`) and `ClaimContract` / `RefundContract` (tag `17`), and exposes direct-to-Solana self-close / withdrawal escape-hatch parameters when the venue operator is offline (Spec Sec. 11.1).
+- **Dynamic Risk Caps, 5-Scenario Stress Tests & Scenario Cross-Margin Offsets (`GET /perps/api/risk`, `POST /perps/api/margin-offset`):**
+  - Publishes per-market OI cap multiples (`20x` network-wide / `FUND-IDX-PERP`, `10x` single-protocol, `10%` account, `20%` vault, `2%` single-RFQ), tracks the 50% insurance reserve high-water-mark depletion guard, runs all 5 live solvency stress tests (`index_to_floor`, `index_to_cap`, `outage_24h`, `largest_account_default`, `single_maker_remaining`), and computes exact worst-case collar scenario cross-margin offsets across perp, binary, call, and put legs (Spec Sec. 4.2, 4.6, 10.8, 11.3).
+- **Multi-Maker KPI RFQ Book & Index Governance (`GET/POST /api/maker/quotes`, `GET /api/governance`):**
+  - Admitted KPI makers stream signed 30s-TTL quotes over the canonical 7-line `whether.market devnet kpi quote` message (with taker identities never exposed to makers, Spec Sec. 10.6) to publish implied binary probabilities; `GET /api/governance` reports live attestors, quorum, challenge window, `500 USDC` challenge bond, and `48-hour` registry timelock state (Spec Sec. 10.5 & 11.4).
 
 ### 3.4 Binary, Range & European Option RFQ Quoting (`program/kpi`)
 - **Fully Collateralized Escrow:** Every matched binary or range unit locks `1.000000 test USDC` (`taker_price + maker_contribution = 1_000_000`). European slope options lock the exact worst-case payout across `[low, high]`.

@@ -46,6 +46,44 @@ export function indicativeQuoteMessage({ maker, market, tenor, bid, ask, maxLots
   ].join("\n");
 }
 
+/**
+ * Canonical 7-line UTF-8 message signed by an admitted KPI maker for `POST /api/maker/quotes`.
+ */
+export function kpiQuoteMessage({ maker, contract, side, ask, maxUnits, expiry }) {
+  return [
+    "whether.market devnet kpi quote",
+    `maker: ${maker}`,
+    `contract: ${contract}`,
+    `side: ${Math.trunc(Number(side))}`,
+    `ask: ${Math.trunc(Number(ask))}`,
+    `max_units: ${Math.trunc(Number(maxUnits))}`,
+    `expiry: ${Math.trunc(Number(expiry))}`,
+  ].join("\n");
+}
+
+/**
+ * Spec Sec. 4.6 equal-weight FUND-IDX-PERP basket normalized to 100.000000 (100_000_000n) at baseIndex.
+ */
+export function computeFundIdxBasket(pumpValues, jupValues, solRevValues, baseIndex = 0) {
+  const n = Math.min(pumpValues.length, jupValues.length, solRevValues.length);
+  if (n === 0 || baseIndex < 0 || baseIndex >= n) return [];
+  const b1 = BigInt(pumpValues[baseIndex]);
+  const b2 = BigInt(jupValues[baseIndex]);
+  const b3 = BigInt(solRevValues[baseIndex]);
+  if (b1 <= 0n || b2 <= 0n || b3 <= 0n) {
+    throw new Error("All base-date component values must be positive");
+  }
+  const scale = 100_000_000n;
+  const out = [];
+  for (let i = 0; i < n; i += 1) {
+    const n1 = (BigInt(pumpValues[i]) * scale) / b1;
+    const n2 = (BigInt(jupValues[i]) * scale) / b2;
+    const n3 = (BigInt(solRevValues[i]) * scale) / b3;
+    out.push((n1 + n2 + n3) / 3n);
+  }
+  return out;
+}
+
 function floorDivBigInt(a, b) {
   const q = a / b;
   const r = a % b;
@@ -170,6 +208,12 @@ export class ZKpiClient {
       params: { contract, maker, quote_id: quoteId },
     });
   }
+  ringKpiQuote({ contract, side, units, price = 500_000, maker = null }) {
+    return this.#request("GET", "/ring/api/kpi/quote", {
+      params: { contract, side, units, price, maker },
+    });
+  }
+  ringEscapeHatch() { return this.#request("GET", "/ring/api/escape-hatch"); }
   ringQuote({ market, tenor, side, lots, close = false }) {
     return this.#request("GET", "/ring/api/quote", {
       params: { market, tenor, side, lots, close: close ? "1" : null },
@@ -214,6 +258,8 @@ export class ZKpiClient {
     });
   }
   perpsTelemetry() { return this.#request("GET", "/perps/api/telemetry"); }
+  perpsRisk() { return this.#request("GET", "/perps/api/risk"); }
+  marginOffset(payload) { return this.#request("POST", "/perps/api/margin-offset", { body: payload }); }
   perpsAccount(trader) { return this.#request("GET", "/perps/api/account", { params: { trader } }); }
   perpsQuote({ trader, market, tenor, side, lots, maker = null }) {
     return this.#request("GET", "/perps/api/quote", {
@@ -237,6 +283,23 @@ export class ZKpiClient {
   kpiContracts() { return this.#request("GET", "/api/contracts"); }
   kpiOptions() { return this.#request("GET", "/api/options"); }
   kpiStakes(taker) { return this.#request("GET", "/api/stakes", { params: { taker } }); }
+  kpiGovernance() { return this.#request("GET", "/api/governance"); }
+  kpiMakerQuotes({ contract = null } = {}) {
+    return this.#request("GET", "/api/maker/quotes", { params: { contract } });
+  }
+  submitKpiMakerQuote({ maker, contract, side, ask, maxUnits, expiry, signature }) {
+    return this.#request("POST", "/api/maker/quotes", {
+      body: {
+        maker,
+        contract,
+        side: Math.trunc(Number(side)),
+        ask: Math.trunc(Number(ask)),
+        max_units: Math.trunc(Number(maxUnits)),
+        expiry: Math.trunc(Number(expiry)),
+        signature,
+      },
+    });
+  }
   kpiQuoteSingle({ taker, contract, side, units }) {
     return this.#request("POST", "/api/quote", { body: { taker, contract, side, units } });
   }

@@ -1518,6 +1518,188 @@ impl Worker<'_> {
             "contract_state": contract_state,
         }))
     }
+
+    /// `GET api/kpi/quote?contract=<pubkey>&side=<0|1|2>&units=<u64>&price=<i64>[&maker=<pubkey>]`:
+    /// validates on-chain contract status and computes exact shielded `EnterContract` escrow
+    /// amounts, protocol fee (from live `program/kpi` `Config.fee_bps`), and `KpiAccounts` PDAs.
+    pub fn kpi_quote(&self, query: &[(String, String)]) -> Result<Value, Refusal> {
+        let param = |name: &str| query.iter().find(|(k, _)| k == name).map(|(_, v)| v.as_str());
+        let contract_str = param("contract").ok_or_else(|| Refusal::bad("`contract` is missing."))?;
+        let contract: Pubkey = contract_str
+            .parse()
+            .map_err(|_| Refusal::bad("`contract` is not a valid Solana public key."))?;
+        let side: u8 = param("side")
+            .ok_or_else(|| Refusal::bad("`side` is missing (0, 1, or 2)."))?
+            .parse()
+            .map_err(|_| Refusal::bad("`side` must be an integer side index."))?;
+        let units: u64 = param("units")
+            .ok_or_else(|| Refusal::bad("`units` is missing."))?
+            .parse()
+            .ok()
+            .filter(|&u| u > 0)
+            .ok_or_else(|| Refusal::bad("`units` must be a positive integer."))?;
+        let price: i64 = param("price")
+            .unwrap_or("500000")
+            .parse()
+            .ok()
+            .filter(|&p| p > 0 && p < 1_000_000)
+            .ok_or_else(|| Refusal::bad("`price` must be strictly between 0 and 1,000,000 micro-USDC."))?;
+        let maker: Pubkey = match param("maker") {
+            Some(text) => text
+                .parse()
+                .map_err(|_| Refusal::bad("`maker` is not a valid Solana public key."))?,
+            None => self.shared.maker(),
+        };
+
+        let kpi_program = self.linked_kpi_program()?.ok_or_else(|| {
+            Refusal::new(
+                409,
+                "not_linked",
+                "No `program/kpi` instance is linked on this Privacy Ring.",
+            )
+        })?;
+        let config_pda = Pubkey::find_program_address(&[b"config"], &kpi_program).0;
+        let ring_pda = Pubkey::find_program_address(&[b"ring"], &kpi_program).0;
+        let escrow = Pubkey::find_program_address(&[b"escrow", contract.as_ref()], &kpi_program).0;
+        let treasury = Pubkey::find_program_address(&[b"treasury"], &kpi_program).0;
+        let maker_pda = Pubkey::find_program_address(&[b"maker", maker.as_ref()], &kpi_program).0;
+        let pool = Pubkey::find_program_address(&[b"pool", maker.as_ref()], &kpi_program).0;
+
+        let (slot, now) = self.chain.clock().map_err(chain_trouble)?;
+        let config_bytes = self
+            .chain
+            .account(&config_pda)
+            .map_err(chain_trouble)?
+            .ok_or_else(|| Refusal::new(409, "not_initialized", "The KPI config account is missing."))?;
+        let (paused, fee_bps) = parse_kpi_config_fee(&config_bytes)
+            .ok_or_else(|| unavailable("could not parse KPI config account"))?;
+        if paused {
+            return Err(Refusal::new(409, "paused", "New KPI contract entries are paused."));
+        }
+        let contract_bytes = self
+            .chain
+            .account(&contract)
+            .map_err(chain_trouble)?
+            .ok_or_else(|| Refusal::new(404, "unknown_contract", "That KPI contract is not on chain."))?;
+        let contract_state = parse_kpi_contract(&contract_bytes)
+            .ok_or_else(|| unavailable("could not parse KPI contract account"))?;
+        if contract_state["settled"] == Value::Bool(true) {
+            return Err(Refusal::new(409, "settled", "That contract is already settled."));
+        }
+        let close_slot = contract_state["close_slot"].as_u64().unwrap_or(0);
+        let levels_len = contract_state["levels"].as_array().map_or(1, Vec::len) as u8;
+        let max_sides = if contract_state["kind"] == "slope" { 2 } else { levels_len + 1 };
+        if side >= max_sides {
+            return Err(Refusal::bad("`side` is out of range for this contract."));
+        }
+
+        let payout_total = i128::from(units) * 1_000_000i128;
+        let taker_cost = i128::from(units) * i128::from(price);
+        let maker_locked = payout_total - taker_cost;
+        let fee = (payout_total * i128::from(fee_bps)) / 10_000;
+        let total_from_account_note = taker_cost + fee;
+        let deadline = u64::try_from(now).unwrap_or(0).saturating_add(self.shared.listing.quote_seconds);
+
+        Ok(json!({
+            "network": self.shared.listing.network,
+            "slot": slot,
+            "open_for_entry": slot < close_slot,
+            "close_slot": close_slot,
+            "contract": contract.to_string(),
+            "maker": maker.to_string(),
+            "side": side,
+            "units": units,
+            "price": price,
+            "fee_bps": fee_bps,
+            "taker_cost": taker_cost as i64,
+            "fee": fee as i64,
+            "total_shielded_debit": total_from_account_note as i64,
+            "maker_locked": maker_locked as i64,
+            "max_payout": payout_total as i64,
+            "deadline": deadline,
+            "circuit": {
+                "name": "enter_contract",
+                "instruction_tag": 16,
+                "witness": "EnterContractWitness",
+                "claim_tag": 17,
+            },
+            "accounts": {
+                "ring_config": sdk::config_pda().to_string(),
+                "ring_kpi_config": sdk::kpi_config_pda().to_string(),
+                "ring_authority": sdk::authority_pda().to_string(),
+                "kpi_program": kpi_program.to_string(),
+                "config": config_pda.to_string(),
+                "ring_pda": ring_pda.to_string(),
+                "contract": contract.to_string(),
+                "escrow": escrow.to_string(),
+                "treasury": treasury.to_string(),
+                "till": self.shared.till().to_string(),
+                "maker": maker_pda.to_string(),
+                "pool": pool.to_string(),
+                "instructions_sysvar": "Sysvar1nstructions1111111111111111111111111",
+                "token_program": TOKEN_PROGRAM.to_string(),
+            },
+            "contract_state": contract_state,
+        }))
+    }
+
+    /// `GET api/escape-hatch`: direct-to-Solana self-close & shielded withdrawal parameters
+    /// so any member can exit positions at the public index or withdraw collateral directly
+    /// without depending on the venue matching engine (Spec v1.1 Sec. 10.4 & 11.1).
+    pub fn escape_hatch(&self) -> Result<Value, Refusal> {
+        let (slot, now) = self.chain.clock().map_err(chain_trouble)?;
+        let mut markets = Vec::new();
+        for (name, tenor, number, days) in self.shared.listing.keys() {
+            let accounts = self.shared.perps(number, days);
+            let terms_data = self.chain.account(&accounts.terms).map_err(chain_trouble)?;
+            let listed = terms_data.as_deref().and_then(rules::listed_of);
+            markets.push(json!({
+                "market": name,
+                "tenor": tenor,
+                "number": number,
+                "days": days,
+                "terms_pda": accounts.terms.to_string(),
+                "maker_market_pda": accounts.market.to_string(),
+                "public_index_mark": listed.as_ref().and_then(|l| l.mark),
+                "funding_index": listed.as_ref().map(|l| l.funding_index),
+                "point_value": listed.as_ref().map(|l| l.rules.point_value),
+                "maintenance_per_lot": listed.as_ref().map(|l| l.rules.maintenance_per_lot),
+            }));
+        }
+        Ok(json!({
+            "network": self.shared.listing.network,
+            "slot": slot,
+            "clock": now,
+            "operator_required": false,
+            "ring_program": self.shared.addresses.ring_program,
+            "perps_program": self.shared.addresses.perps_program,
+            "pool_program": Pubkey::new_from_array(spr_interface::SHIELDED_POOL_PROGRAM_ID).to_string(),
+            "ring_config_pda": sdk::config_pda().to_string(),
+            "ring_authority_pda": sdk::authority_pda().to_string(),
+            "ring_till": self.shared.till().to_string(),
+            "tree": self.shared.addresses.tree,
+            "tree_id": self.shared.addresses.tree_id,
+            "usdc_mint": self.shared.addresses.usdc_mint,
+            "usdc_asset_id": self.shared.addresses.usdc_asset_id,
+            "direct_exit_circuits": {
+                "self_close_perp": "close_position",
+                "self_claim_liquidated": "claim",
+                "self_claim_kpi_contract": "claim_contract",
+                "shielded_withdraw": "withdraw",
+            },
+            "markets": markets,
+        }))
+    }
+}
+
+/// Parses `program/kpi` `Config` (kind 1, version 1, 216 bytes) -> `(paused, fee_bps)`.
+fn parse_kpi_config_fee(d: &[u8]) -> Option<(bool, u16)> {
+    if d.len() != 216 || d[0] != 1 || d[1] != 1 {
+        return None;
+    }
+    let paused = d[3] == 1;
+    let fee_bps = u16::from_le_bytes(d[6..8].try_into().ok()?);
+    Some((paused, fee_bps))
 }
 
 /// Parses `rings/program` `["kpi_config"]` PDA (kind 4, version 1, 40 bytes).
@@ -1736,5 +1918,14 @@ mod tests {
         assert_eq!(parsed["levels"], json!([2_900_000_000i64]));
         assert_eq!(parsed["open_units"], 190);
         assert_eq!(parsed["settled"], false);
+
+        let mut cfg = [0u8; 216];
+        cfg[0] = 1;
+        cfg[1] = 1;
+        cfg[3] = 0;
+        cfg[6..8].copy_from_slice(&15u16.to_le_bytes());
+        assert_eq!(parse_kpi_config_fee(&cfg), Some((false, 15)));
+        cfg[3] = 1;
+        assert_eq!(parse_kpi_config_fee(&cfg), Some((true, 15)));
     }
 }

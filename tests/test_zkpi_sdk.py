@@ -13,7 +13,13 @@ sys.path.insert(0, str(ROOT / "sdk" / "python"))
 sys.path.insert(0, str(ROOT / "examples"))
 
 import maker_bot  # noqa: E402
-from zkpi_client import indicative_quote_message, maker_application_message, verify_day1_replay  # noqa: E402
+from zkpi_client import (  # noqa: E402
+    compute_fund_idx_basket,
+    indicative_quote_message,
+    kpi_quote_message,
+    maker_application_message,
+    verify_day1_replay,
+)
 
 
 def test_openapi_spec_is_valid_and_covers_all_live_surfaces():
@@ -31,17 +37,23 @@ def test_openapi_spec_is_valid_and_covers_all_live_surfaces():
         "/ring/api/ring/audit",
         "/ring/api/kpi/info",
         "/ring/api/kpi/accounts",
+        "/ring/api/kpi/quote",
+        "/ring/api/escape-hatch",
         "/perps/api/health",
         "/perps/api/info",
         "/perps/api/markets",
         "/perps/api/makers/apply",
         "/perps/api/maker/quotes",
         "/perps/api/telemetry",
+        "/perps/api/risk",
+        "/perps/api/margin-offset",
         "/perps/api/stream",
         "/perps/api/partner/me",
         "/perps/api/partner/bulk/prepare",
         "/api/contracts",
         "/api/options",
+        "/api/governance",
+        "/api/maker/quotes",
         "/api/quote",
         "/api/enter",
         "/vaults/api/vaults",
@@ -79,6 +91,31 @@ def test_indicative_quote_message_matches_rust_relayer_canonical_format():
     )
     rust_src = (ROOT / "program" / "services" / "src" / "relayer" / "indicative.rs").read_text()
     assert "whether.market devnet indicative quote\\n\\" in rust_src
+
+
+def test_kpi_quote_message_and_fund_idx_basket_match_spec():
+    msg = kpi_quote_message("Maker111", "Contract222", 1, 520_000, 250, 1796220030)
+    assert msg == (
+        "whether.market devnet kpi quote\n"
+        "maker: Maker111\n"
+        "contract: Contract222\n"
+        "side: 1\n"
+        "ask: 520000\n"
+        "max_units: 250\n"
+        "expiry: 1796220030"
+    )
+    kpi_src = (ROOT / "program" / "services" / "src" / "kpi.rs").read_text()
+    assert "whether.market devnet kpi quote\\n\\" in kpi_src
+
+    # Equal-weight base-100 basket matches Spec Sec. 4.6 & Lean 4 basket3
+    basket = compute_fund_idx_basket(
+        [1_000_000, 1_500_000],
+        [2_000_000, 2_000_000],
+        [500_000, 250_000],
+    )
+    assert basket[0] == 100_000_000
+    # (150 + 100 + 50) / 3 = 100.000000
+    assert basket[1] == 100_000_000
 
 
 def test_python_sdk_replays_all_9_day1_markets_with_zero_diff():

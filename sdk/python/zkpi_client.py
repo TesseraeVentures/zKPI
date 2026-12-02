@@ -69,6 +69,52 @@ def indicative_quote_message(
     )
 
 
+def kpi_quote_message(
+    maker: str,
+    contract: str,
+    side: int,
+    ask: int,
+    max_units: int,
+    expiry: int,
+) -> str:
+    """Canonical 7-line UTF-8 message signed by an admitted KPI maker for POST /api/maker/quotes."""
+    return (
+        "whether.market devnet kpi quote\n"
+        f"maker: {maker}\n"
+        f"contract: {contract}\n"
+        f"side: {int(side)}\n"
+        f"ask: {int(ask)}\n"
+        f"max_units: {int(max_units)}\n"
+        f"expiry: {int(expiry)}"
+    )
+
+
+def compute_fund_idx_basket(
+    pump_values: list[int],
+    jup_values: list[int],
+    sol_rev_values: list[int],
+    base_index: int = 0,
+) -> list[int]:
+    """Spec Sec. 4.6 equal-weight FUND-IDX-PERP basket normalized to 100.000000 (100_000_000) at base_index.
+
+    Uses exact integer arithmetic matching Lean 4 `ZKPI.FeeIndexAndRisk.basket3` with zero price feeds.
+    """
+    n = min(len(pump_values), len(jup_values), len(sol_rev_values))
+    if n == 0 or base_index < 0 or base_index >= n:
+        return []
+    b1, b2, b3 = int(pump_values[base_index]), int(jup_values[base_index]), int(sol_rev_values[base_index])
+    if b1 <= 0 or b2 <= 0 or b3 <= 0:
+        raise ValueError("All base-date component values must be positive")
+    scale = 100 * USDC_SCALE
+    out: list[int] = []
+    for i in range(n):
+        n1 = (int(pump_values[i]) * scale) // b1
+        n2 = (int(jup_values[i]) * scale) // b2
+        n3 = (int(sol_rev_values[i]) * scale) // b3
+        out.append((n1 + n2 + n3) // 3)
+    return out
+
+
 def to_micros(value: str | int) -> int:
     """Parse an exact decimal string (up to 6 decimal places) or integer into millionths."""
     if isinstance(value, int):
@@ -214,6 +260,24 @@ class ZKpiClient:
             params={"contract": contract, "maker": maker, "quote_id": quote_id},
         )
 
+    def ring_kpi_quote(
+        self,
+        contract: str,
+        side: int,
+        units: int,
+        *,
+        price: int = 500_000,
+        maker: str | None = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/ring/api/kpi/quote",
+            params={"contract": contract, "side": int(side), "units": int(units), "price": int(price), "maker": maker},
+        )
+
+    def ring_escape_hatch(self) -> dict[str, Any]:
+        return self._request("GET", "/ring/api/escape-hatch")
+
     def ring_quote(
         self, market: str, tenor: str, side: str, lots: str, *, close: bool = False
     ) -> dict[str, Any]:
@@ -309,6 +373,12 @@ class ZKpiClient:
     def perps_telemetry(self) -> dict[str, Any]:
         return self._request("GET", "/perps/api/telemetry")
 
+    def perps_risk(self) -> dict[str, Any]:
+        return self._request("GET", "/perps/api/risk")
+
+    def margin_offset(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", "/perps/api/margin-offset", body=payload)
+
     def perps_account(self, trader: str) -> dict[str, Any]:
         return self._request("GET", "/perps/api/account", params={"trader": trader})
 
@@ -363,6 +433,37 @@ class ZKpiClient:
 
     def kpi_stakes(self, taker: str) -> dict[str, Any]:
         return self._request("GET", "/api/stakes", params={"taker": taker})
+
+    def kpi_governance(self) -> dict[str, Any]:
+        return self._request("GET", "/api/governance")
+
+    def kpi_maker_quotes(self, *, contract: str | None = None) -> dict[str, Any]:
+        return self._request("GET", "/api/maker/quotes", params={"contract": contract})
+
+    def submit_kpi_maker_quote(
+        self,
+        *,
+        maker: str,
+        contract: str,
+        side: int,
+        ask: int,
+        max_units: int,
+        expiry: int,
+        signature: str,
+    ) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/maker/quotes",
+            body={
+                "maker": maker,
+                "contract": contract,
+                "side": int(side),
+                "ask": int(ask),
+                "max_units": int(max_units),
+                "expiry": int(expiry),
+                "signature": signature,
+            },
+        )
 
     def kpi_quote_single(self, taker: str, contract: str, side: str, units: int) -> dict[str, Any]:
         return self._request(

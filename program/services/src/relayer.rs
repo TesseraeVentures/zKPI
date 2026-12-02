@@ -32,6 +32,7 @@ pub mod indicative;
 mod keyed;
 mod makers;
 mod quotes;
+pub mod risk;
 mod stream;
 pub mod toxic;
 
@@ -760,6 +761,7 @@ pub struct Relayer<'a> {
     quote_log: QuoteLog,
     toxic: ToxicList,
     indicative: IndicativeBook,
+    risk_monitor: risk::RiskMonitor,
 }
 
 fn side_of(text: &str) -> Result<Side, Refusal> {
@@ -861,6 +863,7 @@ impl<'a> Relayer<'a> {
             quote_log: QuoteLog::default(),
             toxic: ToxicList::default(),
             indicative: IndicativeBook::default(),
+            risk_monitor: risk::RiskMonitor::default(),
         }
     }
 
@@ -1327,6 +1330,126 @@ impl<'a> Relayer<'a> {
             "clamp_bps": indicative::CLAMP_BPS,
             "markets": markets,
         }))
+    }
+
+    /// Live dynamic risk caps, insurance reserve depletion guard, and 5-scenario solvency
+    /// stress test report (`GET /perps/api/risk`, Spec v1.1 Sections 10.8, 11.2, 11.3).
+    pub fn risk_report(&mut self, chain: &mut dyn Chain, now: u64) -> Answer {
+        let network = self.settings.network.clone();
+        let program = self.program.id.to_string();
+        let house = self.settings.maker;
+        let (slot, insurance_fund, maker_pools, market_inputs, positions) = {
+            let view = self.view(chain, now)?;
+            let maker_pools: Vec<i64> = view
+                .all
+                .makers
+                .iter()
+                .filter(|m| m.admitted && !m.barred)
+                .map(|m| view.pool_of(&Address::new_from_array(m.key)))
+                .collect();
+            let mut gross_by_id: BTreeMap<Id, i64> = BTreeMap::new();
+            for pos in &view.all.positions {
+                if let Some(held) = pos.held() {
+                    *gross_by_id.entry((pos.market, pos.days)).or_insert(0) += held.lots.abs();
+                }
+            }
+            let mut inputs = Vec::new();
+            for terms in &view.all.terms {
+                let id = (terms.market, terms.days);
+                let Some(key) = view.registry.key(id) else {
+                    continue;
+                };
+                let makers_quoting = view.makers_in(&house, id);
+                if makers_quoting.is_empty() {
+                    continue;
+                }
+                let index = terms.mark.unwrap_or(terms.published.reference_fair);
+                let floor = terms.floor.unwrap_or(0);
+                let cap = terms.cap.unwrap_or(index.saturating_mul(2).max(floor));
+                inputs.push(risk::MarketRiskInput {
+                    market: key.market,
+                    tenor: key.tenor,
+                    id,
+                    index,
+                    floor,
+                    cap,
+                    terms: *terms,
+                    net_open: terms.net_open,
+                    gross_open: gross_by_id.get(&id).copied().unwrap_or(0),
+                    makers_quoting: makers_quoting.len(),
+                });
+            }
+            inputs.sort_by(|a, b| (&a.market, a.id.1).cmp(&(&b.market, b.id.1)));
+            (
+                view.slot,
+                view.fund,
+                maker_pools,
+                inputs,
+                view.all.positions.clone(),
+            )
+        };
+        let depletion_paused = self.risk_monitor.observe_fund(insurance_fund);
+        let fund_hwm = self.risk_monitor.fund_high_water_mark;
+        let total_maker_pool: i64 = maker_pools.iter().copied().fold(0i64, i64::saturating_add);
+        let cap_basis = if insurance_fund > 0 {
+            insurance_fund
+        } else {
+            total_maker_pool
+        };
+        let caps: Vec<Value> = market_inputs
+            .iter()
+            .map(|m| {
+                let multiple = risk::oi_cap_multiple(&m.market);
+                let market_cap = cap_basis.saturating_mul(multiple);
+                let account_cap = (i128::from(market_cap) * i128::from(risk::ACCOUNT_CAP_BPS) / 10_000) as i64;
+                let vault_cap = (i128::from(market_cap) * i128::from(risk::VAULT_CAP_BPS) / 10_000) as i64;
+                let single_rfq_cap =
+                    (i128::from(market_cap) * i128::from(risk::SINGLE_RFQ_CAP_BPS) / 10_000) as i64;
+                json!({
+                    "market": m.market,
+                    "tenor": m.tenor,
+                    "tier": if risk::is_network_wide(&m.market) { "network_wide" } else { "single_protocol" },
+                    "oi_cap_multiple": multiple,
+                    "market_oi_cap": market_cap,
+                    "account_oi_cap": account_cap,
+                    "vault_oi_cap": vault_cap,
+                    "single_rfq_cap": single_rfq_cap,
+                    "gross_open_lots": m.gross_open,
+                    "net_open_lots": m.net_open,
+                    "floor": m.floor,
+                    "cap": m.cap,
+                    "index": m.index,
+                })
+            })
+            .collect();
+        let stress_tests =
+            risk::run_stress_tests(&market_inputs, &positions, &maker_pools, insurance_fund);
+        Ok(json!({
+            "network": network,
+            "program": program,
+            "slot": slot,
+            "time": now,
+            "decimals": 6,
+            "insurance_fund": insurance_fund,
+            "fund_high_water_mark": fund_hwm,
+            "depletion_paused": depletion_paused,
+            "cap_basis": if insurance_fund > 0 { "insurance_fund" } else { "devnet_maker_pool_provisional" },
+            "cap_basis_amount": cap_basis,
+            "launch_max_leverage": risk::LAUNCH_MAX_LEVERAGE,
+            "mature_max_leverage": risk::MATURE_MAX_LEVERAGE,
+            "max_hourly_funding_bps": risk::MAX_HOURLY_FUNDING_BPS,
+            "account_cap_bps": risk::ACCOUNT_CAP_BPS,
+            "vault_cap_bps": risk::VAULT_CAP_BPS,
+            "single_rfq_cap_bps": risk::SINGLE_RFQ_CAP_BPS,
+            "caps": caps,
+            "stress_tests": stress_tests,
+        }))
+    }
+
+    /// Exact worst-case scenario cross-margin offset preview (`POST /perps/api/margin-offset`,
+    /// Spec v1.1 Sections 4.2, 4.6, 11.3).
+    pub fn margin_offset(&self, body: &Value) -> Answer {
+        risk::compute_margin_offset(body)
     }
 
     /// The rows of [`Relayer::markets`] from the reading in use, each with its market and
@@ -2147,6 +2270,11 @@ impl<'a> Relayer<'a> {
                 self.submit_indicative_quote(chain, now, &body)
             }
             ("GET", "telemetry") => self.telemetry(chain, now),
+            ("GET", "risk") => self.risk_report(chain, now),
+            ("POST", "margin-offset") => {
+                let body = Self::body(request)?;
+                self.margin_offset(&body)
+            }
             ("GET", "account") => {
                 let trader = trader_of(request.query.get("trader").map(String::as_str))?;
                 self.account(chain, now, &trader)
@@ -2198,8 +2326,8 @@ impl<'a> Relayer<'a> {
             (
                 _,
                 "health" | "info" | "markets" | "registry" | "makers" | "maker/quotes"
-                | "telemetry" | "account" | "quote" | "landed" | "faucet" | "prepare"
-                | "submit" | "stream",
+                | "telemetry" | "risk" | "margin-offset" | "account" | "quote" | "landed"
+                | "faucet" | "prepare" | "submit" | "stream",
             ) => Err(refuse(
                 405,
                 "method",

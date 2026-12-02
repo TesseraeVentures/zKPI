@@ -144,7 +144,7 @@ else
   done
   curl -s --max-time 5 http://127.0.0.1:3198/ring/api/health || fail=1
   echo
-  for path in /ring/api/health /ring/api/ring/info /ring/api/kpi/info /ring/wallet/ring-wallet.js; do
+  for path in /ring/api/health /ring/api/ring/info /ring/api/kpi/info /ring/api/escape-hatch /ring/wallet/ring-wallet.js; do
     code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://$SITE$path")"
     echo "$code $path"
     [ "$code" = 200 ] || fail=1
@@ -167,8 +167,8 @@ for path in / /app.js /model.js /zkpi.css /assets/style.css /start/ /start/app.j
   /options/ /options/app.js /options/model.js /options/options.css \
   /strategies/ /strategies/app.js /strategies/model.js /strategies/strategies.css \
   /portfolio/ /portfolio/app.js /portfolio/model.js \
-  /data/zkpi.json /data/markets.json /data/options.json /data/protocols.json /api/contracts /api/options \
-  /perps/api/health /perps/api/markets /perps/api/maker/quotes /perps/api/telemetry; do
+  /data/zkpi.json /data/markets.json /data/options.json /data/protocols.json /api/contracts /api/options /api/governance /api/maker/quotes \
+  /perps/api/health /perps/api/markets /perps/api/maker/quotes /perps/api/telemetry /perps/api/risk; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://$SITE$path")"
   echo "$code $path"
   [ "$code" = 200 ] || fail=1

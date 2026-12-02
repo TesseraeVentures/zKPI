@@ -473,3 +473,57 @@ pub fn pass_from_files(
     registry.save(registry_path)?;
     pass(chain, program, platform, &prices, &numbers, &mut registry)
 }
+
+/// Spec v1.1 Sec. 4.2 & 10.2: hourly funding rate in basis points clamped to `±75 bps/hr`
+/// (`±0.75%/hr`), computed from `(mark - index) / index`.
+pub const MAX_HOURLY_FUNDING_BPS: i64 = 75;
+
+pub fn funding_per_hour_bps(mark: i64, index: i64) -> i64 {
+    if index <= 0 {
+        return 0;
+    }
+    let raw = ((i128::from(mark) - i128::from(index)) * 10_000) / i128::from(index);
+    raw.clamp(
+        i128::from(-MAX_HOURLY_FUNDING_BPS),
+        i128::from(MAX_HOURLY_FUNDING_BPS),
+    ) as i64
+}
+
+/// Applies the multi-maker median mark funding rate to `published.roll_per_day` when
+/// `funding_active` is true (`>= 3` fresh admitted makers). With fewer than 3 fresh makers,
+/// funding stays unchanged (zero mark-vs-index funding per Spec Sec. 10.2).
+pub fn apply_median_funding(published: &mut Published, mark: i64, index: i64, funding_active: bool) -> i64 {
+    if !funding_active || index <= 0 {
+        return 0;
+    }
+    let bps_hr = funding_per_hour_bps(mark, index);
+    let daily_delta = ((i128::from(index) * i128::from(bps_hr) * 24) / 10_000)
+        .clamp(i128::from(i64::MIN), i128::from(i64::MAX)) as i64;
+    published.roll_per_day = published.roll_per_day.saturating_add(daily_delta);
+    bps_hr
+}
+
+#[cfg(test)]
+mod median_funding_tests {
+    use super::*;
+
+    #[test]
+    fn hourly_funding_clamps_to_75_bps_and_respects_active_flag() {
+        assert_eq!(funding_per_hour_bps(425_000_000, 425_000_000), 0);
+        // +0.50% -> +50 bps/hr
+        assert_eq!(funding_per_hour_bps(402_000_000, 400_000_000), 50);
+        // +3.00% -> clamped at +75 bps/hr
+        assert_eq!(funding_per_hour_bps(412_000_000, 400_000_000), 75);
+        // -4.00% -> clamped at -75 bps/hr
+        assert_eq!(funding_per_hour_bps(384_000_000, 400_000_000), -75);
+
+        let mut p = Published::default();
+        assert_eq!(apply_median_funding(&mut p, 412_000_000, 400_000_000, false), 0);
+        assert_eq!(p.roll_per_day, 0);
+
+        let bps = apply_median_funding(&mut p, 402_000_000, 400_000_000, true);
+        assert_eq!(bps, 50);
+        // 400M * 50 bps * 24h / 10_000 = 48_000_000
+        assert_eq!(p.roll_per_day, 48_000_000);
+    }
+}

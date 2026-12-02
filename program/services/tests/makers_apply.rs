@@ -236,4 +236,23 @@ fn a_desk_asks_to_quote_and_sees_its_own_desk_once_admitted() {
     let m1 = find_dallas(&t1);
     assert_eq!(m1["mark_source"], "median_quotes");
     assert_eq!(m1["funding_active"], true);
+
+    // ── Phase 3 & 4: dynamic risk report & scenario cross-margin offset
+    let risk = relayer.risk_report(&mut svm, now + 5).unwrap();
+    assert_eq!(risk["depletion_paused"], false);
+    assert_eq!(risk["launch_max_leverage"], 5);
+    assert!(risk["stress_tests"]["index_to_floor"]["close_only_triggered"] == false);
+    assert!(risk["stress_tests"]["outage_24h"]["solvent"] == true);
+    let offset = relayer
+        .margin_offset(&json!({
+            "floor": 0,
+            "cap": 1_000_000_000i64,
+            "index": 500_000_000i64,
+            "legs": [
+                {"kind": "perp", "lots": 1_000, "entry": 500_000_000i64, "point_value": 1_000_000, "initial_per_lot": 500_000_000i64},
+                {"kind": "binary", "side": "no", "strike": 500_000_000i64, "units": 400, "paid_per_unit": 500_000}
+            ]
+        }))
+        .unwrap();
+    assert_eq!(offset["discount_bps"], 5_714);
 }

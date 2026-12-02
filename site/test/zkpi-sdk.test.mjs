@@ -4,7 +4,9 @@ import { test } from "node:test";
 
 import {
   ZKpiClient,
+  computeFundIdxBasket,
   indicativeQuoteMessage,
+  kpiQuoteMessage,
   makerApplicationMessage,
   verifyDay1Replay,
 } from "../../sdk/ts/zkpi-client.mjs";
@@ -44,6 +46,20 @@ test("JS/TS SDK builds canonical maker application signing message", () => {
     ind,
     "whether.market devnet indicative quote\nmaker: Maker111\nmarket: SOL-REV-PERP\ntenor: 7E\nbid: 420000000\nask: 424000000\nmax_lots: 10000\nexpiry: 1796220030",
   );
+  const kpi = kpiQuoteMessage({
+    maker: "Maker111",
+    contract: "Contract222",
+    side: 1,
+    ask: 520000,
+    maxUnits: 250,
+    expiry: 1796220030,
+  });
+  assert.equal(
+    kpi,
+    "whether.market devnet kpi quote\nmaker: Maker111\ncontract: Contract222\nside: 1\nask: 520000\nmax_units: 250\nexpiry: 1796220030",
+  );
+  const basket = computeFundIdxBasket([1_000_000, 1_500_000], [2_000_000, 2_000_000], [500_000, 250_000]);
+  assert.deepEqual(basket, [100_000_000n, 100_000_000n]);
 });
 
 test("JS/TS SDK attaches Bearer token for partner endpoints and parses errors", async () => {
