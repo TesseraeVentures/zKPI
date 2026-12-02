@@ -93,14 +93,30 @@ export function shortKey(key) {
 
 export function perpSummaryRows(zkpiData, day1Data = null) {
   if (day1Data?.markets?.length) {
-    return day1Data.markets.map((market) => ({
-      id: market.id,
-      title: market.flagship ? `${market.title} (Featured)` : market.title,
-      index: market.latest?.index ?? "none",
-      unit: market.unit,
-      collar: `${market.collar.floor} to ${market.collar.cap}`,
-      href: `../perps/?market=${encodeURIComponent(market.linked_card || market.id)}`,
-    }));
+    const rows = day1Data.markets.map((market) => {
+      const target = market.linked_card || market.id;
+      return {
+        id: market.id,
+        title: market.flagship ? `${market.title} (Featured)` : market.title,
+        index: market.latest?.index ?? "none",
+        unit: market.unit,
+        collar: `${market.collar.floor} to ${market.collar.cap}`,
+        href: `../perps/#${encodeURIComponent(target)}/7E`,
+      };
+    });
+    const seen = new Set(day1Data.markets.flatMap((m) => [m.id, m.linked_card].filter(Boolean)));
+    for (const market of zkpiData?.markets ?? []) {
+      if (seen.has(market.card.id)) continue;
+      rows.push({
+        id: market.card.id,
+        title: market.card.title,
+        index: market.index,
+        unit: market.card.unit,
+        collar: `${market.collar.floor} to ${market.collar.cap}`,
+        href: `../perps/#${encodeURIComponent(market.card.id)}/7E`,
+      });
+    }
+    return rows;
   }
   const markets = zkpiData?.markets ?? [];
   return markets.map((market) => ({
@@ -109,7 +125,7 @@ export function perpSummaryRows(zkpiData, day1Data = null) {
     index: market.index,
     unit: market.card.unit,
     collar: `${market.collar.floor} to ${market.collar.cap}`,
-    href: `../perps/?market=${encodeURIComponent(market.card.id)}`,
+    href: `../perps/#${encodeURIComponent(market.card.id)}/7E`,
   }));
 }
 

@@ -416,7 +416,8 @@ function chips(id, items, isOn, onPick, more = () => null) {
     "button",
     {
       class: `chip ${isOn(item) ? "on" : ""} ${item.dim ? "dim" : ""}`.trim(), type: "button",
-      "aria-pressed": String(isOn(item)), "aria-label": item.say ?? null, onclick: () => onPick(item),
+      "aria-pressed": String(isOn(item)), "aria-label": item.say ?? null, title: item.title ?? null,
+      onclick: () => onPick(item),
     },
     el("span", { class: "chip-word" }, item.label), more(item),
   )));
@@ -430,12 +431,27 @@ function drawInstrument() {
   const place = here
     ? placesOf(groups, state.catalogue).find((found) => found.place === here.place && found.region === here.region)
     : null;
-  chips(
-    "measures",
-    (place?.markets ?? []).map((market) => ({
+  // When each market has its own place (zKPI indices), show every live contract as a 1-click
+  // switcher chip right at the top so traders never have to open a dialog to switch markets.
+  const switcherItems = (place?.markets?.length ?? 0) > 1
+    ? place.markets.map((market) => ({
       label: market.measure, market: market.market, tenors: market.tenors,
       held: market.tenors.some((row) => heldIn(row.market, row.tenor)),
-    })),
+    }))
+    : groups.map((group) => {
+      const desc = named(group.market);
+      return {
+        label: group.market,
+        title: desc.place || group.market,
+        say: `${group.market}${desc.place ? `: ${desc.place}` : ""}`,
+        market: group.market,
+        tenors: group.tenors,
+        held: group.tenors.some((row) => heldIn(row.market, row.tenor)),
+      };
+    });
+  chips(
+    "measures",
+    switcherItems,
     (item) => item.market === state.market,
     (item) => pick(item.market, (item.tenors.find((row) => row.tenor === state.tenor) ?? item.tenors[0]).tenor),
     (item) => (item.held ? el("span", { class: "chip-held", title: "You hold a position here" }, "●") : null),
@@ -856,7 +872,7 @@ async function readMarkets() {
   state.rows = answer.rows;
   if (!selected() && state.rows.length) {
     // a link from the main page names its market, and wins over the one last looked at
-    const link = state.market ? null : linked(location.hash);
+    const link = state.market ? null : linked(location.hash, location.search);
     const first = firstMarket(groupMarkets(state.rows),
       link ? `${link.market}|${link.tenor}` : state.market ? `${state.market}|${state.tenor}` : kept.read(MARKET_KEY));
     state.market = first.market;
@@ -1012,9 +1028,9 @@ function pick(market, tenor) {
   state.quote = null;
   state.quoteError = "";
   kept.write(MARKET_KEY, `${market}|${tenor}`);
-  // a link's market is opened once: after a choice made here the address names none
-  if (location.hash && !sameAsLink(market, tenor)) {
-    history.replaceState(null, "", location.pathname + location.search);
+  // keep the URL in sync with the active market and clear any stale ?market= query
+  if ((location.hash || location.search) && !sameAsLink(market, tenor)) {
+    history.replaceState(null, "", `${location.pathname}#${market}/${tenor}`);
   }
   draw();
   readLadder();
@@ -1058,15 +1074,18 @@ function setUnit(unit) {
 }
 
 function sameAsLink(market, tenor) {
-  const link = linked(location.hash);
+  const link = linked(location.hash, location.search);
   return link !== null && link.market === market && link.tenor === tenor;
 }
 
 // A link followed while the screen is open: its market, if the test lists it, and its side.
 function followLink() {
-  const link = linked(location.hash);
-  if (!link || !state.rows.some((row) => row.market === link.market && row.tenor === link.tenor)) return;
-  if (state.market !== link.market || state.tenor !== link.tenor) pick(link.market, link.tenor);
+  const link = linked(location.hash, location.search);
+  if (!link) return;
+  const row = state.rows.find((item) => item.market === link.market && item.tenor === link.tenor)
+    ?? state.rows.find((item) => item.market === link.market);
+  if (!row) return;
+  if (state.market !== row.market || state.tenor !== row.tenor) pick(row.market, row.tenor);
   if (link.side && state.side !== link.side) setSide(link.side);
 }
 

@@ -305,14 +305,16 @@ function drawDay1Market(market) {
         },
       }),
       el("div", { class: "market-links" },
-        el("a", { class: "cta", href: `private/?market=${encodeURIComponent(market.id)}`, text: "Trade privately" }),
+        el("a", { class: "cta", href: `perps/#${perpTarget}/7E`, text: "Trade privately" }),
         el("button", {
           type: "button",
           class: "ghost-button",
           text: "Verify in browser",
           onclick: () => openVerifyForMarket(market.id),
         }),
-        el("a", { class: "ghost-button", href: `perps/#${perpTarget}/7E`, text: "Public terminal" }))),
+        market.binary?.ticker
+          ? el("a", { class: "ghost-button", href: "#friday", text: "Binary" })
+          : el("a", { class: "ghost-button", href: "private/", text: "Ring wallet" }))),
   );
 }
 

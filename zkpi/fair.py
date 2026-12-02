@@ -59,8 +59,60 @@ def roll(average: int, observation: int | None, floor: int, cap: int,
     return index.hold(floor, cap, expected) - index.hold(floor, cap, average)
 
 
+def _day1_rows(day1_board: dict[str, Any], epoch: int, share: int,
+               existing_ids: set[str]) -> list[dict[str, Any]]:
+    """Build perps price rows for Day-1 markets not already represented by a linked base card."""
+    rows = []
+    for market in day1_board.get("markets") or []:
+        linked = market.get("linked_card")
+        if linked and linked in existing_ids:
+            continue
+        mid = str(market["id"])
+        if mid in existing_ids:
+            continue
+        latest = market.get("latest") or {}
+        collar = market.get("collar") or {}
+        if latest.get("index") is None or collar.get("floor") is None or collar.get("cap") is None:
+            continue
+        value = millionths(str(latest["index"]))
+        floor = millionths(str(collar["floor"]))
+        cap = millionths(str(collar["cap"]))
+        value = max(floor, min(cap, value))
+        quote_move = (market.get("quote") or {}).get("daily_move") or market.get("quoting_daily_move")
+        move = millionths(str(quote_move)) if quote_move is not None else 0
+        if move <= 0:
+            move = max(1, abs(cap - floor) // 100)
+        margin_move = max(move, abs(value) * share // ONE)
+        rows.append({
+            "target": mid,
+            "market": mid,
+            "anchor": TENOR,
+            "window_days": WINDOW_DAYS,
+            "issue": issue_of(epoch),
+            "epoch": epoch,
+            "unit": str(market.get("unit") or "index"),
+            "title": str(market.get("title") or mid),
+            "settles_on": "index",
+            "priced_by": "index",
+            "fair": _number(value),
+            "average": str(latest.get("average") or latest["index"]),
+            "observation": None if latest.get("observation") is None else str(latest["observation"]),
+            "observation_source": "chain",
+            "stale": False,
+            "floor": _number(floor),
+            "cap": _number(cap),
+            "collar_status": str(collar.get("status") or "approved"),
+            "daily_move": _number(move),
+            "margin_move": _number(margin_move),
+            "roll_per_day": 0.0,
+            "roll_by": "none",
+            "card_sha256": str(market.get("card_sha256") or ""),
+        })
+    return rows
+
+
 def price_file(doc: dict[str, Any], calibration: dict[str, Any], cards: Cards,
-               index_sha256: str) -> dict[str, Any]:
+               index_sha256: str, day1_board: dict[str, Any] | None = None) -> dict[str, Any]:
     """The price file for the newest epoch every market has a value for."""
     alpha = cards.alpha()
     # A market is priced, and so listed, only once Ben has approved its collar: a card
@@ -120,6 +172,9 @@ def price_file(doc: dict[str, Any], calibration: dict[str, Any], cards: Cards,
             "roll_by": measured["roll"]["rule"],
             "card_sha256": made["card_sha256"],
         })
+    if day1_board is not None:
+        existing_ids = {row["target"] for row in rows}
+        rows.extend(_day1_rows(day1_board, epoch, share, existing_ids))
     credits = ["Read from Solana mainnet"]
     if history.SOURCE in doc.get("sources", []):
         credits.append(f"{history.CREDIT} ({history.LICENCE})")
@@ -145,9 +200,15 @@ def run(cards: Cards, published: Path, calibration: Path, out: Path) -> int:
             print(f"zkpi fair: {path} is not there: run {what} first")
             return 1
     data = published.read_bytes()
+    day1_board = None
+    from zkpi import day1
+    if day1.DEFAULT_CONFIG.exists() and day1.DEFAULT_READINGS.exists():
+        spec = day1.load_spec()
+        readings_doc = json.loads(day1.DEFAULT_READINGS.read_bytes())
+        day1_board = day1.build_board(spec, readings_doc, cards)
     try:
         made = price_file(json.loads(data), json.loads(calibration.read_bytes()), cards,
-                          hashlib.sha256(data).hexdigest())
+                          hashlib.sha256(data).hexdigest(), day1_board=day1_board)
     except ValueError as error:
         print(f"zkpi fair: {error}")
         return 1

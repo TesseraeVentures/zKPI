@@ -216,4 +216,11 @@ def test_publish_writes_both_files_and_says_what_is_missing(tmp_path, capsys):
     # a web server reads them, whatever umask the job ran under
     assert {path.stat().st_mode & 0o777 for path in public.iterdir()} == {0o644}
     assert json.loads((public / "zkpi.json").read_bytes()) == made()
-    assert json.loads((public / "markets.json").read_bytes()) == publish.catalogue(made())
+    catalogue = json.loads((public / "markets.json").read_bytes())
+    assert len(catalogue["markets"]) == 10
+    assert {m["id"] for m in catalogue["markets"]} == {
+        "SOL-REV-PERP", "JITO-MEV-PERP", "SOL-APY-PERP",
+        "VAT-BURN", "STK-FLOW", "SOL-SOFR", "PRIV-TX",
+        "EQTY-MCAP", "X402-VOL", "RWA-PUMP",
+    }
+    assert catalogue["markets"][:3] == publish.catalogue(made())["markets"]

@@ -625,12 +625,47 @@ export function placesOf(groups, catalogue = new Map(), text = "", kind = "") {
   return found.sort((a, b) => a.place.localeCompare(b.place) || a.region.localeCompare(b.region));
 }
 
-// The market a link to this screen names: "#dallas_tavg/1M" or "#dallas_tavg/1M/sell", as
-// the main page writes it, or "#SOL-REV-PERP/7E" for an index of a chain's own figures. Null
-// for anything else, so an odd address opens the usual market.
-export function linked(hash) {
+const MARKET_ALIASES = {
+  "JITO-TIP": "JITO-MEV-PERP",
+  "SOL-BURN": "SOL-REV-PERP",
+  "SOL-APY": "SOL-APY-PERP",
+  "VAL-CNT": "VAT-BURN",
+  "STAKE-FLOW": "STK-FLOW",
+  "SOL-USDC-RATE": "SOL-SOFR",
+  "PRIV-TVL": "PRIV-TX",
+  "SOL-EQTY": "EQTY-MCAP",
+  "X402-AGENT-VOL": "X402-VOL",
+  "RWA/PUMP": "RWA-PUMP",
+};
+
+export function canonicalMarket(name) {
+  const key = String(name ?? "").trim();
+  return MARKET_ALIASES[key] ?? key;
+}
+
+// The market a link to this screen names: "#dallas_tavg/1M", "#SOL-REV-PERP/7E", or
+// "?market=SOL-REV-PERP&tenor=7E" (also resolving Day-1 market aliases like JITO-TIP or
+// SOL-BURN). Null for anything else, so an odd address opens the usual market.
+export function linked(hash, search = "") {
   const match = /^#([a-z0-9_]+|[A-Z][A-Z0-9-]*)\/(\d+[DWMYE])(?:\/(buy|sell))?$/.exec(String(hash ?? ""));
-  return match ? { market: match[1], tenor: match[2], side: match[3] ?? null } : null;
+  if (match) {
+    return { market: canonicalMarket(match[1]), tenor: match[2], side: match[3] ?? null };
+  }
+  if (search) {
+    const params = new URLSearchParams(String(search).replace(/^\?/, ""));
+    const rawMarket = params.get("market");
+    if (rawMarket) {
+      const market = canonicalMarket(rawMarket);
+      if (/^([a-z0-9_]+|[A-Z][A-Z0-9-]*)$/.test(market)) {
+        const rawTenor = params.get("tenor");
+        const tenor = rawTenor && /^\d+[DWMYE]$/.test(rawTenor) ? rawTenor : "7E";
+        const rawSide = params.get("side");
+        const side = rawSide === "buy" || rawSide === "sell" ? rawSide : null;
+        return { market, tenor, side };
+      }
+    }
+  }
+  return null;
 }
 
 // The market the screen opens on: the one this browser was on last if the venue still has

@@ -185,7 +185,7 @@ function drawInventory() {
         el("td", {}, createValueNode({ value: `${row.netLots > 0 ? "+" : ""}${row.netLots} lots`, privacy: "sealed", width: "sm", view: VIEW_OWNER })),
         el("td", { class: "mono", text: row.avgPrice.toFixed(2) }),
         el("td", { class: "mono", text: String(row.fills) }),
-        el("td", {}, el("a", { class: "mini", href: `../private/?market=${encodeURIComponent(row.market)}`, text: "Hedge" })),
+        el("td", {}, el("a", { class: "mini", href: `../perps/#${encodeURIComponent(row.market)}/7E`, text: "Hedge" })),
       )),
   );
 }

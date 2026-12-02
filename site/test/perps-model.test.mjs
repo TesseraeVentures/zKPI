@@ -564,6 +564,12 @@ test("a link from the main page names a market, a period and perhaps a side", ()
   // an index of a chain's own figures, as the zKPI page writes it
   assert.deepEqual(linked("#SOL-REV-PERP/7E"), { market: "SOL-REV-PERP", tenor: "7E", side: null });
   assert.deepEqual(linked("#JITO-MEV-PERP/7E/buy"), { market: "JITO-MEV-PERP", tenor: "7E", side: "buy" });
+  assert.deepEqual(linked("#SOL-SOFR/7E"), { market: "SOL-SOFR", tenor: "7E", side: null });
+  assert.deepEqual(linked("#JITO-TIP/7E"), { market: "JITO-MEV-PERP", tenor: "7E", side: null });
+  assert.deepEqual(linked("", "?market=SOL-REV-PERP"), { market: "SOL-REV-PERP", tenor: "7E", side: null });
+  assert.deepEqual(linked("", "?market=JITO-TIP"), { market: "JITO-MEV-PERP", tenor: "7E", side: null });
+  assert.deepEqual(linked("", "?market=SOL-BURN&side=sell"), { market: "SOL-REV-PERP", tenor: "7E", side: "sell" });
+  assert.deepEqual(linked("", "?market=STK-FLOW&tenor=7E&side=buy"), { market: "STK-FLOW", tenor: "7E", side: "buy" });
   for (const hash of ["", "#", "#dallas_tavg", "#dallas_tavg/month", "#dallas_tavg/1M/hold", "#/learn",
     "#Dallas/1M", "#dallas_tavg/1M/buy/more", "dallas_tavg/1M", "#SOL-REV-PERP", "#-SOL/7E", "#sol-rev/7E", null, undefined]) {
     assert.equal(linked(hash), null);

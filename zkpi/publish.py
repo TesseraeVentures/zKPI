@@ -293,9 +293,7 @@ def run(cards: Cards, reports: Path, public: Path, collected: Path | None = None
         return 1
     public.mkdir(parents=True, exist_ok=True)
     _write(public / "zkpi.json", made)
-    _write(public / "markets.json", catalogue(made))
-    _write(public / "options.json", chains)
-    _write(public / "protocols.json", proto_doc)
+    cat = catalogue(made)
     from zkpi import day1
     if day1.DEFAULT_CONFIG.exists() and day1.DEFAULT_READINGS.exists():
         spec = day1.load_spec()
@@ -303,4 +301,35 @@ def run(cards: Cards, reports: Path, public: Path, collected: Path | None = None
         board = day1.build_board(spec, readings_doc, cards)
         _write(public / "day1_markets.json", board)
         _write(public / "market_feed.json", day1.market_feed(board, spec))
+        seen_ids = {entry["id"] for entry in cat["markets"]}
+        for m in board.get("markets") or []:
+            if (m.get("linked_card") and m["linked_card"] in seen_ids) or m["id"] in seen_ids:
+                continue
+            collar = m.get("collar") or {}
+            cat["markets"].append({
+                "id": m["id"],
+                "place": m["title"],
+                "region": made["read_from"],
+                "measure_name": "Index",
+                "facts": [
+                    {"label": "What is measured", "text": m.get("thesis") or m["title"]},
+                    {"label": "How it is worked out", "text": m.get("formula") or ""},
+                    {
+                        "label": "The index",
+                        "text": (
+                            f"An average over {made['index_steps']} steps of one observation an epoch, "
+                            f"held between {collar.get('floor')} and {collar.get('cap')} {m.get('unit')}."
+                        ),
+                    },
+                    {"label": "To check it", "text": m.get("replay_command") or ""},
+                    {
+                        "label": "What sets the price",
+                        "text": "The house's fair value is the index, and it quotes around it. No observation settles a position: it is valued at the mark.",
+                    },
+                ],
+            })
+            seen_ids.add(m["id"])
+    _write(public / "markets.json", cat)
+    _write(public / "options.json", chains)
+    _write(public / "protocols.json", proto_doc)
     return 0

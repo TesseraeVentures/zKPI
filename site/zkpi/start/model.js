@@ -127,7 +127,7 @@ export const PLAN_GOALS = [
     primaryInput: { key: "solStaked", label: "SOL staked", defaultValue: 5000, unit: "SOL" },
     secondaryInput: { key: "months", label: "Months to lock", defaultValue: 6, unit: "months" },
     alternative: { label: "Validator Yield Lock vault", href: "../strategies/" },
-    routeHref: "../private/?market=SOL-APY-PERP",
+    routeHref: "../perps/#SOL-APY-PERP/7E",
   },
   {
     id: "treasury_runway",
@@ -140,7 +140,7 @@ export const PLAN_GOALS = [
       { id: "JITO-TIP", label: "Jito MEV Tips (JITO-TIP)" },
     ],
     alternative: null,
-    routeHref: "../private/?market=SOL-BURN",
+    routeHref: "../perps/#SOL-REV-PERP/7E",
   },
   {
     id: "hold_revenue",
@@ -161,7 +161,7 @@ export const PLAN_GOALS = [
     label: "Protect a Solana exposure",
     primaryInput: { key: "exposureUsdc", label: "Solana exposure", defaultValue: 100000, unit: "USDC" },
     alternative: null,
-    routeHref: "../private/?market=JITO-TIP",
+    routeHref: "../perps/#JITO-MEV-PERP/7E",
   },
 ];
 
@@ -208,7 +208,7 @@ export function sizeGoalPlan(goalId, inputs = {}, liveIndices = {}) {
         hedge: fmtUsdc(s.hedge),
         total: fmtUsdc(s.total),
       })),
-      href: "../private/?market=SOL-APY-PERP",
+      href: "../perps/#SOL-APY-PERP/7E",
       ctaLabel: "Open SOL-APY-PERP privately",
     };
   }
@@ -238,7 +238,9 @@ export function sizeGoalPlan(goalId, inputs = {}, liveIndices = {}) {
         hedge: fmtUsdc(s.hedge),
         total: fmtUsdc(s.total),
       })),
-      href: `../private/?market=${encodeURIComponent(proto)}`,
+      href: proto === "SOL-BURN" ? "../perps/#SOL-REV-PERP/7E"
+        : proto === "JITO-TIP" ? "../perps/#JITO-MEV-PERP/7E"
+          : `../perps/#${encodeURIComponent(proto)}/7E`,
       ctaLabel: `Open ${proto} privately`,
     };
   }
@@ -321,7 +323,7 @@ export function sizeGoalPlan(goalId, inputs = {}, liveIndices = {}) {
       hedge: fmtUsdc(s.hedge),
       total: fmtUsdc(s.total),
     })),
-    href: "../private/?market=JITO-TIP",
+    href: "../perps/#JITO-MEV-PERP/7E",
     ctaLabel: "Open Private Hedge",
   };
 }

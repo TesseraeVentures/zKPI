@@ -61,20 +61,23 @@
     <p class="lede">Trade capped zKPI perps and fully backed binary, range, protocol revenue, and option contracts from one shielded account note on Solana devnet. A custom ring of Helius's shielded pool verifies a BN254 Groth16 proof on every action before invoking the perps or contracts program by CPI.</p>
   </section>
 
-  <section id="ring-status" aria-labelledby="ring-status-title">
+  <section id="private-markets" aria-labelledby="private-markets-title">
     <div class="section-head">
-      <h2 id="ring-status-title">Ring venue and programs</h2>
-      <p id="ring-slot" class="small mono"></p>
+      <h2 id="private-markets-title">Private markets</h2>
+      <p class="small">Select any market to open the live private trading terminal directly. Both capped perps and fully backed contracts settle through the ring's single till token account.</p>
     </div>
-    <div id="status-cards" class="ring-grid"></div>
-  </section>
-
-  <section id="boundary" aria-labelledby="boundary-title">
-    <div class="section-head">
-      <h2 id="boundary-title">What is hidden and what is public</h2>
-      <p class="small">Every position and contract note is verifiable on chain without naming the member who owns it.</p>
+    <div class="markets-split">
+      <div class="panel">
+        <h3>Private perps</h3>
+        <p class="small">Collateral rules on <code>program/collateral</code> via <code>TradeRing</code>, <code>CloseRing</code>, <code>LiquidateRing</code>, and <code>ReduceRing</code>.</p>
+        <div id="private-perps" class="market-rows"></div>
+      </div>
+      <div class="panel">
+        <h3>Private contracts</h3>
+        <p class="small">1.00 test USDC escrow on <code>program/kpi</code> via <code>EnterRing</code>, <code>ClaimRing</code>, and <code>RefundRing</code>.</p>
+        <div id="private-contracts" class="market-rows"></div>
+      </div>
     </div>
-    <div id="boundary-grid" class="boundary-grid"></div>
   </section>
 
   <section id="account" aria-labelledby="account-title">
@@ -125,23 +128,20 @@
     </div>
   </section>
 
-  <section id="private-markets" aria-labelledby="private-markets-title">
+  <section id="ring-status" aria-labelledby="ring-status-title">
     <div class="section-head">
-      <h2 id="private-markets-title">Private markets</h2>
-      <p class="small">Both capped perps and fully backed contracts settle through the ring's single till token account.</p>
+      <h2 id="ring-status-title">Ring venue and programs</h2>
+      <p id="ring-slot" class="small mono"></p>
     </div>
-    <div class="markets-split">
-      <div class="panel">
-        <h3>Private perps</h3>
-        <p class="small">Collateral rules on <code>program/collateral</code> via <code>TradeRing</code>, <code>CloseRing</code>, <code>LiquidateRing</code>, and <code>ReduceRing</code>.</p>
-        <div id="private-perps" class="market-rows"></div>
-      </div>
-      <div class="panel">
-        <h3>Private contracts</h3>
-        <p class="small">1.00 test USDC escrow on <code>program/kpi</code> via <code>EnterRing</code>, <code>ClaimRing</code>, and <code>RefundRing</code>.</p>
-        <div id="private-contracts" class="market-rows"></div>
-      </div>
+    <div id="status-cards" class="ring-grid"></div>
+  </section>
+
+  <section id="boundary" aria-labelledby="boundary-title">
+    <div class="section-head">
+      <h2 id="boundary-title">What is hidden and what is public</h2>
+      <p class="small">Every position and contract note is verifiable on chain without naming the member who owns it.</p>
     </div>
+    <div id="boundary-grid" class="boundary-grid"></div>
   </section>
 
   <section id="chain-record-section" aria-labelledby="chain-record-title">

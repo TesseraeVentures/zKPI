@@ -208,7 +208,8 @@ test("in-browser verify workflow deterministically replays all 9 markets with ze
   assert.equal(proRows.length, 9);
   assert.equal(proRows[0].id, "JITO-TIP");
   assert.match(proRows[0].spreadText, /bps/);
-  assert.equal(proRows[0].privateHref, "private/?market=JITO-TIP");
+  assert.equal(proRows[0].privateHref, "perps/#JITO-MEV-PERP/7E");
+  assert.ok(proRows.every((r) => /^perps\/#[A-Z0-9-]+\/7E$/.test(r.privateHref)));
 });
 
 test("wallet connect detects external Solana providers and cleanly falls back to instant browser key", async () => {

@@ -92,7 +92,7 @@ export function proMarketRows(markets) {
       binaryText: market.binary?.ticker ? `${market.binary.ticker} (${market.binary.cadence})` : "Perp only",
       inputHash: (market.latest?.input_sha256 ?? "none").slice(0, 12),
       replayCommand: market.replay_command,
-      privateHref: `private/?market=${encodeURIComponent(market.id)}`,
+      privateHref: `perps/#${perpTarget}/7E`,
       perpHref: `perps/#${perpTarget}/7E`,
     };
   });

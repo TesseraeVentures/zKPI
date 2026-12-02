@@ -183,4 +183,17 @@ def test_the_command_says_what_is_missing(tmp_path, capsys):
     assert fair.run(cards, tmp_path / "index.json", tmp_path / "calibration.json",
                     tmp_path / "out.json") == 0
     written = json.loads((tmp_path / "out.json").read_text())
-    assert len(written["rows"]) == 3 and len(written["index_sha256"]) == 64
+    assert len(written["rows"]) == 10 and len(written["index_sha256"]) == 64
+    targets = {row["target"] for row in written["rows"]}
+    assert targets == {
+        "SOL-REV-PERP", "JITO-MEV-PERP", "SOL-APY-PERP",
+        "VAT-BURN", "STK-FLOW", "SOL-SOFR", "PRIV-TX",
+        "EQTY-MCAP", "X402-VOL", "RWA-PUMP",
+    }
+    for row in written["rows"]:
+        assert row["floor"] <= row["fair"] <= row["cap"]
+        assert row["daily_move"] > 0
+        assert row["margin_move"] >= row["daily_move"]
+    by_id = {row["target"]: row for row in written["rows"]}
+    assert by_id["STK-FLOW"]["daily_move"] == 0.45
+    assert by_id["SOL-SOFR"]["daily_move"] == 42.0
