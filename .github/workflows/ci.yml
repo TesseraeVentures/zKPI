@@ -41,8 +41,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.93.0
           components: rustfmt, clippy
       - run: cd maker && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
 
