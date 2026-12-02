@@ -1,0 +1,28 @@
+{
+  "network": "solana-devnet",
+  "tenors": {
+    "7E": 7
+  },
+  "markets": [
+    {
+      "name": "JITO-MEV-PERP",
+      "number": 1
+    },
+    {
+      "name": "SOL-APY-PERP",
+      "number": 2
+    },
+    {
+      "name": "SOL-REV-PERP",
+      "number": 3
+    }
+  ],
+  "allowance": "0.010000",
+  "quote_seconds": 90,
+  "max_order_lots": "25.000",
+  "faucet": {
+    "amount": "500.000000",
+    "per_address_hours": 24
+  },
+  "relayer_float": "100000.000000"
+}

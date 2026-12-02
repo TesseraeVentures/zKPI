@@ -1,0 +1,12 @@
+{
+  "network": "solana-devnet",
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "perps_program": "AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw",
+  "ring_program": "2CNW65Juw3subxBgtZHa888sWEzWaPG4hJHwjxggkFFn",
+  "house": "Eu1U5iJQv3ew4ieUS9h6Yb2fvekjWFWa6CFyUypC37gr",
+  "relayer": "8umj83dyxGZHXY79Jvh6nJGMZUvxxRLNcqS5qnXBpyEb",
+  "usdc_mint": "91Y9o1kV5oG8mFLCxKG1XHrJ95NDv5KdXWjp1cP6MdAH",
+  "usdc_asset_id": 784,
+  "tree": "777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor",
+  "tree_id": 0
+}

@@ -70,14 +70,14 @@ Plus the three core flagship network indices (`SOL-REV-PERP`, `JITO-MEV-PERP`, `
 - **`program/core`**: Pure-Rust integer rules shared by the on-chain programs, off-chain maker, and simulator.
 - **`program/collateral`**: Collared scalar perps with collateral, partial liquidation, insurance reserve, funding with the roll, maker pools, taker fees, and floor/cap inventory curves. Devnet program ID: `AjPKHJKkDdJhfePrrTQnJ2hGSntFAL3YfYGtdChbtKnw`.
 - **`program/kpi`**: On-chain index accounts, multi-attestor observation posting with challenge windows, binary over/under contracts, 3-bucket range contracts, capped/floored slope options (`Kind::Slope`), and atomic Ed25519 signed-quote RFQ entries (`Enter`). Devnet program ID: `EbDR1mZtvp3j3JBgmsqZYzQ1SvkuMbjMdZVdnR9XftGv`.
-- **`program/vaults`**: Permissionless strategy vaults trading `program/collateral` via PDA CPI with no manager key (Validator Yield Lock, Equal-Weight Basket, epoch settlement at published index, 25% withdrawal gates, bounded rebalance bands).
+- **`program/vaults`**: Permissionless strategy vaults trading `program/collateral` via PDA CPI with no manager key (Validator Yield Lock `GHbGfoCMrxir7RPFXtGGU9GYo8kuM2UQ4SJ3yFtCdgpv`, Equal-Weight Basket `5BZNCarCuLuQC1H5bCxigEMrUysTpfFByQNj6mwCTQmj`, epoch settlement at published index, 25% withdrawal gates, bounded rebalance bands). Devnet program ID: `38FRBX3uTuXMCd5QiDcVDRnYBj9Fe3hmXoutPLR6fFJB`.
 
 ### 3. House Market Maker & Off-Chain Services (`maker/`, `program/services/`)
 - **`maker/`**: Deterministic event-sourced house market maker in Rust quoting convex collared inventory curves with surge protection.
 - **`program/services/`**: Twelve Rust binaries (`perps-publisher`, `perps-link`, `perps-keeper`, `perps-relayer`, `perps-setup`, `kpi-attest`, `kpi-rfq`, `kpi-setup`, `vaults-keeper`, `vaults-api`, `vaults-setup`, plus ring venue tooling), each enforcing Solana devnet/localnet cluster checks by genesis hash.
 
 ### 4. Privacy Rings (`rings/`)
-- **12 BN254 Groth16 circuits** in gnark verified on-chain via `groth16-solana`, a Privacy Ring program integrated with `program/collateral` and `program/kpi`, ring venue/keeper service, selective off-chain auditor proof verifier, and browser WASM wallet bundle.
+- **12 BN254 Groth16 circuits** in gnark verified on-chain via `groth16-solana`, a Privacy Ring program integrated with `program/collateral` and `program/kpi`, ring venue/keeper service, selective off-chain auditor proof verifier, and browser WASM wallet bundle. Devnet program ID: `2CNW65Juw3subxBgtZHa888sWEzWaPG4hJHwjxggkFFn` (registered with Helius Shielded Pool Program on devnet, till `B7NHtsU2Rko7uozpCmAhFXSuTvsepvbTKkW2jc8xRTcE`).
 
 ### 5. Zero-Dependency Frontend (`site/`)
 Plain HTML, CSS, and ES modules with zero bundler or npm dependencies:

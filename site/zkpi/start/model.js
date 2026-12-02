@@ -7,7 +7,7 @@ export { openWallet, shown };
 
 // One row per devnet service, stating honestly whether it answered and what it carries.
 export function venueRows({ perps, contracts, vaults }) {
-  const perpsCount = perps?.markets?.length ?? 0;
+  const perpsCount = perps?.markets?.length ?? perps?.rows?.length ?? 0;
   const openContracts = (contracts?.contracts ?? []).filter((row) => row.state === "open").length;
   const vaultsCount = vaults?.vaults?.length ?? 0;
   return [
@@ -33,16 +33,18 @@ export function venueRows({ perps, contracts, vaults }) {
 
 function formatIndex(market) {
   if (!market || market.index === null || market.index === undefined) return "not published yet";
-  const decimals = market.id === "SOL-APY-PERP" ? 2 : 0;
+  const id = market.card?.id ?? market.id;
+  const unit = market.card?.unit ?? market.unit ?? "";
+  const decimals = id === "SOL-APY-PERP" ? 2 : 0;
   return `${Number(market.index).toLocaleString("en-US", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  })} ${market.unit}`;
+  })} ${unit}`.trim();
 }
 
 // Four goal-driven paths backed only by measured data from zkpi.json and live devnet services.
 export function goalCards({ data, contracts, vaults }) {
-  const byId = Object.fromEntries((data?.markets ?? []).map((market) => [market.id, market]));
+  const byId = Object.fromEntries((data?.markets ?? []).map((market) => [market.card?.id ?? market.id, market]));
   const apy = byId["SOL-APY-PERP"] ?? null;
   const burn = byId["SOL-REV-PERP"] ?? null;
   const tips = byId["JITO-MEV-PERP"] ?? null;

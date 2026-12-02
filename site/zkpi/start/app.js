@@ -169,7 +169,10 @@ async function readAll() {
     ask("vaults/api/vaults"),
   ]);
   state.data = data.status === "fulfilled" ? data.value : null;
-  state.perps = perps.status === "fulfilled" && perps.value?.test_tokens === true ? perps.value : null;
+  state.perps = perps.status === "fulfilled"
+    && (perps.value?.test_tokens === true || Array.isArray(perps.value?.rows))
+    ? perps.value
+    : null;
   state.contracts = contracts.status === "fulfilled" && contracts.value?.test_tokens === true ? contracts.value : null;
   state.vaults = vaults.status === "fulfilled" && vaults.value?.test_tokens === true ? vaults.value : null;
 
@@ -212,7 +215,7 @@ function drawChecklist() {
 }
 
 function drawPlanResult() {
-  const apyRow = (state.data?.markets ?? []).find((m) => m.id === "SOL-APY-PERP");
+  const apyRow = (state.data?.markets ?? []).find((m) => (m.card?.id ?? m.id) === "SOL-APY-PERP");
   const plan = sizeGoalPlan(state.goalId, state.planInputs, {
     apy: apyRow ? Number(apyRow.index) : 5.04,
   });
