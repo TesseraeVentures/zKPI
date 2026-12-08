@@ -184,6 +184,96 @@ export function createValueNode({ value, privacy = "sealed", width = "md", view 
   );
 }
 
+export function computeAccountSummary({
+  ringFunds = null,
+  ringPositions = [],
+  ringContracts = [],
+  marks = [],
+  accountPositions = [],
+  liveOptions = [],
+  liveContracts = [],
+  publicMarketCount = 9,
+} = {}) {
+  const freeNum = (Number(ringFunds?.balance) || 0) + (Number(ringFunds?.waiting) || 0);
+  const perpRows = Array.isArray(marks) ? marks : [];
+  const optionByAddr = new Map((Array.isArray(liveOptions) ? liveOptions : []).map((o) => [o.contract, o]));
+  const contractByAddr = new Map((Array.isArray(liveContracts) ? liveContracts : []).map((c) => [c.contract, c]));
+
+  let locked = 0;
+  let pnl = 0;
+  let openSlots = 0;
+
+  for (const pos of Array.isArray(ringPositions) ? ringPositions : []) {
+    const canClaim = Array.isArray(pos.can) ? pos.can.includes("claim") : Boolean(pos.can?.claim);
+    if (pos.state !== "open" && !canClaim) continue;
+    openSlots += 1;
+    const marginNum = Number(pos.margin) || 0;
+    if (pos.state === "open") {
+      locked += marginNum;
+      const mkt = perpRows.find((r) => r.market === pos.market && r.tenor === pos.tenor)
+        ?? perpRows.find((r) => r.market === pos.market);
+      if (mkt && Number.isFinite(mkt.mark) && Number.isFinite(mkt.point_value)) {
+        const sign = pos.side === "sell" || pos.side === "short" ? -1 : 1;
+        const markNum = mkt.mark / 1_000_000;
+        const entryNum = Number(pos.entry);
+        const effEntry = Number.isFinite(entryNum) ? entryNum : markNum;
+        pnl += sign * (Number(pos.lots) || 0) * (markNum - effEntry) * (mkt.point_value / 1_000_000);
+      }
+    } else if (canClaim) {
+      const leftNum = pos.left !== null && pos.left !== undefined ? (Number(pos.left) || 0) : marginNum;
+      locked += leftNum;
+      pnl += leftNum - marginNum;
+    }
+  }
+
+  for (const held of Array.isArray(ringContracts) ? ringContracts : []) {
+    if (held.state === "claimed") continue;
+    const costNum = Number(held.cost) || 0;
+    const unitsNum = Number(held.units) || 0;
+    locked += costNum;
+    const live = optionByAddr.get(held.contract) ?? contractByAddr.get(held.contract);
+    if (!live) continue;
+    if (live.state === "settled") {
+      if (held.kind === "slope" && live.high_share !== null && live.high_share !== undefined) {
+        const share = Number(held.side) === 1 ? Number(live.high_share) : (1 - Number(live.high_share));
+        pnl += share * unitsNum - costNum;
+      } else if (live.outcome_side !== null && live.outcome_side !== undefined) {
+        const payout = Number(live.outcome_side) === Number(held.side) ? unitsNum : 0;
+        pnl += payout - costNum;
+      }
+    } else if (live.state === "open" && Array.isArray(live.sides)) {
+      const sideRow = live.sides.find((s) => Number(s.side) === Number(held.side));
+      if (sideRow && sideRow.ask !== null && sideRow.ask !== undefined) {
+        const currentAsk = Number(sideRow.ask);
+        const entryPrice = Number(held.price);
+        if (Number.isFinite(currentAsk) && Number.isFinite(entryPrice)) {
+          pnl += (currentAsk - entryPrice) * unitsNum;
+        }
+      }
+    }
+  }
+
+  for (const pos of Array.isArray(accountPositions) ? accountPositions : []) {
+    locked += (Number(pos.margin) || 0) / 1_000_000;
+    pnl += (Number(pos.pnl) || 0) / 1_000_000;
+  }
+
+  const pnlText = Math.abs(pnl) < 0.005
+    ? "0.00"
+    : `${pnl > 0 ? "+" : ""}${pnl.toFixed(2)}`;
+
+  return {
+    freeShieldedNum: freeNum,
+    lockedMarginNum: locked,
+    unrealisedPnlNum: pnl,
+    openSlots,
+    freeShielded: `${freeNum.toFixed(2)} test USDC`,
+    lockedMargin: `${locked.toFixed(2)} test USDC`,
+    unrealisedPnl: `${pnlText} test USDC`,
+    publicOi: `${publicMarketCount} collared markets`,
+  };
+}
+
 export function mountShell({
   rootPrefix = "",
   activeNav = "",

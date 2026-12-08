@@ -24,7 +24,7 @@ import {
   DAY1_TABS, categoryLabel, day1CollarPercent, filterDay1Markets, formatDay1Value, proMarketRows,
 } from "./day1-model.js";
 import {
-  MODE_PRO, VIEW_OWNER, createValueNode, mountShell,
+  MODE_PRO, VIEW_OWNER, computeAccountSummary, createValueNode, mountShell,
 } from "./shell.js";
 import {
   buildVerifySteps, canonicalManifestPayload, replayAllMarkets, sha256Hex,
@@ -50,11 +50,14 @@ const state = {
   ringLive: false,
   ringWallet: null,
   ringAuthority: null,
+  ringPositions: [],
   ringContracts: [],
   shell: null,
   live: null,       // the quote service's answer to `contracts`, or null while it is down
+  liveOptions: [],  // the quote service's live collared options for mark-to-market summary
   marks: null,      // the perps relayer's rows, or null
   balance: null,    // the visitor's test USDC, in its smallest unit, or null if not known
+  accountPositions: [], // public perp positions from perps/api/account
   stakes: [],
   wallet: null,
   chosen: {},       // by contract address: the side picked and the units typed
@@ -623,7 +626,30 @@ function ringBalanceText(wallet) {
   return typeof wallet.freeBalance === "function" ? String(wallet.freeBalance()) : "0.00";
 }
 
+function accountSummary() {
+  const ringFunds = state.ringWallet && typeof state.ringWallet.funds === "function"
+    ? state.ringWallet.funds()
+    : null;
+  return computeAccountSummary({
+    ringFunds,
+    ringPositions: state.ringPositions,
+    ringContracts: state.ringContracts,
+    marks: state.marks ?? [],
+    accountPositions: state.accountPositions,
+    liveOptions: state.liveOptions,
+    liveContracts: state.live?.contracts ?? [],
+    publicMarketCount: state.day1?.markets?.length ?? 9,
+  });
+}
+
+function syncRingSnapshot() {
+  if (!state.ringWallet) return;
+  state.ringPositions = typeof state.ringWallet.positions === "function" ? state.ringWallet.positions() : [];
+  state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
+}
+
 function updateShieldDisplay() {
+  syncRingSnapshot();
   const view = state.shell ? state.shell.getView() : VIEW_OWNER;
   const pubText = state.balance === null ? "0.00 test USDC" : `${shown(state.balance, 2)} test USDC`;
   const privText = `${ringBalanceText(state.ringWallet)} test USDC`;
@@ -652,9 +678,10 @@ async function initShieldBar() {
       if (typeof state.ringWallet.refresh === "function") {
         try { await state.ringWallet.refresh(); } catch { /* initial sync */ }
       }
-      state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
+      syncRingSnapshot();
       $("shield-status").textContent = "Privacy Ring live on devnet. Shield or unshield test USDC directly from your browser key.";
       updateShieldDisplay();
+      drawContracts();
       drawStakes();
     }
   } catch {
@@ -1238,18 +1265,24 @@ async function readPerps() {
   } catch {
     state.marks = null;
   }
+  try {
+    const optResp = await ask("api/options");
+    state.liveOptions = Array.isArray(optResp?.options) ? optResp.options : [];
+  } catch { /* keep prior options snapshot */ }
   if (JSON.stringify(state.marks) !== before) drawMarkets();
   drawContracts();
-  if (!state.wallet) return;
-  try {
-    const account = await ask("perps/api/account", { query: { trader: state.wallet.address } });
-    // an address with no token account yet holds none
-    if (account.balance === null) state.balance = 0n;
-    else state.balance = Number.isSafeInteger(account.balance) ? BigInt(account.balance) : null;
-  } catch {
-    state.balance = null;
+  if (state.wallet) {
+    try {
+      const account = await ask("perps/api/account", { query: { trader: state.wallet.address } });
+      // an address with no token account yet holds none
+      if (account.balance === null) state.balance = 0n;
+      else state.balance = Number.isSafeInteger(account.balance) ? BigInt(account.balance) : null;
+      state.accountPositions = Array.isArray(account.positions) ? account.positions : [];
+    } catch {
+      state.balance = null;
+    }
+    $("balance").textContent = state.balance === null ? "–" : shown(state.balance, 2);
   }
-  $("balance").textContent = state.balance === null ? "–" : shown(state.balance, 2);
   updateShieldDisplay();
 }
 
@@ -1327,17 +1360,20 @@ async function start() {
   state.shell = mountShell({
     rootPrefix: "",
     showSummaryTiles: true,
-    getSummary: () => ({
-      freeShielded: `${ringBalanceText(state.ringWallet)} test USDC`,
-      lockedMargin: "0.00 test USDC",
-      unrealisedPnl: "0.00 test USDC",
-      publicOi: `${state.day1?.markets?.length ?? 9} collared markets`,
-    }),
-    getAlertState: () => ({
-      positions: [],
-      contracts: state.live?.contracts ?? [],
-      freeShieldedUsdc: Number(ringBalanceText(state.ringWallet)) || 0,
-    }),
+    getSummary: () => accountSummary(),
+    getAlertState: () => {
+      const summary = accountSummary();
+      const alertPositions = state.accountPositions.map((p) => ({
+        market: p.market,
+        index: Number(p.mark) / 1_000_000,
+        liquidation: p.liquidation !== null && p.liquidation !== undefined ? Number(p.liquidation) / 1_000_000 : null,
+      }));
+      return {
+        positions: alertPositions,
+        contracts: state.live?.contracts ?? [],
+        freeShieldedUsdc: summary.freeShieldedNum,
+      };
+    },
     onStateChange: () => {
       if ($("shield-private")) {
         const view = state.shell ? state.shell.getView() : VIEW_OWNER;
@@ -1375,11 +1411,20 @@ async function start() {
     $("address").textContent = "this browser keeps no key";
   }
   await Promise.all([readChain(), readPerps()]);
+  const refreshLive = async () => {
+    if (state.ringWallet && typeof state.ringWallet.refresh === "function") {
+      try { await state.ringWallet.refresh(); } catch { /* ignore transient sync */ }
+    }
+    await Promise.all([readChain(), readPerps()]);
+    drawStakes();
+  };
+  window.addEventListener("focus", () => {
+    if (state.quote.stage === "idle") refreshLive();
+  });
   setInterval(() => {
     drawSettles();
     if (document.visibilityState !== "visible" || state.quote.stage !== "idle") return;
-    readChain();
-    readPerps();
+    refreshLive();
   }, EVERY);
 }
 

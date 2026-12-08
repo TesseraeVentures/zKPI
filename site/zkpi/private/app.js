@@ -10,6 +10,7 @@ import {
   VIEW_OWNER,
   buildDisclosureReport,
   chainRecordRows,
+  computeAccountSummary,
   createValueNode,
   mountShell,
 } from "../shell.js";
@@ -228,31 +229,23 @@ async function initWallet(live) {
     };
     const syncBalances = () => {
       const f = typeof wallet.funds === "function" ? wallet.funds() : { balance: wallet.freeBalance?.() ?? "0.00", waiting: "0.00", arriving: "0.00" };
-      const freeNum = Number(f.balance) || 0;
-      const waitNum = Number(f.waiting) || 0;
       const arrivingNum = Number(f.arriving) || 0;
-      const openList = typeof wallet.positions === "function"
-        ? wallet.positions().filter((p) => p.state === "open" || p.can?.claim)
-        : [];
-      const openSlots = openList.length;
-      let locked = 0;
-      let pnlSum = 0;
-      for (const pos of openList) {
-        locked += Number(pos.margin) || 0;
-        const mkt = ringState.livePerpRows.find((r) => r.market === pos.market && r.tenor === pos.tenor);
-        if (mkt && Number.isFinite(mkt.mark) && Number.isFinite(mkt.point_value)) {
-          const lotsNum = (pos.side === "sell" ? -1 : 1) * (Number(pos.lots) || 0);
-          const markNum = mkt.mark / 1_000_000;
-          const entryNum = Number(pos.entry) || markNum;
-          pnlSum += lotsNum * (markNum - entryNum) * (mkt.point_value / 1_000_000);
-        }
-      }
-      shieldedUsdc = freeNum + waitNum;
+      const positions = typeof wallet.positions === "function" ? wallet.positions() : [];
+      const contracts = typeof wallet.contracts === "function" ? wallet.contracts() : [];
+      const summary = computeAccountSummary({
+        ringFunds: f,
+        ringPositions: positions,
+        ringContracts: contracts,
+        marks: ringState.livePerpRows,
+        liveOptions: ringState.liveOptions,
+        liveContracts: ringState.liveContracts,
+      });
+      shieldedUsdc = summary.freeShieldedNum;
       ringState.address = wallet.address();
-      ringState.shieldedUsdc = shieldedUsdc.toFixed(2);
-      ringState.lockedMargin = locked.toFixed(2);
-      ringState.unrealisedPnl = `${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`;
-      ringState.slotsText = `${openSlots} / 16`;
+      ringState.shieldedUsdc = summary.freeShieldedNum.toFixed(2);
+      ringState.lockedMargin = summary.lockedMarginNum.toFixed(2);
+      ringState.unrealisedPnl = summary.unrealisedPnl.replace(/\s*test USDC$/, "");
+      ringState.slotsText = `${summary.openSlots} / 16`;
       addrEl.textContent = shortKey(wallet.address());
       addrEl.title = wallet.address();
       renderSealedMetrics();
@@ -415,6 +408,8 @@ const ringState = {
   unrealisedPnl: "+0.00",
   slotsText: "0 / 16",
   livePerpRows: [],
+  liveOptions: [],
+  liveContracts: [],
   events: [],
 };
 
@@ -518,15 +513,18 @@ async function boot() {
   renderSealedMetrics();
   renderChainRecord();
   wireDisclosureControls();
-  const [health, info, zkpiData, liveContracts, day1Data, livePerps] = await Promise.all([
+  const [health, info, zkpiData, liveContracts, day1Data, livePerps, liveOptions] = await Promise.all([
     fetchJson("/ring/api/health"),
     fetchJson("/ring/api/ring/info"),
     fetchJson("/data/zkpi.json"),
     fetchJson("/api/contracts"),
     fetchJson("/data/day1_markets.json"),
     fetchJson("/perps/api/markets"),
+    fetchJson("/api/options"),
   ]);
   ringState.livePerpRows = Array.isArray(livePerps?.rows) ? livePerps.rows : [];
+  ringState.liveOptions = Array.isArray(liveOptions?.options) ? liveOptions.options : [];
+  ringState.liveContracts = Array.isArray(liveContracts?.contracts) ? liveContracts.contracts : [];
   renderStatus(health, info);
   renderMarkets(zkpiData, liveContracts, day1Data);
   if (zkpiData?.credits?.length) {

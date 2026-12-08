@@ -7,6 +7,7 @@ import {
   VIEW_OWNER,
   buildDisclosureReport,
   chainRecordRows,
+  computeAccountSummary,
   deriveAlerts,
   fieldRenderState,
   sealWidthClass,
@@ -48,6 +49,32 @@ test("three-state privacy rendering maps Public, Sealed, and Revealed accurately
   assert.equal(sealWidthClass("sm"), "is-sm");
   assert.equal(sealWidthClass("md"), "is-md");
   assert.equal(sealWidthClass("lg"), "is-lg");
+});
+
+test("computeAccountSummary aggregates locked margin and unrealised PnL across shielded perps, options, and public positions", () => {
+  const summary = computeAccountSummary({
+    ringFunds: { balance: "491.32", waiting: "0.00" },
+    ringPositions: [
+      { market: "JITO-MEV-PERP", tenor: "14d", side: "buy", lots: "2.000", entry: "1400.000000", margin: "50.000000", state: "open", can: ["close", "margin"] },
+    ],
+    ringContracts: [
+      { contract: "opt1", kind: "slope", side: 1, units: 10, price: "0.243209", cost: "2.432090", state: "open" },
+    ],
+    marks: [
+      { market: "JITO-MEV-PERP", tenor: "14d", mark: 1410_000_000, point_value: 1_000_000 },
+    ],
+    accountPositions: [
+      { market: "SOL-REV-PERP", margin: 25_000_000, pnl: -3_500_000 },
+    ],
+    liveOptions: [
+      { contract: "opt1", state: "open", sides: [{ side: 0, ask: "0.700000" }, { side: 1, ask: "0.343209" }] },
+    ],
+    publicMarketCount: 9,
+  });
+  assert.equal(summary.freeShielded, "491.32 test USDC");
+  assert.equal(summary.lockedMargin, "77.43 test USDC");
+  assert.equal(summary.unrealisedPnl, "+17.50 test USDC");
+  assert.equal(summary.openSlots, 1);
 });
 
 test("alerts derive near-liquidation, settling-soon, and low-balance warnings and hide in observer view", () => {
