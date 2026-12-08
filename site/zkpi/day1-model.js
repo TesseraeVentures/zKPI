@@ -4,7 +4,7 @@
 import { inCollar, millionths, shown } from "./model.js";
 
 export const DAY1_TABS = [
-  { id: "all", label: "All markets (9)" },
+  { id: "all", label: "All markets" },
   { id: "flagship", label: "Featured (3)" },
   { id: "fundamentals", label: "Network & Validator (5)" },
   { id: "narratives", label: "Ecosystem & RWA (4)" },

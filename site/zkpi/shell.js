@@ -192,7 +192,7 @@ export function computeAccountSummary({
   accountPositions = [],
   liveOptions = [],
   liveContracts = [],
-  publicMarketCount = 9,
+  publicMarketCount = 10,
 } = {}) {
   const freeNum = (Number(ringFunds?.balance) || 0) + (Number(ringFunds?.waiting) || 0);
   const perpRows = Array.isArray(marks) ? marks : [];

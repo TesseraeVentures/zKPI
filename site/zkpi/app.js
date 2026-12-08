@@ -587,7 +587,7 @@ async function runVerifyWorkflow(marketId = null) {
 
   await new Promise((r) => setTimeout(r, 320));
   state.verify.stepIndex = 1;
-  $("verify-status").textContent = "Step 2/4: Replaying 6-decimal integer 7-epoch EMA and collars across all 9 markets…";
+  $("verify-status").textContent = "Step 2/4: Replaying 6-decimal integer 7-epoch EMA and collars across the L1 manifest…";
   state.verify.replay = replayAllMarkets(state.day1);
   state.verify.completedSteps.add(1);
   drawVerifyWorkflow();
@@ -604,7 +604,7 @@ async function runVerifyWorkflow(marketId = null) {
   state.verify.completedSteps.add(3);
   state.verify.running = false;
   $("verify-status").textContent = state.verify.replay.ok
-    ? `All 4 checks passed in browser (${state.verify.replay.marketsChecked}/9 markets, ${state.verify.replay.totalEpochSteps} EMA steps, 0 diff).`
+    ? `All 4 checks passed in browser (${state.verify.replay.marketsChecked} manifest markets, ${state.verify.replay.totalEpochSteps} EMA steps, 0 diff).`
     : "Replay detected a mismatch. Inspect Step 2 details above.";
   drawVerifyWorkflow();
 }

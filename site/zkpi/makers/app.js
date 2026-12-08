@@ -321,7 +321,7 @@ async function boot() {
         freeShielded: "0.00 test USDC",
         lockedMargin: "0.00 test USDC",
         unrealisedPnl: s.spreadEarned,
-        publicOi: `${state.markets.length || 9} collared markets`,
+        publicOi: `${state.markets.length || 10} collared markets`,
       };
     },
     onStateChange: () => drawAll(),
