@@ -288,6 +288,9 @@ export function shownContracts(data, live) {
   const out = [];
   const held = new Set();
   for (const row of live?.contracts ?? []) {
+    if (!row.card && row.open_units === 0 && (row.state === "pays back" || row.state === "settled")) {
+      continue;
+    }
     const entry = entries.find((found) => found.card.id === row.card) ?? null;
     held.add(`${row.card}/${row.last_epoch}`);
     out.push({ row, entry, proposed: entry?.status === "proposed" });

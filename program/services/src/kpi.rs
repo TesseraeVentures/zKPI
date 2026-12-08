@@ -1915,7 +1915,17 @@ impl Rfq {
             if state.kind != Kind::Levels {
                 continue;
             }
+            let status = Self::state_of(state, slot);
             let named = file.contract_at(&self.kpi, address);
+            // Automatically retire expired/settled zero-open-interest contracts once they roll
+            // out of the active onchain schedule; any contract with open_units > 0 stays visible
+            // so holders can always claim or refund.
+            if named.is_none()
+                && state.open_units == 0
+                && matches!(status, "settled" | "pays back")
+            {
+                continue;
+            }
             let asks = |side: u8| {
                 named
                     .and_then(|named| {
@@ -1991,7 +2001,14 @@ impl Rfq {
             if state.kind != Kind::Slope {
                 continue;
             }
+            let status = Self::state_of(state, slot);
             let named = file.contract_at(&self.kpi, address);
+            if named.is_none()
+                && state.open_units == 0
+                && matches!(status, "settled" | "pays back")
+            {
+                continue;
+            }
             let option = OptionKind::of(contract.number);
             let index = held.index(contract.index);
             let sides: Vec<Value> = (0..state.sides())

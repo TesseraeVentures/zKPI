@@ -134,6 +134,16 @@ def _contracts(rule: binary.Settings, number: int, values: dict[int, int],
     for window in binary.windows(as_of, when.ended_at, when.seconds, now, rule):
         levels = (binary.levels_of(history_of, window.first_epoch, rule)
                   if window.first_epoch <= as_of + 1 else None)
+        rolled = False
+        if (rule.listed and levels is None and window.first_epoch > as_of + 1
+                and not any(item["listable"] for item in out)
+                and window.closes_at - now >= rule.least_open and history_of):
+            top = min(window.first_epoch - rule.epochs, as_of + 1)
+            for anchor in range(top, min(history_of) - 1, -1):
+                levels = binary.levels_of(history_of, anchor, rule)
+                if levels is not None:
+                    rolled = True
+                    break
         made = (None if levels is None else
                 binary.price(values, window.first_epoch, rule.epochs, levels, as_of,
                              rule.min_samples))
@@ -141,6 +151,11 @@ def _contracts(rule: binary.Settings, number: int, values: dict[int, int],
         offered = (binary.side_asks(made.sides, rule.half_spread, rule.least_price)
                    if made is not None and now < window.closes_at and rule.listed
                    else [None] * sides)
+        can_list = (rule.listed and levels is not None
+                    and (binary.listable(window, as_of, now, rule)
+                         or (rolled and made is not None
+                             and any(ask is not None for ask in offered)
+                             and window.closes_at - now >= rule.least_open)))
         contract = {
             "card": rule.card,
             "kind": rule.kind,
@@ -154,8 +169,7 @@ def _contracts(rule: binary.Settings, number: int, values: dict[int, int],
             "settles_on": window.settles_on,
             "closes_at": window.closes_at,
             "times_out_at": window.times_out_at,
-            "listable": (rule.listed and levels is not None
-                         and binary.listable(window, as_of, now, rule)),
+            "listable": can_list,
             "probabilities": None if made is None else list(made.sides),
             "samples": None if made is None else made.samples,
             "observed": None if made is None else made.observed,
