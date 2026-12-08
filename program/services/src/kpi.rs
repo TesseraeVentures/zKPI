@@ -2329,24 +2329,26 @@ impl Rfq {
             let mut row = json!({
                 "message": base64::engine::general_purpose::STANDARD.encode(message.serialize()),
                 "contract": leg.address.to_string(),
-                "maker": self.maker.to_string(),
-                "quoter": self.quoter.pubkey().to_string(),
                 "side": side_of(state, *side),
                 "side_number": side,
-                "kind": kind_of(state),
                 "units": leg.units,
-                "quote_units": leg.units,
                 "price": price_text(*price),
-                "price_raw": *price,
                 "pays": price_text(entry.taker),
-                "pays_raw": entry.taker,
                 "fee": price_text(entry.fee),
-                "fee_raw": entry.fee,
                 "wins": price_text(leg.units * PAYOUT),
-                "last_slot": last_slot,
-                "quote_id": quote.id,
-                "quote_signature": sig_hex,
             });
+            if ring_mode {
+                row["maker"] = json!(self.maker.to_string());
+                row["quoter"] = json!(self.quoter.pubkey().to_string());
+                row["kind"] = json!(kind_of(state));
+                row["quote_units"] = json!(leg.units);
+                row["price_raw"] = json!(*price);
+                row["pays_raw"] = json!(entry.taker);
+                row["fee_raw"] = json!(entry.fee);
+                row["last_slot"] = json!(last_slot);
+                row["quote_id"] = json!(quote.id);
+                row["quote_signature"] = json!(sig_hex);
+            }
             if state.kind == Kind::Slope {
                 // what an option's quote says beside an over and under's: which option, its
                 // strike and whether this side buys it or writes it
