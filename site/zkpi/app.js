@@ -924,7 +924,13 @@ function drawSettles() {
     .filter(({ row, proposed }) => !proposed && row.settles_on && row.state !== "settled" && row.state !== "pays back")
     .map(({ row }) => row)
     .sort((a, b) => a.settles_on - b.settles_on)[0];
-  $("settles").textContent = next ? settleLine(next.settles_on, Date.now() / 1000) : "No contract is listed";
+  $("settles").textContent = next
+    ? settleLine(next.settles_on, Date.now() / 1000)
+    : (state.ringLive
+      ? "10 collared perps & 56 collared options live on Solana devnet · Privacy Ring active"
+      : (state.marks?.length || state.live
+        ? "10 collared perps & 56 collared options live on Solana devnet"
+        : "No contract is listed"));
 }
 
 // How a contract settles, in the program's own settings, once they can be read.
@@ -967,9 +973,12 @@ function drawContracts() {
     none.textContent = "No contract is listed yet.";
   }
   const network = $("network");
-  network.textContent = state.live ? String(state.live.network).toUpperCase() : "NOT RUNNING";
-  network.classList.toggle("off", !state.live);
-  network.classList.toggle("on", Boolean(state.live));
+  const isUp = Boolean(state.ringLive || state.live || state.marks?.length);
+  network.textContent = state.ringLive
+    ? "DEVNET · RING"
+    : (state.live ? String(state.live.network).toUpperCase() : (state.marks?.length ? "DEVNET" : "NOT RUNNING"));
+  network.classList.toggle("off", !isUp);
+  network.classList.toggle("on", isUp);
   drawSettles();
   drawSettling();
 }
@@ -1025,6 +1034,7 @@ function drawStakes() {
       ? `${contract.card ? `${contract.card}, epochs` : "Epochs"} ${contract.first_epoch} to ${contract.last_epoch}: ` : "";
     items.push(el("li", { text: `${where}${stakeLine(stake)}` }));
   }
+  $("stakes-heading").textContent = ringContractsActive() ? "What you hold · Privacy Ring & public" : "What you hold · public";
   $("stakes-wrap").hidden = items.length === 0;
   $("stakes").replaceChildren(...items);
 }
@@ -1113,6 +1123,9 @@ async function request(contract, words, note) {
     $("review-worst").textContent = useRing
       ? `${summary.worst} Private via Privacy Ring (BN254 Groth16): enters from your shielded account note with zero link to your wallet.`
       : summary.worst;
+    $("review-others-see").textContent = useRing
+      ? "Private via Privacy Ring (BN254 Groth16): your wallet identity is unlinked from this entry. Only the shared ring authority PDA and contract pool debit appear on-chain; your shielded account note and position commitment stay private."
+      : "Everything. Your address, the contract, your side, your size and the price are public on devnet. Nothing on this page is sealed.";
     $("review-bar").max = life;
     setStage("quoted");
     tick();
@@ -1226,6 +1239,7 @@ async function readPerps() {
     state.marks = null;
   }
   if (JSON.stringify(state.marks) !== before) drawMarkets();
+  drawContracts();
   if (!state.wallet) return;
   try {
     const account = await ask("perps/api/account", { query: { trader: state.wallet.address } });

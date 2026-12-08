@@ -447,6 +447,7 @@ function drawStakes() {
     }
     items.push(el("li", { text: `${where}${said}` }));
   }
+  $("stakes-heading").textContent = ringActive() ? "What you hold · Privacy Ring & public" : "What you hold · public";
   $("stakes-wrap").hidden = items.length === 0;
   $("stakes").replaceChildren(...items);
 }
@@ -584,6 +585,9 @@ async function request() {
         ? `${summary.most} The two legs are two transactions, sent one after the other: if the chain refuses the second, you hold the first alone.`
         : summary.most);
     $("review-worst").textContent = summary.worst;
+    $("review-others-see").textContent = useRing
+      ? "Private via Privacy Ring (BN254 Groth16): your wallet identity is unlinked from this entry. Only the shared ring authority PDA and contract pool debit appear on-chain; your shielded account note and position commitment stay private."
+      : "Everything. Your address, each option, your side, your size and the price are public on devnet. Nothing on this page is sealed.";
     $("review-bar").max = life;
     setStage("quoted");
     tick();

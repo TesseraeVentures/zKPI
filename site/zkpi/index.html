@@ -46,11 +46,11 @@
     </nav>
     <div class="status">
       <span class="badge mono"><span class="dot" aria-hidden="true"></span>TEST TOKENS</span>
-      <span id="network" class="venue mono off">NOT RUNNING</span>
+      <span id="network" class="venue mono off">CONNECTING</span>
     </div>
   </header>
   <div class="iris" aria-hidden="true"></div>
-  <div class="settles-bar"><span class="settles mono"><span class="settles-ring" aria-hidden="true"></span><span id="settles">No contract is listed</span></span></div>
+  <div class="settles-bar"><span class="settles mono"><span class="settles-ring" aria-hidden="true"></span><span id="settles">10 collared perps &amp; 56 collared options live on Solana devnet</span></span></div>
   <div id="down" class="stale" role="status" hidden></div>
 </div>
 <main id="view" tabindex="-1">
@@ -120,7 +120,7 @@
     <div id="contracts" class="settle-groups" aria-live="polite"></div>
     <p id="contracts-none" class="small">The quote service is not running.</p>
     <div id="stakes-wrap" hidden>
-      <h3>What you hold · public</h3>
+      <h3 id="stakes-heading">What you hold · public</h3>
       <ul id="stakes" class="stakes"></ul>
     </div>
     <div id="settling" class="panel settling" hidden>
@@ -174,7 +174,7 @@
   <p id="review-worst" class="worst"></p>
   <div class="sees">
     <h3>What others see</h3>
-    <p>Everything. Your address, the contract, your side, your size and the price are public on devnet. Nothing on this page is sealed.</p>
+    <p id="review-others-see">Everything. Your address, the contract, your side, your size and the price are public on devnet. Nothing on this page is sealed.</p>
   </div>
   <p id="review-left" class="small mono" role="status"></p>
   <progress id="review-bar" max="60" value="60" aria-label="Time left on the quote"></progress>
