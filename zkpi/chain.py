@@ -77,6 +77,13 @@ def timing(store: Store, past: Path | str | None, epoch: int) -> Timing | None:
                                int(reading["values"]["epoch_start_timestamp"]))
     if epoch in started and epoch + 1 in started and started[epoch + 1] > started[epoch]:
         return Timing(epoch, started[epoch + 1], started[epoch + 1] - started[epoch])
+    if epoch + 1 in started:
+        earlier = [e for e in started if e < epoch + 1]
+        if earlier:
+            prev = max(earlier)
+            span = (started[epoch + 1] - started[prev]) // (epoch + 1 - prev)
+            if span > 0:
+                return Timing(epoch, started[epoch + 1], span)
     path = Path(past) / f"{epoch}.json" if past else None
     if path is not None and path.exists():
         kept = history.row(path.read_bytes(), epoch)
