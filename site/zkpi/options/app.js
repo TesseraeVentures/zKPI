@@ -39,6 +39,7 @@ const state = {
   ringContracts: [],
   card: 0,          // which card of options is shown, and which of its expiries
   expiry: 0,
+  expiryPicked: false,
   legs: [],         // the ticket: two legs at most
   drawn: { chain: "", legs: "" },  // what was last drawn, to draw again only on a change
   // a quote's life: idle, requesting, quoted or sending
@@ -156,11 +157,21 @@ function tab(label, on, pick) {
   });
 }
 
+function bestOpenExpiry(cardEntry) {
+  const chains = cardEntry?.chains ?? [];
+  if (!state.live) return 0;
+  const idx = chains.findIndex((c) => chainRows(c, state.live).some(
+    (r) => (r.call && pickable(cardEntry, r.call, "buy")) || (r.put && pickable(cardEntry, r.put, "buy")),
+  ));
+  return idx >= 0 ? idx : 0;
+}
+
 function drawChoice() {
   const cards = state.data?.cards ?? [];
   $("cards").replaceChildren(...cards.map((card, at) => tab(card.sums.title, at === state.card, () => {
     state.card = at;
-    state.expiry = 0;
+    state.expiry = bestOpenExpiry(cards[at]);
+    state.expiryPicked = false;
     state.legs = [];
     draw();
   })));
@@ -168,6 +179,7 @@ function drawChoice() {
     `${made.name.charAt(0).toUpperCase()}${made.name.slice(1)} · ${utc(made.settles_on).slice(0, 10)}`,
     at === state.expiry, () => {
       state.expiry = at;
+      state.expiryPicked = true;
       state.legs = [];
       draw();
     })));
@@ -691,6 +703,9 @@ async function readChain() {
     } catch { /* what was held stays shown until the next reading */ }
   } else if (!state.live) {
     state.stakes = [];
+  }
+  if (state.live && !state.expiryPicked && entry()) {
+    state.expiry = bestOpenExpiry(entry());
   }
   draw();
 }

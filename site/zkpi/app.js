@@ -638,7 +638,7 @@ function accountSummary() {
     accountPositions: state.accountPositions,
     liveOptions: state.liveOptions,
     liveContracts: state.live?.contracts ?? [],
-    publicMarketCount: state.day1?.markets?.length ?? 9,
+    publicMarketCount: state.marks?.length || 10,
   });
 }
 

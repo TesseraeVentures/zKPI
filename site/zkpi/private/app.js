@@ -504,7 +504,7 @@ async function boot() {
       freeShielded: `${ringState.shieldedUsdc} test USDC`,
       lockedMargin: `${ringState.lockedMargin} test USDC`,
       unrealisedPnl: `${ringState.unrealisedPnl} test USDC`,
-      publicOi: "9 collared markets",
+      publicOi: `${ringState.livePerpRows.length || 10} collared markets`,
     }),
     onStateChange: () => renderSealedMetrics(),
   });
