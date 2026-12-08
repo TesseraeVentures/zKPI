@@ -188,11 +188,12 @@ export function mountShell({
   rootPrefix = "",
   activeNav = "",
   showSummaryTiles = false,
+  alwaysShowTiles = false,
   getSummary = () => ({
     freeShielded: "0.00 test USDC",
     lockedMargin: "0.00 test USDC",
     unrealisedPnl: "0.00 test USDC",
-    publicOi: "9 markets",
+    publicOi: "10 markets",
   }),
   getAlertState = () => ({ positions: [], contracts: [], freeShieldedUsdc: 0 }),
   onStateChange = null,
@@ -203,6 +204,8 @@ export function mountShell({
   let currentMode = getStoredMode();
   let alertsOpen = false;
   let walletOpen = false;
+  let privacyTipOpen = false;
+  let bannerDismissed = false;
   let browserAddress = null;
   let walletState = {
     mode: WALLET_MODE_BROWSER,
@@ -223,17 +226,49 @@ export function mountShell({
       if (ev.key === "Escape" && navMore.open) navMore.open = false;
     });
     navMore.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => { navMore.open = false; });
+      link.addEventListener("click", () => {
+        navMore.open = false;
+        try { localStorage.setItem("zkpi_onboarded", "true"); } catch { /* ignore */ }
+      });
     });
   }
 
   const statusHost = document.querySelector("header.top .status");
   const controls = el("div", { class: "shell-controls" });
 
-  const viewGroup = el("div", { class: "seg-group", role: "group", "aria-label": "Privacy view" });
+  const viewGroup = el("div", {
+    class: "seg-group",
+    role: "group",
+    "aria-label": "Privacy view",
+    title: "See what an outside observer sees on-chain when you shield a hedge with Helius Privacy Rings",
+  });
   const btnYou = el("button", { type: "button", class: "seg-btn mono", text: "You see" });
-  const btnOthers = el("button", { type: "button", class: "seg-btn mono", text: "Others see" });
-  viewGroup.append(btnYou, btnOthers);
+  const btnOthers = el("button", {
+    type: "button",
+    class: "seg-btn mono",
+    text: "Others see",
+    title: "See what an outside observer sees on-chain when you shield a hedge with Helius Privacy Rings",
+  });
+  const btnPrivacyTip = el("button", {
+    type: "button",
+    class: "seg-btn mono privacy-tip-btn",
+    "aria-expanded": "false",
+    "aria-label": "Explain You see and Others see privacy preview",
+    title: "See what an outside observer sees on-chain when you shield a hedge with Helius Privacy Rings",
+    text: "?",
+  });
+  viewGroup.append(btnYou, btnOthers, btnPrivacyTip);
+  const privacyPopover = el(
+    "div",
+    { class: "panel privacy-popover", hidden: true, role: "region", "aria-label": "Privacy Ring preview guide" },
+    el("span", { class: "lbl", text: "HELIUS PRIVACY RINGS" }),
+    el("p", {
+      class: "small",
+      text: "See what an outside observer sees on-chain when you shield a hedge with Helius Privacy Rings. Market prices stay public; your size, collateral, and identity seal behind BN254 Groth16 proofs.",
+    }),
+  );
+  const privacyTryBtn = el("button", { type: "button", class: "cta privacy-try-btn", text: "Preview Others see" });
+  privacyPopover.append(privacyTryBtn);
 
   const modeGroup = el("div", { class: "seg-group", role: "group", "aria-label": "Interface mode" });
   const btnSimple = el("button", { type: "button", class: "seg-btn mono", text: "Simple" });
@@ -260,7 +295,7 @@ export function mountShell({
   controls.append(viewGroup, modeGroup, alertsBtn, walletBtn);
   if (statusHost) {
     statusHost.prepend(controls);
-    statusHost.append(alertsPopover, walletPopover);
+    statusHost.append(privacyPopover, alertsPopover, walletPopover);
   }
 
   let tilesHost = null;
@@ -272,9 +307,69 @@ export function mountShell({
     }
   }
 
+  function hasNonZeroFigure(text) {
+    const num = Number.parseFloat(String(text || "0").replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(num) && Math.abs(num) > 0;
+  }
+
   function renderTiles() {
     if (!tilesHost) return;
     const s = getSummary();
+    const isConnected = walletState.mode === WALLET_MODE_EXTERNAL
+      || hasNonZeroFigure(s.freeShielded)
+      || hasNonZeroFigure(s.lockedMargin)
+      || hasNonZeroFigure(s.unrealisedPnl);
+    if (!alwaysShowTiles && !isConnected) {
+      if (bannerDismissed) {
+        tilesHost.hidden = true;
+        tilesHost.replaceChildren();
+        return;
+      }
+      tilesHost.hidden = false;
+      tilesHost.className = "devnet-connect-wrap";
+      tilesHost.replaceChildren(
+        el(
+          "div",
+          { class: "panel devnet-connect-banner", role: "status" },
+          el("span", {
+            class: "small devnet-connect-text",
+            text: "Devnet Live: Connect wallet to mint test USDC & test shielded hedges via Helius Privacy Rings.",
+          }),
+          el(
+            "div",
+            { class: "devnet-connect-actions" },
+            el("button", {
+              type: "button",
+              class: "cta devnet-connect-btn",
+              text: "Connect Wallet",
+              onclick: () => {
+                walletOpen = true;
+                alertsOpen = false;
+                privacyTipOpen = false;
+                alertsPopover.hidden = true;
+                privacyPopover.hidden = true;
+                renderWallet();
+                walletPopover.hidden = false;
+                walletBtn.setAttribute("aria-expanded", "true");
+              },
+            }),
+            el("button", {
+              type: "button",
+              class: "mini",
+              "aria-label": "Dismiss devnet banner",
+              text: "×",
+              onclick: () => {
+                bannerDismissed = true;
+                renderTiles();
+              },
+            }),
+          ),
+        ),
+      );
+      return;
+    }
+    tilesHost.hidden = false;
+    tilesHost.className = "summary-tiles";
     const tiles = [
       { label: "Free shielded balance", value: s.freeShielded, privacy: "sealed", width: "md" },
       { label: "Locked margin & collateral", value: s.lockedMargin, privacy: "sealed", width: "md" },
@@ -413,6 +508,7 @@ export function mountShell({
                         };
                       } else {
                         const res = await connectExternalProvider(entry);
+                        try { localStorage.setItem("zkpi_onboarded", "true"); } catch { /* ignore */ }
                         walletState = {
                           ...res,
                           statusNote: `Connected ${entry.name} (${shortAddress(res.address)}).`,
@@ -421,6 +517,7 @@ export function mountShell({
                     } catch (err) {
                       walletState.statusNote = err?.message || `Could not connect ${entry.name}.`;
                     }
+                    renderTiles();
                     renderWallet();
                     window.dispatchEvent(new CustomEvent("zkpi:wallet", { detail: activeWalletSnapshot() }));
                   },
@@ -445,6 +542,7 @@ export function mountShell({
     btnYou.setAttribute("aria-pressed", String(currentView === VIEW_OWNER));
     btnOthers.classList.toggle("is-on", currentView === VIEW_OBSERVER);
     btnOthers.setAttribute("aria-pressed", String(currentView === VIEW_OBSERVER));
+    privacyTryBtn.textContent = currentView === VIEW_OBSERVER ? "Switch back to You see" : "Preview Others see";
     btnSimple.classList.toggle("is-on", currentMode === MODE_SIMPLE);
     btnSimple.setAttribute("aria-pressed", String(currentMode === MODE_SIMPLE));
     btnPro.classList.toggle("is-on", currentMode === MODE_PRO);
@@ -466,6 +564,27 @@ export function mountShell({
     try { sessionStorage.setItem(VIEW_KEY, currentView); } catch { /* ignore */ }
     sync();
   });
+  btnPrivacyTip.addEventListener("click", () => {
+    privacyTipOpen = !privacyTipOpen;
+    if (privacyTipOpen) {
+      alertsOpen = false;
+      walletOpen = false;
+      alertsPopover.hidden = true;
+      walletPopover.hidden = true;
+      alertsBtn.setAttribute("aria-expanded", "false");
+      walletBtn.setAttribute("aria-expanded", "false");
+    }
+    privacyPopover.hidden = !privacyTipOpen;
+    btnPrivacyTip.setAttribute("aria-expanded", String(privacyTipOpen));
+  });
+  privacyTryBtn.addEventListener("click", () => {
+    currentView = currentView === VIEW_OBSERVER ? VIEW_OWNER : VIEW_OBSERVER;
+    try { sessionStorage.setItem(VIEW_KEY, currentView); } catch { /* ignore */ }
+    privacyTipOpen = false;
+    privacyPopover.hidden = true;
+    btnPrivacyTip.setAttribute("aria-expanded", "false");
+    sync();
+  });
   btnSimple.addEventListener("click", () => {
     currentMode = MODE_SIMPLE;
     try { localStorage.setItem(MODE_KEY, currentMode); } catch { /* ignore */ }
@@ -478,26 +597,37 @@ export function mountShell({
   });
   alertsBtn.addEventListener("click", () => {
     alertsOpen = !alertsOpen;
-    if (alertsOpen && walletOpen) {
+    if (alertsOpen) {
       walletOpen = false;
+      privacyTipOpen = false;
       walletPopover.hidden = true;
+      privacyPopover.hidden = true;
       walletBtn.setAttribute("aria-expanded", "false");
+      btnPrivacyTip.setAttribute("aria-expanded", "false");
     }
     alertsPopover.hidden = !alertsOpen;
     alertsBtn.setAttribute("aria-expanded", String(alertsOpen));
   });
   walletBtn.addEventListener("click", () => {
     walletOpen = !walletOpen;
-    if (walletOpen && alertsOpen) {
+    if (walletOpen) {
       alertsOpen = false;
+      privacyTipOpen = false;
       alertsPopover.hidden = true;
+      privacyPopover.hidden = true;
       alertsBtn.setAttribute("aria-expanded", "false");
+      btnPrivacyTip.setAttribute("aria-expanded", "false");
+      renderWallet();
     }
-    if (walletOpen) renderWallet();
     walletPopover.hidden = !walletOpen;
     walletBtn.setAttribute("aria-expanded", String(walletOpen));
   });
   document.addEventListener("click", (ev) => {
+    if (privacyTipOpen && !privacyPopover.contains(ev.target) && !btnPrivacyTip.contains(ev.target)) {
+      privacyTipOpen = false;
+      privacyPopover.hidden = true;
+      btnPrivacyTip.setAttribute("aria-expanded", "false");
+    }
     if (alertsOpen && !alertsPopover.contains(ev.target) && !alertsBtn.contains(ev.target)) {
       alertsOpen = false;
       alertsPopover.hidden = true;
@@ -511,6 +641,11 @@ export function mountShell({
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") {
+      if (privacyTipOpen) {
+        privacyTipOpen = false;
+        privacyPopover.hidden = true;
+        btnPrivacyTip.setAttribute("aria-expanded", "false");
+      }
       if (alertsOpen) {
         alertsOpen = false;
         alertsPopover.hidden = true;

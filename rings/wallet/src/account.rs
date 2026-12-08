@@ -24,8 +24,8 @@ use whether_perps_ring_sdk::{self as sdk, rules};
 use crate::{
     error::{Code, Error, Result},
     requests::{
-        list_of, list_wire, AccountWire, Answer, Body, Built, HeldWire, Parts, Request, Seen, SettlementWire, Told,
-        Watch, Watched,
+        list_of, list_wire, AccountWire, Answer, Body, Built, ContractHeldWire, ContractQuoteWire, HeldWire, Parts,
+        Request, Seen, SettlementWire, Told, Watch, Watched,
     },
     terms::{Instance, Quoted, Side},
     wire::{hex_of, pool, MemberWire, NoteWire},
@@ -155,6 +155,42 @@ pub struct Position {
     pub settlement: Option<Settlement>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ContractState {
+    Pending,
+    Open,
+    Claiming,
+    Claimed,
+}
+
+/// A shielded `program/kpi` contract stake (binary, 3-bucket range, or collared slope option)
+/// entered from the member's Privacy Ring account note.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Contract {
+    pub id: String,
+    pub contract: String,
+    pub maker: String,
+    pub card: String,
+    pub label: String,
+    pub kind: String,
+    pub side: u8,
+    pub side_name: String,
+    pub units: u64,
+    pub cost: u64,
+    pub fee: u64,
+    pub price: i64,
+    pub hash: String,
+    pub blinding: String,
+    pub leaf: Option<u64>,
+    pub close_secret: String,
+    pub place: usize,
+    pub state: ContractState,
+    pub entered: Option<String>,
+    pub claimed: Option<String>,
+    pub payout: Option<u64>,
+}
+
 /// What the request in flight does, beyond writing the account note.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "does", rename_all = "lowercase")]
@@ -183,6 +219,13 @@ enum Doing {
     },
     /// Takes USDC out of the account: the account note it writes holds the rest.
     Withdraw,
+    EnterContract {
+        contract_id: String,
+    },
+    ClaimContract {
+        contract_id: String,
+        payout: u64,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -199,7 +242,7 @@ struct Pending {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct InFlight<'a> {
     pub id: &'a str,
-    /// `open`, `fund`, `trade`, `close`, `margin`, `claim` or `withdraw`.
+    /// `open`, `fund`, `trade`, `close`, `margin`, `claim`, `withdraw`, `entercontract` or `claimcontract`.
     pub kind: &'a str,
     pub deadline: u64,
 }
@@ -218,6 +261,8 @@ struct State {
     account: Option<AccountNote>,
     pending: Option<Pending>,
     positions: Vec<Position>,
+    #[serde(default)]
+    contracts: Vec<Contract>,
 }
 
 pub struct AccountWallet {
@@ -252,6 +297,7 @@ impl AccountWallet {
                 account: None,
                 pending: None,
                 positions: Vec::new(),
+                contracts: Vec::new(),
             },
             instance,
         })
@@ -321,6 +367,10 @@ impl AccountWallet {
 
     pub fn positions(&self) -> &[Position] {
         &self.state.positions
+    }
+
+    pub fn contracts(&self) -> &[Contract] {
+        &self.state.contracts
     }
 
     pub fn in_flight(&self) -> Option<InFlight<'_>> {
@@ -433,6 +483,19 @@ impl AccountWallet {
                 })
                 .map(|held| held.hash.clone()),
         );
+        hashes.extend(
+            self.state
+                .contracts
+                .iter()
+                .filter(|held| {
+                    held.leaf.is_none()
+                        && matches!(
+                            held.state,
+                            ContractState::Pending | ContractState::Open | ContractState::Claiming
+                        )
+                })
+                .map(|held| held.hash.clone()),
+        );
         hashes
     }
 
@@ -467,6 +530,12 @@ impl AccountWallet {
                 }
             }
             for held in self.state.positions.iter_mut().filter(|held| &held.hash == hash) {
+                if held.leaf != Some(*leaf) {
+                    held.leaf = Some(*leaf);
+                    changed = true;
+                }
+            }
+            for held in self.state.contracts.iter_mut().filter(|held| &held.hash == hash) {
                 if held.leaf != Some(*leaf) {
                     held.leaf = Some(*leaf);
                     changed = true;
@@ -523,6 +592,19 @@ impl AccountWallet {
                 }
             }
             Doing::Withdraw => {}
+            Doing::EnterContract { contract_id } => {
+                for held in self.state.contracts.iter_mut().filter(|held| held.id == contract_id) {
+                    held.state = ContractState::Open;
+                    held.entered = signature.clone();
+                }
+            }
+            Doing::ClaimContract { contract_id, payout } => {
+                for held in self.state.contracts.iter_mut().filter(|held| held.id == contract_id) {
+                    held.state = ContractState::Claimed;
+                    held.claimed = signature.clone();
+                    held.payout = Some(payout);
+                }
+            }
         }
     }
 
@@ -553,6 +635,17 @@ impl AccountWallet {
                 for held in self.state.positions.iter_mut().filter(|held| held.id == position) {
                     if held.state == PositionState::Claiming {
                         held.state = PositionState::Ended;
+                    }
+                }
+            }
+            Doing::EnterContract { contract_id } => self
+                .state
+                .contracts
+                .retain(|held| !(held.id == contract_id && held.state == ContractState::Pending)),
+            Doing::ClaimContract { contract_id, .. } => {
+                for held in self.state.contracts.iter_mut().filter(|held| held.id == contract_id) {
+                    if held.state == ContractState::Claiming {
+                        held.state = ContractState::Open;
                     }
                 }
             }
@@ -990,6 +1083,205 @@ impl AccountWallet {
         };
         let (request, built) = self.sign(body, deadline)?;
         self.fly(&built, "withdraw", deadline, &list, Doing::Withdraw)?;
+        Ok(request)
+    }
+
+    /// Enters any `program/kpi` contract (binary, 3-bucket range, or collared option) privately
+    /// from the member's shielded account note using a signed `kpi-rfq` quote JSON object.
+    pub fn enter_contract(&mut self, quote: &Value, deadline: u64) -> Result<Request> {
+        self.free()?;
+        let str_field = |key: &str| -> Result<String> {
+            quote
+                .get(key)
+                .and_then(Value::as_str)
+                .map(str::to_string)
+                .ok_or_else(|| Error::new(Code::Quote, format!("the contract quote is missing `{key}`")))
+        };
+        let u64_field = |key: &str| -> Result<u64> {
+            quote
+                .get(key)
+                .and_then(Value::as_u64)
+                .ok_or_else(|| Error::new(Code::Quote, format!("the contract quote is missing `{key}`")))
+        };
+        let contract = str_field("contract")?;
+        let maker = str_field("maker")?;
+        let quoter = str_field("quoter")?;
+        let quote_signature = str_field("quote_signature")?;
+        let side = quote
+            .get("side_number")
+            .and_then(Value::as_u64)
+            .or_else(|| quote.get("side").and_then(Value::as_u64))
+            .and_then(|v| u8::try_from(v).ok())
+            .filter(|v| *v < 3)
+            .ok_or_else(|| Error::new(Code::Quote, "the contract quote has no valid `side_number`"))?;
+        let units = u64_field("units")?;
+        let quote_units = quote.get("quote_units").and_then(Value::as_u64).unwrap_or(units);
+        let cost = quote
+            .get("pays_raw")
+            .and_then(Value::as_u64)
+            .or_else(|| quote.get("cost").and_then(Value::as_u64))
+            .ok_or_else(|| Error::new(Code::Quote, "the contract quote is missing `pays_raw`"))?;
+        let fee = quote
+            .get("fee_raw")
+            .and_then(Value::as_u64)
+            .or_else(|| quote.get("fee").and_then(Value::as_u64))
+            .ok_or_else(|| Error::new(Code::Quote, "the contract quote is missing `fee_raw`"))?;
+        let price = quote
+            .get("price_raw")
+            .and_then(Value::as_i64)
+            .or_else(|| quote.get("price").and_then(Value::as_i64))
+            .ok_or_else(|| Error::new(Code::Quote, "the contract quote is missing `price_raw`"))?;
+        let last_slot = u64_field("last_slot")?;
+        let quote_id = u64_field("quote_id")?;
+
+        let (account, list) = self.account_wire()?;
+        let place = sdk::empty_place(&list).ok_or_else(|| {
+            Error::new(
+                Code::Position,
+                format!(
+                    "your account holds {} open positions/contracts, which is the most it can",
+                    list.len()
+                ),
+            )
+        })?;
+        let close_secret = close_secret_of(&self.seed, self.state.next_secret);
+        let wire = ContractQuoteWire {
+            contract: contract.clone(),
+            maker: maker.clone(),
+            quoter,
+            side,
+            units,
+            cost,
+            fee,
+            quote_units,
+            price,
+            last_slot,
+            quote_id,
+            quote_signature,
+        };
+        let body = Body::EnterContract {
+            quote: wire,
+            account,
+            place,
+            close_key: hex::encode(sdk::close_key(&close_secret)?),
+        };
+        let (request, built) = self.sign(body, deadline)?;
+        let Parts::EnterContract { stake, .. } = &built.parts else {
+            return Err(Error::new(Code::Request, "an enter contract did not build as one"));
+        };
+        let note = built
+            .position()
+            .ok_or_else(|| Error::new(Code::Request, "an enter contract writes its contract note"))?;
+        let id = hex::encode(stake.commitment);
+        let listed = sdk::list_with(&list, place, &stake.commitment)?;
+        self.fly(
+            &built,
+            "entercontract",
+            deadline,
+            &listed,
+            Doing::EnterContract {
+                contract_id: id.clone(),
+            },
+        )?;
+        self.state.next_secret += 1;
+        let card = quote
+            .get("card")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let label = quote
+            .get("label")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let kind = quote
+            .get("kind")
+            .and_then(Value::as_str)
+            .unwrap_or("over_under")
+            .to_string();
+        let side_name = quote
+            .get("side")
+            .and_then(Value::as_str)
+            .map(str::to_string)
+            .unwrap_or_else(|| format!("side {side}"));
+        self.state.contracts.push(Contract {
+            id,
+            contract,
+            maker,
+            card,
+            label,
+            kind,
+            side,
+            side_name,
+            units,
+            cost,
+            fee,
+            price,
+            hash: hex::encode(note.hash(self.instance.tree_id).map_err(pool)?),
+            blinding: hex::encode(note.blinding),
+            leaf: None,
+            close_secret: hex::encode(close_secret),
+            place,
+            state: ContractState::Pending,
+            entered: None,
+            claimed: None,
+            payout: None,
+        });
+        Ok(request)
+    }
+
+    /// Claims a settled or timed-out `program/kpi` contract privately back into the member's
+    /// shielded account note.
+    pub fn claim_contract(&mut self, id: &str, payout: u64, refund: bool, deadline: u64) -> Result<Request> {
+        self.free()?;
+        let held = self
+            .state
+            .contracts
+            .iter()
+            .find(|c| c.id == id)
+            .cloned()
+            .ok_or_else(|| Error::new(Code::Position, "there is no such contract in this wallet"))?;
+        if held.state != ContractState::Open {
+            return Err(Error::new(Code::Position, "this contract is not open to claim"));
+        }
+        let leaf = held.leaf.ok_or_else(|| {
+            Error::new(
+                Code::Position,
+                "this contract note is not in the pool's tree yet: refresh first",
+            )
+        })?;
+        let (account, list) = self.account_wire()?;
+        let body = Body::ClaimContract {
+            account,
+            contract: ContractHeldWire {
+                contract: held.contract.clone(),
+                maker: held.maker.clone(),
+                side: held.side,
+                units: held.units,
+                cost: held.cost,
+                blinding: held.blinding.clone(),
+                leaf,
+                close_secret: held.close_secret.clone(),
+                place: held.place,
+            },
+            payout,
+            refund,
+        };
+        let (request, built) = self.sign(body, deadline)?;
+        let cleared = sdk::list_without(&list, held.place, &hex_of(&held.id, "a contract's commitment")?)?;
+        self.fly(
+            &built,
+            "claimcontract",
+            deadline,
+            &cleared,
+            Doing::ClaimContract {
+                contract_id: held.id.clone(),
+                payout,
+            },
+        )?;
+        for item in self.state.contracts.iter_mut().filter(|c| c.id == id) {
+            item.state = ContractState::Claiming;
+        }
         Ok(request)
     }
 

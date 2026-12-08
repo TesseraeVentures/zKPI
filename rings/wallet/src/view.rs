@@ -7,7 +7,7 @@
 use serde_json::{json, Value};
 
 use crate::{
-    account::{AccountWallet, Position, PositionState},
+    account::{AccountWallet, Contract, ContractState, Position, PositionState},
     error::Result,
     terms::{format_fixed, LOT_PLACES, PRICE_PLACES, USDC_PLACES},
 };
@@ -58,6 +58,44 @@ fn position(position: &Position, busy: bool) -> Value {
 pub fn positions(wallet: &AccountWallet) -> Value {
     let busy = wallet.in_flight().is_some();
     Value::Array(wallet.positions().iter().map(|held| position(held, busy)).collect())
+}
+
+fn contract_can(contract: &Contract, busy: bool) -> Vec<&'static str> {
+    if busy {
+        return Vec::new();
+    }
+    match contract.state {
+        ContractState::Open if contract.leaf.is_some() => vec!["claim"],
+        _ => Vec::new(),
+    }
+}
+
+fn contract_view(contract: &Contract, busy: bool) -> Value {
+    json!({
+        "id": contract.id,
+        "contract": contract.contract,
+        "maker": contract.maker,
+        "card": contract.card,
+        "label": contract.label,
+        "kind": contract.kind,
+        "side": contract.side,
+        "side_name": contract.side_name,
+        "units": contract.units,
+        "cost": usdc(contract.cost),
+        "fee": usdc(contract.fee),
+        "price": format_fixed(i128::from(contract.price), PRICE_PLACES),
+        "state": contract.state,
+        "can": contract_can(contract, busy),
+        "entered": contract.entered,
+        "claimed": contract.claimed,
+        "payout": contract.payout.map(usdc),
+    })
+}
+
+/// The member's shielded KPI contracts (binaries, 3-bucket ranges, and collared options).
+pub fn contracts(wallet: &AccountWallet) -> Value {
+    let busy = wallet.in_flight().is_some();
+    Value::Array(wallet.contracts().iter().map(|held| contract_view(held, busy)).collect())
 }
 
 /// The request in flight, or null: its id, its kind and when it runs out.

@@ -56,12 +56,49 @@
 <main id="view" tabindex="-1">
   <noscript><p class="noscript">This test needs JavaScript: your key is made and kept by this browser.</p></noscript>
 
-  <section class="intro">
-    <h1>Start with Solana's own figures</h1>
-    <p class="lede">Get test USDC in one step, see which devnet services are live, and jump straight to the perp, weekly contract, option chain, or strategy vault that matches your view.</p>
+  <section class="hero-banner" aria-labelledby="hero-title">
+    <p class="hero-eyebrow mono">POWERED BY HELIUS PRIVACY RINGS · LEAN 4 PROVED · DEVNET LIVE</p>
+    <h1 id="hero-title">Trade Solana activity. Not SOL beta.</h1>
+    <p class="lede hero-lede">Private markets on Solana fundamentals. Hedge protocol revenue, Jito MEV tips, and network fees without broadcasting your position on-chain or causing token FUD.</p>
+    <div class="hero-ctas">
+      <a id="explore-markets" class="cta hero-cta-primary" href="../?markets=1">Explore All 9 Markets -&gt;</a>
+      <button id="try-hedge" class="ghost-button hero-cta-secondary" type="button">Try a Shielded Hedge (Devnet)</button>
+    </div>
     <p id="epoch-line" class="small mono"></p>
   </section>
 
+  <section id="value-props" class="value-grid" aria-label="Why Whether zKPI">
+    <article class="panel value-card">
+      <span class="lbl">ACTIVITY VS. BETA</span>
+      <h3>Pure Activity, Zero SOL Beta</h3>
+      <p class="small">Network usage surging while SOL chops? Go long or short Jito MEV tips, fee burn, or staking returns directly, isolated from token price swings.</p>
+    </article>
+    <article class="panel value-card">
+      <span class="lbl">HELIUS PRIVACY RINGS</span>
+      <h3>Hedge Without Token FUD</h3>
+      <p class="small">Protocol treasuries, validators, and desks shield hedge sizes and wallet identities on-chain. Market prices stay public; your position stays invisible.</p>
+    </article>
+    <article class="panel value-card">
+      <span class="lbl">ZERO EXTERNAL ORACLES</span>
+      <h3>Capped Risk, Verifiable L1 Math</h3>
+      <p class="small">Collared perpetuals and weekly binaries settle directly from Solana L1 state, with bounded floor/cap risk and zero surprise liquidation wicks.</p>
+    </article>
+  </section>
+
+  <section id="flagship" aria-labelledby="flagship-title">
+    <div class="section-head">
+      <h2 id="flagship-title">Flagship Fundamental Markets</h2>
+      <a id="view-all-markets" class="small mono" href="../?markets=1">View all 9 markets -&gt;</a>
+    </div>
+    <div id="flagship-markets" class="flagship-grid" aria-live="polite"></div>
+  </section>
+
+  <details class="panel start-tools-drawer">
+    <summary class="start-tools-summary">
+      <span>Devnet wallet setup, 5-goal hedge sizer, and venue status</span>
+      <span class="small mono">Expand tools</span>
+    </summary>
+    <div class="start-tools-body">
   <section id="setup" aria-labelledby="setup-title">
     <div class="section-head">
       <h2 id="setup-title">Ready to trade</h2>
@@ -148,7 +185,26 @@
     </div>
     <div id="goal-list" class="goal-grid" aria-live="polite"></div>
   </section>
+    </div>
+  </details>
 </main>
+
+<dialog id="hedge-preview" class="sheet" aria-labelledby="hedge-preview-title">
+  <div class="sheet-head">
+    <span class="lbl">HELIUS PRIVACY RINGS · GUIDED PREVIEW</span>
+    <h2 id="hedge-preview-title">Try a Shielded Hedge on JITO-TIP</h2>
+    <p class="small">Toggle between what your browser sees and what any outside observer sees on Solana devnet when you open a 5-lot shielded short hedge.</p>
+  </div>
+  <div class="hedge-toggle-row" role="group" aria-label="Preview perspective">
+    <button id="hedge-view-you" class="plan-tab is-active mono" type="button" aria-pressed="true">You see</button>
+    <button id="hedge-view-others" class="plan-tab mono" type="button" aria-pressed="false">Others see (on-chain)</button>
+  </div>
+  <dl id="hedge-preview-rows" class="hedge-preview-rows"></dl>
+  <div class="setup-actions">
+    <a id="hedge-go" class="cta" href="../perps/#JITO-MEV-PERP/7E/sell">Open Shielded JITO-TIP Terminal -&gt;</a>
+    <button id="hedge-close" class="ghost-button" type="button">Close</button>
+  </div>
+</dialog>
 
 <div class="notice">A test on Solana devnet. The tokens are test tokens and are worth nothing. Nothing here is an offer. Positions opened are private by default through the Privacy Ring on devnet.</div>
 <footer class="foot">

@@ -3,18 +3,22 @@
 import {
   CHECKLIST_STEPS, PLAN_GOALS, faucetLabel, goalCards, openWallet, shown, sizeGoalPlan, venueRows,
 } from "./model.js";
-import { mountShell } from "../shell.js";
+import { VIEW_OBSERVER, VIEW_OWNER, createValueNode, mountShell } from "../shell.js";
+import { historyLine } from "../model.js";
 
 const $ = (id) => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
 
 const state = {
   data: null,
+  day1: null,
   perps: null,
   contracts: null,
   vaults: null,
   wallet: null,
   balance: null,
   busy: false,
+  hedgeView: VIEW_OWNER,
   goalId: PLAN_GOALS[0].id,
   planInputs: { solStaked: 5000, months: 6, dailyFees: 10000, protocol: "SOL-BURN", depositUsdc: 25000, exposureUsdc: 100000 },
   checklistHidden: false,
@@ -88,7 +92,111 @@ const keys = {
   set(pair) { return this.run("readwrite", (store) => store.put(pair, "wallet")); },
 };
 
+function svgEl(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined && v !== false) node.setAttribute(k, String(v));
+  }
+  for (const c of children) if (c) node.append(c);
+  return node;
+}
+
+function fmtFlagshipVal(raw, unit) {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return "-";
+  if (String(unit).includes("percent")) return n.toFixed(2);
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function drawFlagship() {
+  const host = $("flagship-markets");
+  const baseMarkets = state.data?.markets ?? [];
+  const byId = new Map(baseMarkets.map((m) => [m.card.id, m]));
+  const specs = [
+    { id: "JITO-MEV-PERP", ticker: "JITO-TIP", title: "Jito MEV Tips" },
+    { id: "SOL-REV-PERP", ticker: "SOL-REV-PERP", title: "Solana Fee Burn" },
+    { id: "SOL-APY-PERP", ticker: "SOL-APY-PERP", title: "Solana Staking Return" },
+  ];
+  const cards = specs.map((spec) => {
+    const m = byId.get(spec.id);
+    if (!m) return null;
+    const unit = m.card.unit;
+    const floor = Number(m.collar?.floor ?? 0);
+    const cap = Number(m.collar?.cap ?? 1);
+    const idx = Number(m.index ?? 0);
+    const pct = cap > floor ? Math.max(2, Math.min(98, ((idx - floor) / (cap - floor)) * 100)) : 50;
+    const line = historyLine(m.history ?? [], 260, 48);
+    const sparkSvg = line.path
+      ? svgEl("svg", { class: "flagship-spark", viewBox: "0 0 260 48", role: "img", "aria-label": `${spec.title} 7-epoch history` },
+        svgEl("path", { class: "flagship-spark-line", d: line.path }))
+      : null;
+    const collarSvg = svgEl(
+      "svg",
+      { class: "flagship-collar-svg", viewBox: "0 0 100 12", role: "img", "aria-label": `Collar floor ${floor} to cap ${cap}` },
+      svgEl("line", { class: "flagship-collar-track", x1: 2, y1: 6, x2: 98, y2: 6 }),
+      svgEl("circle", { class: "flagship-collar-dot", cx: pct.toFixed(1), cy: 6, r: 4 }),
+    );
+    const inputHash = (m.inputs?.[0]?.sha256 || "on-chain").slice(0, 12);
+    return el(
+      "article",
+      { class: "panel flagship-card" },
+      el("div", { class: "flagship-head" },
+        el("h3", { text: spec.title }),
+        el("span", { class: "ticker mono", text: spec.ticker })),
+      el("div", { class: "flagship-metric" },
+        el("span", { class: "flagship-value mono", text: fmtFlagshipVal(m.index, unit) }),
+        el("span", { class: "flagship-unit", text: unit })),
+      sparkSvg,
+      collarSvg,
+      el("div", { class: "flagship-collar-ends mono" },
+        el("span", { text: `Floor ${fmtFlagshipVal(floor, unit)}` }),
+        el("span", { text: `Cap ${fmtFlagshipVal(cap, unit)}` })),
+      el("div", { class: "flagship-actions" },
+        el("a", { class: "cta", href: `../perps/#${spec.id}/7E/buy`, text: "Long Activity" }),
+        el("a", { class: "ghost-button", href: `../perps/#${spec.id}/7E/sell`, text: "Hedge (Shielded)" })),
+      el("details", { class: "l1-proof" },
+        el("summary", { class: "mono" },
+          el("span", { text: "Inspect L1 Proof" }),
+          el("span", { text: "v" })),
+        el("div", { class: "l1-proof-body" },
+          el("dl", { class: "facts" },
+            el("dt", { text: "Newest observation" }),
+            el("dd", { class: "mono", text: m.observation === null ? "pending" : `${fmtFlagshipVal(m.observation, unit)} (epoch ${m.observed_epoch})` }),
+            el("dt", { text: "Average before collar" }),
+            el("dd", { class: "mono", text: fmtFlagshipVal(m.average, unit) }),
+            el("dt", { text: "Inputs hash" }),
+            el("dd", { class: "mono", text: inputHash })),
+          el("code", { class: "small mono", text: `python -m zkpi replay --market ${spec.ticker}` }))),
+    );
+  }).filter(Boolean);
+  host.replaceChildren(...cards);
+}
+
+function drawHedgePreview() {
+  const view = state.hedgeView;
+  $("hedge-view-you").classList.toggle("is-active", view === VIEW_OWNER);
+  $("hedge-view-you").setAttribute("aria-pressed", String(view === VIEW_OWNER));
+  $("hedge-view-others").classList.toggle("is-active", view === VIEW_OBSERVER);
+  $("hedge-view-others").setAttribute("aria-pressed", String(view === VIEW_OBSERVER));
+  const jito = (state.data?.markets ?? []).find((m) => m.card.id === "JITO-MEV-PERP");
+  const markText = jito ? `${fmtFlagshipVal(jito.index, jito.card.unit)} SOL / epoch` : "1,400.00 SOL / epoch";
+  const rows = [
+    { label: "Market & public mark", value: `JITO-TIP · ${markText}`, privacy: "public", width: "lg" },
+    { label: "Your hedge direction & size", value: "Short 5.000 lots", privacy: "sealed", width: "md" },
+    { label: "Shielded margin locked", value: "1,000.00 test USDC", privacy: "sealed", width: "md" },
+    { label: "Your wallet identity on-chain", value: state.wallet ? short(state.wallet.address) : "Hidden (BN254 proof)", privacy: "sealed", width: "md" },
+  ];
+  $("hedge-preview-rows").replaceChildren(...rows.map((r) => el(
+    "div",
+    { class: "hedge-preview-row" },
+    el("dt", { text: r.label }),
+    el("dd", {}, createValueNode({ value: r.value, privacy: r.privacy, width: r.width, view })),
+  )));
+}
+
 function draw() {
+  drawFlagship();
+  drawHedgePreview();
   const liveAny = Boolean(state.perps || state.contracts || state.vaults);
   const badge = $("network");
   badge.textContent = liveAny ? "DEVNET TEST" : "NOT RUNNING";
@@ -314,6 +422,26 @@ function drawPlannerControls() {
 
 async function start() {
   const shell = mountShell({ rootPrefix: "../", activeNav: "start", showSummaryTiles: false });
+  const markOnboarded = () => {
+    try { localStorage.setItem("zkpi_onboarded", "true"); } catch { /* ignore */ }
+  };
+  $("explore-markets").addEventListener("click", markOnboarded);
+  $("view-all-markets").addEventListener("click", markOnboarded);
+  $("try-hedge").addEventListener("click", () => {
+    state.hedgeView = VIEW_OWNER;
+    drawHedgePreview();
+    $("hedge-preview").showModal();
+  });
+  $("hedge-view-you").addEventListener("click", () => {
+    state.hedgeView = VIEW_OWNER;
+    drawHedgePreview();
+  });
+  $("hedge-view-others").addEventListener("click", () => {
+    state.hedgeView = VIEW_OBSERVER;
+    drawHedgePreview();
+  });
+  $("hedge-close").addEventListener("click", () => $("hedge-preview").close());
+  $("hedge-go").addEventListener("click", markOnboarded);
   window.addEventListener("zkpi:wallet", (ev) => {
     const active = ev.detail;
     if (active?.address) {

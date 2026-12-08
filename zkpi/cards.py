@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -346,7 +347,17 @@ def parse(document: Any) -> Cards:
 
 def load(path: Path | str = DEFAULT) -> Cards:
     with open(path, encoding="utf-8") as handle:
-        return parse(yaml.safe_load(handle))
+        doc = yaml.safe_load(handle)
+    extra = os.environ.get("WHETHER_ZKPI_EXTRA_LISTED", "").strip()
+    if extra and isinstance(doc, dict):
+        binary_cfg = doc.setdefault("binary", {})
+        if isinstance(binary_cfg, dict):
+            listed = list(binary_cfg.get("listed") or [])
+            for item in (part.strip() for part in extra.split(",")):
+                if item and item not in listed:
+                    listed.append(item)
+            binary_cfg["listed"] = listed
+    return parse(doc)
 
 
 def markdown(cards: Cards) -> str:

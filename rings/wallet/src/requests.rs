@@ -175,6 +175,84 @@ pub struct SettlementWire {
     pub leaf: u64,
 }
 
+/// A signed `program/kpi` RFQ quote for entering a binary, 3-bucket range, or collared option
+/// privately through the Privacy Ring.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContractQuoteWire {
+    pub contract: String,
+    pub maker: String,
+    pub quoter: String,
+    pub side: u8,
+    pub units: u64,
+    pub cost: u64,
+    pub fee: u64,
+    pub quote_units: u64,
+    pub price: i64,
+    pub last_slot: u64,
+    pub quote_id: u64,
+    /// The maker quoter's 64-byte Ed25519 signature over the canonical `KPIQUOTE` bytes, in hex.
+    pub quote_signature: String,
+}
+
+/// An open shielded `program/kpi` contract note held by the member, opened for claiming or refunding.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContractHeldWire {
+    pub contract: String,
+    pub maker: String,
+    pub side: u8,
+    pub units: u64,
+    pub cost: u64,
+    pub blinding: String,
+    pub leaf: u64,
+    pub close_secret: String,
+    pub place: usize,
+}
+
+struct OpenedContract {
+    contract: Pubkey,
+    maker: Pubkey,
+    stake: sdk::ContractStake,
+    note: SppProofInputUtxo,
+    close_secret: [u8; 32],
+}
+
+impl ContractHeldWire {
+    fn open(&self, instance: &Instance, owner: &ShieldedAddress) -> Result<OpenedContract> {
+        let contract = Pubkey::from_str(&self.contract)
+            .map_err(|_| Error::new(Code::Request, "the contract is not an address"))?;
+        let maker = Pubkey::from_str(&self.maker)
+            .map_err(|_| Error::new(Code::Request, "the contract's maker is not an address"))?;
+        if self.side >= 3 || self.units == 0 || self.cost == 0 {
+            return Err(Error::new(Code::Request, "the contract stake terms are out of range"));
+        }
+        let close_secret = hex_of(&self.close_secret, "the closing secret")?;
+        let commitment = sdk::commitment(&owner.owner_hash().map_err(pool)?, &sdk::close_key(&close_secret)?)?;
+        let stake = sdk::ContractStake {
+            contract: contract.to_bytes(),
+            maker: maker.to_bytes(),
+            side: self.side,
+            units: self.units,
+            cost: self.cost,
+            commitment,
+        };
+        let note = sdk::authority_input(
+            instance.usdc()?,
+            0,
+            hex_of(&self.blinding, "the contract note's blinding")?,
+            Some(stake.data_hash()?),
+            instance.tree_id,
+            self.leaf,
+        )?;
+        Ok(OpenedContract {
+            contract,
+            maker,
+            stake,
+            note,
+            close_secret,
+        })
+    }
+}
+
 /// What a request does, with the notes it opens.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "lowercase")]
@@ -220,6 +298,22 @@ pub enum Body {
         /// The address that is paid: its token account for the instance's mint takes the USDC.
         to: String,
     },
+    /// A `program/kpi` contract (binary, 3-bucket range, or collared slope option) entered
+    /// privately from the member's shielded account note.
+    EnterContract {
+        quote: ContractQuoteWire,
+        account: AccountWire,
+        place: usize,
+        close_key: String,
+    },
+    /// A settled or timed-out `program/kpi` contract claimed or refunded back into the member's
+    /// shielded account note.
+    ClaimContract {
+        account: AccountWire,
+        contract: ContractHeldWire,
+        payout: u64,
+        refund: bool,
+    },
 }
 
 impl Body {
@@ -232,6 +326,8 @@ impl Body {
             Body::Margin { .. } => "margin",
             Body::Claim { .. } => "claim",
             Body::Withdraw { .. } => "withdraw",
+            Body::EnterContract { .. } => "entercontract",
+            Body::ClaimContract { .. } => "claimcontract",
         }
     }
 }
@@ -309,6 +405,34 @@ pub enum Parts {
         to: Pubkey,
         token_account: Pubkey,
     },
+    EnterContract {
+        account: SppProofInputUtxo,
+        list: sdk::List,
+        place: usize,
+        contract: Pubkey,
+        maker: Pubkey,
+        quoter: Pubkey,
+        stake: sdk::ContractStake,
+        fee: u64,
+        quote_units: u64,
+        price: i64,
+        last_slot: u64,
+        quote_id: u64,
+        quote_signature: [u8; 64],
+        close_key: [u8; 32],
+    },
+    ClaimContract {
+        account: SppProofInputUtxo,
+        list: sdk::List,
+        place: usize,
+        contract_note: SppProofInputUtxo,
+        contract: Pubkey,
+        maker: Pubkey,
+        stake: sdk::ContractStake,
+        payout: u64,
+        refund: bool,
+        close_secret: [u8; 32],
+    },
 }
 
 /// A request as the pool's proof and the ring's proof take it.
@@ -324,15 +448,19 @@ impl Built {
     /// The account note the transaction writes.
     pub fn account(&self) -> &SppProofOutputUtxo {
         match self.parts {
-            Parts::Trade { .. } | Parts::Margin { .. } => &self.transaction.output_utxos[1],
+            Parts::Trade { .. } | Parts::Margin { .. } | Parts::EnterContract { .. } => {
+                &self.transaction.output_utxos[1]
+            }
             _ => &self.transaction.output_utxos[0],
         }
     }
 
-    /// The position note the transaction writes, when it writes one.
+    /// The position or contract note the transaction writes, when it writes one.
     pub fn position(&self) -> Option<&SppProofOutputUtxo> {
         match self.parts {
-            Parts::Trade { .. } | Parts::Margin { .. } => Some(&self.transaction.output_utxos[0]),
+            Parts::Trade { .. } | Parts::Margin { .. } | Parts::EnterContract { .. } => {
+                Some(&self.transaction.output_utxos[0])
+            }
             _ => None,
         }
     }
@@ -656,6 +784,118 @@ impl Body {
                         amount: *amount,
                         to: paid,
                         token_account,
+                    },
+                })
+            }
+            Body::EnterContract {
+                quote,
+                account,
+                place,
+                close_key,
+            } => {
+                let contract = Pubkey::from_str(&quote.contract)
+                    .map_err(|_| Error::new(Code::Quote, "the contract is not an address"))?;
+                let maker = Pubkey::from_str(&quote.maker)
+                    .map_err(|_| Error::new(Code::Quote, "the maker is not an address"))?;
+                let quoter = Pubkey::from_str(&quote.quoter)
+                    .map_err(|_| Error::new(Code::Quote, "the quoter is not an address"))?;
+                let quote_signature: [u8; 64] = hex_of(&quote.quote_signature, "the quote signature")?;
+                if quote.side >= 3 || quote.units == 0 || quote.cost == 0 || quote.quote_units < quote.units {
+                    return Err(Error::new(Code::Quote, "the contract quote terms are out of range"));
+                }
+                if quote.price <= 0 || quote.price >= 1_000_000 {
+                    return Err(Error::new(Code::Quote, "the quote price is out of range"));
+                }
+                let (account_note, list) = account.open(instance, owner, key)?;
+                let close_key = hex_of(close_key, "the close key")?;
+                let total_out = within(
+                    quote
+                        .cost
+                        .checked_add(quote.fee)
+                        .ok_or_else(|| Error::new(Code::Quote, "cost and fee overflow"))?,
+                    "the contract cost and fee",
+                )?;
+                let left = account
+                    .amount
+                    .checked_sub(total_out)
+                    .ok_or_else(|| short("the contract cost and fee"))?;
+                let commitment = sdk::commitment(&owner_hash, &close_key)?;
+                let stake = sdk::ContractStake {
+                    contract: contract.to_bytes(),
+                    maker: maker.to_bytes(),
+                    side: quote.side,
+                    units: quote.units,
+                    cost: quote.cost,
+                    commitment,
+                };
+                let listed = sdk::list_with(&list, *place, &commitment)?;
+                Ok(Plan {
+                    outputs: vec![
+                        sdk::authority_output(
+                            instance.venue_viewing_key()?,
+                            usdc,
+                            0,
+                            [0u8; 32],
+                            Some(stake.data_hash()?),
+                        )?,
+                        sdk::account_output(usdc, left, *owner, sdk::list_hash(&listed)?)?,
+                    ],
+                    inputs: vec![account_note.clone()],
+                    readers: vec![Reader::Venue, Reader::Member],
+                    crossing: crossing(instance, false, total_out)?,
+                    parts: Parts::EnterContract {
+                        account: account_note,
+                        list,
+                        place: *place,
+                        contract,
+                        maker,
+                        quoter,
+                        stake,
+                        fee: quote.fee,
+                        quote_units: quote.quote_units,
+                        price: quote.price,
+                        last_slot: quote.last_slot,
+                        quote_id: quote.quote_id,
+                        quote_signature,
+                        close_key,
+                    },
+                })
+            }
+            Body::ClaimContract {
+                account,
+                contract,
+                payout,
+                refund,
+            } => {
+                let (account_note, list) = account.open(instance, owner, key)?;
+                let opened = contract.open(instance, owner)?;
+                let total = within(
+                    account
+                        .amount
+                        .checked_add(within(*payout, "the contract payout")?)
+                        .ok_or_else(|| Error::new(Code::Request, "the account balance overflows"))?,
+                    "the account's balance",
+                )?;
+                let cleared = sdk::list_without(&list, contract.place, &opened.stake.commitment)?;
+                Ok(Plan {
+                    outputs: vec![
+                        sdk::account_output(usdc, total, *owner, sdk::list_hash(&cleared)?)?,
+                        sdk::compact(),
+                    ],
+                    inputs: vec![account_note.clone(), opened.note.clone()],
+                    readers: vec![Reader::Member],
+                    crossing: crossing(instance, true, *payout)?,
+                    parts: Parts::ClaimContract {
+                        account: account_note,
+                        list,
+                        place: contract.place,
+                        contract_note: opened.note,
+                        contract: opened.contract,
+                        maker: opened.maker,
+                        stake: opened.stake,
+                        payout: *payout,
+                        refund: *refund,
+                        close_secret: opened.close_secret,
                     },
                 })
             }

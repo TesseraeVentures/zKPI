@@ -528,7 +528,8 @@ def test_a_chain_whose_strike_epoch_is_not_observed_has_no_strikes_and_no_contra
     assert bare["option_chains"] == [] and bare["options"] == []
 
 
-def test_the_command_says_each_chain_and_writes_the_report(tmp_path, capsys):
+def test_the_command_says_each_chain_and_writes_the_report(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(chain.time, "time", lambda: NOW)
     reports = tmp_path / "reports"
     reports.mkdir()
     (reports / "index.json").write_bytes((FIXTURES / "index.json").read_bytes())

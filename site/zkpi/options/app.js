@@ -33,6 +33,10 @@ const state = {
   balance: null,    // the visitor's test USDC, in its smallest unit, or null if not known
   stakes: [],
   wallet: null,
+  ringWallet: null,
+  ringAuthority: null,
+  ringFunds: null,
+  ringContracts: [],
   card: 0,          // which card of options is shown, and which of its expiries
   expiry: 0,
   legs: [],         // the ticket: two legs at most
@@ -338,21 +342,102 @@ function drawFigures() {
   if (figures) drawChart();
   else $("chart-wrap").hidden = true;
   const go = $("request");
-  go.disabled = state.quote.stage !== "idle" || !state.wallet || !figures;
+  go.disabled = state.quote.stage !== "idle" || (!state.wallet && !ringActive()) || !figures;
   if (state.quote.stage === "requesting") go.textContent = "Requesting quote…";
-  else if (!state.wallet) go.textContent = "This browser keeps no key";
+  else if (!state.wallet && !ringActive()) go.textContent = "This browser keeps no key";
   else if (state.legs.length === 0) go.textContent = "Pick a price";
+  else if (ringActive()) go.textContent = state.legs.length === MOST_LEGS ? "Request private quote for both legs" : "Request private quote";
   else go.textContent = state.legs.length === MOST_LEGS ? "Request quote for both legs" : "Request quote";
+}
+
+function ringActive() {
+  return Boolean(state.ringWallet && state.ringAuthority);
+}
+
+function ringBalanceMicros() {
+  const raw = Number(state.ringFunds?.balance ?? 0);
+  return Number.isFinite(raw) ? BigInt(Math.round(raw * 1_000_000)) : 0n;
+}
+
+async function initRing() {
+  try {
+    const [hResp, kResp] = await Promise.all([
+      fetch(new URL("/ring/api/health", location.origin), { cache: "no-store" }),
+      fetch(new URL("/ring/api/kpi/info", location.origin), { cache: "no-store" }),
+    ]);
+    if (!hResp.ok || !kResp.ok) return;
+    const kpiInfo = await kResp.json();
+    if (!kpiInfo?.linked || !kpiInfo?.ring_authority_pda) return;
+    const mod = await import("/ring/wallet/ring-wallet.js");
+    const ring = mod.RingWallet
+      ? await mod.RingWallet.open({ base: "/ring" })
+      : await mod.openRingWallet("/ring");
+    try { await ring.refresh(); } catch { /* initial tree sync */ }
+    state.ringWallet = ring;
+    state.ringAuthority = kpiInfo.ring_authority_pda;
+    state.ringFunds = ring.funds();
+    state.ringContracts = typeof ring.contracts === "function" ? ring.contracts() : [];
+  } catch {
+    state.ringWallet = null;
+    state.ringAuthority = null;
+  }
+}
+
+async function claimPrivateOption(held, live) {
+  if (!state.ringWallet) return;
+  try {
+    const isRefund = live?.state === "timed_out";
+    let payout = "0.000000";
+    if (isRefund) {
+      payout = held.cost;
+    } else if (live?.outcome !== null && live?.outcome !== undefined && Array.isArray(live.levels) && live.levels.length === 2) {
+      const low = BigInt(Math.round(Number(live.levels[0]) * 1_000_000));
+      const high = BigInt(Math.round(Number(live.levels[1]) * 1_000_000));
+      const val = BigInt(Math.round(Number(live.outcome) * 1_000_000));
+      const span = high - low;
+      const units = BigInt(held.units);
+      let raw = 0n;
+      if (span > 0n) {
+        const hi = val <= low ? 0n : val >= high ? units * 1_000_000n : (units * 1_000_000n * (val - low)) / span;
+        raw = held.side === 1 ? hi : (units * 1_000_000n - hi);
+      }
+      payout = (Number(raw) / 1_000_000).toFixed(6);
+    }
+    toast("Proving private claim through the Privacy Ring…");
+    await state.ringWallet.refresh();
+    await state.ringWallet.claimContract(held.id, payout, isRefund);
+    await state.ringWallet.refresh();
+    state.ringFunds = state.ringWallet.funds();
+    state.ringContracts = state.ringWallet.contracts();
+    toast(`Claimed ${payout} test USDC privately into your shielded account note.`);
+    await Promise.all([readChain(), readBalance()]);
+  } catch (err) {
+    toast(err?.message || "Private claim did not complete.", 10);
+  }
 }
 
 function drawStakes() {
   const held = state.stakes.filter((stake) => stake.kind === "slope");
   const rows = new Map((state.live?.options ?? []).map((row) => [row.contract, row]));
-  $("stakes-wrap").hidden = held.length === 0;
-  $("stakes").replaceChildren(...held.map((stake) => {
+  const items = [];
+  for (const contract of state.ringContracts.filter((c) => c.state !== "claimed" && c.kind === "slope")) {
+    const row = rows.get(contract.contract);
+    const label = contract.label || contract.card || short(contract.contract);
+    const settled = row && (row.state === "settled" || row.state === "timed_out");
+    items.push(el("li", {},
+      el("span", { text: `[Privacy Ring · ${contract.state}] ${label}: ${contract.units} ${contract.side_name} @ ${contract.price} (cost ${contract.cost} test USDC)` }),
+      settled && contract.can?.includes("claim")
+        ? el("button", {
+          type: "button",
+          class: "mini",
+          text: row.state === "timed_out" ? "Refund privately" : "Claim privately",
+          onclick: () => claimPrivateOption(contract, row),
+        })
+        : null));
+  }
+  for (const stake of held) {
     const row = rows.get(stake.contract);
     const where = row ? `${row.card ? `${row.card}, epochs` : "Epochs"} ${row.first_epoch} to ${row.last_epoch}: ` : "";
-    // with the strike as a mean an epoch where the option's window and index are known
     const of = state.data?.cards?.find((card) => card.card.id === row?.card)?.sums.unit;
     let said;
     try {
@@ -360,8 +445,10 @@ function drawStakes() {
     } catch {
       said = stakeLine(stake);
     }
-    return el("li", { text: `${where}${said}` });
-  }));
+    items.push(el("li", { text: `${where}${said}` }));
+  }
+  $("stakes-wrap").hidden = items.length === 0;
+  $("stakes").replaceChildren(...items);
 }
 
 function drawCards() {
@@ -406,7 +493,9 @@ function draw() {
   drawTicket();
   drawStakes();
   const network = $("network");
-  network.textContent = state.live ? String(state.live.network).toUpperCase() : "NOT RUNNING";
+  network.textContent = state.live
+    ? (ringActive() ? `${String(state.live.network).toUpperCase()} · RING` : String(state.live.network).toUpperCase())
+    : "NOT RUNNING";
   network.classList.toggle("off", !state.live);
   network.classList.toggle("on", Boolean(state.live));
 }
@@ -451,21 +540,26 @@ async function request() {
   const figures = ticket(legs, state.live.fee_bps);
   // the cost at the prices shown, against what the address holds, before anything is asked
   const cost = figures.pays + (figures.fee ?? 0n);
-  if (state.balance !== null && cost > state.balance) {
-    return say(`This needs about ${shown(cost, 2)} test USDC and your address holds ${shown(state.balance, 2)}. Reduce the size, or get test USDC on the perps page.`);
+  const useRing = ringActive();
+  const avail = useRing ? ringBalanceMicros() : state.balance;
+  if (avail !== null && cost > avail) {
+    return say(useRing
+      ? `This needs about ${shown(cost, 2)} shielded test USDC and your Privacy Ring account holds ${shown(avail, 2)}. Click Get test USDC above to shield 500 test USDC first.`
+      : `This needs about ${shown(cost, 2)} test USDC and your address holds ${shown(avail, 2)}. Reduce the size, or get test USDC on the perps page.`);
   }
   note.textContent = "";
   setStage("requesting");
   try {
     const wanted = legs.map((leg) => ({ contract: leg.contract, side: leg.side, units: leg.units }));
+    const takerAddress = useRing ? state.ringAuthority : state.wallet.address;
     const answer = await ask("api/quote", { body: legs.length === 1
-      ? { taker: state.wallet.address, ...wanted[0] }
-      : { taker: state.wallet.address, legs: wanted } });
+      ? { taker: takerAddress, ring: useRing, ...wanted[0] }
+      : { taker: takerAddress, ring: useRing, legs: wanted } });
     const answers = legs.length === 1 ? [answer] : answer.legs;
     const messages = answers.map((row) => fromBase64(row.message));
     // the page reads what the service made before the key is asked for anything
     const checked = checkLegs(messages, {
-      me: state.wallet.publicKey,
+      me: useRing ? fromBase58(state.ringAuthority) : state.wallet.publicKey,
       relayer: fromBase58(state.live.relayer),
       program: fromBase58(state.live.program),
       maker: fromBase58(state.live.maker),
@@ -474,11 +568,21 @@ async function request() {
     const summary = quoteSummary(checked, answers, legs, state.live.fee_bps, chain().epochs, unit());
     const life = Number(state.live.quote_secs) > 0 ? Number(state.live.quote_secs) : 30;
     state.quote.pending = { id: answer.id, messages, legs };
+    state.quote.pending.isPrivate = useRing;
+    state.quote.pending.privateQuotes = useRing
+      ? answers.map((row, idx) => ({
+        ...row,
+        card: entry()?.card?.id || "",
+        label: `${legs[idx].take === "buy" ? "Buy" : "Write"} ${legs[idx].option} @ ${levelText(legs[idx].strike, chain().epochs)}`,
+      }))
+      : [];
     state.quote.ends = Date.now() + life * 1000;
     $("review-lines").replaceChildren(...summary.lines.map((text) => el("li", { text })));
-    $("review-most").textContent = legs.length > 1
-      ? `${summary.most} The two legs are two transactions, sent one after the other: if the chain refuses the second, you hold the first alone.`
-      : summary.most;
+    $("review-most").textContent = useRing
+      ? `${summary.most} Private via Privacy Ring (BN254 Groth16): enters from your shielded account note with zero link to your wallet.`
+      : (legs.length > 1
+        ? `${summary.most} The two legs are two transactions, sent one after the other: if the chain refuses the second, you hold the first alone.`
+        : summary.most);
     $("review-worst").textContent = summary.worst;
     $("review-bar").max = life;
     setStage("quoted");
@@ -507,18 +611,35 @@ async function confirm() {
   state.quote.stage = "sending";
   $("review-confirm").disabled = true;
   $("review-cancel").disabled = true;
-  $("review-left").textContent = pending.legs.length > 1 ? "Sending your two entries…" : "Sending your entry…";
+  $("review-left").textContent = pending.isPrivate
+    ? (pending.legs.length > 1 ? "Proving two private entries via Privacy Ring…" : "Proving private entry via Privacy Ring…")
+    : (pending.legs.length > 1 ? "Sending your two entries…" : "Sending your entry…");
   try {
-    const signatures = [];
-    for (const bytes of pending.messages) signatures.push(base64(await state.wallet.sign(bytes)));
-    if (pending.legs.length === 1) {
-      const landed = await ask("api/enter", { body: { id: pending.id, signature: signatures[0] } });
-      toast(`Entered · slot ${landed.slot}. Transaction ${short(landed.signature)}.`);
+    if (pending.isPrivate && state.ringWallet) {
+      let lastSig = null;
+      for (let i = 0; i < pending.privateQuotes.length; i += 1) {
+        if (i > 0) await state.ringWallet.refresh();
+        const res = await state.ringWallet.enterContract(pending.privateQuotes[i]);
+        lastSig = res?.signature || res?.answer?.signature || lastSig;
+      }
+      await state.ringWallet.refresh();
+      state.ringFunds = state.ringWallet.funds();
+      state.ringContracts = state.ringWallet.contracts();
+      toast(pending.privateQuotes.length > 1
+        ? `Both option legs entered privately via Privacy Ring (BN254 Groth16).`
+        : `Entered privately via Privacy Ring (BN254 Groth16)${lastSig ? ` · ${short(lastSig)}` : ""}.`);
     } else {
-      const landed = await ask("api/enter", { body: { id: pending.id, signatures } });
-      toast(landed.refused
-        ? `Leg 1 was entered and leg ${landed.refused.leg + 1} was not: ${landed.refused.message} You hold leg 1 alone.`
-        : `Both legs entered · slot ${landed.entered.at(-1).slot}.`, 14);
+      const signatures = [];
+      for (const bytes of pending.messages) signatures.push(base64(await state.wallet.sign(bytes)));
+      if (pending.legs.length === 1) {
+        const landed = await ask("api/enter", { body: { id: pending.id, signature: signatures[0] } });
+        toast(`Entered · slot ${landed.slot}. Transaction ${short(landed.signature)}.`);
+      } else {
+        const landed = await ask("api/enter", { body: { id: pending.id, signatures } });
+        toast(landed.refused
+          ? `Leg 1 was entered and leg ${landed.refused.leg + 1} was not: ${landed.refused.message} You hold leg 1 alone.`
+          : `Both legs entered · slot ${landed.entered.at(-1).slot}.`, 14);
+      }
     }
     state.legs = [];
   } catch (refused) {
@@ -571,6 +692,15 @@ async function readChain() {
 }
 
 async function readBalance() {
+  if (ringActive()) {
+    try { await state.ringWallet.refresh(); } catch { /* keep cached ring funds */ }
+    state.ringFunds = state.ringWallet.funds();
+    state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
+    const bal = ringBalanceMicros();
+    state.balance = bal;
+    $("balance").textContent = `${shown(bal, 2)} (shielded)`;
+    return;
+  }
   if (!state.wallet) return;
   try {
     const account = await ask("perps/api/account", { query: { trader: state.wallet.address } });
@@ -584,6 +714,38 @@ async function readBalance() {
 }
 
 async function claimFaucet() {
+  if (ringActive()) {
+    const button = $("faucet");
+    button.disabled = true;
+    button.textContent = "Shielding…";
+    try {
+      await state.ringWallet.refresh();
+      let funds = state.ringWallet.funds();
+      if (!(Number(funds.waiting) > 0)) {
+        toast("Requesting 500 shielded test USDC from Privacy Ring faucet…");
+        await state.ringWallet.faucet();
+        for (let tries = 0; tries < 20; tries += 1) {
+          await new Promise((r) => setTimeout(r, 1000));
+          await state.ringWallet.refresh();
+          funds = state.ringWallet.funds();
+          if (Number(funds.waiting) > 0) break;
+        }
+      }
+      if (Number(funds.waiting) > 0) {
+        toast("Depositing into shielded Privacy Ring account note (Groth16 proof)…");
+        await state.ringWallet.deposit();
+        await state.ringWallet.refresh();
+      }
+      toast("500 shielded test USDC ready in your Privacy Ring account.");
+      await readBalance();
+    } catch (error) {
+      toast(error.message || "Privacy Ring faucet did not complete.");
+    } finally {
+      button.textContent = "Get 500 shielded test USDC";
+      button.disabled = false;
+    }
+    return;
+  }
   if (!state.wallet) return;
   const button = $("faucet");
   button.disabled = true;
@@ -629,14 +791,25 @@ async function start() {
   $("faucet").addEventListener("click", claimFaucet);
   await readData();
   draw();
-  try {
-    state.wallet = await openWallet(keys, crypto.subtle);
-    $("address").textContent = short(state.wallet.address);
-    $("address").title = `${state.wallet.address}. Your address is public.`;
+  await initRing();
+  if (ringActive()) {
+    const addr = state.ringWallet.address();
+    $("address").textContent = short(addr);
+    $("address").title = `${addr}. Privacy Ring shielded address.`;
     $("address-copy").disabled = false;
     $("faucet").disabled = false;
+    $("faucet").textContent = "Get 500 shielded test USDC";
+  }
+  try {
+    state.wallet = await openWallet(keys, crypto.subtle);
+    if (!ringActive()) {
+      $("address").textContent = short(state.wallet.address);
+      $("address").title = `${state.wallet.address}. Your address is public.`;
+      $("address-copy").disabled = false;
+      $("faucet").disabled = false;
+    }
   } catch {
-    $("address").textContent = "this browser keeps no key";
+    if (!ringActive()) $("address").textContent = "this browser keeps no key";
   }
   await Promise.all([readChain(), readBalance()]);
   setInterval(() => {

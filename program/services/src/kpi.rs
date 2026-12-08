@@ -2259,6 +2259,7 @@ impl Rfq {
                 "The house's pool cannot back this size now.",
             ));
         }
+        let ring_mode = body.get("ring").and_then(Value::as_bool).unwrap_or(false);
         let mint = Address::new_from_array(config.mint);
         let tokens = chain
             .token_accounts(&taker, &mint)
@@ -2266,7 +2267,7 @@ impl Rfq {
             .first()
             .copied()
             .ok_or_else(|| refuse(409, "tokens", "This address holds no test USDC yet."))?;
-        if together {
+        if together && !ring_mode {
             // Two legs are two transactions, and the first may land where the second does
             // not. What the taker holds is checked against both before either is prepared,
             // so that is not why the second would fail.
@@ -2307,6 +2308,8 @@ impl Rfq {
                 &taker.to_bytes(),
                 &leg.address.to_bytes(),
             );
+            let sig = self.quoter.sign_message(&bytes);
+            let sig_hex: String = sig.as_ref().iter().map(|b| format!("{b:02x}")).collect();
             let steps = [
                 signed_check(&self.quoter, &bytes),
                 self.kpi.enter(
@@ -2326,13 +2329,23 @@ impl Rfq {
             let mut row = json!({
                 "message": base64::engine::general_purpose::STANDARD.encode(message.serialize()),
                 "contract": leg.address.to_string(),
+                "maker": self.maker.to_string(),
+                "quoter": self.quoter.pubkey().to_string(),
                 "side": side_of(state, *side),
                 "side_number": side,
+                "kind": kind_of(state),
                 "units": leg.units,
+                "quote_units": leg.units,
                 "price": price_text(*price),
+                "price_raw": *price,
                 "pays": price_text(entry.taker),
+                "pays_raw": entry.taker,
                 "fee": price_text(entry.fee),
+                "fee_raw": entry.fee,
                 "wins": price_text(leg.units * PAYOUT),
+                "last_slot": last_slot,
+                "quote_id": quote.id,
+                "quote_signature": sig_hex,
             });
             if state.kind == Kind::Slope {
                 // what an option's quote says beside an over and under's: which option, its

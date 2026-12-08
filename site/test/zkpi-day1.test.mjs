@@ -64,6 +64,8 @@ test("day1-model.js, board UI, and fixtures contain no internal build-plan or th
   const boardJs = readText("../zkpi/app.js");
   assert.match(boardHtml, /id="shield-in"[^>]*>Shield balance</);
   assert.match(boardHtml, /id="shield-out"[^>]*>Unshield balance</);
-  assert.match(boardJs, /Trade privately/);
+  assert.match(boardJs, /Long Activity/);
+  assert.match(boardJs, /Hedge \(Shielded\)/);
+  assert.match(boardJs, /Inspect L1 Proof/);
   assert.doesNotMatch(boardJs, /is-lean/);
 });

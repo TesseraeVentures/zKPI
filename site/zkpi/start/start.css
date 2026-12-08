@@ -1,4 +1,210 @@
 /* The Start onboarding page: uses only Whether zKPI design-system tokens. */
+.hero-banner {
+  padding: 28px 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 78ch;
+}
+.hero-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--long);
+}
+.hero-banner h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--bright);
+}
+.hero-lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft);
+  max-width: 66ch;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.hero-cta-primary,
+.hero-cta-secondary {
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.hero-cta-secondary {
+  border-color: var(--long);
+  color: var(--long);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.value-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.value-card h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--bright);
+}
+.value-card p {
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.flagship-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.flagship-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flagship-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--bright);
+}
+.flagship-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flagship-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bright);
+  line-height: 1.05;
+}
+.flagship-unit {
+  font-size: 12px;
+  color: var(--muted);
+}
+.flagship-spark {
+  width: 100%;
+  height: 52px;
+  display: block;
+}
+.flagship-spark-line {
+  fill: none;
+  stroke: var(--long);
+  stroke-width: 1.8;
+}
+.flagship-collar-svg {
+  width: 100%;
+  height: 12px;
+  display: block;
+}
+.flagship-collar-track {
+  stroke: var(--line-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.flagship-collar-dot {
+  fill: var(--long);
+}
+.flagship-collar-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.flagship-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.flagship-actions .cta,
+.flagship-actions .ghost-button {
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+.start-tools-drawer {
+  margin-top: 16px;
+}
+.start-tools-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--bright);
+  list-style: none;
+}
+.start-tools-summary::-webkit-details-marker {
+  display: none;
+}
+.start-tools-body {
+  display: grid;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.hedge-toggle-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.hedge-preview-rows {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+}
+.hedge-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--void);
+}
+.hedge-preview-row dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hedge-preview-row dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--bright);
+}
+
+@media (max-width: 960px) {
+  .value-grid,
+  .flagship-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .setup-card { display: flex; flex-direction: column; gap: 8px; }
 .setup-card h3 { margin: 0; }

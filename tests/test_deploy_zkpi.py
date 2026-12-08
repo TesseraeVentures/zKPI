@@ -460,6 +460,7 @@ def test_nginx_serves_the_site_and_routes_the_two_services():
     locations = re.findall(r"^    location (.+?) \{", site, re.M)
     assert locations == ["~ /\\.", "~ \\.part$", "/api/", "= /perps", "= /perps/api/stream", "/perps/api/", "/vaults/api/",
                          "/ring/", "@zkpi_service_down", "/data/", "/assets/fonts/", "= /",
+                         "= /markets", "= /markets/",
                          "= /perps/", "= /options", "= /options/", "= /strategies", "= /strategies/",
                          "= /portfolio", "= /portfolio/", "= /start", "= /start/",
                          "= /protocols", "= /protocols/", "= /private", "= /private/",

@@ -101,6 +101,11 @@ impl RingWallet {
         view::positions(&self.inner).to_string()
     }
 
+    /// The member's shielded KPI contracts (binaries, 3-bucket ranges, and collared options), as JSON.
+    pub fn contracts(&self) -> String {
+        view::contracts(&self.inner).to_string()
+    }
+
     /// The request in flight, as JSON: null, or its id, kind and deadline.
     pub fn in_flight(&self) -> String {
         view::in_flight(&self.inner).to_string()
@@ -171,6 +176,33 @@ impl RingWallet {
     /// send, as text.
     pub fn claim(&mut self, id: &str, deadline: f64) -> Result<String, JsValue> {
         self.inner.claim(id, seconds(deadline)?).map(to_send).map_err(thrown)
+    }
+
+    /// Enters a `program/kpi` contract (binary, 3-bucket range, or collared option) privately
+    /// from the member's shielded account note: the request to send, as text.
+    pub fn enter_contract(&mut self, quote: &str, deadline: f64) -> Result<String, JsValue> {
+        let quote = parsed(quote, "the contract quote", Code::Quote)?;
+        self.inner
+            .enter_contract(&quote, seconds(deadline)?)
+            .map(to_send)
+            .map_err(thrown)
+    }
+
+    /// Claims or refunds a settled/timed-out `program/kpi` contract back into the shielded
+    /// account note: `payout` is a decimal string of test USDC ("0.000000" for a losing ticket).
+    pub fn claim_contract(&mut self, id: &str, payout: &str, refund: bool, deadline: f64) -> Result<String, JsValue> {
+        let payout = parse_fixed(payout, USDC_PLACES)
+            .filter(|amount| *amount >= 0)
+            .ok_or_else(|| {
+                thrown(Error::new(
+                    Code::Request,
+                    "a payout is an amount of USDC (zero or more), as a decimal string",
+                ))
+            })?;
+        self.inner
+            .claim_contract(id, payout as u64, refund, seconds(deadline)?)
+            .map(to_send)
+            .map_err(thrown)
     }
 
     /// Takes `amount`, a decimal string of test USDC, out of the account and out of the pool,

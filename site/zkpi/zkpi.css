@@ -843,3 +843,105 @@
   border-bottom: 1px solid var(--line);
   margin-top: 24px;
 }
+
+/* Conditional disconnected devnet onboarding banner */
+.devnet-connect-wrap {
+  margin-bottom: 18px;
+}
+.devnet-connect-wrap[hidden] {
+  display: none;
+}
+.devnet-connect-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+}
+.devnet-connect-text {
+  margin: 0;
+  color: var(--soft);
+}
+.devnet-connect-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.devnet-connect-btn {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* Privacy preview helper popover beside You see | Others see */
+.privacy-tip-btn {
+  padding-left: 7px;
+  padding-right: 7px;
+  color: var(--long);
+}
+.privacy-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(320px, 92vw);
+  z-index: 90;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+.privacy-popover[hidden] {
+  display: none;
+}
+.privacy-popover p {
+  margin: 0;
+}
+.privacy-try-btn {
+  justify-self: start;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Expandable L1 proof drawer on Simple market cards */
+.l1-proof {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.l1-proof summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.l1-proof summary::-webkit-details-marker {
+  display: none;
+}
+.l1-proof summary:hover {
+  color: var(--bright);
+}
+.l1-proof[open] summary {
+  color: var(--bright);
+  margin-bottom: 10px;
+}
+.l1-proof-body {
+  display: grid;
+  gap: 10px;
+}
+.simple-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.simple-actions .cta,
+.simple-actions .ghost-button {
+  text-align: center;
+  justify-content: center;
+  font-size: 12px;
+  padding: 8px 10px;
+}

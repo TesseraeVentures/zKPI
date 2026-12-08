@@ -17,6 +17,7 @@
 //! record of was never sent, and a wallet may give it up once its deadline is past.
 
 use std::collections::BTreeSet;
+use std::str::FromStr;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -379,7 +380,11 @@ fn effect_of(built: &Built, tree_id: u16) -> Result<Option<Effect>> {
             .ok_or_else(|| anyhow!("the request writes no position"))
     };
     Ok(match &built.parts {
-        Parts::Open { .. } | Parts::Fund { .. } | Parts::Withdraw { .. } => None,
+        Parts::Open { .. }
+        | Parts::Fund { .. }
+        | Parts::Withdraw { .. }
+        | Parts::EnterContract { .. }
+        | Parts::ClaimContract { .. } => None,
         Parts::Trade { held, .. } | Parts::Margin { held, .. } => Some(Effect::Written {
             position: booked(held, written()?, tree_id)?,
         }),
@@ -770,7 +775,8 @@ impl Worker<'_> {
 
     /// The pool's proof and the ring's proof of a request, and the instructions of the
     /// transaction that carries both: the ring's own, and before it, for a withdrawal, the one
-    /// that makes the token account it pays if that is not there.
+    /// that makes the token account it pays if that is not there, or for entering a KPI
+    /// contract, the Ed25519 check of the maker's signed quote.
     fn prove(&self, built: &Built) -> Result<Vec<Instruction>> {
         let before = match &built.parts {
             // The relayer pays the account's rent, as it pays a member's place in the register.
@@ -779,6 +785,35 @@ impl Worker<'_> {
                 to,
                 &self.shared.addresses.usdc_mint(),
             )],
+            Parts::EnterContract {
+                contract,
+                maker,
+                quoter,
+                stake,
+                quote_units,
+                price,
+                last_slot,
+                quote_id,
+                quote_signature,
+                ..
+            } => {
+                let kpi_program = self
+                    .linked_kpi_program()
+                    .map_err(|r| anyhow!("{}", r.message))?
+                    .ok_or_else(|| anyhow!("the privacy ring has no linked program/kpi"))?;
+                let message = kpi_quote_bytes(
+                    &kpi_program,
+                    maker,
+                    &sdk::authority_pda(),
+                    contract,
+                    stake.side,
+                    *quote_units,
+                    *price,
+                    *last_slot,
+                    *quote_id,
+                );
+                vec![ed25519_check_ix(quoter, quote_signature, &message)]
+            }
             _ => Vec::new(),
         };
         let mut instructions = before;
@@ -1003,6 +1038,110 @@ impl Worker<'_> {
                     )],
                 )
             }
+            Parts::EnterContract {
+                account,
+                list,
+                place,
+                contract,
+                maker,
+                stake,
+                quote_units,
+                price,
+                last_slot,
+                quote_id,
+                close_key,
+                ..
+            } => {
+                let kpi_program = self
+                    .linked_kpi_program()
+                    .map_err(|r| anyhow!("{}", r.message))?
+                    .ok_or_else(|| anyhow!("the privacy ring has no linked program/kpi"))?;
+                let contract_note = built
+                    .position()
+                    .ok_or_else(|| anyhow!("entering a contract writes its contract note"))?;
+                let witness = sdk::enter_contract_witness(
+                    &sdk::ContractFacts {
+                        usdc_mint: usdc,
+                        stake: *stake,
+                        deadline: transaction.external_data.expiry_unix_ts,
+                    },
+                    account,
+                    contract_note,
+                    built.account(),
+                    list,
+                    *place,
+                    *close_key,
+                    blinding,
+                    tree_id,
+                    &pool_hash,
+                )?;
+                let proof = sdk::proof_of(&witness.prove().map_err(failed("a contract entered"))?);
+                let kpi = kpi_accounts_for(kpi_program, *contract, *maker, Some(*quote_id), till);
+                sdk::enter_contract_ix(
+                    relayer,
+                    tree,
+                    &kpi,
+                    proof,
+                    stake,
+                    *quote_units,
+                    *price,
+                    *last_slot,
+                    *quote_id,
+                    contract_note.blinding,
+                    pool_proof,
+                    to_the_till(mint, till),
+                )
+            }
+            Parts::ClaimContract {
+                account,
+                list,
+                place,
+                contract_note,
+                contract,
+                maker,
+                stake,
+                payout,
+                refund,
+                close_secret,
+            } => {
+                let kpi_program = self
+                    .linked_kpi_program()
+                    .map_err(|r| anyhow!("{}", r.message))?
+                    .ok_or_else(|| anyhow!("the privacy ring has no linked program/kpi"))?;
+                let witness = sdk::claim_contract_witness(
+                    &sdk::ContractFacts {
+                        usdc_mint: usdc,
+                        stake: *stake,
+                        deadline: transaction.external_data.expiry_unix_ts,
+                    },
+                    account,
+                    contract_note,
+                    built.account(),
+                    list,
+                    *place,
+                    *close_secret,
+                    blinding,
+                    tree_id,
+                    &pool_hash,
+                )?;
+                let proof = sdk::proof_of(&witness.prove().map_err(failed("a contract claimed"))?);
+                let kpi = kpi_accounts_for(kpi_program, *contract, *maker, None, till);
+                let crossing = if *payout > 0 {
+                    Some(from_the_till(mint, till))
+                } else {
+                    None
+                };
+                sdk::claim_contract_ix(
+                    relayer,
+                    tree,
+                    &kpi,
+                    proof,
+                    stake,
+                    *refund,
+                    pool_proof,
+                    crossing,
+                )
+            }
         }
     }
 
@@ -1054,6 +1193,35 @@ impl Worker<'_> {
             } => json!({
                 "account": account,
                 "margin_before": usdc_text(*margin_before), "margin": usdc_text(*margin_after),
+            }),
+            Parts::EnterContract {
+                contract,
+                stake,
+                fee,
+                price: quote_price,
+                ..
+            } => json!({
+                "account": account,
+                "contract": contract.to_string(),
+                "side": stake.side,
+                "units": stake.units,
+                "cost": usdc_text(stake.cost),
+                "fee": usdc_text(*fee),
+                "price": price(*quote_price),
+            }),
+            Parts::ClaimContract {
+                contract,
+                stake,
+                payout,
+                refund,
+                ..
+            } => json!({
+                "account": account,
+                "contract": contract.to_string(),
+                "side": stake.side,
+                "units": stake.units,
+                "payout": usdc_text(*payout),
+                "refund": refund,
             }),
         }
     }
@@ -1689,6 +1857,94 @@ impl Worker<'_> {
             },
             "markets": markets,
         }))
+    }
+}
+
+/// Canonical 169-byte `KPIQUOTE` payload signed by a `program/kpi` maker's quoting key.
+#[allow(clippy::too_many_arguments)]
+fn kpi_quote_bytes(
+    kpi_program: &Pubkey,
+    maker: &Pubkey,
+    taker: &Pubkey,
+    contract: &Pubkey,
+    side: u8,
+    quote_units: u64,
+    price: i64,
+    last_slot: u64,
+    quote_id: u64,
+) -> [u8; 169] {
+    let mut out = [0u8; 169];
+    out[..8].copy_from_slice(b"KPIQUOTE");
+    out[8..40].copy_from_slice(kpi_program.as_ref());
+    out[40..72].copy_from_slice(maker.as_ref());
+    out[72..104].copy_from_slice(taker.as_ref());
+    out[104..136].copy_from_slice(contract.as_ref());
+    out[136] = side;
+    out[137..145].copy_from_slice(&(quote_units as i64).to_le_bytes());
+    out[145..153].copy_from_slice(&price.to_le_bytes());
+    out[153..161].copy_from_slice(&last_slot.to_le_bytes());
+    out[161..169].copy_from_slice(&quote_id.to_le_bytes());
+    out
+}
+
+/// Solana's native Ed25519SigVerify instruction verifying `signature` by `quoter` over `message`.
+fn ed25519_check_ix(quoter: &Pubkey, signature: &[u8; 64], message: &[u8]) -> Instruction {
+    let ed25519_id = Pubkey::from_str("Ed25519SigVerify111111111111111111111111111").expect("valid ed25519 id");
+    let mut data = Vec::with_capacity(112 + message.len());
+    data.extend_from_slice(&[1u8, 0u8]);
+    for word in [
+        48u16,
+        u16::MAX,
+        16u16,
+        u16::MAX,
+        112u16,
+        message.len() as u16,
+        u16::MAX,
+    ] {
+        data.extend_from_slice(&word.to_le_bytes());
+    }
+    data.extend_from_slice(quoter.as_ref());
+    data.extend_from_slice(signature);
+    data.extend_from_slice(message);
+    Instruction {
+        program_id: ed25519_id,
+        accounts: Vec::new(),
+        data,
+    }
+}
+
+/// Derives the complete `sdk::KpiAccounts` PDA bundle for `EnterContract` / `ClaimContract`.
+fn kpi_accounts_for(
+    kpi_program: Pubkey,
+    contract: Pubkey,
+    maker: Pubkey,
+    quote_id: Option<u64>,
+    till: Pubkey,
+) -> sdk::KpiAccounts {
+    let config = Pubkey::find_program_address(&[b"config"], &kpi_program).0;
+    let ring_pda = Pubkey::find_program_address(&[b"ring"], &kpi_program).0;
+    let escrow = Pubkey::find_program_address(&[b"escrow", contract.as_ref()], &kpi_program).0;
+    let maker_pda = Pubkey::find_program_address(&[b"maker", maker.as_ref()], &kpi_program).0;
+    let pool = Pubkey::find_program_address(&[b"pool", maker.as_ref()], &kpi_program).0;
+    let treasury = Pubkey::find_program_address(&[b"treasury"], &kpi_program).0;
+    let used = quote_id
+        .map(|qid| Pubkey::find_program_address(&[b"used", maker.as_ref(), &qid.to_le_bytes()], &kpi_program).0)
+        .unwrap_or_default();
+    let instructions_sysvar =
+        Pubkey::from_str("Sysvar1nstructions1111111111111111111111111").expect("valid sysvar id");
+    sdk::KpiAccounts {
+        program: kpi_program,
+        config,
+        ring_pda,
+        contract,
+        escrow,
+        maker: maker_pda,
+        pool,
+        used,
+        till,
+        treasury,
+        instructions_sysvar,
+        token_program: TOKEN_PROGRAM,
     }
 }
 

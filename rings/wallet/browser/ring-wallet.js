@@ -170,6 +170,19 @@ export class RingWallet {
     return JSON.parse(this.#core.positions());
   }
 
+  /**
+   * The member's shielded KPI contracts (binaries, 3-bucket ranges, and collared options):
+   * id, contract, maker, card, label, kind, side, side_name, units, cost, fee, price, state, can.
+   */
+  contracts() {
+    return typeof this.#core.contracts === "function" ? JSON.parse(this.#core.contracts()) : [];
+  }
+
+  /** Live bidirectional link info between the Privacy Ring and program/kpi. */
+  async kpiInfo() {
+    return this.#call("GET", "/api/kpi/info");
+  }
+
   /** The request that has not been answered, or null: its id, kind and deadline. */
   inFlight() {
     return JSON.parse(this.#core.in_flight());
@@ -347,5 +360,21 @@ export class RingWallet {
   /** Takes what a keeper's ending of a position left into the account. */
   async claim(id) {
     return this.#send((now) => this.#core.claim(id, now + REQUEST_SECONDS));
+  }
+
+  /**
+   * Enters a program/kpi contract (binary, 3-bucket range, or collared option) privately from
+   * the member's shielded account note using a signed kpi-rfq quote leg object.
+   */
+  async enterContract(quote) {
+    return this.#send((now) => this.#core.enter_contract(JSON.stringify(quote), now + REQUEST_SECONDS));
+  }
+
+  /**
+   * Claims a settled payout (or refunds a timed-out contract) privately back into the member's
+   * shielded account note. `payout` is a decimal string of test USDC ("0.000000" for a loss).
+   */
+  async claimContract(id, payout = "0.000000", refund = false) {
+    return this.#send((now) => this.#core.claim_contract(id, String(payout), Boolean(refund), now + REQUEST_SECONDS));
   }
 }

@@ -49,6 +49,8 @@ const state = {
   },
   ringLive: false,
   ringWallet: null,
+  ringAuthority: null,
+  ringContracts: [],
   shell: null,
   live: null,       // the quote service's answer to `contracts`, or null while it is down
   marks: null,      // the perps relayer's rows, or null
@@ -190,10 +192,50 @@ function drawMarket(market) {
   const mark = state.marks ? markOf(state.marks, market.card.id, places) : null;
   const inputs = fact("Inputs", market.inputs.length === 0 ? "none" : market.inputs.map((hash) => hash.slice(0, 12)).join(" "));
   inputs[1].title = market.inputs.join("\n");
+  const isPro = state.shell?.getMode() === MODE_PRO;
   const after = market.epoch === null
     ? el("p", { class: "small", text: "No epoch is measured yet." })
     : el("p", { class: "small" }, `The index after epoch ${market.epoch}: an `,
       term("average", `average over ${state.data.index_steps} steps`), " of one observation an epoch.");
+  const proofFacts = el("dl", { class: "facts" },
+    ...fact(term("observation", "Newest observation"), market.observation === null
+      ? "none"
+      : `${figure(market.observation)} (epoch ${market.observed_epoch})`),
+    ...fact("Average before the collar", figure(market.average)),
+    ...fact(term("mark", "Mark on devnet"), mark ?? "not trading"),
+    ...fact("Read from", sourceWords(market.source)),
+    ...inputs);
+  const tenor = `${state.data.index_steps}E`;
+  if (!isPro) {
+    return el("article", { class: "panel market" },
+      el("div", { class: "market-head" },
+        el("h3", { text: market.card.title }),
+        el("span", { class: "ticker mono", text: market.card.id })),
+      el("div", {},
+        el("span", { class: "market-value mono", text: figure(market.index) }),
+        el("span", { class: "market-unit", text: ` ${market.card.unit}` })),
+      spark(market.history, figure),
+      el("div", {
+        class: "collar", role: "img",
+        "aria-label": `The index sits inside a collar from ${market.collar.floor} to ${market.collar.cap}.`,
+      }, collarMark(market)),
+      el("div", { class: "collar-ends mono" },
+        el("span", { text: `Floor ${figure(market.collar.floor)}` }),
+        el("span", { text: `Cap ${figure(market.collar.cap)}` })),
+      el("div", { class: "simple-actions" },
+        el("a", { class: "cta", href: `perps/#${market.card.id}/${tenor}/buy`, text: "Long Activity" }),
+        el("a", { class: "ghost-button", href: `perps/#${market.card.id}/${tenor}/sell`, text: "Hedge (Shielded)" })),
+      el("details", { class: "l1-proof" },
+        el("summary", { class: "mono" },
+          el("span", { text: "Inspect L1 Proof" }),
+          el("span", { text: "v" })),
+        el("div", { class: "l1-proof-body" },
+          after,
+          proofFacts,
+          el("div", { class: "market-links" },
+            el("a", { class: "ghost-button", href: `#card-${market.card.id}`, text: "How this number is calculated" })))),
+    );
+  }
   return el("article", { class: "panel market" },
     el("div", { class: "market-head" },
       el("h3", { text: market.card.title }),
@@ -215,17 +257,10 @@ function drawMarket(market) {
       el("span", { text: `floor ${figure(market.collar.floor)}` }),
       el("span", {}, term("collar", "collar"), proposed),
       el("span", { text: `cap ${figure(market.collar.cap)}` })),
-    el("dl", { class: "facts" },
-      ...fact(term("observation", "Newest observation"), market.observation === null
-        ? "none"
-        : `${figure(market.observation)} (epoch ${market.observed_epoch})`),
-      ...fact("Average before the collar", figure(market.average)),
-      ...fact(term("mark", "Mark on devnet"), mark ?? "not trading"),
-      ...fact("Read from", sourceWords(market.source)),
-      ...inputs),
+    proofFacts,
     el("div", { class: "market-links" },
       el("a", { class: "ghost-button", href: `#card-${market.card.id}`, text: "How this number is calculated" }),
-      el("a", { class: "ghost-button", href: `perps/#${market.card.id}/${state.data.index_steps}E`, text: "Trade this perp" })),
+      el("a", { class: "ghost-button", href: `perps/#${market.card.id}/${tenor}`, text: "Trade this perp" })),
   );
 }
 
@@ -245,7 +280,6 @@ function day1CollarMark(market) {
 
 function drawDay1Market(market) {
   const figure = (text) => formatDay1Value(text, market.unit);
-  const line = historyLine(market.history ?? [], 300, 60);
   const quote = market.quote;
   const quoteText = quote && quote.bid !== null && quote.ask !== null
     ? `${figure(quote.bid)} / ${figure(quote.ask)}`
@@ -260,61 +294,57 @@ function drawDay1Market(market) {
 
   return el("article", { class: market.flagship ? "panel market day1-flagship" : "panel market" },
     el("div", { class: "market-head" },
-      el("div", {},
-        el("h3", { text: market.title }),
-        el("p", { class: "small day1-track", text: categoryLabel(market.track) })),
+      el("h3", { text: market.title }),
       el("span", { class: "ticker mono", text: market.id })),
-    el("div", { class: "day1-badges" },
-      el("span", { class: "day1-pill is-sealed mono", text: "SEALED" }),
-      market.flagship ? el("span", { class: "day1-pill is-flagship mono", text: "FEATURED" }) : null),
     el("div", {},
       el("span", { class: "market-value mono", text: figure(market.latest?.index) }),
       el("span", { class: "market-unit", text: ` ${market.unit}` })),
-    el("p", { class: "small", text: `${market.instrument}. Epoch ${market.latest?.epoch ?? "pending"}.` }),
     spark(market.history ?? [], figure),
-    line.path ? el("div", { class: "spark-range mono" },
-      el("span", { text: `epoch ${line.from}` }),
-      el("span", { text: `${figure(line.low)} to ${figure(line.high)}` }),
-      el("span", { text: `epoch ${line.to}` })) : null,
     el("div", {
       class: "collar", role: "img",
       "aria-label": `The index sits inside a collar from ${market.collar.floor} to ${market.collar.cap}.`,
     }, day1CollarMark(market)),
     el("div", { class: "collar-ends mono" },
-      el("span", { text: `floor ${figure(market.collar.floor)}` }),
-      el("span", {}, term("collar", "collar")),
-      el("span", { text: `cap ${figure(market.collar.cap)}` })),
-    el("dl", { class: "facts" },
-      ...fact("Two-way eRFQ (1 lot)", quoteText),
-      ...fact("Companion binary", binaryText),
-      ...(companion ? fact("Companion index", companion) : []),
-      ...fact("Input hash", (market.latest?.input_sha256 ?? "none").slice(0, 12))),
-    el("div", { class: "day1-foot" },
-      el("button", {
-        type: "button",
-        class: "day1-replay mono",
-        title: "Click to copy deterministic replay command",
-        text: market.replay_command,
-        onclick: async () => {
-          try {
-            await navigator.clipboard.writeText(market.replay_command);
-            toast(`Copied replay command for ${market.id}.`);
-          } catch {
-            toast(market.replay_command);
-          }
-        },
-      }),
-      el("div", { class: "market-links" },
-        el("a", { class: "cta", href: `perps/#${perpTarget}/7E`, text: "Trade privately" }),
+      el("span", { text: `Floor ${figure(market.collar.floor)}` }),
+      el("span", { text: `Cap ${figure(market.collar.cap)}` })),
+    el("div", { class: "simple-actions" },
+      el("a", { class: "cta", href: `perps/#${perpTarget}/7E/buy`, text: "Long Activity" }),
+      el("a", { class: "ghost-button", href: `perps/#${perpTarget}/7E/sell`, text: "Hedge (Shielded)" })),
+    el("details", { class: "l1-proof" },
+      el("summary", { class: "mono" },
+        el("span", { text: "Inspect L1 Proof" }),
+        el("span", { text: "v" })),
+      el("div", { class: "l1-proof-body" },
+        el("p", { class: "small", text: `${categoryLabel(market.track)} · ${market.instrument} · Epoch ${market.latest?.epoch ?? "pending"}.` }),
+        el("dl", { class: "facts" },
+          ...fact("Two-way eRFQ (1 lot)", quoteText),
+          ...fact("Companion binary", binaryText),
+          ...(companion ? fact("Companion index", companion) : []),
+          ...fact("Input hash", (market.latest?.input_sha256 ?? "none").slice(0, 12))),
         el("button", {
           type: "button",
-          class: "ghost-button",
-          text: "Verify in browser",
-          onclick: () => openVerifyForMarket(market.id),
+          class: "day1-replay mono",
+          title: "Click to copy deterministic replay command",
+          text: market.replay_command,
+          onclick: async () => {
+            try {
+              await navigator.clipboard.writeText(market.replay_command);
+              toast(`Copied replay command for ${market.id}.`);
+            } catch {
+              toast(market.replay_command);
+            }
+          },
         }),
-        market.binary?.ticker
-          ? el("a", { class: "ghost-button", href: "#friday", text: "Binary" })
-          : el("a", { class: "ghost-button", href: "private/", text: "Ring wallet" }))),
+        el("div", { class: "market-links" },
+          el("button", {
+            type: "button",
+            class: "ghost-button",
+            text: "Verify in browser",
+            onclick: () => openVerifyForMarket(market.id),
+          }),
+          market.binary?.ticker
+            ? el("a", { class: "ghost-button", href: "#friday", text: "Binary" })
+            : el("a", { class: "ghost-button", href: "private/", text: "Ring wallet" })))),
   );
 }
 
@@ -607,8 +637,13 @@ function updateShieldDisplay() {
 async function initShieldBar() {
   updateShieldDisplay();
   try {
-    const resp = await fetch("/ring/api/health", { cache: "no-store" });
+    const [resp, kResp] = await Promise.all([
+      fetch("/ring/api/health", { cache: "no-store" }),
+      fetch("/ring/api/kpi/info", { cache: "no-store" }),
+    ]);
     state.ringLive = resp.ok;
+    const kpiInfo = kResp.ok ? await kResp.json() : null;
+    state.ringAuthority = kpiInfo?.linked ? kpiInfo.ring_authority_pda : null;
     if (state.ringLive) {
       const mod = await import("/ring/wallet/ring-wallet.js");
       state.ringWallet = mod.RingWallet
@@ -617,11 +652,14 @@ async function initShieldBar() {
       if (typeof state.ringWallet.refresh === "function") {
         try { await state.ringWallet.refresh(); } catch { /* initial sync */ }
       }
+      state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
       $("shield-status").textContent = "Privacy Ring live on devnet. Shield or unshield test USDC directly from your browser key.";
       updateShieldDisplay();
+      drawStakes();
     }
   } catch {
     state.ringLive = false;
+    state.ringAuthority = null;
   }
 }
 
@@ -936,15 +974,59 @@ function drawContracts() {
   drawSettling();
 }
 
+function ringContractsActive() {
+  return Boolean(state.ringLive && state.ringWallet && state.ringAuthority);
+}
+
+async function claimPrivateBinary(held, live) {
+  if (!state.ringWallet) return;
+  try {
+    const isRefund = live?.state === "timed_out";
+    let payout = "0.000000";
+    if (isRefund) {
+      payout = held.cost;
+    } else if (live?.outcome_side !== null && live?.outcome_side !== undefined) {
+      payout = Number(live.outcome_side) === Number(held.side) ? Number(held.units).toFixed(6) : "0.000000";
+    }
+    toast("Proving private contract claim through the Privacy Ring…");
+    await state.ringWallet.refresh();
+    await state.ringWallet.claimContract(held.id, payout, isRefund);
+    await state.ringWallet.refresh();
+    state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
+    updateShieldDisplay();
+    drawStakes();
+    toast(`Claimed ${payout} test USDC privately into your shielded account note.`);
+  } catch (err) {
+    toast(err?.message || "Private claim did not complete.", 10);
+  }
+}
+
 function drawStakes() {
   const byAddress = new Map((state.live?.contracts ?? []).map((contract) => [contract.contract, contract]));
-  $("stakes-wrap").hidden = state.stakes.length === 0;
-  $("stakes").replaceChildren(...state.stakes.map((stake) => {
+  const items = [];
+  for (const held of state.ringContracts.filter((c) => c.state !== "claimed" && c.kind !== "slope")) {
+    const contract = byAddress.get(held.contract);
+    const label = held.label || held.card || short(held.contract);
+    const settled = contract && (contract.state === "settled" || contract.state === "timed_out");
+    items.push(el("li", {},
+      el("span", { text: `[Privacy Ring · ${held.state}] ${label}: ${held.units} ${held.side_name} @ ${held.price} (cost ${held.cost} test USDC)` }),
+      settled && held.can?.includes("claim")
+        ? el("button", {
+          type: "button",
+          class: "mini",
+          text: contract.state === "timed_out" ? "Refund privately" : "Claim privately",
+          onclick: () => claimPrivateBinary(held, contract),
+        })
+        : null));
+  }
+  for (const stake of state.stakes) {
     const contract = byAddress.get(stake.contract);
     const where = contract
       ? `${contract.card ? `${contract.card}, epochs` : "Epochs"} ${contract.first_epoch} to ${contract.last_epoch}: ` : "";
-    return el("li", { text: `${where}${stakeLine(stake)}` });
-  }));
+    items.push(el("li", { text: `${where}${stakeLine(stake)}` }));
+  }
+  $("stakes-wrap").hidden = items.length === 0;
+  $("stakes").replaceChildren(...items);
 }
 
 // ─── a quote's life: requested, quoted, then confirmed, declined or run out ──
@@ -984,20 +1066,27 @@ async function request(contract, words, note) {
     return say(`Units are a whole number from 1 to ${state.live.most_units}.`);
   }
   const shownPrice = askOf(contract, pick.side);
+  const useRing = ringContractsActive();
   // the cost at the price shown, against what the address holds, before anything is asked
   const cost = BigInt(units) * millionths(shownPrice);
-  if (state.balance !== null && cost > state.balance) {
-    return say(`This needs about ${shown(cost, 2)} test USDC and your address holds ${shown(state.balance, 2)}. Reduce the size, or get test USDC on the perps page.`);
+  const avail = useRing
+    ? BigInt(Math.round((Number(ringBalanceText(state.ringWallet)) || 0) * 1_000_000))
+    : state.balance;
+  if (avail !== null && cost > avail) {
+    return say(useRing
+      ? `This needs about ${shown(cost, 2)} shielded test USDC and your Privacy Ring account holds ${shown(avail, 2)}. Shield test USDC above first.`
+      : `This needs about ${shown(cost, 2)} test USDC and your address holds ${shown(state.balance, 2)}. Reduce the size, or get test USDC on the perps page.`);
   }
   setStage("requesting");
   try {
+    const takerAddress = useRing ? state.ringAuthority : state.wallet.address;
     const answer = await ask("api/quote", { body: {
-      taker: state.wallet.address, contract: contract.contract, side: pick.side, units,
+      taker: takerAddress, ring: useRing, contract: contract.contract, side: pick.side, units,
     } });
     const bytes = fromBase64(answer.message);
     // the page reads what the service made before the key is asked for anything
     const checked = checkEntry(bytes, {
-      me: state.wallet.publicKey,
+      me: useRing ? fromBase58(state.ringAuthority) : state.wallet.publicKey,
       relayer: fromBase58(state.live.relayer),
       program: fromBase58(state.live.program),
       maker: fromBase58(state.live.maker),
@@ -1006,11 +1095,24 @@ async function request(contract, words, note) {
     });
     const summary = quoteLines(checked, answer, units, pick.side, paidWhen(contract, pick.side, words));
     const life = Number(state.live.quote_secs) > 0 ? Number(state.live.quote_secs) : 30;
-    state.quote.pending = { id: answer.id, bytes, units, side: pick.side };
+    state.quote.pending = {
+      id: answer.id,
+      bytes,
+      units,
+      side: pick.side,
+      isPrivate: useRing,
+      privateQuote: useRing ? {
+        ...answer,
+        card: contract.card || "",
+        label: `${contract.card || short(contract.contract)} (epochs ${contract.first_epoch}..${contract.last_epoch})`,
+      } : null,
+    };
     state.quote.ends = Date.now() + life * 1000;
     $("review-price").textContent = summary.price;
     $("review-lines").replaceChildren(...summary.lines.map((text) => el("li", { text })));
-    $("review-worst").textContent = summary.worst;
+    $("review-worst").textContent = useRing
+      ? `${summary.worst} Private via Privacy Ring (BN254 Groth16): enters from your shielded account note with zero link to your wallet.`
+      : summary.worst;
     $("review-bar").max = life;
     setStage("quoted");
     tick();
@@ -1038,11 +1140,21 @@ async function confirm() {
   state.quote.stage = "sending";
   $("review-confirm").disabled = true;
   $("review-cancel").disabled = true;
-  $("review-left").textContent = "Sending your entry…";
+  $("review-left").textContent = pending.isPrivate ? "Proving private entry via Privacy Ring…" : "Sending your entry…";
   try {
-    const signature = base64(await state.wallet.sign(pending.bytes));
-    const landed = await ask("api/enter", { body: { id: pending.id, signature } });
-    toast(`Entered · slot ${landed.slot}. ${pending.units} ${sideLabel(pending.side)}. Transaction ${short(landed.signature)}.`);
+    if (pending.isPrivate && state.ringWallet && pending.privateQuote) {
+      const res = await state.ringWallet.enterContract(pending.privateQuote);
+      await state.ringWallet.refresh();
+      state.ringContracts = typeof state.ringWallet.contracts === "function" ? state.ringWallet.contracts() : [];
+      updateShieldDisplay();
+      drawStakes();
+      const sig = res?.signature || res?.answer?.signature;
+      toast(`Entered privately via Privacy Ring (BN254 Groth16) · ${pending.units} ${sideLabel(pending.side)}${sig ? ` · ${short(sig)}` : ""}.`);
+    } else {
+      const signature = base64(await state.wallet.sign(pending.bytes));
+      const landed = await ask("api/enter", { body: { id: pending.id, signature } });
+      toast(`Entered · slot ${landed.slot}. ${pending.units} ${sideLabel(pending.side)}. Transaction ${short(landed.signature)}.`);
+    }
   } catch (refused) {
     // an entry is one transaction: it lands whole or not at all
     toast(`${refused.message || "That did not work."} Nothing was entered and no test USDC moved.`, 12);
@@ -1154,6 +1266,15 @@ async function claimFaucet() {
 }
 
 async function start() {
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.get("markets") === "1") {
+      localStorage.setItem("zkpi_onboarded", "true");
+    } else if (!location.hash && localStorage.getItem("zkpi_onboarded") !== "true") {
+      location.replace("start/");
+      return;
+    }
+  } catch { /* storage blocked: render board directly */ }
   $("review-cancel").addEventListener("click", decline);
   // Escape lets the quote go as Decline does, and not while an entry is being sent
   $("review").addEventListener("cancel", (event) => {
@@ -1211,6 +1332,7 @@ async function start() {
           createValueNode({ value: privText, privacy: "sealed", width: "md", view }),
         );
       }
+      if (state.data) drawMarkets();
       if (state.day1) {
         drawDay1();
         drawVerifyWorkflow();
